@@ -133,7 +133,7 @@ private fun Header(index: Int, onBack: () -> Unit) {
 @Composable
 private fun StepPage(
     hero: @Composable () -> Unit, title: String, lines: List<String>,
-    issue: (@Composable () -> Unit)? = null, buttons: @Composable ColumnScope.() -> Unit,
+    issue: (@Composable () -> Unit)? = null, note: String? = null, buttons: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
         Column(
@@ -147,6 +147,11 @@ private fun StepPage(
                 Spacer(Modifier.height(24.dp))
                 Pointers(lines, Modifier.fillMaxWidth().background(Brand.Card, RoundedCornerShape(24.dp))
                     .padding(horizontal = 20.dp, vertical = 20.dp))
+            }
+            if (note != null) {
+                Spacer(Modifier.height(14.dp))
+                Text(note, style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 12.dp))
             }
             if (issue != null) { Spacer(Modifier.height(20.dp)); issue() }
             Spacer(Modifier.height(16.dp))
@@ -252,6 +257,7 @@ private fun AccessStep(tick: Int, next: () -> Unit) {
             "Tap **Allow**",
             "Come back here",
         ),
+        note = "Pilot reads what's on screen only while it does a task for you, and the names of your installed apps, so it knows what it can open.",
         issue = if (tried) {
             {
                 IssueCard(
@@ -328,6 +334,7 @@ private fun AssistantStep(tick: Int, next: () -> Unit) {
             "Choose **Pilot**",
             "Come back here",
         ),
+        note = "Pilot reads what's on screen only while it does a task for you, and the names of your installed apps, so it knows what it can open.",
         issue = if (tried) { { IssueCard("Pilot isn't the assistant yet", listOf("On Samsung, also set **Side button** > **Press and hold** to **Digital assistant**")) } } else null,
         buttons = {
             BigButton("Open assistant settings", { tried = true; AgentLog.add("TEST setup: opened assistant settings"); openAssistantSettings(ctx) }, icon = Icons.Rounded.OpenInNew)
