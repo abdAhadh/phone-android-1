@@ -34,4 +34,9 @@ public class TraceFixesTest {
         assertTrue(BubbleRule.sameWords("Closing the account menu", "Closing account menu"));
         assertFalse(BubbleRule.sameWords("Opening Play Store settings", "Closing account menu"));
     }
+
+    @Test public void routeRowsMatchWhenOnlyTheSummaryChanged() {
+        assertTrue(Actions.sameLead("Screen timeout Not set", "Screen timeout After 10 minutes of inactivity"));
+        assertFalse(Actions.sameLead("Screen timeout", "Screen saver"));
+    }
 }
