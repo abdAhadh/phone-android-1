@@ -248,6 +248,11 @@ final class ChatPanel {
         } else if (!key.equals(contentKey) && next != null) {
             swap(next, key);
         }
+        if ((key.startsWith("allow:") || key.startsWith("q:")) && hint != null) {
+            boolean said = live != null && !liveEmpty;
+            String t = said ? live : hintDefault;
+            if (!t.contentEquals(hint.getText())) { hint.setText(t); hint.setTextColor(said ? TEXT : MUTED); resizeTo(content, false); }
+        }
         lastShown = System.currentTimeMillis();
         main.removeCallbacks(autoHide);
         if (key.startsWith("msg:") || key.startsWith("note:")) main.postDelayed(autoHide, AUTO_HIDE_MS);
@@ -371,8 +376,11 @@ final class ChatPanel {
         return col;
     }
 
+    private TextView hint;          // the hint under a question or Allow step: shows their answer as they say it
+    private String hintDefault;
     private TextView hintView(String t) {
-        TextView hint = textView(t, MUTED, false);
+        hint = textView(t, MUTED, false);
+        hintDefault = t;
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         return hint;
     }

@@ -20,10 +20,11 @@ final class BubbleRule {
 
     static Show pick(State s) {
         if (s.dotGone) return Show.NOTHING;
-        if (s.listening) return Show.LIVE;
-        if (s.note) return Show.NOTE;
+        // A question or an Allow step stays up while they answer by voice: their words show under it.
         if (s.allow) return Show.ALLOW;
         if (s.question) return Show.QUESTION;
+        if (s.listening) return Show.LIVE;
+        if (s.note) return Show.NOTE;
         if (s.working && s.hasStatus) return Show.STEP;
         // An older reply never comes back by itself: only one that came in since the person last spoke.
         if (s.replyWaiting) return Show.REPLY;

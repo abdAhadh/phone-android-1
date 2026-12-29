@@ -24,8 +24,8 @@ public class BubbleRuleTest {
         assertEquals(BubbleRule.Show.QUESTION, pick(s));
         s.allow = true;
         assertEquals(BubbleRule.Show.ALLOW, pick(s));
-        s.listening = true;   // answering by voice: their words show
-        assertEquals(BubbleRule.Show.LIVE, pick(s));
+        s.listening = true;   // answering by voice: the question stays, their words show under it
+        assertEquals(BubbleRule.Show.ALLOW, pick(s));
     }
 
     @Test public void aFreshReplyShowsAfterTheTask() {

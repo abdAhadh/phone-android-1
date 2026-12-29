@@ -22,7 +22,7 @@ public class TestReceiver extends BroadcastReceiver {
         AgentLog.add("Test command: " + cmd);
         if ("confirm".equals(cmd)) {
             String a = i.getStringExtra("answer");
-            Tests.autoConfirm = "ask".equals(a) ? null : a;
+            Tests.autoConfirm = a;   // "ask": tests stay on, but the person (or a spoken answer) answers
             return;
         }
         if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }

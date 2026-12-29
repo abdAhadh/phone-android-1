@@ -585,7 +585,7 @@ public class AgentService extends AccessibilityService {
     /** Asks the person to allow a step, in the bubble by the dot. True only if they press Allow within 90 seconds. */
     boolean askConfirm(final String question) {
         String auto = Tests.autoConfirm;
-        if (auto != null) { AgentLog.add("TEST auto-answer: " + auto); return "allow".equals(auto); }
+        if (auto != null && !"ask".equals(auto)) { AgentLog.add("TEST auto-answer: " + auto); return "allow".equals(auto); }
         final CountDownLatch answered = new CountDownLatch(1);
         final AtomicBoolean allowed = new AtomicBoolean(false);
         final String text = plain(question);
