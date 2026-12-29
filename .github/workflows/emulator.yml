@@ -50,6 +50,9 @@ jobs:
             python3 ci/wav16k.py /tmp/cmd.wav ci/cmd.pcm
           node ci/voice-test.mjs ci/cmd.pcm "Open the Clock app and set a timer for two minutes" 2>&1 | tee ci-out/voice-server.txt || true
           node ci/realtime-test.mjs ci/cmd.pcm 2>&1 | tee ci-out/realtime-voice.txt || true
+      - name: The published version, for the speed comparison only
+        continue-on-error: true
+        run: grep -q '^MODE=speed' ci/run.env && curl -sSfL -o ci/previous.apk https://phoneagent-ruby.vercel.app/PhoneAgent.apk || true
       - name: Free disk space for the emulator
         if: success()
         run: |
