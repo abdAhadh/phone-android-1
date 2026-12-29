@@ -210,6 +210,74 @@ public class Agent extends Thread {
         return raw.length();
     }
 
+    private String openedEarly;
+
+    // ------------------------------------------------------------------ routes that worked (RouteMemory)
+    private final JSONArray routeSteps = new JSONArray();
+    private boolean replayable = true, replayTried;
+    private int replayed;
+    /** Steps that change nothing a route depends on (talking, waiting), so they don't stop a route from being kept. */
+    private static final java.util.Set<String> NO_ROUTE_EFFECT = new java.util.HashSet<String>(java.util.Arrays.asList(
+            "wait", "say", "read_memory", "write_memory", "finish"));
+
+    private String routeKeyWords() { return finalTold || !speech.isEmpty() ? (speech.isEmpty() ? goal : speech) : goal; }
+
+    /**
+     * Replays a route that worked before for these same words, checking each element before it is used. Returns a
+     * note for the AI (what was done, and where it stopped), or null when there was no route or nothing ran.
+     */
+    private String replayRoute(String words) throws StopException {
+        replayTried = true;
+        if (session.guideOnly || guideAsked()) return null;
+        JSONArray steps = RouteMemory.get(svc, words);
+        if (steps == null) return null;
+        long t0 = System.currentTimeMillis();
+        AgentLog.add("Replaying a route that worked before (" + steps.length() + " steps)");
+        StringBuilder done = new StringBuilder();
+        ScreenState now = null;
+        String stoppedAt = null;
+        for (int i = 0; i < steps.length(); i++) {
+            checkStop();
+            JSONObject st = steps.optJSONObject(i);
+            if (st == null) break;
+            String name = st.optString("name");
+            JSONObject args;
+            try { args = new JSONObject(st.optJSONObject("args").toString()); } catch (Exception e) { break; }
+            if (i > 0) svc.waitForIdle(1200, 300);
+            now = svc.capture(false);
+            if (args.has("_x")) {
+                ScreenState.Element e = RouteMemory.find(now, args);
+                // An app that is still drawing its first screen: look again a few times before calling it different.
+                for (int k = 0; e == null && k < 3; k++) { AgentService.sleep(400); now = svc.capture(false); e = RouteMemory.find(now, args); }
+                if (e == null) { stoppedAt = "step " + (i + 1) + " (" + name + " \"" + args.optString("_label") + "\") wasn't on the screen"; break; }
+                args.remove("_label"); args.remove("_x"); args.remove("_y"); args.remove("_edit");
+                try { args.put("element_id", e.id); } catch (JSONException x) { break; }
+            }
+            String status = args.optString("status", "");
+            if (!status.isEmpty()) svc.setStatus(status);
+            String r;
+            try { r = actions.execute(name, args, now); } catch (StopException e) { throw e; } catch (Exception e) { r = "That action failed: " + e.getMessage(); }
+            AgentLog.add("  route step " + (i + 1) + ": " + name + " -> " + r);
+            String low = r.toLowerCase(java.util.Locale.ROOT);
+            if (low.matches("(?s).*(not run|did not go through|there is no element|declined|said no|failed).*")) { stoppedAt = "step " + (i + 1) + " didn't work (" + r + ")"; break; }
+            replayed++;
+            routeSteps.put(st);
+            done.append(i + 1).append(". ").append(name).append(" ").append(shortArgs(args)).append("\n");
+            if ("open_app".equals(name) || "open_url".equals(name) || "open_settings".equals(name)) svc.waitForOpen(now.packageName, 3000);
+        }
+        // Let the last step's screen come up before the AI looks at it (a page or dialog opening late was tapped again).
+        if (replayed > 0) svc.waitForIdle(2500, 450);
+        long ms = System.currentTimeMillis() - t0;
+        AgentLog.add("Route replay: " + replayed + " of " + steps.length() + " steps in " + ms + " ms, no AI" + (stoppedAt == null ? "" : "; stopped: " + stoppedAt));
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST route replayed " + replayed + " of " + steps.length() + " steps in " + ms + " ms");
+        if (stoppedAt != null) { RouteMemory.forget(svc, words); replayable = true; }
+        if (replayed == 0) return null;
+        stepsDone += replayed;
+        return "Pilot already did these steps for this request, from a route that worked before for the same words:\n" + done
+                + (stoppedAt == null ? "That was the whole route. Check the screen: if the request is done, finish with the result; otherwise carry on."
+                        : "It stopped there because " + stoppedAt + ". Carry on from this screen.");
+    }
+
     private static final Pattern OPEN_APP = Pattern.compile(
             "^(?:please |hey pilot,? |ok,? )?(?:open|launch|start|go to)\\s+(?:the |my |up )?(.+?)(?:\\s+app)?(?:[.,!?]|\\s+(?:and|then)\\b|$)",
             Pattern.CASE_INSENSITIVE);
@@ -318,7 +386,9 @@ public class Agent extends Thread {
 
         // "Open <app> ..." needs no AI: open it the moment the words are heard, while the AI reads the rest.
         String opened = speaking ? openNamedApp(speech) : null;
+        openedEarly = opened;
 
+        String routeNote = speaking ? null : replayRoute(goal);
         long tc = System.currentTimeMillis();
         ScreenState screen = read(false);
         AgentLog.add("Timing: first screen read in " + (System.currentTimeMillis() - tc) + " ms");
@@ -332,6 +402,7 @@ public class Agent extends Thread {
             ask = "Request from the user: " + goal;
         }
         if (opened != null) ask += " (Pilot already opened " + opened + " from their first words.)";
+        if (routeNote != null) ask += "\n\n" + routeNote;
         String first = Prompt.nowLine() + "\n" + ask + svc.takeHeadStarts() + (session.guideOnly ? "\n\n(Guide mode is on: show the user where to tap with point_at; don't tap for them.)" : "")
                 + "\n\nThe current screen:\n" + screen.treeText;
 
@@ -361,6 +432,14 @@ public class Agent extends Thread {
         int nudges = 0;
         for (int step = 1; step <= MAX_STEPS; step++) {
             checkStop();
+            if (!replayTried && !speaking && finalTold && stepsDone <= 1 && !actions.sentAny()) {
+                String note = replayRoute(speech.isEmpty() ? goal : speech);
+                if (note != null) {
+                    screen = read(false);
+                    brain.nudge(note + news() + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64);
+                }
+            }
+
             session.touch();   // a long task is activity: the chat must not go quiet in the middle of it
             // While they talk, keep going step by step; wait for more of their words only when the AI asked to wait
             // (it needs more of the request), not after every action.
@@ -483,6 +562,10 @@ public class Agent extends Thread {
                 }
                 remember(input.optJSONArray("remember"));
                 if (!ok) outcome = "not_done";
+                if (ok && replayable && !actions.sentAny() && routeSteps.length() >= 2) {
+                    RouteMemory.save(svc, routeKeyWords(), routeSteps);
+                    AgentLog.add("Saved this route (" + routeSteps.length() + " steps) for the next time you ask the same");
+                } else if (!ok && replayed > 0) RouteMemory.forget(svc, routeKeyWords());
                 return (ok ? "" : "Couldn't finish: ") + msg;
             }
 
@@ -541,6 +624,9 @@ public class Agent extends Thread {
 
             String outcome;
             boolean isError = false;
+            JSONObject kept = replayable ? RouteMemory.step(name, input, screen) : null;
+            // A route with a step that needs a yes (a send, a booking) is never kept: it would hold what was sent.
+            if ((!RouteMemory.KEPT.contains(name) && !NO_ROUTE_EFFECT.contains(name)) || input.optBoolean("irreversible", false)) replayable = false;
             try {
                 outcome = heldNote + actions.execute(name, input, screen);
             } catch (StopException e) {
@@ -550,6 +636,7 @@ public class Agent extends Thread {
                 isError = true;
             }
             AgentLog.add("  -> " + outcome);
+            if (kept != null && !isError && !outcome.toLowerCase(java.util.Locale.ROOT).matches("(?s).*(not run|did not go through|there is no element|declined|said no).*")) routeSteps.put(kept);
             session.action(name + " " + shortArgs(input) + " -> " + outcome);
             checkStop();
 
@@ -652,9 +739,9 @@ public class Agent extends Thread {
     private int repeats = 0;
     private final java.util.Map<String, Integer> tries = new java.util.HashMap<String, Integer>();
     private static final java.util.Set<String> SCREEN_ACTIONS = new java.util.HashSet<String>(java.util.Arrays.asList(
-            "tap", "tap_point", "long_press", "press_key", "swipe", "scroll"));
+            "tap", "tap_point", "long_press", "press_key", "swipe", "scroll", "do_steps"));
     private static final java.util.Set<String> LOOPY = new java.util.HashSet<String>(java.util.Arrays.asList(
-            "tap", "tap_point", "type_text", "long_press", "open_app", "open_url", "media"));
+            "tap", "tap_point", "type_text", "long_press", "open_app", "open_url", "media", "do_steps"));
 
     private volatile String lastShot;
 
