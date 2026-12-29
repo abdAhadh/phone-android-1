@@ -30,4 +30,15 @@ final class BubbleRule {
         if (s.replyWaiting) return Show.REPLY;
         return Show.NOTHING;
     }
+
+    /** "Closing the account menu" and "Closing account menu" are the same step: the words stay as they are. */
+    static boolean sameWords(String a, String b) {
+        if (a == null || b == null) return a == b;
+        return key(a).equals(key(b));
+    }
+    private static String key(String s) {
+        return s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N} ]", " ")
+                .replaceAll("\\b(the|a|an|my|your|of|to)\\b", " ").replaceAll("\\s+", " ").trim();
+    }
+
 }

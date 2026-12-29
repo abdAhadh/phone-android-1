@@ -43,6 +43,17 @@ final class Overlays {
     private volatile android.graphics.Rect dotRect, bubbleRect;
     void setDotRect(android.graphics.Rect r) { dotRect = r == null ? null : new android.graphics.Rect(r); }
     void setBubbleRect(android.graphics.Rect r) { bubbleRect = r == null ? null : new android.graphics.Rect(r); }
+    /** Where Pilot's own dot and bubble are on screen now (for covering them in a screenshot that includes them). */
+    java.util.List<android.graphics.Rect> ownRects() {
+        java.util.List<android.graphics.Rect> out = new java.util.ArrayList<android.graphics.Rect>();
+        android.graphics.Rect d = dotRect, b = bubbleRect;
+        if (d != null) out.add(new android.graphics.Rect(d));
+        if (b != null) out.add(new android.graphics.Rect(b));
+        return out;
+    }
+
+    /** True if a touch at this point would land on the dot (the bubble lets touches through). */
+    boolean coversDot(int x, int y) { android.graphics.Rect d = dotRect; return d != null && d.contains(x, y); }
 
     /** True if a touch at this point would land on the dot or the bubble. */
     boolean covers(int x, int y) {
@@ -50,13 +61,29 @@ final class Overlays {
         return (d != null && d.contains(x, y)) || (b != null && b.contains(x, y));
     }
 
+    // What the windows were last set to. A window is only changed when its state really changes: on some phones
+    // (a Galaxy on Android 16) every window update, even one that changes nothing, made Pilot blink on screen.
+    private Boolean appliedHidden, appliedPass;
+    private Object appliedDot, appliedChat, appliedGuide;
+    /** Window updates made while a task runs (a test checks that taps and screenshots make none). */
+    static volatile int windowUpdates;
+
     private void apply() {
         boolean h = hideCount > 0, p = passCount > 0 || h;
+        boolean same = appliedDot == dot && appliedChat == chat && appliedGuide == guide;
+        boolean hChanged = !same || appliedHidden == null || appliedHidden != h;
+        boolean pChanged = !same || appliedPass == null || appliedPass != p;
+        if (!hChanged && !pChanged) return;
         try {
-            if (chat != null) { chat.setHidden(h); chat.setPassThrough(p); }
-            if (guide != null) guide.setHidden(h);
-            if (dot != null) { dot.setHidden(h); dot.setPassThrough(p); }
+            if (hChanged) {
+                if (chat != null) chat.setHidden(h);
+                if (guide != null) guide.setHidden(h);
+                if (dot != null) dot.setHidden(h);
+            }
+            if (pChanged || hChanged) { if (chat != null) chat.setPassThrough(p); if (dot != null) dot.setPassThrough(p); }
+            windowUpdates++;
         } catch (Exception ignored) { }
+        appliedHidden = h; appliedPass = p; appliedDot = dot; appliedChat = chat; appliedGuide = guide;
     }
 
     /** For a screenshot: hides the windows and waits until two frames are drawn without them. */
@@ -92,6 +119,18 @@ final class Overlays {
                 }
             }
         });
+    }
+
+    /**
+     * True if a gesture over this area could land on the dot (the only window of Pilot's that takes touches). A gesture
+     * anywhere else needs nothing changed, so the windows are left alone.
+     */
+    boolean nearDot(android.graphics.RectF area) {
+        android.graphics.Rect d = dotRect;
+        if (d == null || area == null) return true;
+        android.graphics.RectF r = new android.graphics.RectF(d);
+        r.inset(-24, -24);
+        return android.graphics.RectF.intersects(r, area);
     }
 
     /** For Pilot's own taps and swipes: the windows stay on screen, and touches go through them. */

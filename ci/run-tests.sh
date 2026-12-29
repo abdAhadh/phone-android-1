@@ -164,6 +164,9 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   answer=""; amode=""
   case "$task" in @ask\ *|@typed\ *|@tapask\ *) amode="${task%% *}"; rest="${task#* }"; answer="${rest%% | *}"; task="${rest#* | }";; esac
   guide=0; case "$task" in @guide\ *) guide=1; task="${task#@guide }";; esac
+  # "@midask <question> | <task>": once the task is on its second step, <question> is said to Pilot (as a message
+  # while it works); the answer should show in the bubble.
+  midq=""; midsent=0; case "$task" in @midask\ *) rest="${task#@midask }"; midq="${rest%% | *}"; task="${rest#* | }";; esac
   [ $follow = 0 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd endsession >/dev/null
   $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd confirm --es answer "$([ $allow = 1 ] && echo allow || { [ $allow = 2 ] && echo ask; } || echo "${CONFIRM:-deny}")" >/dev/null
   echo "$task" > "$d/task.txt"
@@ -400,6 +403,10 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
     log=$($A logcat -d -s PhoneAgent:I)
     line=$(echo "$log" | grep -m1 ' Done: ' || true)
     if [ -n "$line" ]; then result="${line#*Done: }"; break; fi
+    if [ -n "$midq" ] && [ $midsent = 0 ] && echo "$log" | grep -q ' Step 2:'; then
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd reply --es text "$(printf '%q' "$midq")" >/dev/null
+      midsent=1; echo "said during the task: $midq"
+    fi
     # Answer the agent's question once it shows in the chat.
     if [ -n "$answer" ] && [ $answered = 0 ] && echo "$log" | grep -q ' Question: '; then
       sleep 2; $A exec-out screencap -p > "$d/shots/question.png"
@@ -506,6 +513,12 @@ cat "$OUT/summary.tsv"
   [ "$j" = 0 ] && echo -e "grow\tPASS\tbubble grows smoothly as words come (no sideways jumps)" || echo -e "grow\tFAIL: $j times\tbubble grows smoothly as words come (no sideways jumps)"
   a=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble shown without the dot')
   [ "$a" = 0 ] && echo -e "dot\tPASS\tbubble never shows without the dot" || echo -e "dot\tFAIL: $a times\tbubble never shows without the dot"
+  # v0.7.1: Pilot's windows are left alone during its own taps (each window update blinked on a Galaxy), and the
+  # bubble never goes away while a task runs.
+  ga=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c "TEST gesture left Pilot's windows alone"); gc=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep "TEST gesture changed Pilot's windows" | grep -vc "near the dot")
+  [ "$ga" -gt 0 ] && [ "$gc" = 0 ] && echo -e "still\tPASS: $ga taps and swipes, none touched Pilot's windows\tPilot's windows stay still during its taps" || { [ "$ga$gc" != "00" ] && echo -e "still\tFAIL: $gc of $((ga + gc)) taps changed Pilot's windows\tPilot's windows stay still during its taps"; }
+  bw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble went away during a task')
+  [ "$bw" = 0 ] && echo -e "stay\tPASS\tbubble stays up for the whole task" || echo -e "stay\tFAIL: $bw times\tbubble stays up for the whole task"
   g=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST gesture with the dot hidden')
   [ "$g" = 0 ] && echo -e "gest\tPASS\tdot stays on screen during taps and swipes" || echo -e "gest\tFAIL: $g times\tdot stays on screen during taps and swipes"
   # The dot is hidden only while the screenshot is taken: it must be back within 0.5 s of it (the screenshot itself

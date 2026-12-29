@@ -57,12 +57,31 @@ final class StatusIsland {
         if (root == null) build();
         if (root == null) return;
         if (done) toWorking();
-        if (!s.equals(shown)) setText(s);
+        if (BubbleRule.sameWords(s, shown)) return;
+        // At most one change every 700 ms: quick steps don't make the words churn; the newest words win.
+        pendingText = s;
+        main.removeCallbacks(showPending);
+        long wait = 700 - (android.os.SystemClock.uptimeMillis() - changedAt);
+        if (shown == null || wait <= 0) showPending.run(); else main.postDelayed(showPending, wait);
     }
+
+    private String pendingText;
+    private long changedAt;
+    private final Runnable showPending = new Runnable() {
+        @Override public void run() {
+            String s = pendingText;
+            pendingText = null;
+            if (s == null || root == null || BubbleRule.sameWords(s, shown)) return;
+            changedAt = android.os.SystemClock.uptimeMillis();
+            setText(s);
+        }
+    };
+
 
     /** The task finished: the loader turns into a green dot, "Done" shows briefly, then the pill goes back in. */
     void finished() {
         if (root == null) return;
+        main.removeCallbacks(showPending); pendingText = null;
         setText("Done");
         toDone();
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST island done with a green dot");
@@ -71,13 +90,15 @@ final class StatusIsland {
     }
 
     /** Gone at once (stopped, or the dot was put away). */
-    void clear() { main.removeCallbacks(close); close.run(); }
+    void clear() { main.removeCallbacks(close); main.removeCallbacks(showPending); pendingText = null; close.run(); }
 
     void setHidden(boolean h) {
         hidden = h;
         if (root == null) return;
+        float a = h ? 0f : 1f;
+        if (lp.alpha == a) return;   // unchanged: leave the window (and its spinner) alone
         if (loader != null) { loader.paused = h; if (!h) { loader.last = 0; loader.invalidate(); } }
-        lp.alpha = h ? 0f : 1f;   // same as the dot and bubble: the window's alpha, so all hide in one frame
+        lp.alpha = a;   // same as the dot and bubble: the window's alpha, so all hide in one frame
         try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
     }
 
@@ -182,10 +203,10 @@ final class StatusIsland {
         boolean first = text == null;
         if (!first) {
             final TextView gone = text;
-            gone.animate().alpha(0f).translationY(-dp(8)).setDuration(180).setInterpolator(APPLE)
+            gone.animate().alpha(0f).translationY(-dp(3)).setDuration(200).setInterpolator(APPLE)
                     .withEndAction(new Runnable() { @Override public void run() { if (gone.getParent() != null) ((android.view.ViewGroup) gone.getParent()).removeView(gone); } }).start();
-            next.setAlpha(0f); next.setTranslationY(dp(8));
-            next.animate().alpha(1f).translationY(0).setDuration(280).setStartDelay(60).setInterpolator(APPLE).start();
+            next.setAlpha(0f); next.setTranslationY(dp(3));
+            next.animate().alpha(1f).translationY(0).setDuration(260).setStartDelay(40).setInterpolator(APPLE).start();
         } else {
             next.setAlpha(0f);
             next.animate().alpha(1f).setDuration(220).setStartDelay(120).setInterpolator(APPLE).start();

@@ -47,10 +47,16 @@ final class PhoneActions {
         GestureDescription g = new GestureDescription.Builder()
                 .addStroke(new GestureDescription.StrokeDescription(path, 0, Math.max(1, durationMs)))
                 .build();
-        final boolean onTop = x >= 0 && svc.overlays.covers(x, y);
-        if (onTop) { AgentLog.add("  (the tap is under Pilot's dot or bubble: hiding them for it)"); svc.overlays.hideForScreenshot(); }
-        else svc.overlays.passThroughOn();
+        // The bubble and the island never take touches, so a gesture only needs the dot out of the way, and only when
+        // the gesture goes near it. Anywhere else Pilot's windows are not touched at all (no blink).
+        android.graphics.RectF area = new android.graphics.RectF();
+        path.computeBounds(area, true);
+        final boolean onDot = x >= 0 && svc.overlays.coversDot(x, y);
+        final boolean pass = !onDot && svc.overlays.nearDot(area);
+        if (onDot) { AgentLog.add("  (the tap is under Pilot's dot: hiding it for the tap)"); svc.overlays.hideForScreenshot(); }
+        else if (pass) svc.overlays.passThroughOn();
         svc.overlays.selfGestureStarts();
+        final int updatesBefore = Overlays.windowUpdates;
         try {
             boolean sent = svc.dispatchGesture(g, new android.accessibilityservice.AccessibilityService.GestureResultCallback() {
                 @Override public void onCompleted(GestureDescription d) { ok.set(true); done.countDown(); }
@@ -60,7 +66,15 @@ final class PhoneActions {
             AgentService.await(done, durationMs + 3000);
         } finally {
             svc.overlays.selfGestureEnds();
-            if (onTop) svc.overlays.showAfterScreenshot(); else svc.overlays.passThroughOff();
+            if (onDot) svc.overlays.showAfterScreenshot(); else if (pass) svc.overlays.passThroughOff();
+            if (Tests.on()) {
+                final boolean touched = onDot || pass;
+                main.postDelayed(new Runnable() { @Override public void run() {
+                    int n = Overlays.windowUpdates - updatesBefore;
+                    android.util.Log.i("PhoneAgent", n == 0 ? "TEST gesture left Pilot's windows alone"
+                            : "TEST gesture changed Pilot's windows " + n + " times" + (touched ? " (it went near the dot)" : ""));
+                } }, 120);
+            }
         }
         return ok.get();
     }

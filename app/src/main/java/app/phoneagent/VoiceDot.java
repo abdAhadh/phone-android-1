@@ -67,7 +67,7 @@ final class VoiceDot {
     private JSONArray vocab;
     private boolean holding, delivered;
     private final StringBuilder committed = new StringBuilder();
-    private String partial = "";
+    private volatile String partial = "";
     private long downAt;
     private float downX, downY;
     private int startX, startY;
@@ -130,7 +130,7 @@ final class VoiceDot {
             dot = null;
             return;
         }
-        dot.setState(state);
+        shownLook = null; showLook();
         reportPosition();
         logVoice();
         maybeTutorial();
@@ -205,8 +205,11 @@ final class VoiceDot {
     /** During Pilot's own taps and swipes: touches go through the dot, but it stays on screen. */
     void setPassThrough(boolean on) {
         if (dot == null) return;
-        if (on || hidden) dotLp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-        else dotLp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        int f = dotLp.flags;
+        if (on || hidden) f |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        else f &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        if (f == dotLp.flags) return;   // unchanged: no window update
+        dotLp.flags = f;
         try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
     }
 
@@ -217,9 +220,13 @@ final class VoiceDot {
     void setHidden(boolean h) {
         hidden = h;
         if (dot != null) {
-            if (h) dotLp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-            else dotLp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-            dotLp.alpha = h ? 0f : 1f;   // window alpha: hidden in the next frame with no redraw (see ChatPanel.setHidden)
+            int f = dotLp.flags;
+            if (h) f |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+            else f &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+            float a = h ? 0f : 1f;
+            if (f == dotLp.flags && dotLp.alpha == a) return;   // unchanged: no window update
+            dotLp.flags = f;
+            dotLp.alpha = a;   // window alpha: hidden in the next frame with no redraw (see ChatPanel.setHidden)
             try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
         }
     }
@@ -230,14 +237,24 @@ final class VoiceDot {
 
     void onTaskRunning(boolean running) {
         // While tap to talk listens, the dot stays in listening and its ring shows the task working.
-        if (state == State.LISTENING) { if (dot != null) dot.setEarly(running); return; }
+        if (state == State.LISTENING) { if (dot != null) dot.setEarly(running); showLook(); return; }
         if (running) setState(State.WORKING);
         else if (state == State.WORKING || state == State.THINKING) setState(State.IDLE);
     }
 
+    private State shownLook;
     private void setState(State s) {
         state = s;
-        if (dot != null) dot.setState(s);
+        showLook();
+    }
+    /**
+     * What the dot looks like. While a task runs, tap to talk listens between requests; with no words heard yet the
+     * dot keeps its working look, so it doesn't switch back and forth every few seconds (it looked like flicker).
+     */
+    private void showLook() {
+        State look = state;
+        if (state == State.LISTENING && svc.isRunning() && segment(partial).isEmpty()) look = State.WORKING;
+        if (dot != null && look != shownLook) { shownLook = look; dot.setState(look); }
     }
 
     // ------------------------------------------------------------------ touch
@@ -475,6 +492,7 @@ final class VoiceDot {
                 if (!holding) return;
                 String seg = segment(shown);
                 if (seg.isEmpty()) return;
+                showLook();
                 showBubble(seg, false);
                 spokenSoFar(seg);
             }
@@ -524,7 +542,7 @@ final class VoiceDot {
                         if (mode == Mode.TAP && session == listenSession) {
                             long now = SystemClock.uptimeMillis();
                             if (heardSpeech) stickyLastSpeech = now;
-                            if (heardSpeech && now - lastLoudAt > 1100) {
+                            if (heardSpeech && now - lastLoudAt > (soundsUnfinished(segment(partial)) ? 2400 : 1100)) {
                                 // A pause after speech: that request goes, and the same listening session carries straight on.
                                 heardSpeech = false;
                                 main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) segmentDone(); } });
@@ -616,6 +634,21 @@ final class VoiceDot {
      */
     private int segStart;
 
+    private static final java.util.regex.Pattern DANGLING = java.util.regex.Pattern.compile(
+            "(?i)\\b(a|an|the|my|your|to|of|for|from|in|on|at|and|or|but|so|with|about|can you|could you|will you|please|"
+            + "show me|tell me|i want|i need|open|go to|search|find|change|set|send|read|how|what|is|are|like|um|uh)\\s*$");
+    /**
+     * True if the words so far sound cut off ("Can you", "read my", "from Bangalore to"): the request then waits
+     * for a longer pause before it goes, so a short pause to think doesn't split one sentence into two tasks.
+     */
+    static boolean soundsUnfinished(String seg) {
+        if (seg == null) return false;
+        String t = seg.trim();
+        if (t.isEmpty()) return false;
+        if (t.matches(".*[.?!]$")) return DANGLING.matcher(t.replaceAll("[.?!]+$", "")).find() && t.split("\\s+").length < 3;
+        return t.split("\\s+").length < 3 || DANGLING.matcher(t).find();
+    }
+
     private String segment(String all) {
         if (all == null) return "";
         return (segStart > 0 && all.length() >= segStart ? all.substring(segStart) : segStart > 0 ? "" : all).trim();
@@ -625,6 +658,7 @@ final class VoiceDot {
         String seg = segment(partial);
         if (seg.isEmpty()) return;
         segStart = partial.length();
+        showLook();
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST request done, still listening: " + seg);
         hideBubble();
         Agent e = early;

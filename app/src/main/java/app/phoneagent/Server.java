@@ -30,6 +30,8 @@ final class Server {
             byte[] b = new byte[18];
             new SecureRandom().nextBytes(b);
             id = android.util.Base64.encodeToString(b, android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
+            // The test build's phones use the server's separate test pool, so test runs never use up people's daily limit.
+            if (c.getResources().getBoolean(R.bool.test_build)) id = "ci_" + id;
             Prefs.setInstallId(c, id);
         }
         return id;

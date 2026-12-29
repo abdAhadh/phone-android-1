@@ -95,7 +95,16 @@ final class ChatPanel {
     void setLive(String words) {
         // What they said stays in the bubble while the steps show in the status pill at the top.
         if (words == null && live != null && !live.isEmpty()) heard = live;
-        else if (words != null) heard = null;
+        else if (words != null && !words.isEmpty()) heard = null;
+        // While a task runs, tap to talk keeps listening between requests. Listening with no words yet must not
+        // take over the bubble: from the traces it swapped the bubble to "Listening" and back (or away) every few
+        // seconds, which looked like flicker. Only real words show; until then the task's words stay.
+        if (working && words != null && words.isEmpty()) {
+            boolean was = live != null;
+            live = null; liveEmpty = false;
+            if (was) refresh();
+            return;
+        }
         live = words; liveEmpty = words != null && words.isEmpty();
         if (words != null) { open = true; replyWaiting = false; }   // listening: an older reply is done with
         refresh();
@@ -175,7 +184,9 @@ final class ChatPanel {
         if (root == null) return;
         // The window's own alpha, not the view's visibility: the screen compositor applies it in the next frame,
         // with no redraw, so the bubble and the dot hide and come back together (on a slow phone a redraw lagged by seconds).
-        lp.alpha = h ? 0f : 1f;
+        float a = h ? 0f : 1f;
+        if (lp.alpha == a) return;   // unchanged: no window update (an update that changes nothing still blinked on a Galaxy)
+        lp.alpha = a;
         try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
     }
 
@@ -221,10 +232,16 @@ final class ChatPanel {
             case NOTE: key = "note:" + note; next = textView(note, TEXT, false); break;
             case ALLOW: key = "allow:" + allowText; next = allowView(); break;
             case QUESTION: key = "q:" + question.text; next = questionView(question); break;
-            case STEP:
-                if (heard != null) { key = "heard:" + heard; next = textView(heard, SOFT, false); if (Tests.on() && !key.equals(contentKey)) android.util.Log.i("PhoneAgent", "TEST bubble keeps your words while the island shows the step"); }
-                else { key = ""; next = null; }
+            case STEP: {
+                // The bubble never goes away while a task runs: it keeps the words of the request (the steps go to
+                // the island at the top).
+                String w = heard != null ? heard : lastUserText();
+                if (w == null || w.isEmpty()) w = contentKey.startsWith("heard:") ? contentKey.substring(6) : "On it.";
+                key = "heard:" + w;
+                next = key.equals(contentKey) ? null : textView(w, SOFT, false);
+                if (Tests.on() && !key.equals(contentKey)) android.util.Log.i("PhoneAgent", "TEST bubble keeps your words while the island shows the step");
                 break;
+            }
             case REPLY:
                 key = "msg:" + last.text;
                 // A guide instruction shows at once (they act on it); replies come in word by word.
@@ -290,6 +307,14 @@ final class ChatPanel {
             if (live == null && question == null && allowText == null && !working && !yourTurn) { open = false; replyWaiting = false; refresh(); }
         }
     };
+
+    /** The newest thing the person said or typed in this chat. */
+    private String lastUserText() {
+        if (session == null) return null;
+        List<Session.Msg> msgs = session.snapshot();
+        for (int i = msgs.size() - 1; i >= 0; i--) if (msgs.get(i).kind == Session.Msg.USER) return msgs.get(i).text;
+        return null;
+    }
 
     private Session.Msg lastAgentMsg() {
         if (session == null) return null;
@@ -441,11 +466,14 @@ final class ChatPanel {
         DisplayMetrics dm = screen();
         boolean rightSide = side(dm);
         boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
+        int g0 = lp.gravity, x0 = lp.x, y0 = lp.y;
         lp.gravity = (rightSide ? Gravity.RIGHT : Gravity.LEFT) | (low ? Gravity.BOTTOM : Gravity.TOP);
         lp.x = dot.isEmpty() ? dp(80) : (rightSide ? dm.widthPixels - dot.left + dp(10) - dp(4) : dot.right + dp(10) - dp(4));
         int lineTop = dot.isEmpty() ? dm.heightPixels / 3 : dot.centerY() - dp(22) - dp(4);
         lp.y = low ? dm.heightPixels - dot.centerY() - dp(22) - dp(10) : Math.max(dp(24), lineTop);
-        if (root != null) { try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } fixWindow(0, 0); }
+        boolean moved = g0 != lp.gravity || x0 != lp.x || y0 != lp.y;
+        // Only a real move updates the window: an update that changes nothing still made the bubble blink on a Galaxy.
+        if (root != null) { if (moved) { try { wm.updateViewLayout(root, lp); Overlays.windowUpdates++; } catch (Exception ignored) { } } fixWindow(0, 0); }
         main.post(new Runnable() { @Override public void run() { reportRect(); } });
         if (Tests.on() && root != null && root.getVisibility() == View.VISIBLE) {
             long now = System.currentTimeMillis();
@@ -593,6 +621,7 @@ final class ChatPanel {
     }
 
     private void collapse() {
+        if (working && Tests.on() && root != null && !dotGone) android.util.Log.i("PhoneAgent", "TEST bubble went away during a task");
         svc.overlays.setBubbleRect(null);
         if (root == null) return;
         final View r = root;

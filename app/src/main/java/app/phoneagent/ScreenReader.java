@@ -72,10 +72,10 @@ final class ScreenReader {
         s.shotH = (int) Math.round(s.screenH * f);
 
         long t0 = System.currentTimeMillis();
-        // Android 14 and later: the screenshot is put together from the apps' own windows, so Pilot's dot, bubble and
-        // pill stay on screen the whole time. Older phones hide them for the moment of the screenshot.
-        boolean hid = withScreenshot && !windowShots();
-        if (hid) svc.overlays.hideForScreenshot();   // the element list skips Pilot's own windows, so only a screenshot needs them hidden
+        // Pilot's dot, bubble and pill never hide for a screenshot (hiding them flashed them off and on at every step).
+        // Android 14 and later: the screenshot is put together from the apps' own windows, without Pilot's. Otherwise
+        // (or if that fails) the whole screen is taken with Pilot on it, and Pilot's own parts are covered over.
+        boolean hid = false;   // the element list skips Pilot's own windows, so only a screenshot needs them hidden
         long tHide = System.currentTimeMillis();
         try {
             if (withScreenshot) {
@@ -97,10 +97,13 @@ final class ScreenReader {
                     s.treeText = "Foreground app: " + (s.packageName.isEmpty() ? "unknown" : s.packageName)
                             + "\n(the element list could not be read in time; use the screenshot and tap_point)\n";
                 }
+                boolean covered = s.screenshotNote != null && s.screenshotNote.startsWith("plain grey");
                 if (!tree.isAlive() && (s.screenW != w0 || s.screenH != h0 || s.shotW != sw0 || s.shotH != sh0
-                        || s.screenshotNote != null)) {
+                        || (s.screenshotNote != null && !covered))) {
                     s.elements.clear();
                     readTree(s);
+                } else if (covered && s.treeText != null && !s.treeText.contains(s.screenshotNote)) {
+                    s.treeText += "Note: " + s.screenshotNote + "\n";
                 }
                 AgentLog.add("Timing: hide " + (tHide - t0) + " ms, screenshot " + shotMs + " ms, element list "
                         + (treeMs[0] > 0 ? treeMs[0] + " ms" : "not done") + ", " + s.elements.size() + " elements");
@@ -113,8 +116,8 @@ final class ScreenReader {
         return s;
     }
 
-    private static volatile boolean windowShotsFailed;
-    private static boolean windowShots() { return Build.VERSION.SDK_INT >= 34 && !windowShotsFailed; }
+    private static volatile int windowShotFails;
+    private static boolean windowShots() { return Build.VERSION.SDK_INT >= 34 && windowShotFails < 3; }
 
     /**
      * The screen without Pilot's own windows: each other window's own screenshot, drawn where it sits, bottom layer
@@ -153,18 +156,21 @@ final class ScreenReader {
                 });
             } catch (Exception e) { errs[k] = -1; done.countDown(); }
         }
-        AgentService.await(done, 3000);
+        AgentService.await(done, 1500);
         Bitmap out = Bitmap.createBitmap(screenW, screenH, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         c.drawColor(Color.BLACK);
-        boolean ok = done.getCount() == 0;
+        boolean ok = true;
         for (int i = 0; i < n && ok; i++) {
             if (shots[i] != null) {
                 Rect r = new Rect();
                 ws.get(i).getBoundsInScreen(r);
                 c.drawBitmap(shots[i], null, r, null);
-            } else if (errs[i] != android.accessibilityservice.AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW) {
-                AgentLog.add("Window screenshot failed (code " + errs[i] + "); hiding Pilot for screenshots instead");
+            } else if (errs[i] != android.accessibilityservice.AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW
+                    && ws.get(i).getType() == AccessibilityWindowInfo.TYPE_APPLICATION) {
+                // A system window (status bar, a phone maker's side panel) that can't be taken is left out;
+                // the app's own window can't be.
+                AgentLog.add("Window screenshot failed (code " + errs[i] + "); taking the whole screen instead");
                 ok = false;
             }
         }
@@ -177,10 +183,10 @@ final class ScreenReader {
     private void takeShot(final ScreenState s) {
         if (windowShots()) {
             Bitmap w = windowsShot(s.screenW, s.screenH);
-            if (w != null) { useShot(s, w); return; }
-            windowShotsFailed = true;
-            svc.overlays.hideForScreenshot();   // capture() shows them again after this
+            if (w != null) { windowShotFails = 0; useShot(s, w); return; }
+            windowShotFails++;
         }
+        coverOwn = true;
         for (int attempt = 0; attempt < 2; attempt++) {
             final CountDownLatch done = new CountDownLatch(1);
             final AtomicReference<Bitmap> bmp = new AtomicReference<Bitmap>();
@@ -207,6 +213,8 @@ final class ScreenReader {
             AgentService.await(done, 5000);
             Bitmap b = bmp.get();
             if (b != null) {
+                if (coverOwn) b = coverPilot(b, s);
+                coverOwn = false;
                 useShot(s, b);
                 return;
             }
@@ -219,6 +227,22 @@ final class ScreenReader {
             return;
         }
         s.screenshotNote = "screenshot failed";
+    }
+
+    private boolean coverOwn;
+    /** A whole-screen shot shows Pilot's dot and bubble: they are covered with plain grey, and the AI is told what that is. */
+    private Bitmap coverPilot(Bitmap b, ScreenState s) {
+        java.util.List<Rect> own = svc.overlays.ownRects();
+        if (own.isEmpty()) return b;
+        Bitmap m = b.isMutable() ? b : b.copy(Bitmap.Config.ARGB_8888, true);
+        if (m != b) b.recycle();
+        Canvas c = new Canvas(m);
+        android.graphics.Paint p = new android.graphics.Paint();
+        p.setColor(Color.rgb(128, 128, 128));
+        for (Rect r : own) c.drawRect(r, p);
+        s.screenshotNote = "plain grey boxes in the screenshot are Pilot's own dot and bubble; what is under them is in the element list";
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST screenshot of the whole screen, Pilot stays on screen and is covered in it");
+        return m;
     }
 
     private void useShot(ScreenState s, Bitmap b) {

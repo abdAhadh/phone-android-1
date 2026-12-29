@@ -250,10 +250,22 @@ public class Agent extends Thread {
         String m;
         while ((m = inbox.poll()) != null) {
             sb.append("\n\nThe user says (while you work): \"").append(m).append("\"");
+            if (isQuestion(m)) {
+                owedAnswer = m;
+                sb.append(" This is a question: answer it now with say, in one short plain sentence (what you are doing, or what "
+                        + "is in the way), then carry on. If it changes the request, follow the new words.");
+            }
             AgentLog.add("You said meanwhile: " + m);
         }
         return sb.toString();
     }
+
+    /** A question the person asked while Pilot works: it gets an answer in the bubble before the next action. */
+    private String owedAnswer;
+    private static final Pattern QUESTION = Pattern.compile(
+            "(\\?\\s*$)|^\\s*(why|what|how|where|when|which|who|is|are|did|didn't|does|can't|cannot|can you not|have you|are you)\\b",
+            Pattern.CASE_INSENSITIVE);
+    static boolean isQuestion(String m) { return m != null && words(m) >= 2 && QUESTION.matcher(m.trim()).find(); }
 
     /** While the person still talks, waits for a few more words (or for them to let go) before the next AI call. */
     private void awaitSpeech() throws StopException {
@@ -353,7 +365,7 @@ public class Agent extends Thread {
             // While they talk, keep going step by step; wait for more of their words only when the AI asked to wait
             // (it needs more of the request), not after every action.
             if (step > 1 && wantMoreSpeech) { wantMoreSpeech = false; awaitSpeech(); }
-            svc.setStatus(step == 1 ? "Looking at the screen…" : "Thinking…");
+            if (step == 1) svc.setStatus("Looking at the screen…");   // later steps keep the last step's words until the next step names itself
             route.step = step;
             long ta = System.currentTimeMillis();
             // What the AI knew of their words when it chose: partial words (they were still talking) or the final request.
@@ -380,6 +392,20 @@ public class Agent extends Thread {
 
             String name = t.name;
             JSONObject input = t.args == null ? new JSONObject() : t.args;
+
+            // They asked something while Pilot works ("What happened?"): the answer comes first, in the bubble.
+            if (owedAnswer != null) {
+                String q = owedAnswer;
+                owedAnswer = null;
+                if (!"say".equals(name) && !"finish".equals(name) && !"ask_user".equals(name)) {
+                    AgentLog.add("Answering your question first: " + q);
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST asked the AI to answer a question asked during the task");
+                    brain.answer(t, "Not run: the user asked \"" + q + "\" while you work. Answer it first with say, in one short "
+                            + "plain sentence (what you are doing, or what is in the way), then carry on with the task." + news(), null, true);
+                    open = null;
+                    continue;
+                }
+            }
 
             // Early start: anything beyond opening an app or looking around waits until the person lets go.
             String heldNote = "";
@@ -426,6 +452,20 @@ public class Agent extends Thread {
             if ("finish".equals(name)) {
                 String msg = input.optString("message", "Done.");
                 boolean ok = input.optBoolean("success", true);
+                // From the traces: "changed to 1 January" while the screen showed 31 Dec. A date or price in the
+                // answer that the screen doesn't show gets one look before it goes to the user.
+                String missing = ok && !claimChecked ? missingClaim(msg, screen.treeText) : null;
+                if (missing != null) {
+                    claimChecked = true;
+                    AgentLog.add("Answer check: the screen doesn't show \"" + missing + "\"");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST answer check: screen lacks " + missing);
+                    brain.answer(t, "Not finished yet: your message says \"" + missing + "\", but the screen's element list doesn't "
+                            + "show it. Look at the screenshot: if the screen really shows it, call finish again with the same "
+                            + "message. If not, fix it on the screen first, or finish with what the screen does show." + news()
+                            + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, false);
+                    open = null;
+                    continue;
+                }
                 if (!finishChecked && handsBack(msg, ok)) {
                     // One check before ending: from the traces, the agent often stopped with work it could still do.
                     finishChecked = true;
@@ -459,6 +499,15 @@ public class Agent extends Thread {
                 Integer n = tries.get(any);
                 n = n == null ? 1 : n + 1;
                 tries.put(any, n);
+                if (n >= 8) {
+                    // From the traces: after the fifth-time note the same tap went on 15 more times. Stop and say why.
+                    String what = input.optString("status", "").trim();
+                    if (what.isEmpty()) what = "that step";
+                    outcome = "stuck";
+                    AgentLog.add("Stopped: the same action kept not working (" + name + ")");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST stopped a loop of the same action");
+                    return "I got stuck: \"" + what + "\" kept not working, so I stopped. Tell me another way to do it.";
+                }
                 if (n == 5) {
                     brain.answer(t, "Not run: this is the fifth time you chose this same action in this task, and the task "
                             + "hasn't moved on. If it is an on/off button (play/pause, a switch), each tap undoes the last: read its state "
@@ -530,7 +579,12 @@ public class Agent extends Thread {
                 else svc.waitForOpen(from, 3000);
             } else if (!"point_at".equals(name) && !"ask_user".equals(name)) svc.waitForIdle(1500);
             long tcap = System.currentTimeMillis();
+            String before = screen.treeText;
             screen = read(isError);
+            if (!isError && SCREEN_ACTIONS.contains(name) && before != null && before.equals(screen.treeText)) {
+                outcome += " The screen didn't change after this.";
+                AgentLog.add("  (the screen didn't change)");
+            }
             AgentLog.add("Timing: settled in " + (tcap - tw) + " ms, screen read in " + (System.currentTimeMillis() - tcap) + " ms");
             brain.answer(t, outcome + news() + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, isError);
             open = null;
@@ -562,7 +616,25 @@ public class Agent extends Thread {
 
     // ------------------------------------------------------------------ screens and extra calls
 
-    private boolean finishChecked;
+    private boolean finishChecked, claimChecked;
+
+    private static final Pattern MONTH_DAY = Pattern.compile(
+            "(?i)\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\b");
+    private static final Pattern PRICE = Pattern.compile("[₹$€£]\\s?(\\d[\\d,]*)");
+    /** The first date or price in the answer that the screen's text doesn't show, or null. */
+    static String missingClaim(String msg, String tree) {
+        if (msg == null || tree == null) return null;
+        String t = tree.toLowerCase(java.util.Locale.ROOT).replace(",", "");
+        java.util.regex.Matcher p = PRICE.matcher(msg);
+        while (p.find()) { String n = p.group(1).replace(",", ""); if (n.length() >= 3 && !t.contains(n)) return p.group(); }
+        java.util.regex.Matcher d = MONTH_DAY.matcher(msg);
+        while (d.find()) {
+            String day = d.group(1), mon = d.group(2).toLowerCase(java.util.Locale.ROOT);
+            if (!Pattern.compile("\\b0?" + day + "(st|nd|rd|th)?\\s*(of\\s+)?" + mon).matcher(t).find()
+                    && !Pattern.compile("\\b" + mon + "[a-z]*\\s*0?" + day + "\\b").matcher(t).find()) return d.group();
+        }
+        return null;
+    }
 
     private static final Pattern HAND_BACK = Pattern.compile(
             "(?i)(\\byou (can|could|may|need to|will need to|'ll need to|should)\\b|\\bplease\\b|\\b(tap|scroll|select|choose|"
@@ -579,6 +651,8 @@ public class Agent extends Thread {
     private String lastKey = "";
     private int repeats = 0;
     private final java.util.Map<String, Integer> tries = new java.util.HashMap<String, Integer>();
+    private static final java.util.Set<String> SCREEN_ACTIONS = new java.util.HashSet<String>(java.util.Arrays.asList(
+            "tap", "tap_point", "long_press", "press_key", "swipe", "scroll"));
     private static final java.util.Set<String> LOOPY = new java.util.HashSet<String>(java.util.Arrays.asList(
             "tap", "tap_point", "type_text", "long_press", "open_app", "open_url", "media"));
 

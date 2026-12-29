@@ -1,0 +1,5 @@
+# v0.7.1: what changed. Tap to talk stays on during the task: the bubble and the dot must not flash between requests,
+# Pilot's taps leave its windows alone, the pill gets no "Thinking", and a question asked during a task gets an answer.
+@tapvoicefile Open the Clock app, go to the stopwatch and start it => Done: && !TEST bubble went away during a task && !TEST overlays hidden && !Thinking
+@midask What are you doing right now? | Open the Clock app, then open the alarm tab and add an alarm for 6:45 AM => You said meanwhile && Step [0-9]+: say && Done:
+@dragtalk => TEST hold only drags, listening carried on && TEST bubble moves with the dot while dragging
