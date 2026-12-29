@@ -1,0 +1,651 @@
+package app.phoneagent;
+
+import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.GestureDescription;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.hardware.HardwareBuffer;
+import android.hardware.display.DisplayManager;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Base64;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+
+/**
+ * The accessibility service: reads the screen, takes screenshots, performs taps, typing and
+ * swipes, and shows the floating Stop panel. The AI loop itself lives in {@link Agent}.
+ */
+public class AgentService extends AccessibilityService {
+
+    private static volatile AgentService instance;
+    public static AgentService get() { return instance; }
+
+    boolean phoneLocked() {
+        android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        return km != null && km.isKeyguardLocked();
+    }
+
+    /** Steps realtime voice ran while the person talked, for the agent's next input. */
+    private final java.util.concurrent.ConcurrentLinkedQueue<String> headStarts = new java.util.concurrent.ConcurrentLinkedQueue<String>();
+    void noteHeadStart(String line) { headStarts.add(line); Agent a = current(); if (a != null) a.wake(); }
+    String takeHeadStarts() {
+        StringBuilder sb = new StringBuilder();
+        String l;
+        while ((l = headStarts.poll()) != null) sb.append("\n\n(").append(l).append(" Carry on from this screen.)");
+        return sb.toString();
+    }
+    void clearHeadStarts() { headStarts.clear(); }
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    volatile long lastEventAt = 0;
+    private volatile Agent current;
+
+    WindowManager wm;
+    /** Whether the dot, bubble and guide circle are on screen and touchable: one owner for that. */
+    final Overlays overlays = new Overlays();
+    private VoiceDot voice;
+
+
+    // ---------------------------------------------------------------- lifecycle
+
+    @Override
+    protected void onServiceConnected() {
+        instance = this;
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        AgentLog.add("Accessibility access is on.");
+        main.post(new Runnable() { @Override public void run() { ensureChat(); } });
+        main.postDelayed(aloneCheck, 1000);
+        Server.warm(this);
+        new Thread("pa-apps") { @Override public void run() { launcherApps(); } }.start();
+        refreshDot();
+    }
+
+    /** Shows or removes the floating voice dot, following the setting on the main screen. */
+    public void refreshDot() {
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (wm == null) return;
+                if (voice == null) voice = new VoiceDot(AgentService.this, wm);
+                if (Prefs.voiceDot(AgentService.this)) voice.show(); else voice.remove();
+                overlays.attach(voice, chat, guide);
+            }
+        });
+    }
+
+    /** Starts a task from the voice dot, with the same settings as the main screen. */
+    void startVoiceTask(String text) {
+        if (!Server.configured(this)) { showPanel("This copy of Pilot has no server address yet.", false); return; }
+        Prefs.setLastTask(this, text);
+        startTask(text, "voice", false);
+    }
+
+    /** Setup just finished: the first-run tutorial shows on the dot. */
+    void setupFinished() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.maybeTutorial(); } }); }
+
+    /** Test hook (any thread but main): Pilot taps the centre of its own dot. */
+    void testSelfTapOnDot() {
+        android.graphics.Rect r = lastDot;
+        if (r == null) { AgentLog.add("TEST self tap: no dot"); return; }
+        // Five taps: whether the dot window gets an injected touch on the emulator varies from tap to tap.
+        boolean ok = true;
+        for (int i = 0; i < 5; i++) { ok &= tapScreen(r.centerX(), r.centerY()); sleep(400); }
+        android.util.Log.i("PhoneAgent", "TEST self tap on the dot " + (ok ? "done" : "did not go through"));
+    }
+    private volatile android.graphics.Rect lastDot;
+
+    /** Test hook: logs where the dot is ("TEST dot at x,y"), so tests tap it where it really is. */
+    void testWhereDot() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.logPosition(); } }); }
+
+    /** Test hook: the same as a quick tap on the dot. */
+    void testTapDot() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.tapForTest(); } }); }
+
+    void simulateVoiceFile(final String path) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    }
+
+    /** Test hook: types a fake transcript into the voice bubble and lets go. */
+    void simulateVoice(final String text, final long paceMs) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulate(text, paceMs); } });
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+        // Guide mode waits for the person to act in the app (not in Pilot's own windows), and the load waits
+        // count only the app's events: Pilot's own bubble changing ("Thinking…") isn't the page loading.
+        CharSequence pkg = event.getPackageName();
+        if (pkg != null && getPackageName().contentEquals(pkg)) return;
+        lastEventAt = System.currentTimeMillis();
+        // Setup may have finished while this service was being bound again: the tutorial shows once the dot is up.
+        if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && voice != null
+                && lastEventAt - tutorialCheckAt > 1000) { tutorialCheckAt = lastEventAt; voice.maybeTutorial(); }
+        String what = null;
+        switch (event.getEventType()) {
+            case AccessibilityEvent.TYPE_VIEW_CLICKED: what = "tapped " + describe(event); break;
+            case AccessibilityEvent.TYPE_VIEW_LONG_CLICKED: what = "long-pressed " + describe(event); break;
+            case AccessibilityEvent.TYPE_VIEW_SCROLLED: what = "scrolled"; break;
+            case AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED: what = "typed in a text field"; break;
+            case AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED: what = "opened a new screen"; break;
+            default: break;
+        }
+        if (what != null) {
+            // A tap, long-press or typing outranks the scroll or redraw that often follows it within a second
+            // (turning on dark theme redraws the whole page), so the guide doesn't miss that they acted.
+            long now = System.currentTimeMillis();
+            boolean weak = "scrolled".equals(what) || "opened a new screen".equals(what);
+            String prev = userActionWhat;
+            boolean prevStrong = prev != null && !"scrolled".equals(prev) && !"opened a new screen".equals(prev);
+            if (!(weak && prevStrong && now - userActionAt < 1500)) userActionWhat = what;
+            userActionAt = now;
+        }
+    }
+
+    private long tutorialCheckAt;
+
+    private static String describe(AccessibilityEvent e) {
+        CharSequence t = e.getText() != null && !e.getText().isEmpty() ? e.getText().get(0) : e.getContentDescription();
+        String s = t == null ? "" : t.toString().trim();
+        if (s.length() > 40) s = s.substring(0, 40) + "…";
+        return s.isEmpty() ? "something" : "\"" + s + "\"";
+    }
+
+    @Override
+    public void onInterrupt() { }
+
+    @Override
+    public boolean onUnbind(Intent intent) {
+        stopTask("Accessibility access was turned off.");
+        removeDot();
+        removeChat();
+        instance = null;
+        return super.onUnbind(intent);
+    }
+
+    @Override
+    public void onDestroy() {
+        stopTask("Service stopped.");
+        removeDot();
+        removeChat();
+        instance = null;
+        super.onDestroy();
+    }
+
+    private void removeChat() {
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (chat != null) chat.destroy();
+                if (guide != null) guide.clear();
+                chat = null;
+                guide = null;
+                overlays.attach(voice, null, null);
+            }
+        });
+    }
+
+    private void removeDot() {
+        final VoiceDot v = voice;
+        if (v != null) main.post(new Runnable() { @Override public void run() { v.remove(); } });
+    }
+
+    // ---------------------------------------------------------------- the conversation
+
+    private volatile Session session;
+    private ChatPanel chat;
+    private GuideOverlay guide;
+    private volatile long userActionAt;
+    private volatile String userActionWhat;
+
+    /** The open conversation, or a new one if the last went quiet for too long or was closed. */
+    synchronized Session session() {
+        Session s = session;
+        if (s == null || s.expired()) {
+            if (s != null) AgentLog.add("New chat (the last one " + (s.ended ? "was closed" : "went quiet") + ").");
+            s = new Session();
+            session = s;
+            final Session ns = s;
+            main.post(new Runnable() { @Override public void run() { if (chat != null) chat.setSession(ns); } });
+        }
+        return s;
+    }
+
+    /** True while a conversation is open (follow-ups continue it). */
+    boolean hasSession() { Session s = session; return s != null && !s.expired() && !s.msgs.isEmpty(); }
+
+    void endSession() {
+        Session s = session;
+        if (s != null) s.ended = true;
+        session = null;
+        AgentLog.add("Chat closed.");
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (chat != null) { chat.setQuestion(null); chat.setSession(null); chat.hide(); }
+                if (voice != null) voice.onSessionEnded();
+            }
+        });
+    }
+
+    private void ensureChat() {
+        if (chat != null || wm == null) return;
+        chat = new ChatPanel(this, wm, new ChatPanel.Actions() {
+            @Override public void onReply(String text, String how) { userMessage(text, how); }
+            @Override public void onClose() { if (isRunning()) stopByUser(); endSession(); }
+            @Override public void onGuideToggle() {
+                Session s = session();
+                s.guideOnly = !s.guideOnly;
+                AgentLog.add("Guide mode " + (s.guideOnly ? "on" : "off"));
+                Agent a = current;
+                if (a != null && a.working()) a.post(s.guideOnly ? "(Guide mode is now on: show me where to tap with point_at instead of tapping.)"
+                        : "(Guide mode is now off: you can tap for me again.)");
+            }
+        });
+        guide = new GuideOverlay(this, wm, brandFont(false));
+        // Made during a screenshot: it starts hidden like the dot (the controller applies the current state).
+        overlays.attach(voice, chat, guide);
+        chat.setSession(session);
+    }
+
+    /** Called on the main thread by the voice dot when it moves or appears. */
+    void dotDragging(boolean d) { if (chat != null) chat.setDragging(d); }
+    void dotMoved(android.graphics.Rect r) { lastDot = new android.graphics.Rect(r); overlays.setDotRect(r); ensureChat(); if (chat != null) { chat.setDotGone(false); chat.setDot(r); } }
+    /** The dot went away: so does the bubble. */
+    void dotGone() { overlays.setDotRect(null); main.post(new Runnable() { @Override public void run() { if (chat != null) chat.setDotGone(true); } }); }
+
+    /** The words being spoken now (null when not listening, "" before the first words). */
+    void clearChatNote() {
+        main.post(new Runnable() { @Override public void run() { if (chat != null) chat.clearNote(); } });
+    }
+
+    void chatPlaceholder(final String text) {
+        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setPlaceholder(text); } });
+    }
+
+    void chatLive(final String words) {
+        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setLive(words); } });
+    }
+
+    /** A short hint in the chat, cleared after ms. */
+    void chatNote(final String text, final long ms) {
+        main.post(new Runnable() {
+            @Override public void run() {
+                ensureChat();
+                if (chat == null) return;
+                chat.note(text);
+                main.postDelayed(new Runnable() { @Override public void run() { if (chat != null) chat.clearNote(); } }, ms);
+            }
+        });
+    }
+
+    /**
+     * Called before an action that needs the phone. On a locked phone it shows Android's unlock prompt and waits
+     * (up to 2 minutes) for the unlock. True once unlocked (or if it was never locked).
+     */
+    boolean awaitUnlock(Agent a) throws Agent.StopException {
+        android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        if (km == null || !km.isKeyguardLocked()) return true;
+        AgentLog.add("Waiting for the phone to be unlocked");
+        setStatus("Unlock your phone to continue");
+        if (!AssistActivity.askUnlock()) {
+            // No Pilot screen over the lock screen to ask from: open a fresh one, which asks.
+            try {
+                startActivity(new Intent(this, AssistActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        .putExtra("unlock_only", true));
+            } catch (Exception ignored) { }
+        }
+        long end = System.currentTimeMillis() + 120000, asked = System.currentTimeMillis();
+        while (System.currentTimeMillis() < end) {
+            a.checkStop();
+            if (!km.isKeyguardLocked()) { AgentLog.add("Unlocked, carrying on"); sleep(400); return true; }
+            if (System.currentTimeMillis() - asked > 1500 && AssistActivity.askUnlock()) asked = Long.MAX_VALUE / 2;
+            sleep(250);
+        }
+        return false;
+    }
+
+    /** Side button: show the dot (for this chat, if it was hidden) and listen right away. */
+    void onAssist() {
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (wm == null) return;
+                ensureChat();
+                if (voice == null) voice = new VoiceDot(AgentService.this, wm);
+                if (!voice.showing()) voice.showTemporarily();
+                overlays.attach(voice, chat, guide);
+                voice.startHandsFree();
+            }
+        });
+    }
+
+    /** True if Pilot is the phone's default digital assistant (the side button opens it). */
+    static boolean isAssistant(android.content.Context c) {
+        try {
+            android.app.role.RoleManager rm = c.getSystemService(android.app.role.RoleManager.class);
+            return rm != null && rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT);
+        } catch (Exception e) { return false; }
+    }
+
+
+    private void refreshChat() { main.post(new Runnable() { @Override public void run() { if (chat != null) chat.refreshMessages(); } }); }
+
+    /** Something the person typed, tapped or said in the chat: an answer or a note for the running task, or a follow-up. */
+    void userMessage(String text, String how) {
+        if (text == null || text.trim().isEmpty()) return;
+        text = text.trim();
+        Agent a = current;
+        if (a != null && a.working()) {
+            session().add(Session.Msg.USER, text, null);
+            refreshChat();
+            AgentLog.add("You (" + how + "): " + text);
+            a.post(text);
+            return;
+        }
+        startTask(text, "voice".equals(how) ? "voice" : "typed", false);
+    }
+
+    /** Safety net for the rule in the prompt: no em or en dashes in anything shown to the person. */
+    static String plain(String s) {
+        if (s == null) return null;
+        return s.replaceAll("(\\d)\\s*[\u2013\u2014]\\s*(\\d)", "$1 to $2").replaceAll("\\s*[\u2014\u2013]\\s*", ", ").replaceAll(",\\s*,", ",").replaceAll("\\s+([,.])", "$1").trim();
+    }
+
+    void agentSays(String m) { session().add(Session.Msg.AGENT, plain(m), null); refreshChat(); }
+
+    void askUser(String q, java.util.List<String> options) {
+        java.util.List<String> clean = new java.util.ArrayList<>();
+        if (options != null) for (String o : options) clean.add(plain(o));
+        final Session.Msg m = session().add(Session.Msg.QUESTION, plain(q), clean);
+        questionOpen = true;
+        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setQuestion(m); } });
+    }
+
+    void clearQuestion() { questionOpen = false; main.post(new Runnable() { @Override public void run() { if (chat != null) chat.setQuestion(null); } }); }
+
+    private volatile boolean questionOpen, allowOpen;
+    /** A question or an Allow step is showing: a tap on the dot answers it instead of stopping the task. */
+    boolean waitingOnUser() { return isRunning() && (questionOpen || allowOpen); }
+
+    void showGuide(final android.graphics.Rect r, final String label, String explanation) {
+        if (explanation != null && !explanation.isEmpty()) session().add(Session.Msg.GUIDE, plain(explanation), null);
+        userActionAt = 0;
+        main.post(new Runnable() {
+            @Override public void run() { ensureChat(); if (guide != null) guide.point(r, label); if (chat != null) chat.refreshMessages(); }
+        });
+    }
+
+    /** Moves the circle to the target's new place (the person scrolled), with no new message. */
+    void moveGuide(final android.graphics.Rect r, final String label) {
+        main.post(new Runnable() { @Override public void run() { if (guide != null) guide.point(r, label); } });
+    }
+
+    /**
+     * Guide mode is waiting on the person: the bubble shows what to tap (not a working step) and the dot
+     * stops spinning and pulses gently instead.
+     */
+    void yourTurn(final boolean on) {
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (chat != null) chat.setYourTurn(on);
+                if (voice != null) voice.setYourTurn(on);
+            }
+        });
+    }
+
+    void clearGuide() { main.post(new Runnable() { @Override public void run() { if (guide != null) guide.clear(); } }); }
+
+    /** What the person did in another app since that time (tapped, scrolled, typed, a new screen), or null. */
+    String userActionSince(long t) { return userActionAt > t ? userActionWhat : null; }
+
+    // ---------------------------------------------------------------- task control
+
+    public boolean isRunning() { Agent a = current; return a != null && a.working(); }
+    Agent current() { Agent a = current; return a != null && a.working() ? a : null; }
+
+    /** Messages that reached a run just as it ended: the first starts a new request, the rest go to it. */
+    void lateMessages(final java.util.List<String> texts) {
+        main.post(new Runnable() { @Override public void run() {
+            // They are in the chat already (shown when they were said), so they aren't added a second time.
+            for (String t : texts) {
+                AgentLog.add("Picked up a late message: " + t);
+                if (isRunning()) { Agent a = current; if (a != null) a.post(t); }
+                else startTask(t, "voice", false, true);
+            }
+        } });
+    }
+
+    /** stillSpeaking: early start, while the person holds the dot; their words come in with Agent.updateSpeech. */
+    synchronized void startTask(String goal, String source, boolean stillSpeaking) { startTask(goal, source, stillSpeaking, false); }
+
+    /** inChat: the words are in the chat already (a late message), so they aren't shown twice. */
+    synchronized void startTask(String goal, String source, boolean stillSpeaking, boolean inChat) {
+        if (isRunning()) {
+            // A new message while a task runs goes to that task, so it isn't lost.
+            userMessage(goal, source);
+            return;
+        }
+        userStopped = false;
+        Session s = session();
+        if (!stillSpeaking && !inChat) s.add(Session.Msg.USER, goal, null);
+        current = new Agent(this, s, goal, Prefs.modelId(this), Prefs.fast(this), source, stillSpeaking);
+        main.post(new Runnable() {
+            @Override public void run() {
+                ensureChat();
+                if (chat != null) { chat.setSession(session); chat.setStatus("Starting…", true); }
+                if (voice != null) voice.onTaskRunning(true);
+            }
+        });
+        current.start();
+    }
+
+    /** Early start: begins the task from the words so far. Returns the run, or null if it couldn't start. */
+    Agent startEarly(String words) {
+        if (isRunning() || !Server.configured(this)) return null;
+        AgentLog.add("Early start from: " + words);
+        startTask(words, "voice", true);
+        return current();
+    }
+
+    /** Early start: the person let go; their final words go to the run, and into the chat. */
+    void earlyFinal(Agent a, String text) {
+        if (text == null || text.trim().isEmpty()) { userStopped = true; AgentLog.add("Early start dropped: nothing more was said"); a.speechFinal(""); a.requestStop(); return; }
+        if (text != null && !text.trim().isEmpty()) {
+            Prefs.setLastTask(this, text.trim());
+            session().add(Session.Msg.USER, text.trim(), null);
+            refreshChat();
+            AgentLog.add("You said: " + text.trim());
+        }
+        a.speechFinal(text);
+    }
+
+    private volatile boolean userStopped = false;
+
+    public void stopTask(String why) {
+        Agent a = current;
+        if (a != null && a.isAlive()) {
+            a.requestStop();
+            AgentLog.add("Stopping: " + why);
+        }
+    }
+
+    /**
+     * The person tapped the dot to stop. They see "Stopped" at once; the run is broken off behind it (the request in
+     * flight is cancelled and no further action is taken).
+     */
+    void stopByUser() {
+        if (!isRunning()) return;
+        userStopped = true;
+        stopTask("you tapped the dot.");
+        session().add(Session.Msg.AGENT, "Stopped.", null);
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (guide != null) guide.clear();
+                if (chat != null) { chat.setQuestion(null); chat.setStatus(null, false); }
+                if (voice != null) voice.onTaskRunning(false);
+            }
+        });
+    }
+
+    void onAgentFinished(String raw, final boolean ok, boolean stopped) {
+        final String message = plain(raw);
+        AssistActivity.release();   // called up on the lock screen: done with it
+        Prefs.setLastResult(this, message);
+        if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
+        else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (voice != null) voice.onTaskRunning(false);
+                if (chat != null) { chat.setQuestion(null); chat.setStatus(null, false); }
+            }
+        });
+        main.postDelayed(new Runnable() {
+            @Override public void run() { if (!isRunning() && !hasSession() && voice != null) voice.onSessionEnded(); }
+        }, Session.IDLE_MS + 2000);
+    }
+
+    // ---------------------------------------------------------------- status (shown in the chat)
+
+    private int dp(int v) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+    }
+
+    android.graphics.Typeface brandFont(boolean bold) {
+        try {
+            android.graphics.Typeface t = getResources().getFont(R.font.manrope);
+            return android.graphics.Typeface.create(t, bold ? 700 : 500, false);
+        } catch (Exception e) {
+            return android.graphics.Typeface.DEFAULT;
+        }
+    }
+
+    /** While running: what the agent is doing. Otherwise: a short message in the chat (e.g. a setup problem). */
+    public void showPanel(final String text, final boolean running) {
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (running && userStopped) return;
+                ensureChat();
+                if (chat == null) return;
+                if (running) chat.setStatus(text, true);
+                else { session().add(Session.Msg.AGENT, text, null); chat.setStatus(null, false); chat.refreshMessages(); }
+            }
+        });
+    }
+
+    public void setStatus(String text) {
+        if (isRunning()) showPanel(plain(text), true);
+    }
+
+    /** Tests: every 100 ms, log any moment the bubble is on screen while the dot is hidden (it should never happen). */
+    private long aloneSince = 0;
+    private final Runnable aloneCheck = new Runnable() {
+        @Override public void run() {
+            if (Tests.autoConfirm == null) { main.postDelayed(this, 1000); return; }
+            boolean alone = chat != null && voice != null && chat.onScreen() && voice.hiddenNow();
+            long now = System.currentTimeMillis();
+            if (alone && aloneSince == 0) aloneSince = now;
+            if (!alone && aloneSince != 0) {
+                long ms = now - aloneSince; aloneSince = 0;
+                if (ms >= 150) android.util.Log.i("PhoneAgent", "TEST bubble shown without the dot for " + ms + " ms");
+            }
+            main.postDelayed(this, 100);
+        }
+    };
+
+    /** Asks the person to allow a step, in the bubble by the dot. True only if they press Allow within 90 seconds. */
+    boolean askConfirm(final String question) {
+        String auto = Tests.autoConfirm;
+        if (auto != null) { AgentLog.add("TEST auto-answer: " + auto); return "allow".equals(auto); }
+        final CountDownLatch answered = new CountDownLatch(1);
+        final AtomicBoolean allowed = new AtomicBoolean(false);
+        final String text = plain(question);
+        main.post(new Runnable() {
+            @Override public void run() {
+                if (chat == null) { answered.countDown(); return; }
+                chat.setAllow(text,
+                        new Runnable() { @Override public void run() { allowed.set(true); answered.countDown(); } },
+                        new Runnable() { @Override public void run() { allowed.set(false); answered.countDown(); } });
+            }
+        });
+        Agent a = current;
+        long end = System.currentTimeMillis() + 90000;
+        allowOpen = true;
+        try {
+            while (System.currentTimeMillis() < end) {
+                if (await(answered, 300)) break;
+                if (a != null && a.stopRequested()) break;
+                // An answer by voice ("yes, send it") counts too.
+                String said = a == null ? null : a.takeAllowAnswer();
+                if (said != null) { allowed.set(said.matches("(?i).*\\b(yes|allow|ok|okay|sure|go ahead|send it|do it|yep|yeah)\\b.*")
+                        && !said.matches("(?i).*\\b(no|don'?t|do not|stop|cancel|wait)\\b.*")); break; }
+            }
+        } finally { allowOpen = false; }
+        main.post(new Runnable() { @Override public void run() { if (chat != null) chat.setAllow(null, null, null); } });
+        return allowed.get();
+    }
+
+    // ---------------------------------------------------------------- screen and actions (ScreenReader, PhoneActions)
+
+    final ScreenReader reader = new ScreenReader(this);
+    final PhoneActions phone = new PhoneActions(this);
+    static final String[] SETTINGS_PAGES = PhoneActions.SETTINGS_PAGES;
+
+    void waitForIdle(long maxMs) { reader.waitForIdle(maxMs); }
+    void waitForIdle(long maxMs, long quietMs) { reader.waitForIdle(maxMs, quietMs); }
+    ScreenState capture(boolean withScreenshot) { return reader.capture(withScreenshot); }
+    boolean gesture(Path path, long durationMs) { return phone.gesture(path, durationMs); }
+    boolean tapScreen(int x, int y) { return phone.tapScreen(x, y); }
+    void tapRing(final int x, final int y) { phone.tapRing(x, y); }
+    boolean longPressScreen(int x, int y) { return phone.longPressScreen(x, y); }
+    boolean swipeScreen(int x1, int y1, int x2, int y2, long ms) { return phone.swipeScreen(x1, y1, x2, y2, ms); }
+    boolean setText(AccessibilityNodeInfo node, String text) { return phone.setText(node, text); }
+    boolean pressEnter(AccessibilityNodeInfo node) { return phone.pressEnter(node); }
+    int imeAction() { return phone.imeAction(); }
+    AccessibilityNodeInfo focusedInput() { return phone.focusedInput(); }
+    boolean globalKey(String key) { return phone.globalKey(key); }
+    List<String[]> launcherApps() { return phone.launcherApps(); }
+    String openApp(String name) { return phone.openApp(name); }
+    static int distance(String a, String b) { return PhoneActions.distance(a, b); }
+    String foregroundPackage() { return phone.foregroundPackage(); }
+    void waitForOpen(String fromPkg, long maxMs) { phone.waitForOpen(fromPkg, maxMs); }
+    boolean waitForChange(long maxMs, Agent a) throws Agent.StopException { return phone.waitForChange(maxMs, a); }
+    String setAlarm(int hour, int minute, String label) { return phone.setAlarm(hour, minute, label); }
+    String setTimer(int seconds, String label) { return phone.setTimer(seconds, label); }
+    String openSettings(String page) { return phone.openSettings(page); }
+    String openUrl(String url) { return phone.openUrl(url); }
+
+    // ---------------------------------------------------------------- helpers
+
+    static boolean await(CountDownLatch l, long ms) {
+        try { return l.await(ms, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { return false; }
+    }
+
+    static void sleep(long ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException ignored) { }
+    }
+}

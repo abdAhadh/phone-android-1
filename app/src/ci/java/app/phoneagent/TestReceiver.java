@@ -1,0 +1,81 @@
+package app.phoneagent;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+
+/**
+ * Lets automated tests drive the app over adb. Only in the test build (src/ci), never in the release APK. Protected by android.permission.DUMP, which only the
+ * system and the adb shell hold, so other apps on the phone can't use it.
+ *   adb shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "..."
+ * cmd: run (task), stop, confirm (answer: allow|deny|ask), voice (text: fake transcript, for the dot's UI),
+ *      voicefile (path: 16 kHz mono PCM or WAV, streamed through Gemini live transcription), engine (value),
+ *      dot (state: on|off), reply (text: a typed chat message), endsession, guide (state), assist (side button),
+ *      memwipe, memdump
+ */
+public class TestReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context c, Intent i) {
+        String cmd = i.getStringExtra("cmd");
+        AgentService s = AgentService.get();
+        AgentLog.add("Test command: " + cmd);
+        if ("confirm".equals(cmd)) {
+            String a = i.getStringExtra("answer");
+            Tests.autoConfirm = "ask".equals(a) ? null : a;
+            return;
+        }
+        if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }
+        if ("server".equals(cmd)) { Prefs.setServerOverride(c, String.valueOf(i.getStringExtra("value"))); return; }
+        if ("dump".equals(cmd)) { Prefs.setDumpSteps(c, !"off".equals(i.getStringExtra("state"))); return; }
+        if (s == null) { AgentLog.add("TEST: accessibility service not connected"); return; }
+        if ("run".equals(cmd)) {
+            String task = i.getStringExtra("task");
+            if (task == null || task.trim().isEmpty()) return;
+            s.startTask(task.trim(), "typed", false);
+        } else if ("openapp".equals(cmd)) {
+            String name = i.getStringExtra("text");
+            if (name != null) android.util.Log.i("PhoneAgent", "TEST open_app " + name + " -> " + s.openApp(name));
+        } else if ("note".equals(cmd)) {
+            String text = i.getStringExtra("text");
+            if (text != null) s.chatNote(text, 20000);
+        } else if ("voice".equals(cmd)) {
+            String text = i.getStringExtra("text");
+            long pace = i.getLongExtra("pace", 250L);
+            if (text != null && !text.trim().isEmpty()) s.simulateVoice(text, pace);
+        } else if ("selftap".equals(cmd)) {
+            // Pilot taps where its own dot is (as a model might, for a button behind it): the tap must reach the app.
+            final AgentService svc = s;
+            new Thread() { @Override public void run() { svc.testSelfTapOnDot(); } }.start();
+        } else if ("where".equals(cmd)) {
+            s.testWhereDot();
+        } else if ("tapdot".equals(cmd)) {
+            android.util.Log.i("PhoneAgent", "TEST tap on the dot (test command)");
+            s.testTapDot();
+        } else if ("voicefile".equals(cmd)) {
+            String path = i.getStringExtra("path");
+            if (path != null) s.simulateVoiceFile(path);
+        } else if ("engine".equals(cmd)) {
+            // Only Gemini voice is left (v0.7); kept so older test scripts still run.
+        } else if ("dot".equals(cmd)) {
+            Prefs.setVoiceDot(c, !"off".equals(i.getStringExtra("state")));
+            s.refreshDot();
+        } else if ("reply".equals(cmd)) {
+            s.userMessage(i.getStringExtra("text"), "typed");
+        } else if ("endsession".equals(cmd)) {
+            s.endSession();
+        } else if ("guide".equals(cmd)) {
+            s.session().guideOnly = !"off".equals(i.getStringExtra("state"));
+        } else if ("assist".equals(cmd)) {
+            s.onAssist();
+        } else if ("memwipe".equals(cmd)) {
+            Memory.wipe(c);
+        } else if ("memdump".equals(cmd)) {
+            for (String f : Memory.list(c)) AgentLog.add("TEST memory " + f + ": " + String.valueOf(Memory.read(c, f)).replace("\n", " | "));
+        } else if ("stopuser".equals(cmd)) {
+            s.stopByUser();
+        } else if ("stop".equals(cmd)) {
+            s.stopTask("the test asked to stop.");
+        }
+    }
+}

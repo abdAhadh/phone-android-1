@@ -1,0 +1,902 @@
+package app.phoneagent;
+
+import android.Manifest;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+
+import org.json.JSONArray;
+
+import app.phoneagent.VoiceRules.Mode;
+import app.phoneagent.VoiceRules.State;
+
+/**
+ * The floating voice dot. Hold it to talk: the words show up live in a chat bubble beside it. Let go and
+ * the bubble goes, the dot spins while the task starts, then keeps spinning while the agent works (tap it
+ * to stop). Drag it to move it; it settles against the nearest side of the screen.
+ * Speech-to-text is Gemini live transcription through Pilot's server. The states and what a tap does in each are
+ * in {@link VoiceRules}.
+ */
+final class VoiceDot {
+
+    private static final long HOLD_MS = 300;          // press this long (without moving) and the dot lifts to be dragged
+    private static final long FINAL_WAIT_MS = 2500;    // after release, wait this long at most for the last words
+
+    private final AgentService svc;
+    private final WindowManager wm;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final int touchSlop;
+
+    private DotView dot;
+    private WindowManager.LayoutParams dotLp;
+    private boolean hidden;
+
+    private State state = State.IDLE;
+    private LiveTranscriber live;
+    private volatile boolean micOn;
+    private volatile int micPeak;
+    private volatile boolean micSilenced;
+    private JSONArray vocab;
+    private boolean holding, delivered;
+    private final StringBuilder committed = new StringBuilder();
+    private String partial = "";
+    private long downAt;
+    private float downX, downY;
+    private int startX, startY;
+    private boolean dragging;
+    private int listenSession = 0;
+    // Early start: the run that began from the words so far, while the dot is still held.
+    private Agent early;
+    private boolean earlyAllowed;
+    private String lastWords = "";
+    private long lastWordsAt;
+    /** How the current listening started: hold, tap to talk (stays on until the next tap) or side button (ends after a pause). */
+    private volatile Mode mode = Mode.NONE;
+    private long stickySince, stickyLastSpeech;
+    private static final long STICKY_IDLE_MS = 120000;   // nobody spoke for 2 minutes: stop listening
+    private static final String GREETING = "Hey, how can I help you?";
+    private volatile long lastLoudAt;
+    private int noiseFloor = 600;   // the room's loudness (mic thread only)
+    private volatile boolean heardSpeech;
+    // Drag to the close target to hide the dot.
+    private CloseTarget closeTarget;
+    private boolean tempShown;
+
+    VoiceDot(AgentService svc, WindowManager wm) {
+        this.svc = svc;
+        this.wm = wm;
+        this.touchSlop = ViewConfiguration.get(svc).getScaledTouchSlop();
+    }
+
+    private int dp(float v) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, svc.getResources().getDisplayMetrics());
+    }
+
+    private DisplayMetrics screen() {
+        DisplayMetrics dm = new DisplayMetrics();
+        wm.getDefaultDisplay().getRealMetrics(dm);
+        return dm;
+    }
+
+    // ------------------------------------------------------------------ show / hide
+
+    void show() {
+        if (dot != null) return;
+        dot = new DotView(svc);
+        int size = dp(76);
+        dotLp = new WindowManager.LayoutParams(size, size,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        dotLp.gravity = Gravity.TOP | Gravity.LEFT;
+        DisplayMetrics dm = screen();
+        float fx = Prefs.dotX(svc), fy = Prefs.dotY(svc);
+        dotLp.x = fx < 0.5f ? -dp(4) : dm.widthPixels - size + dp(4);
+        dotLp.y = clampY((int) (fy * dm.heightPixels) - size / 2, dm);
+        dot.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent e) { return onDotTouch(e); }
+        });
+        try { wm.addView(dot, dotLp); } catch (Exception e) {
+            AgentLog.add("Could not show the voice dot: " + e.getMessage());
+            dot = null;
+            return;
+        }
+        dot.setState(state);
+        reportPosition();
+        logVoice();
+        maybeTutorial();
+        if (useLive()) { LiveTranscriber.prewarm(svc, vocabulary()); RealtimeEars.prefetch(svc); keepWarm(); }
+    }
+
+    /**
+     * Keeps a voice connection open and ready while the dot is on screen and was used in the last 20 minutes, so the
+     * first words show as soon as they're said (connecting took about a second). A connection older than 4 minutes is replaced.
+     */
+    private long lastUsedAt = SystemClock.uptimeMillis();
+    private final Runnable warmTick = new Runnable() {
+        @Override public void run() {
+            main.removeCallbacks(this);
+            if (dot == null || !useLive()) return;
+            if (SystemClock.uptimeMillis() - lastUsedAt > 20 * 60 * 1000L) return;
+            LiveTranscriber.prewarm(svc, vocabulary());
+            main.postDelayed(this, 60 * 1000L);
+        }
+    };
+    private void keepWarm() { main.removeCallbacks(warmTick); main.postDelayed(warmTick, 60 * 1000L); }
+
+    /** Gemini's live transcription through Pilot's server (the only voice engine). */
+    private boolean useLive() { return Server.configured(svc); }
+
+    /** App names help the transcription spell them right ("Swiggy", "Hinge"). */
+    private JSONArray vocabulary() {
+        if (vocab != null) return vocab;
+        JSONArray a = new JSONArray();
+        a.put("Pilot");
+        try {
+            for (String[] app : svc.launcherApps()) { if (a.length() >= 100) break; a.put(app[0]); }
+        } catch (Exception ignored) { }
+        vocab = a;
+        return a;
+    }
+
+    void remove() {
+        cancelListening();
+        hideBubble();
+        hideCloseTarget();
+        if (dot != null) { try { wm.removeView(dot); } catch (Exception ignored) { } dot = null; }
+        svc.dotGone();
+    }
+
+    boolean showing() { return dot != null; }
+
+    private void reportPosition() {
+        if (dot == null) return;
+        int size = dp(76);
+        svc.dotMoved(new android.graphics.Rect(dotLp.x, dotLp.y, dotLp.x + size, dotLp.y + size));
+        if (Tests.on()) {
+            long now = SystemClock.uptimeMillis();
+            if (now - lastPosLog > 250) { lastPosLog = now; android.util.Log.i("PhoneAgent", "TEST dot at " + (dotLp.x + size / 2) + "," + (dotLp.y + size / 2)); }
+        }
+    }
+    private long lastPosLog;
+
+    /** Test hook: where the dot's centre is now. */
+    void logPosition() {
+        if (dot == null) { android.util.Log.i("PhoneAgent", "TEST dot not shown"); return; }
+        int size = dp(76);
+        android.util.Log.i("PhoneAgent", "TEST dot at " + (dotLp.x + size / 2) + "," + (dotLp.y + size / 2));
+    }
+
+    /** Shows the dot for this conversation only (it was hidden, and the side button called Pilot). */
+    void showTemporarily() { if (dot == null) { tempShown = true; show(); } }
+
+    /** The conversation ended: a dot shown only for it goes away again. */
+    void onSessionEnded() { if (tempShown && !Prefs.voiceDot(svc)) { tempShown = false; remove(); } }
+
+    /** During Pilot's own taps and swipes: touches go through the dot, but it stays on screen. */
+    void setPassThrough(boolean on) {
+        if (dot == null) return;
+        if (on || hidden) dotLp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        else dotLp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
+    }
+
+    /** Test check: the dot exists but is hidden right now. */
+    boolean hiddenNow() { return dot != null && dotLp.alpha == 0f; }
+
+    /** Hides the dot and bubble (for screenshots) and lets touches pass through. Main thread only. */
+    void setHidden(boolean h) {
+        hidden = h;
+        if (dot != null) {
+            if (h) dotLp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+            else dotLp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+            dotLp.alpha = h ? 0f : 1f;   // window alpha: hidden in the next frame with no redraw (see ChatPanel.setHidden)
+            try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
+        }
+    }
+
+    /** Called by the service when a task starts or ends. Main thread only. */
+    /** Guide mode waits on the person: the dot shows the plane with a slow pulse, not the working spinner. */
+    void setYourTurn(boolean on) { if (dot != null) dot.setYourTurn(on); }
+
+    void onTaskRunning(boolean running) {
+        // While tap to talk listens, the dot stays in listening and its ring shows the task working.
+        if (state == State.LISTENING) { if (dot != null) dot.setEarly(running); return; }
+        if (running) setState(State.WORKING);
+        else if (state == State.WORKING || state == State.THINKING) setState(State.IDLE);
+    }
+
+    private void setState(State s) {
+        state = s;
+        if (dot != null) dot.setState(s);
+    }
+
+    // ------------------------------------------------------------------ touch
+
+    /** Held without moving: the dot lifts, ready to drag, and the bubble tucks away (holding never listens). */
+    private boolean lifted;
+    private final Runnable liftForDrag = new Runnable() {
+        @Override public void run() {
+            if (dragging || dot == null) return;
+            lifted = true;
+            dot.setPressedLook(false);
+            dot.setLifted(true);
+            dot.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            svc.dotDragging(true);
+        }
+    };
+
+    private boolean onDotTouch(MotionEvent e) {
+        // A touch during Pilot's own tap or swipe is Pilot's, never the person's (it must not stop the task).
+        // (The window can still get the touch for a moment after it is made untouchable, so the touch's own start
+        // time decides.)
+        if (svc.overlays.passing || svc.overlays.selfTouch(e.getDownTime())) {
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST dot ignored a touch during Pilot's own gesture");
+            return true;
+        }
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downAt = SystemClock.uptimeMillis();
+                downX = e.getRawX();
+                downY = e.getRawY();
+                startX = dotLp.x;
+                startY = dotLp.y;
+                dragging = false;
+                lifted = false;
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST dot touched in state " + state);
+                main.postDelayed(liftForDrag, HOLD_MS);
+                dot.setPressedLook(true);
+                return true;
+            case MotionEvent.ACTION_MOVE: {
+                float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
+                if (!dragging && Math.hypot(dx, dy) > touchSlop * 1.5) {
+                    // Dragging moves the dot and nothing else: listening and the task carry on.
+                    dragging = true;
+                    main.removeCallbacks(liftForDrag);
+                    dot.setPressedLook(false);
+                    dot.setLifted(true);
+                    showCloseTarget();
+                    if (!lifted) svc.dotDragging(true);
+                    lifted = true;
+                }
+                if (dragging) {
+                    dotLp.x = startX + (int) dx;
+                    dotLp.y = clampY(startY + (int) dy, screen());
+                    try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
+                    reportPosition();
+                    if (closeTarget != null) closeTarget.setHot(overClose(e.getRawX(), e.getRawY()));
+                }
+                return true;
+            }
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                main.removeCallbacks(liftForDrag);
+                dot.setPressedLook(false);
+                dot.setLifted(false);
+                if (dragging) {
+                    boolean close = overClose(e.getRawX(), e.getRawY());
+                    hideCloseTarget();
+                    if (close) { closeDot(); return true; }
+                    snapToEdge();   // the bubble comes back once the dot has settled
+                    return true;
+                }
+                if (lifted) { svc.dotDragging(false); return true; }   // held and let go in place
+                if (e.getActionMasked() == MotionEvent.ACTION_UP) onTap();
+                return true;
+        }
+        return false;
+    }
+
+    /** A short tap: what it does depends on the state (see VoiceRules). */
+    private void onTap() {
+        VoiceRules.Tap t = VoiceRules.onTap(state, mode, svc.waitingOnUser());
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST dot tap in " + state + "/" + mode + ": " + t);
+        switch (t) {
+            case START_TAP_TALK:
+                // A tap starts listening, and it stays on until the next tap (hold-to-talk still works too).
+                AgentLog.add("Dot tapped: listening until you tap again");
+                startSticky();
+                break;
+            case STOP_TAP_TALK:
+                // "Press the icon again and pause the agent": listening stops, and so does a task that's running.
+                if (svc.isRunning() && !svc.waitingOnUser()) {
+                    AgentLog.add("Voice: you tapped the dot, so I stopped listening and stopped the task");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST tap to talk off");
+                    svc.chatPlaceholder(null);
+                    cancelListening(); svc.stopByUser(); hideBubble(); break;
+                }
+                stopSticky();
+                break;
+            case STOP_LISTENING: release(); break;
+            case ANSWER:
+                // A question or Allow is showing: listen for the answer (it ends after a pause), don't stop the task.
+                AgentLog.add("Dot tapped during a question: listening for your answer");
+                startHandsFree();
+                break;
+            case STOP_TASK:
+                dot.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                svc.stopByUser();
+                setState(State.IDLE);
+                break;
+            default: break;
+        }
+    }
+
+    private int clampY(int y, DisplayMetrics dm) {
+        return Math.max(dp(24), Math.min(dm.heightPixels - dp(76) - dp(24), y));
+    }
+
+    private void snapToEdge() {
+        final DisplayMetrics dm = screen();
+        int size = dp(76);
+        boolean left = dotLp.x + size / 2 < dm.widthPixels / 2;
+        final int from = dotLp.x, to = left ? -dp(4) : dm.widthPixels - size + dp(4);
+        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(220);
+        a.setInterpolator(new DecelerateInterpolator());
+        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator va) {
+                if (dot == null) return;
+                dotLp.x = (int) (from + (to - from) * (float) va.getAnimatedValue());
+                try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
+                reportPosition();
+            }
+        });
+        a.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator an) { reportPosition(); svc.dotDragging(false); }
+        });
+        a.start();
+        Prefs.setDotPosition(svc, left ? 0f : 1f, (dotLp.y + size / 2f) / dm.heightPixels);
+    }
+
+    // ------------------------------------------------------------------ drag to close
+
+    private void showCloseTarget() {
+        if (closeTarget == null) closeTarget = new CloseTarget(svc, wm);
+        closeTarget.show();
+    }
+
+    private void hideCloseTarget() { if (closeTarget != null) closeTarget.hide(); }
+
+    /** True when the finger is over the close target (bottom centre, three quarters down the screen). */
+    private boolean overClose(float x, float y) {
+        DisplayMetrics dm = screen();
+        return Math.hypot(x - dm.widthPixels / 2f, y - dm.heightPixels * 0.75f) < dp(64);
+    }
+
+    private void closeDot() {
+        AgentLog.add("Voice dot hidden (dragged to close)");
+        dot.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+        if (svc.isRunning()) svc.stopByUser();
+        Prefs.setVoiceDot(svc, false);
+        tempShown = false;
+        remove();
+        // A short system toast, not the bubble: the bubble goes away with the dot.
+        android.widget.Toast.makeText(svc, "Pilot hidden. Open Pilot or long-press the side button to bring it back.",
+                android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+
+
+    // ------------------------------------------------------------------ listening
+
+    private boolean micAllowed() {
+        return svc.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void logVoice() {
+        AgentLog.add("Voice dot on. Microphone " + (micAllowed() ? "allowed." : "not allowed yet."));
+    }
+
+    private void startListening(Mode m) {
+        earlyAllowed = Prefs.earlyStart(svc);   // a request starts mid-sentence whenever no task is running
+        early = null;
+        lastWords = "";
+        heardSpeech = false;
+        lastLoudAt = SystemClock.uptimeMillis();
+        if (!micAllowed()) {
+            flash("Allow the microphone first. Opening Pilot…", 2500);
+            Intent i = new Intent(svc, MainActivity.class).putExtra(MainActivity.EXTRA_ASK_MIC, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try { svc.startActivity(i); } catch (Exception ignored) { }
+            return;
+        }
+        Server.warm(svc);
+        if (!useLive() || LiveTranscriber.unavailable()) {
+            // No switch to another engine for good: the next tap tries again.
+            AgentLog.add("Voice: Gemini voice unavailable just now");
+            if (useLive()) LiveTranscriber.prefetch(svc, vocabulary());
+            flash("Voice isn't available right now. Check the internet and tap me again.", 3500);
+            return;
+        }
+        mode = m;
+        startLive();
+    }
+
+    private String spoken() {
+        String c = committed.toString().trim(), p = partial.trim();
+        return (c + (c.isEmpty() || p.isEmpty() ? "" : " ") + p).trim();
+    }
+
+    // ------------------------------------------------------------------ live transcription (Gemini)
+
+    private void startLive() {
+        segStart = 0;
+        holding = true;
+        delivered = false;
+        committed.setLength(0);
+        partial = "";
+        final int session = ++listenSession;
+        setState(State.LISTENING);
+        dot.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        showBubble("", true);
+        AgentLog.add("Voice: listening (Gemini live transcription)");
+        live = newLive(session);
+        live.start();
+        startMic(session);
+        lastUsedAt = SystemClock.uptimeMillis();
+        keepWarm();
+    }
+
+    private LiveTranscriber newLive(final int session) {
+        return LiveTranscriber.obtain(svc, vocabulary(), new LiveTranscriber.Listener() {
+            @Override public void onText(String shown) {
+                if (session != listenSession) return;
+                partial = shown;
+                if (!holding) return;
+                String seg = segment(shown);
+                if (seg.isEmpty()) return;
+                showBubble(seg, false);
+                spokenSoFar(seg);
+            }
+            @Override public void onDone(String text, String error) {
+                if (session != listenSession) return;
+                liveDone(text, error);
+            }
+        });
+    }
+
+    /** Reads the microphone in 100 ms pieces and streams them to the transcriber. */
+    private void startMic(final int session) {
+        micOn = true;
+        micPeak = 0;
+        micSilenced = false;
+        new Thread("pa-mic") {
+            @Override public void run() {
+                android.media.AudioRecord ar = null;
+                try {
+                    int sr = LiveTranscriber.SAMPLE_RATE;
+                    int min = android.media.AudioRecord.getMinBufferSize(sr, android.media.AudioFormat.CHANNEL_IN_MONO,
+                            android.media.AudioFormat.ENCODING_PCM_16BIT);
+                    ar = new android.media.AudioRecord(android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION, sr,
+                            android.media.AudioFormat.CHANNEL_IN_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT,
+                            Math.max(min, 3200 * 8));
+                    if (ar.getState() != android.media.AudioRecord.STATE_INITIALIZED) throw new Exception("microphone not ready");
+                    ar.startRecording();
+                    byte[] buf = new byte[1600];   // 50 ms pieces: the first sound goes out sooner
+                    long began = SystemClock.uptimeMillis();
+                    boolean checked = false;
+                    while (micOn && session == listenSession) {
+                        int n = ar.read(buf, 0, buf.length);
+                        if (n <= 0) { if (n < 0) throw new Exception("microphone error " + n); continue; }
+                        LiveTranscriber l = live;
+                        if (l != null) l.feed(buf, n);
+                        int peak = 0;
+                        for (int i = 0; i + 1 < n; i += 2) {
+                            int v = Math.abs((short) ((buf[i] & 0xff) | (buf[i + 1] << 8)));
+                            if (v > peak) peak = v;
+                        }
+                        if (peak > micPeak) micPeak = peak;
+                        // Speech is loud compared with the room: the room's level is tracked, so a noisy room still ends a take.
+                        // Only quiet pieces teach the room's level, so speech itself never raises the bar.
+                        int bar = Math.max(1800, noiseFloor * 3);
+                        if (peak > bar) { lastLoudAt = SystemClock.uptimeMillis(); heardSpeech = true; }
+                        else noiseFloor = Math.max(200, noiseFloor + (peak - noiseFloor) / 10);
+                        if (mode == Mode.TAP && session == listenSession) {
+                            long now = SystemClock.uptimeMillis();
+                            if (heardSpeech) stickyLastSpeech = now;
+                            if (heardSpeech && now - lastLoudAt > 1100) {
+                                // A pause after speech: that request goes, and the same listening session carries straight on.
+                                heardSpeech = false;
+                                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) segmentDone(); } });
+                            } else if (now - stickyLastSpeech > STICKY_IDLE_MS) {
+                                main.post(new Runnable() { @Override public void run() { if (session == listenSession) { stopSticky(); flash("I stopped listening. Tap me to talk again.", 3000); } } });
+                            }
+                        } else if (mode == Mode.SIDE && session == listenSession) {
+                            long now = SystemClock.uptimeMillis();
+                            if ((heardSpeech && now - lastLoudAt > 1300) || now - began > 20000 || (!heardSpeech && now - began > 6000)) {
+                                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
+                            }
+                        }
+                        final float level = Math.min(1f, peak / 9000f);
+                        main.post(new Runnable() { @Override public void run() { if (dot != null && state == VoiceRules.State.LISTENING) dot.setLevel(level); } });
+                        if (!checked && SystemClock.uptimeMillis() - began > 600) {
+                            checked = true;
+                            try {
+                                android.media.AudioRecordingConfiguration rc = ar.getActiveRecordingConfiguration();
+                                if (rc != null && rc.isClientSilenced()) { micSilenced = true; AgentLog.add("Voice: Android silenced the microphone for Pilot"); }
+                            } catch (Throwable ignored) { }
+                        }
+                    }
+                } catch (final Exception e) {
+                    AgentLog.add("Voice: microphone problem: " + e.getMessage());
+                    main.post(new Runnable() {
+                        @Override public void run() {
+                            if (session != listenSession) return;
+                            if (live != null) live.cancel();
+                            live = null;
+                            holding = false;
+                            listenSession++;
+                            mode = Mode.NONE;
+                            svc.chatPlaceholder(null);
+                            setState(svc.isRunning() ? VoiceRules.State.WORKING : VoiceRules.State.IDLE);
+                            // Nothing is switched for good: the next tap simply tries the microphone again.
+                            flash("The microphone didn't start. Tap me to try again.", 4000);
+                        }
+                    });
+                } finally {
+                    if (ar != null) { try { ar.stop(); } catch (Exception ignored) { } ar.release(); }
+                }
+            }
+        }.start();
+    }
+
+    private void liveDone(String text, String error) {
+        if (useLive()) main.postDelayed(new Runnable() { @Override public void run() { if (dot != null) LiveTranscriber.prewarm(svc, vocabulary()); } }, 400);
+        if (delivered) return;
+        text = text == null ? null : segment(text);
+        delivered = true;
+        if (mode != Mode.TAP) mode = Mode.NONE;   // a hold or side-button take is over; tap to talk carries on
+        listenSession++;
+        live = null;
+        micOn = false;
+        if ((text == null || text.trim().isEmpty()) && mode == Mode.TAP) {
+            hideBubble();
+            setState(svc.isRunning() ? State.WORKING : State.IDLE);
+            continueSticky();
+            return;
+        }
+        if (text == null || text.trim().isEmpty()) {
+            hideBubble();
+            Agent e = early;
+            early = null;
+            if (e != null && e.working()) svc.earlyFinal(e, "");
+            setState(svc.isRunning() ? State.WORKING : State.IDLE);
+            if (micSilenced || (micPeak == 0 && !simulatedAudio)) {
+                AgentLog.add("Voice: the microphone gave only silence (peak " + micPeak + ")");
+                flash("Your phone kept the microphone from Pilot just now. Tap me to try again.", 4500);
+            } else if (error != null) {
+                AgentLog.add("Voice: " + error);
+                flash(error, 3500);
+            } else {
+                AgentLog.add("Voice: let go, heard nothing"); AssistActivity.release();
+                flash("I didn't catch that. Tap the dot and speak.", 2500);
+            }
+            return;
+        }
+        text = text.trim();
+        handOver(text);
+    }
+
+    // ------------------------------------------------------------------ one request at a time, in one session
+
+    /**
+     * Tap to talk is one listening session from tap to tap. Each pause after speech closes a request: its words go
+     * (to the run that started on them mid-sentence, to the running task, or as a new task), and the session keeps
+     * listening. segStart marks where the current request's words begin in the session's transcript.
+     */
+    private int segStart;
+
+    private String segment(String all) {
+        if (all == null) return "";
+        return (segStart > 0 && all.length() >= segStart ? all.substring(segStart) : segStart > 0 ? "" : all).trim();
+    }
+
+    private void segmentDone() {
+        String seg = segment(partial);
+        if (seg.isEmpty()) return;
+        segStart = partial.length();
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST request done, still listening: " + seg);
+        hideBubble();
+        Agent e = early;
+        early = null;
+        if (e != null && e.working()) { svc.earlyFinal(e, seg); return; }
+        if (svc.isRunning()) { svc.userMessage(seg, "voice"); return; }
+        if (seg.split("\\s+").length < 2) { AgentLog.add("Voice: only heard \"" + seg + "\"; not starting"); return; }
+        AgentLog.add("You said: " + seg);
+        svc.startVoiceTask(seg);
+    }
+
+    /** The words are final: they go to the run that started early, to the running task, or start a new one. */
+    private void handOver(String text) {
+        hideBubble();
+        continueSticky();
+        Agent e = early;
+        early = null;
+        if (e != null && e.working()) {
+            svc.earlyFinal(e, text);
+            setState(State.WORKING);
+            return;
+        }
+        if (text == null || text.trim().isEmpty()) {
+            setState(svc.isRunning() ? State.WORKING : State.IDLE);
+            flash("I didn't catch that. Tap the dot and speak.", 2500);
+            return;
+        }
+        if (svc.isRunning()) {
+            svc.userMessage(text, "voice");
+            setState(State.WORKING);
+            return;
+        }
+        if (text.trim().split("\\s+").length < 2) {
+            AgentLog.add("Voice: only heard \"" + text + "\"; not starting");
+            setState(State.IDLE);
+            flash("I only caught \"" + text + "\". Tap the dot and say the whole thing.", 3000);
+            return;
+        }
+        AgentLog.add("You said: " + text);
+        svc.startVoiceTask(text);
+        setState(svc.isRunning() ? State.WORKING : State.IDLE);
+    }
+
+    /** Early start: once the words have settled for a moment, the task starts while the person keeps talking. */
+    private void spokenSoFar(String words) {
+        if (words == null) return;
+        Agent e = early;
+        if (e != null) { if (e.working()) e.updateSpeech(words); return; }
+        if (!earlyAllowed || svc.isRunning()) return;
+        if (!words.equals(lastWords)) { lastWords = words; lastWordsAt = SystemClock.uptimeMillis(); }
+        final String snap = words;
+        final int session = listenSession;
+        final int n = snap.trim().isEmpty() ? 0 : snap.trim().split("\\s+").length;
+        if (n < 3) return;
+        // Start on the first few words: at once from 5 words, or after a short 300 ms lull from 3.
+        // (It used to wait for a 650 ms pause, which steady speech rarely has, so it almost never started early.)
+        main.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (session != listenSession || !holding || early != null || svc.isRunning()) return;
+                if (n < 5 && !snap.equals(lastWords)) return;
+                String now = lastWords == null ? snap : lastWords;
+                early = svc.startEarly(now);
+                if (early != null) {
+                    AgentLog.add("Voice: started early from \"" + now + "\"");
+                    if (dot != null) dot.setEarly(true);
+                }
+            }
+        }, n >= 5 ? 0 : 300);
+    }
+
+    private boolean simulatedAudio;
+
+    /** Test hook: streams a 16 kHz mono PCM file through the live transcriber as if it were spoken, then lets go. */
+    void simulateFile(final String path) {
+        if (dot == null || svc.isRunning() || !useLive()) { AgentLog.add("Voice: file test needs the dot and Gemini voice"); return; }
+        if (live != null) { live.cancel(); live = null; micOn = false; }   // tap to talk was listening: the file takes its place
+        simulatedAudio = true;
+        holding = true;
+        earlyAllowed = Prefs.earlyStart(svc);   // same as a real hold, so the test covers starting early
+        delivered = false;
+        partial = "";
+        final int session = ++listenSession;
+        setState(State.LISTENING);
+        showBubble("", true);
+        AgentLog.add("Voice: listening to a test file (Gemini live transcription)");
+        live = newLive(session);
+        live.start();
+        new Thread("pa-voice-file") {
+            @Override public void run() {
+                try {
+                    java.io.InputStream in = new java.io.FileInputStream(path);
+                    byte[] buf = new byte[3200];
+                    int n;
+                    in.skip(44);   // WAV header (harmless for raw PCM: 1.4 ms)
+                    while ((n = in.read(buf)) > 0 && session == listenSession) {
+                        LiveTranscriber l = live;
+                        if (l != null) l.feed(buf, n);
+                        Thread.sleep(100);
+                    }
+                    in.close();
+                    Thread.sleep(1200);   // a person lets go a moment after the last word
+                } catch (Exception e) {
+                    AgentLog.add("Voice: test file problem: " + e);
+                }
+                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
+            }
+        }.start();
+    }
+
+    /** Finger lifted: the bubble goes, the dot turns into a spinner, and the last words are awaited. */
+    private void release() {
+        if (live != null) {
+            holding = false;
+            micOn = false;
+            AgentLog.add("Voice: let go, waiting for the last words");
+            setState(State.THINKING);
+            live.end();
+            return;
+        }
+        holding = false;
+        AgentLog.add("Voice: let go, waiting for the last words");
+        setState(State.THINKING);
+        final int session = listenSession;
+        main.postDelayed(new Runnable() {
+            @Override public void run() { if (session == listenSession) deliver(); }
+        }, FINAL_WAIT_MS);
+    }
+
+    private void deliver() {
+        if (delivered) return;
+        delivered = true;
+        if (mode != Mode.TAP) mode = Mode.NONE;
+        listenSession++;
+        String text = spoken();
+        if (text.isEmpty()) {
+            AgentLog.add("Voice: let go, heard nothing"); AssistActivity.release();
+            setState(State.IDLE);
+            flash("I didn't catch that. Tap the dot and speak.", 2500);
+            return;
+        }
+        handOver(text);
+    }
+
+    /** Side button: listen right away without holding; a pause ends it. */
+    /** Test hook: the same as a quick tap on the dot. */
+    void tapForTest() { onTap(); }
+
+    /**
+     * First run: once setup is done, a short tour on the dot itself. Called when the dot appears and when setup
+     * finishes (the dot usually appears first, during setup).
+     */
+    void maybeTutorial() {
+        if (dot == null || !Prefs.setupDone(svc) || Prefs.tutorial(svc) != 0) return;
+        Prefs.setTutorial(svc, 1);
+        main.postDelayed(new Runnable() { @Override public void run() {
+            if (dot != null && state == State.IDLE) flash("Hi, I'm Pilot. Tap me to start talking to me.", 60000);
+        } }, 900);
+        AgentLog.add("Tutorial: showing how to tap the dot");
+    }
+
+    /** Tap to talk: start listening, greet, and keep listening across requests until the next tap. */
+    void startSticky() {
+        if (dot == null) return;
+        if (state == State.LISTENING) return;
+        stickySince = stickyLastSpeech = SystemClock.uptimeMillis();
+        svc.clearChatNote();
+        int tut = Prefs.tutorial(svc);
+        svc.chatPlaceholder(tut > 0 && tut < 3
+                ? GREETING + "\nTry saying something. Example: \u201cSet a timer for 5 minutes\u201d"
+                : GREETING);
+        if (tut == 1) Prefs.setTutorial(svc, 2);
+        startListening(Mode.TAP);
+        if (state != State.LISTENING) { mode = Mode.NONE; svc.chatPlaceholder(null); return; }
+        AgentLog.add("Voice: listening until you tap the dot again");
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST tap to talk on");
+    }
+
+    /** The second tap: words already spoken still go; then listening stops and the dot goes back to the plane. */
+    void stopSticky() {
+        if (mode != Mode.TAP) return;
+        mode = Mode.NONE;
+        svc.chatPlaceholder(null);
+        AgentLog.add("Voice: you tapped the dot, so I stopped listening");
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST tap to talk off");
+        if (Prefs.tutorial(svc) == 2) { Prefs.setTutorial(svc, 3); }
+        if (state == State.LISTENING) {
+            if (!segment(partial).isEmpty()) { release(); return; }   // words of an unfinished request still go
+            cancelListening();
+            hideBubble();
+            setState(svc.isRunning() ? State.WORKING : State.IDLE);
+        }
+    }
+
+    /** Tap to talk carries on after a request: a new listening turn starts at once (no greeting this time). */
+    private void continueSticky() {
+        if (mode != Mode.TAP || dot == null) return;
+        main.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (mode != Mode.TAP || dot == null || state == State.LISTENING) return;
+                int tut = Prefs.tutorial(svc);
+                svc.chatPlaceholder(tut == 2 ? "That's it. Tap me again to stop listening." : "Listening…");
+                boolean busy = svc.isRunning();
+                startListening(Mode.TAP);
+                if (state != State.LISTENING) { mode = Mode.NONE; svc.chatPlaceholder(null); return; }
+                if (busy) hideBubble();   // the task's steps keep the bubble; your next words show when you speak
+            }
+        }, 150);
+    }
+
+    void startHandsFree() {
+        if (dot == null) return;
+        if (state == State.LISTENING) return;
+        startListening(Mode.SIDE);
+        if (state != State.LISTENING) mode = Mode.NONE;
+    }
+
+    private void cancelListening() {
+        holding = false;
+        micOn = false;
+        if (live != null) { live.cancel(); live = null; }
+        listenSession++;
+        mode = Mode.NONE;
+        if (state == State.LISTENING || state == State.THINKING) setState(svc.isRunning() ? State.WORKING : State.IDLE);
+    }
+
+    /** Test hook: plays a transcript into the bubble word by word, then "lets go". */
+    void simulate(final String text, final long paceMs) {
+        if (dot == null || svc.isRunning()) return;
+        if (live != null) { live.cancel(); live = null; micOn = false; }
+        holding = true;
+        delivered = false;
+        committed.setLength(0);
+        partial = "";
+        final int session = ++listenSession;
+        setState(State.LISTENING);
+        showBubble("", true);
+        final String[] words = text.trim().split("\\s+");
+        for (int i = 0; i <= words.length; i++) {
+            final int n = i;
+            main.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (session != listenSession) return;
+                    if (n < words.length) {
+                        StringBuilder sb = new StringBuilder();
+                        for (int k = 0; k <= n; k++) { if (k > 0) sb.append(' '); sb.append(words[k]); }
+                        partial = sb.toString();
+                        dot.setLevel((n % 3) / 2f);
+                        showBubble(spoken(), false);
+                        if (n == words.length - 1) AgentLog.add("Voice: bubble shows \"" + spoken() + "\"");
+                    } else {
+                        release();
+                        main.postDelayed(new Runnable() {
+                            @Override public void run() { if (session == listenSession) deliver(); }
+                        }, 600);
+                    }
+                }
+            }, Math.max(100L, Math.min(2000L, paceMs)) * (i + 1));
+        }
+    }
+
+    // ------------------------------------------------------------------ bubble
+
+    private void flash(String text, long ms) { svc.chatNote(text, ms); }
+
+    /** The words being spoken show in the chat beside the dot, as your message. */
+    private void showBubble(String text, boolean placeholder) {
+        svc.chatLive(placeholder || text == null ? "" : text);
+    }
+
+    private void hideBubble() { svc.chatLive(null); }
+
+    // ------------------------------------------------------------------ drawing
+
+
+}

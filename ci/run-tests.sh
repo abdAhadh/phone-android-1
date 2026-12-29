@@ -1,0 +1,499 @@
+#!/bin/bash
+# Installs Phone Agent on the emulator, turns on its accessibility service and runs each task in ci/tasks.txt.
+# Output for each task goes to ci-out/<n>/: logcat lines, the app's log, and screenshots every few seconds.
+set -u
+OUT="${OUT:-$PWD/ci-out}"; mkdir -p "$OUT"
+A="adb"
+adb() { command adb "$@" </dev/null; }
+$A wait-for-device
+$A shell getprop ro.build.version.release > "$OUT/android-version.txt"
+$A shell pm list packages > "$OUT/packages.txt"
+$A shell wm size > "$OUT/screen.txt"
+# Run as a phone in India, like the beta phones, so dates, °C and ₹ are checked the way real users see them.
+$A shell service call alarm 3 s16 Asia/Kolkata >/dev/null 2>&1 || true
+$A shell setprop persist.sys.timezone Asia/Kolkata >/dev/null 2>&1 || true
+echo "timezone: $($A shell getprop persist.sys.timezone)" >> "$OUT/screen.txt"
+# Update check: the published version goes on first, and this build must install over it (same signing key).
+if [ -f ci/previous.apk ]; then
+  $A install -g ci/previous.apk > "$OUT/install-previous.txt" 2>&1
+  echo "previous: $(cat "$OUT/install-previous.txt" | tail -1)" | tee "$OUT/upgrade.txt"
+fi
+$A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
+[ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
+$A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
+
+# ---- Setup tour: walk the new setup screens like a person would, with a screenshot of each.
+T="$OUT/tour"; mkdir -p "$T"
+shot() {
+  # The emulator's System UI sometimes stalls under load and shows "isn't responding"; that dialog isn't the app's.
+  if $A shell dumpsys window | grep -q "Application Not Responding"; then tap_text "Wait"; sleep 1; fi
+  $A exec-out screencap -p > "$T/$1.png" 2>/dev/null
+  echo "$1 $($A shell dumpsys window | grep -m1 mCurrentFocus)" >> "$T/resumed.txt"
+  echo "tour: $1"
+}
+tap_text() {   # taps the first on-screen element whose text or description contains $1
+  # The emulator's System UI sometimes stalls under load and covers the screen with "isn't responding": choose Wait.
+  if [ "$1" != "Wait" ] && $A shell dumpsys window | grep -q "Application Not Responding"; then tap_text "Wait"; sleep 1; fi
+  dumpmsg=$($A shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1)
+  $A exec-out cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null
+  xy=$(python3 - "$1" <<'PY'
+import re, sys
+want = sys.argv[1].lower()
+xml = open("/tmp/ui.xml", encoding="utf-8", errors="ignore").read()
+nodes = []
+for m in re.finditer(r'<node [^>]*>', xml):
+    n = m.group(0)
+    t = ((re.search(r' text="([^"]*)"', n) or [None, ""])[1] + " " + (re.search(r'content-desc="([^"]*)"', n) or [None, ""])[1]).strip().lower()
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+    if b: nodes.append((t, b))
+# A button whose own text is exactly the label beats a sentence that mentions it.
+hit = next((b for t, b in nodes if t == want), None) or next((b for t, b in nodes if want in t), None)
+if hit:
+    x1, y1, x2, y2 = map(int, hit.groups()); print((x1 + x2) // 2, (y1 + y2) // 2)
+PY
+)
+  if [ -n "$xy" ]; then echo "tap '$1' at $xy"; $A shell input tap $xy; else echo "tap '$1': not found ($dumpmsg)"; fi
+}
+# Where the dot is now (the app logs its centre on request), as "x,y".
+dot_at() {
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd where >/dev/null; sleep 0.4
+  $A logcat -d -s PhoneAgent:I | grep "TEST dot at" | tail -1 | sed 's/.* at //'
+}
+# Taps the dot like a finger; if the emulator's injected tap doesn't reach the overlay, the test command does the same.
+tap_dot() {
+  local at cx cy W H
+  at=$(dot_at)
+  read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /'); cx=${at%,*}; cy=${at#*,}; [ -z "$at" ] && { cx=$((W-40)); cy=$((H*62/100)); }
+  local before; before=$($A logcat -d -s PhoneAgent:I | grep -c "dot touched")
+  $A shell input tap $cx $cy; sleep 0.8
+  if [ "$($A logcat -d -s PhoneAgent:I | grep -c "dot touched")" -le "$before" ]; then
+    echo "tap_dot: injected tap missed the dot, using the test command"
+    $A shell log -t PhoneAgent -p i "TEST injected tap missed the dot"
+    $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd tapdot >/dev/null; sleep 0.5
+  else echo "tap_dot: tapped the dot at $cx,$cy"; fi
+}
+# RECORD=1: a screen video of each part (no sound on the emulator), for the demo.
+V="$OUT/video"; [ -n "${RECORD:-}" ] && mkdir -p "$V"
+rec_start() { [ -n "${RECORD:-}" ] || return 0; $A shell screenrecord --bit-rate 3000000 --size 540x1200 --time-limit 175 "/sdcard/rec-$1.mp4" >/dev/null 2>&1 & RECPID=$!; RECNAME=$1; sleep 1; }
+rec_stop() { [ -n "${RECORD:-}" ] || return 0; sleep 1; $A shell pkill -INT screenrecord >/dev/null 2>&1; wait $RECPID 2>/dev/null; sleep 2; $A pull "/sdcard/rec-$RECNAME.mp4" "$V/$RECNAME.mp4" >/dev/null 2>&1; $A shell rm -f "/sdcard/rec-$RECNAME.mp4"; }
+if [ -n "${SKIP_TOUR:-}" ]; then
+  $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
+  $A shell settings put secure accessibility_enabled 1
+  $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 6
+  $A shell input keyevent KEYCODE_HOME; sleep 2
+else
+$A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
+rec_start 00-setup
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 9; shot 01-welcome
+tap_text "Get started"; sleep 3; shot 02-screen-access
+tap_text "Open settings"; sleep 9; shot 03-android-settings
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 2
+$A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
+$A shell settings put secure accessibility_enabled 1
+sleep 1; shot 04-access-on
+sleep 3; shot 05-microphone
+tap_text "Allow microphone"; sleep 3; shot 06-mic-dialog
+tap_text "While using the app"; sleep 2
+# If the system dialog didn't take the tap, grant it the way the dialog would, and come back to the app.
+$A shell pm grant app.phoneagent android.permission.RECORD_AUDIO 2>/dev/null || true
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3; shot 07a-side-button-step
+tap_text "Open assistant settings"; sleep 5; shot 07b-assistant-settings
+echo "assistant settings open: $($A shell dumpsys activity activities | grep -m1 -oE 'topResumedActivity=[^ ]+ [^ ]+ [^ ]+')"
+# Choosing Pilot in that list is the person's own tap; the test sets it the same way Android does.
+$A shell cmd role add-role-holder android.app.role.ASSISTANT app.phoneagent >/dev/null 2>&1 || true
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 4; shot 07-try-it
+echo "voice interaction service: $($A shell settings get secure voice_interaction_service)"
+$A shell cmd voiceinteraction show >/dev/null 2>&1 || true; sleep 3
+$A shell cmd voiceinteraction hide >/dev/null 2>&1 || true
+$A logcat -d -s PhoneAgent:I | grep -E "Side button|TEST setup" | tail -6
+tap_text "Finish setup"; sleep 3; shot 08-home
+tap_text "Settings"; sleep 2; shot 09-settings
+$A shell input keyevent KEYCODE_BACK; sleep 1
+$A shell input keyevent KEYCODE_HOME; sleep 3; shot 10-dot-on-home-screen
+sleep 4; rec_stop
+$A logcat -d -s PhoneAgent:I > "$T/app-log.txt"
+fi
+sleep 2
+# Model comparison runs: which gateway model the server should use, and save every AI step for replays.
+if [ -n "${MODEL:-}" ] || [ -n "${DUMP:-}" ]; then
+  [ -n "${MODEL:-}" ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd servermodel --es value "$MODEL" >/dev/null
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dump --es state on >/dev/null
+  echo "model: $MODEL" > "$OUT/model.txt"
+fi
+if [ -n "${MULTI:-}" ]; then $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd multi --es state "$MULTI" >/dev/null; echo "multi: $MULTI" >> "$OUT/model.txt"; fi
+if [ -n "${VISION:-}" ]; then $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd vision --es value "$VISION" >/dev/null; echo "vision: $VISION" >> "$OUT/model.txt"; fi
+$A shell settings get secure enabled_accessibility_services > "$OUT/a11y.txt"
+$A shell dumpsys accessibility | grep -i phoneagent | head -5 >> "$OUT/a11y.txt"
+# Optional per-run settings for the app (e.g. auto-answer the confirm prompt).
+$A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd confirm --es answer "${CONFIRM:-deny}" >/dev/null
+# Skip Chrome's first-run screens (a real phone shows them once; the app asks before accepting them).
+$A shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+$A shell am set-debug-app --persistent com.android.chrome >/dev/null 2>&1 || true
+
+# Pass or fail for one task: every " && " part of its check must hold on its app log ("!x": x must not show).
+check_task() {
+  local log=$1 exp=$2 res=$3 c why=""
+  [ "$res" = TIMEOUT ] && why="timeout; "
+  while [ -n "$exp" ]; do
+    c="${exp%% && *}"; if [ "$c" = "$exp" ]; then exp=""; else exp="${exp#* && }"; fi
+    case "$c" in
+      '!'*) grep -Eq -- "${c#!}" "$log" && why="${why}shows ${c#!}; " ;;
+      '<=1:'*) [ "$(grep -Ec -- "${c#<=1:}" "$log")" -gt 1 ] && why="${why}more than once: ${c#<=1:}; " ;;
+      *)    grep -Eq -- "$c" "$log" || why="${why}missing $c; " ;;
+    esac
+  done
+  if [ -z "$why" ]; then echo PASS; else echo "FAIL: ${why%; }"; fi
+}
+n=0
+exec 3< "${TASKS:-ci/tasks.txt}"
+while IFS= read -r -u 3 task || [ -n "$task" ]; do
+  case "$task" in ''|'#'*) continue;; esac
+  n=$((n+1)); d="$OUT/$n"; mkdir -p "$d/shots"
+  # "<task> => <check>": what must (or, with "!", must not) show in this task's app log for it to pass.
+  expect=""; case "$task" in *' => '*) expect="${task##* => }"; task="${task% => *}";; esac
+  echo "$expect" > "$d/expect.txt"
+  # "@allow <task>": answer Allow when the app asks before a risky step (default: Deny).
+  allow=0; case "$task" in @allow\ *) allow=1; task="${task#@allow }";; esac
+  # "@followup <task>": continues the chat from the task before. Every other task starts a fresh chat.
+  follow=0; case "$task" in @followup\ *) follow=1; task="${task#@followup }";; esac
+  # "@ask <answer> | <task>": answer the agent's question in the chat; "@typed": the same, typed into the chat box.
+  answer=""; amode=""
+  case "$task" in @ask\ *|@typed\ *|@tapask\ *) amode="${task%% *}"; rest="${task#* }"; answer="${rest%% | *}"; task="${rest#* | }";; esac
+  guide=0; case "$task" in @guide\ *) guide=1; task="${task#@guide }";; esac
+  [ $follow = 0 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd endsession >/dev/null
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd confirm --es answer "$([ $allow = 1 ] && echo allow || echo "${CONFIRM:-deny}")" >/dev/null
+  echo "$task" > "$d/task.txt"
+  echo "=== Task $n: $task"
+  rec_start "$(printf %02d $n)"
+  [ $follow = 0 ] && { $A shell input keyevent KEYCODE_HOME; sleep 2; }
+  $A shell am force-stop com.google.android.deskclock >/dev/null 2>&1 || true   # a timer from an earlier task rings over later ones
+  $A logcat -c
+  $A shell dumpsys gfxinfo app.phoneagent reset >/dev/null 2>&1 || true
+  # Screenshots: quick ones for the first seconds (to catch the voice bubble), then every 3 s.
+  ( i=0; while [ ! -f "$d/.done" ]; do i=$((i+1)); $A exec-out screencap -p > "$d/shots/$(printf %03d $i).png" 2>/dev/null; [ $i -gt 14 ] && sleep 3; done ) &
+  shotpid=$!
+  start=$(date +%s)
+  case "$task" in
+    @voice\ *)
+      # Record the screen while the words play into the bubble; frames are pulled out after the task.
+      ( command adb shell screenrecord --time-limit 12 --bit-rate 2000000 /sdcard/voice.mp4 </dev/null >/dev/null 2>&1 ) &
+      sleep 1
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --el pace 700 --es cmd voice --es text "$(printf '%q' "${task#@voice }")" >/dev/null ;;
+    @tapvoicefile\ *)
+      # Tap the dot (greeting, listening), then speak a recorded request into it; listening stays on afterwards.
+      words="${task#@tapvoicefile }"
+      espeak-ng -v en-us -s 150 -w /tmp/v.wav "$words" && python3 ci/wav16k.py /tmp/v.wav /tmp/v.pcm
+      $A push /tmp/v.pcm /data/local/tmp/v.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/v.pcm
+      at=$(dot_at)
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /'); cx=${at%,*}; cy=${at#*,}; [ -z "$at" ] && { cx=$((W-40)); cy=$((H*62/100)); }
+      sleep 2; tap_dot; sleep 2.5
+      $A exec-out screencap -p > "$d/shots/greeting.png"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/v.pcm >/dev/null ;;
+    @tapoff)
+      at=$(dot_at)
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /'); cx=${at%,*}; cy=${at#*,}; [ -z "$at" ] && { cx=$((W-40)); cy=$((H*62/100)); }
+      sleep 3; $A exec-out screencap -p > "$d/shots/still-listening.png"
+      tap_dot; sleep 3
+      $A exec-out screencap -p > "$d/shots/stopped.png"
+      $A logcat -d -s PhoneAgent:I | grep -E "TEST tap to talk|Voice: listening|Tutorial" | tail -8
+      $A shell log -t PhoneAgent -p i "Done: tap off" ;;
+    @voicenoisy\ *|@voicehinglish\ *)
+      # Voice accuracy: the request spoken in a noisy room (pink noise and a second voice, 8 dB below the speech), or
+      # in Hindi-English mixed speech (espeak-ng's Hindi voice), through Gemini live transcription, then run.
+      case "$task" in @voicenoisy*) words="${task#@voicenoisy }"; v=en-us ;; *) words="${task#@voicehinglish }"; v=hi ;; esac
+      espeak-ng -v $v -s 145 -w /tmp/v.wav "$words" && python3 ci/wav16k.py /tmp/v.wav /tmp/v0.pcm
+      if [ "$v" = en-us ]; then
+        espeak-ng -v en-gb -s 170 -p 70 -w /tmp/b.wav "the coffee here is good and the meeting moved to four, did you see the game last night" \
+          && python3 ci/wav16k.py /tmp/b.wav /tmp/b.pcm && python3 ci/noisy.py /tmp/v0.pcm /tmp/b.pcm /tmp/v.pcm 8
+      else cp /tmp/v0.pcm /tmp/v.pcm; fi
+      $A push /tmp/v.pcm /data/local/tmp/v.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/v.pcm
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/v.pcm >/dev/null ;;
+    @voicefile\ *)
+      # A real spoken command (made with espeak-ng) streamed through Gemini live transcription, then run.
+      words="${task#@voicefile }"
+      espeak-ng -v en-us -s 150 -w /tmp/v.wav "$words" && python3 ci/wav16k.py /tmp/v.wav /tmp/v.pcm
+      $A push /tmp/v.pcm /data/local/tmp/v.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/v.pcm
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/v.pcm >/dev/null ;;
+    @stop\ *)
+      # Start a task, then tap Stop as soon as the first step starts, and time how fast it stops.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "$(printf '%q' "${task#@stop }")" >/dev/null
+      for i in $(seq 1 40); do $A logcat -d -s PhoneAgent:I | grep -qE 'Using (Phone Agent|Pilot)' && break; sleep 0.5; done
+      sleep 2; echo "stop pressed at $(date +%s.%N)"; $A shell log -t PhoneAgent -p i "TEST pressing stop"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd stopuser >/dev/null
+      sleep 1; $A exec-out screencap -p > "$d/shots/stop.png" ;;
+    @tile)
+      # The Quick Settings tile: add it, tap it, and Pilot should start listening.
+      $A shell cmd statusbar add-tile app.phoneagent/.PilotTile >/dev/null 2>&1; sleep 1
+      $A shell cmd statusbar expand-settings; sleep 2; $A exec-out screencap -p > "$d/shots/tile-panel.png"
+      $A shell cmd statusbar click-tile app.phoneagent/.PilotTile; sleep 1.5
+      $A exec-out screencap -p > "$d/shots/tile-listening.png"
+      $A logcat -d -s PhoneAgent:I | grep -iE "tile|Voice: listening|hands" | tail -5
+      sleep 8; $A shell input keyevent KEYCODE_HOME
+      $A shell log -t PhoneAgent -p i "Done: tile test finished" ;;
+    @tutorial)
+      # Right after setup: the dot introduces itself.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd setupdone >/dev/null
+      sleep 3; $A exec-out screencap -p > "$d/shots/tutorial-1.png"; sleep 3
+      $A shell log -t PhoneAgent -p i "Done: tutorial shown" ;;
+    @taptalk)
+      # Tap to talk: one tap greets and listens, a request runs while it keeps listening, a second tap stops it.
+      at=$(dot_at)
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      cx=${at%,*}; cy=${at#*,}; [ -z "$at" ] && { cx=$((W-40)); cy=$((H*62/100)); }
+      sleep 6; tap_dot
+      sleep 1.5; $A exec-out screencap -p > "$d/shots/taptalk-greeting.png"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'Open the Display settings'" --el pace 250 >/dev/null
+      for k in $(seq 1 30); do sleep 2; $A logcat -d -s PhoneAgent:I | grep -q "Display settings are open\|Display settings open\|Finished" && break; done
+      sleep 3; $A exec-out screencap -p > "$d/shots/taptalk-still-listening.png"
+      tap_dot
+      sleep 1.5; $A exec-out screencap -p > "$d/shots/taptalk-off.png"
+      $A logcat -d -s PhoneAgent:I | grep -E "TEST tap to talk|Voice: listening|Dot tapped|You said" | tail -12
+      $A shell input keyevent KEYCODE_HOME
+      $A shell log -t PhoneAgent -p i "Done: tap to talk test finished" ;;
+    @tapdot)
+      # Tap the dot after a task: only the hold-to-talk hint shows, not the last reply.
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
+      cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 62 / 100 ))
+      at=$(dot_at)
+      [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }
+      sleep 9   # let the last reply's bubble close by itself first
+      $A logcat -c
+      $A shell input tap $cx $cy; sleep 1; $A exec-out screencap -p > "$d/shots/tap-1s.png"
+      sleep 2.5; $A exec-out screencap -p > "$d/shots/tap-after-hint.png"
+      $A logcat -d -s PhoneAgent:I | grep "TEST bubble shows\|Dot tapped"
+      $A shell log -t PhoneAgent -p i "Done: tap test finished" ;;
+    @close)
+      # Drag the dot to the close target at the bottom centre (three quarters down): the dot should go away.
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
+      cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 74 / 100 ))
+      # A message shows in the bubble first: it must go away together with the dot.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'This bubble should go when the dot is hidden.'" >/dev/null
+      sleep 2; $A exec-out screencap -p > "$d/shots/before-close.png"
+      at=$(dot_at)
+      [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }; echo "dot at $cx,$cy"
+      $A shell input swipe $cx $cy $(( W / 2 )) $(( H * 75 / 100 )) 900
+      sleep 3; $A exec-out screencap -p > "$d/shots/closed.png"
+      $A logcat -d -s PhoneAgent:I | grep -i "hidden" ; $A shell log -t PhoneAgent -p i "Done: close test finished"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state on >/dev/null ;;
+    @drag)
+      # (The dot's centre comes from the app's own log line, so the test finds it wherever it is.)
+      # Drag the dot from the right edge to the upper left while a message shows: the bubble must follow the dot.
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
+      cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 62 / 100 ))
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'I hide while you drag the dot.'" >/dev/null
+      sleep 2; $A exec-out screencap -p > "$d/shots/drag-before.png"
+      at=$(dot_at)
+      [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }; echo "dot at $cx,$cy"
+      $A shell input motionevent DOWN $cx $cy
+      for k in 1 2 3 4 5 6 7 8 9 10; do
+        $A shell input motionevent MOVE $(( cx - (cx - W / 4) * k / 10 )) $(( cy - (cy - H * 35 / 100) * k / 10 ))
+        [ $k = 6 ] && $A exec-out screencap -p > "$d/shots/drag-middle.png"
+      done
+      $A exec-out screencap -p > "$d/shots/drag-held.png"
+      $A shell input motionevent UP $(( W / 4 )) $(( H * 35 / 100 ))
+      sleep 2; $A exec-out screencap -p > "$d/shots/drag-after.png"
+      $A logcat -d -s PhoneAgent:I | grep "TEST bubble next to the dot" | tail -15
+      $A shell log -t PhoneAgent -p i "Done: drag test finished" ;;
+    @assist)
+      # The side button: the dot should start listening without a hold (the emulator has no mic, so it hears nothing).
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd assist >/dev/null
+      sleep 2; $A exec-out screencap -p > "$d/shots/assist.png"; sleep 7
+      $A logcat -d -s PhoneAgent:I | grep -iE "voice|side button" ; $A shell log -t PhoneAgent -p i "Done: assist test finished" ;;
+    @lockassist\ *)
+      # The side button on a locked phone (PIN 1111): Pilot should listen over the lock screen, take the request,
+      # show the unlock prompt when the task needs the phone, and carry on once it's unlocked.
+      words="${task#@lockassist }"
+      espeak-ng -v en-us -s 150 -w /tmp/v.wav "$words" && python3 ci/wav16k.py /tmp/v.wav /tmp/v.pcm
+      $A push /tmp/v.pcm /data/local/tmp/v.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/v.pcm
+      $A shell cmd role add-role-holder android.app.role.ASSISTANT app.phoneagent >/dev/null 2>&1 || true
+      $A shell locksettings set-pin 1111 >/dev/null 2>&1 || true
+      $A shell input keyevent KEYCODE_SLEEP; sleep 2; $A shell input keyevent KEYCODE_WAKEUP; sleep 2
+      echo "locked: $($A shell dumpsys window | grep -m1 -E 'mDreamingLockscreen|isStatusBarKeyguard|mShowingLockscreen|KeyguardShowing' )"
+      $A shell am start -a android.intent.action.ASSIST >/dev/null 2>&1
+      sleep 1; $A exec-out screencap -p > "$d/shots/lock-listening.png"
+      # The emulator has no microphone, so the spoken request comes from a file through the same transcriber.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd engine --es value gemini >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/v.pcm >/dev/null
+      for i in $(seq 1 60); do $A logcat -d -s PhoneAgent:I | grep -q 'Waiting for the phone to be unlocked' && break; sleep 1; done
+      sleep 2; $A exec-out screencap -p > "$d/shots/lock-unlock-prompt.png"
+      $A shell input text 1111; $A shell input keyevent KEYCODE_ENTER
+      sleep 2; $A shell locksettings clear --old 1111 >/dev/null 2>&1 || true ;;
+    @screens)
+      # The app's own screens after real use (memory has files now), for the theme check.
+      $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 4; shot 11-home-after-tasks
+      tap_text "Settings"; sleep 2; shot 12-settings-top
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      $A shell input swipe $((W/2)) $((H*8/10)) $((W/2)) $((H*3/10)) 500; sleep 1.5; shot 13-settings-memory
+      tap_text "user.md"; sleep 1.5; shot 14-memory-file
+      $A shell input swipe $((W/2)) $((H*8/10)) $((W/2)) $((H*2/10)) 500; sleep 1.5; shot 15-settings-bottom
+      $A shell input keyevent KEYCODE_BACK; sleep 1; $A shell input keyevent KEYCODE_HOME; sleep 1
+      $A shell log -t PhoneAgent -p i "Done: app screens captured" ;;
+    @openapp)
+      # Names people say ("Google Chrome") should open the app labelled "Chrome".
+      for appn in "Google Chrome" "Google Clock" "Google Messages" "Settings"; do
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd openapp --es text "'$appn'" >/dev/null; sleep 3
+        $A shell input keyevent KEYCODE_HOME; sleep 1
+      done
+      $A shell log -t PhoneAgent -p i "Done: open_app names checked" ;;
+    @memdump)
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd memdump >/dev/null
+      sleep 2; $A shell log -t PhoneAgent -p i "Done: memory dumped" ;;
+    @selftap)
+      # Pilot's own tap lands where its dot is: the dot must not take it (it would stop a task); the app gets it.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd selftap >/dev/null; sleep 8
+      $A shell log -t PhoneAgent -p i "Done: self tap checked" ;;
+    @dragtalk)
+      # Tap to talk, drag the dot while it listens (listening carries on), then hold it in place: holding only
+      # lifts the dot to drag, it never starts listening again or stops it.
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      sleep 3; tap_dot; sleep 2
+      at=$(dot_at); cx=${at%,*}; cy=${at#*,}; [ -z "$at" ] && { cx=$((W-40)); cy=$((H*62/100)); }
+      $A shell input swipe $cx $cy $cx $((cy - H / 8)) 600; sleep 2
+      mark=$($A logcat -d -s PhoneAgent:I | grep -c "Voice: listening")
+      at=$(dot_at); [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }
+      $A shell input swipe $cx $cy $cx $cy 1500; sleep 2
+      if [ "$($A logcat -d -s PhoneAgent:I | grep -c "Voice: listening")" -eq "$mark" ] && ! $A logcat -d -s PhoneAgent:I | grep -q "tap to talk off"; then
+        $A shell log -t PhoneAgent -p i "TEST hold only drags, listening carried on"
+      else $A shell log -t PhoneAgent -p i "TEST hold changed listening"; fi
+      tap_dot; sleep 3; $A shell log -t PhoneAgent -p i "Done: drag during tap to talk checked" ;;
+    @hold\ *)
+      # Press and hold the voice dot for real (the emulator has no microphone, so this tests the touch and the recognizer).
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
+      cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 62 / 100 ))
+      echo "Holding the dot at $cx,$cy for ${task#@hold } ms"
+      $A shell input swipe $cx $cy $cx $cy "${task#@hold }"
+      sleep 6; $A logcat -d -s PhoneAgent:I | grep -iE "voice|said|didn" ; $A shell log -t PhoneAgent -p i "Done: hold test finished" ;;
+    *)
+      [ $guide = 1 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd guide --es state on >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "$(printf '%q' "$task")" >/dev/null ;;
+  esac
+  result=""; answered=0; taps=0
+  while :; do
+    sleep 2
+    log=$($A logcat -d -s PhoneAgent:I)
+    line=$(echo "$log" | grep -m1 ' Done: ' || true)
+    if [ -n "$line" ]; then result="${line#*Done: }"; break; fi
+    # Answer the agent's question once it shows in the chat.
+    if [ -n "$answer" ] && [ $answered = 0 ] && echo "$log" | grep -q ' Question: '; then
+      sleep 2; $A exec-out screencap -p > "$d/shots/question.png"
+      if [ "$amode" = "@tapask" ]; then
+        # Tap the dot while the question shows: it should listen for the answer, not stop the task.
+        tap_dot; sleep 2
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd reply --es text "$(printf '%q' "$answer")" >/dev/null
+      elif [ "$amode" = "@typed" ]; then
+        $A shell input tap $(echo "$log" | grep 'TEST chat input at' | tail -1 | sed 's/.*input at //') 2>/dev/null || true
+        sleep 1; $A shell input text "$(echo "$answer" | sed 's/ /%s/g')"; sleep 1; $A exec-out screencap -p > "$d/shots/typed.png"
+        $A shell input keyevent KEYCODE_ENTER
+      else
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd reply --es text "$(printf '%q' "$answer")" >/dev/null
+      fi
+      answered=1; echo "answered: $answer ($amode)"
+    fi
+    # Guide mode: tap where the agent points, like a person following the circle.
+    if [ $guide = 1 ]; then
+      g=$(echo "$log" | grep -c 'GUIDE_AT' || true)
+      if [ "$g" -gt "$taps" ]; then
+        taps=$g; sleep 1.5; $A exec-out screencap -p > "$d/shots/guide-$taps.png"
+        if [ $taps = 1 ]; then
+          # Scroll a little first, like a person looking around: Pilot should keep the circle on its target, with no new AI call.
+          read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+          $A shell input swipe $((W/2)) $((H*6/10)) $((W/2)) $((H*5/10)) 400; sleep 2.5
+          $A exec-out screencap -p > "$d/shots/guide-1-after-scroll.png"
+          log=$($A logcat -d -s PhoneAgent:I)
+        fi
+        xy=$(echo "$log" | grep -E 'GUIDE_(AT|MOVED)' | tail -1 | sed -E 's/.*GUIDE_(AT|MOVED) //'); echo "guide: tapping $xy"; $A shell input tap $xy
+      fi
+    fi
+    if [ $(( $(date +%s) - start )) -gt 420 ]; then
+      result="TIMEOUT"; $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd stop >/dev/null; sleep 8; break
+    fi
+  done
+  [ $guide = 1 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd guide --es state off >/dev/null
+  sleep 4
+  touch "$d/.done"; wait $shotpid 2>/dev/null
+  case "$task" in @voice\ *)
+    sleep 2; $A pull /sdcard/voice.mp4 "$d/voice.mp4" >/dev/null 2>&1 && command -v ffmpeg >/dev/null &&
+      ffmpeg -loglevel error -i "$d/voice.mp4" -vf fps=3,scale=360:-1 "$d/shots/v%03d.jpg" && rm -f "$d/voice.mp4" ;;
+  esac
+  secs=$(( $(date +%s) - start ))
+  rec_stop
+  $A logcat -d -s PhoneAgent:I > "$d/app-log.txt"
+  $A logcat -d '*:W' > "$d/warnings.txt"
+  # Frame timing of Pilot's own windows (dot, bubble, island) during this task.
+  $A shell dumpsys gfxinfo app.phoneagent 2>/dev/null | grep -E "Total frames rendered|Janky frames|50th percentile|90th percentile|99th percentile" | head -5 > "$d/frames.txt" || true
+  echo "$secs s | $result" > "$d/result.txt"
+  echo "Result ($secs s): $result"
+  steps=$(grep -c ' Step [0-9]*:' "$d/app-log.txt")
+  # Seconds per step, from the app's own timestamps (logcat time of each Step line).
+  grep -E ' Step [0-9]+:| Done: |Voice: |TEST |You said|Timing|Question|answered|Guide|Early|Holding|Finish check|Memory|Continuing' "$d/app-log.txt" | cut -c7-18,50- | cut -c1-140 > "$d/timeline.txt" || true
+  printf '%s\t%s\t%s\t%s\n' "$n" "$steps" "$secs" "$result" >> "$OUT/summary.tsv"
+  verdict=$(check_task "$d/app-log.txt" "$expect" "$result")
+  printf '%s\t%s\t%s\n' "$n" "$verdict" "$(cat "$d/task.txt")" >> "$OUT/checks.tsv"
+  echo "Check: $verdict"
+  echo "--- app log ---"; sed 's/^[^:]*: //' "$d/app-log.txt" | cut -c1-400
+done
+$A logcat -d > "$OUT/full-logcat.txt"
+{ [ -n "${MODEL:-}" ] || [ -n "${DUMP:-}" ]; } && $A pull /sdcard/Android/data/app.phoneagent/files/steps "$OUT/steps" >/dev/null 2>&1 || true
+# Shrink screenshots so the results branch stays small.
+command -v convert >/dev/null || sudo apt-get install -y -qq imagemagick >/dev/null
+for f in "$OUT"/*/shots/*.png "$OUT"/tour/*.png; do [ -f "$f" ] && convert "$f" -resize 360x -quality 60 "${f%.png}.jpg" && rm "$f"; done
+cat "$OUT/summary.tsv"
+# The dot must be on screen whenever the bubble is: count any moment it wasn't, across every task.
+{ echo "bubble without dot: $(cat "$OUT"/*/app-log.txt | grep -c 'TEST bubble shown without the dot')";
+  grep -ho 'TEST overlays hidden for [0-9]* ms' "$OUT"/*/app-log.txt | awk '{n++; s+=$5; if($5>m)m=$5} END{printf "overlays hidden per screenshot: avg %d ms, max %d ms, %d times\n", n?s/n:0, m, n}'; } | tee "$OUT/dot-check.txt"
+# Checks across the whole run: the tutorial shows after a real setup, and the dot is never hidden for long.
+{ if [ -f "$OUT/upgrade.txt" ]; then grep -q "update over the published version: PASS" "$OUT/upgrade.txt" && echo -e "upd\tPASS\tinstalls over the published version" || echo -e "upd\tFAIL\tinstalls over the published version"; fi
+  if [ -z "${SKIP_TOUR:-}" ]; then
+    if grep -q "Tutorial: showing" "$T/app-log.txt" "$OUT"/1/app-log.txt 2>/dev/null; then echo -e "tour\tPASS\ttutorial after setup"; else echo -e "tour\tFAIL: no tutorial after setup\ttutorial after setup"; fi
+  fi
+  if [ -f ci-out/release-check.txt ] || [ -f "$OUT/../release-check.txt" ]; then
+    rc=$(cat ci-out/release-check.txt "$OUT/../release-check.txt" 2>/dev/null | grep -v ": 0$" | grep -c "mentions")
+    [ "$rc" = 0 ] && echo -e "apk\tPASS\trelease APK has no test hooks, phone recognizer, own-key path or task recipes" || echo -e "apk\tFAIL: $rc found\trelease APK has no test hooks, phone recognizer, own-key path or task recipes"
+  fi
+  o=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble over the dot')
+  [ "$o" = 0 ] && echo -e "over\tPASS\tbubble never covers the dot" || echo -e "over\tFAIL: $o times\tbubble never covers the dot"
+  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -o 'Voice: first words after [0-9]*' | grep -o '[0-9]*$' | sort -n)
+  if [ -n "$fw" ]; then
+    n=$(echo "$fw" | wc -l); med=$(echo "$fw" | sed -n "$(( (n + 1) / 2 ))p"); warmn=$(cat "$OUT"/*/app-log.txt | grep -c 'using the warm connection')
+    [ "$med" -lt 1500 ] && echo -e "words\tPASS\tfirst words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median ${med} ms over ${n}, warm connection ${warmn} times)" || echo -e "words\tFAIL: median ${med} ms\tfirst words show within 1.5 s of speaking (warm connection ${warmn} times)"
+  fi
+  sb=$(cat "$OUT"/../setup-log.txt "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST setup: Pilot is the digital assistant\|Side button: assistant session opened')
+  [ -f "$T/app-log.txt" ] && { [ "$sb" -ge 2 ] && echo -e "side\tPASS\tsetup opens the assistant setting, Pilot shows as the digital assistant and its assistant session starts the dot" || echo -e "side\tFAIL: $sb of 2 seen\tsetup opens the assistant setting, Pilot shows as the digital assistant and its assistant session starts the dot"; }
+  # Animation smoothness: frames of the bubble growing (voice tasks), the drag, and the island, from Android's own timing.
+  for kind in "voicefile:bubble and island while talking" "drag:bubble hiding and coming back on drag"; do
+    k="${kind%%:*}"; label="${kind#*:}"; tot=0; jank=0; p90=""
+    for t in "$OUT"/*/task.txt; do
+      grep -q "^@$k" "$t" 2>/dev/null || continue
+      f="$(dirname "$t")/frames.txt"; [ -s "$f" ] || continue
+      tot=$((tot + $(grep -m1 'Total frames' "$f" | grep -o '[0-9]*$'))); jank=$((jank + $(grep -m1 'Janky frames' "$f" | grep -oE ': [0-9]+' | grep -o '[0-9]*')))
+      p90="$p90 $(grep -m1 '90th' "$f" | grep -oE '[0-9]+ms')"
+    done
+    if [ "$tot" -gt 0 ]; then
+      pct=$(( jank * 100 / tot ))
+      [ "$pct" -le 20 ] && echo -e "frames-$k\tPASS\t$label: $tot frames, $pct% slower than 16 ms (90th percentile:$p90, emulator without a GPU)" \
+        || echo -e "frames-$k\tFAIL: $pct% slow\t$label: $tot frames (90th percentile:$p90, emulator without a GPU)"
+    fi
+  done
+  j=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble edge jumped')
+  [ "$j" = 0 ] && echo -e "grow\tPASS\tbubble grows smoothly as words come (no sideways jumps)" || echo -e "grow\tFAIL: $j times\tbubble grows smoothly as words come (no sideways jumps)"
+  a=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble shown without the dot')
+  [ "$a" = 0 ] && echo -e "dot\tPASS\tbubble never shows without the dot" || echo -e "dot\tFAIL: $a times\tbubble never shows without the dot"
+  g=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST gesture with the dot hidden')
+  [ "$g" = 0 ] && echo -e "gest\tPASS\tdot stays on screen during taps and swipes" || echo -e "gest\tFAIL: $g times\tdot stays on screen during taps and swipes"
+  # The dot is hidden only while the screenshot is taken: it must be back within 0.5 s of it (the screenshot itself
+  # takes 0.5 to 3 s on the emulator, much less on a phone, so the total hidden time is reported, not gated).
+  # Gate: at least 90% back within 0.5 s and none later than 2 s (the emulator's main thread sometimes stalls).
+  hs=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -o 'TEST overlays back [0-9]* ms after the screenshot' | awk '{print $4}' | sort -n)
+  hn=$(echo "$hs" | grep -c .); hl=$(echo "$hs" | awk '$1>500' | wc -l); hm=$(echo "$hs" | tail -1); hmed=$(echo "$hs" | awk '{a[NR]=$1} END{print a[int((NR+1)/2)]}')
+  if [ "$hn" -gt 0 ] && [ $((hl * 100)) -le $((hn * 10)) ] && [ "${hm:-0}" -le 2000 ]; then echo -e "hide\tPASS: median ${hmed} ms, ${hl} of ${hn} over 0.5 s, max ${hm} ms\tdot back right after each screenshot"
+  else echo -e "hide\tFAIL: median ${hmed} ms, ${hl} of ${hn} over 0.5 s, max ${hm} ms\tdot back right after each screenshot"; fi
+} >> "$OUT/checks.tsv"
+echo "=== Checks"; cat "$OUT/checks.tsv"
+fails=$(grep -c $'\tFAIL' "$OUT/checks.tsv")
+echo "$fails failed" | tee "$OUT/verdict.txt"
+[ "${GATE:-1}" = 1 ] && [ "$fails" -gt 0 ] && exit 1
+exit 0

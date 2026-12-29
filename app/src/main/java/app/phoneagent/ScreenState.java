@@ -1,0 +1,82 @@
+package app.phoneagent;
+
+import android.graphics.Rect;
+import android.view.accessibility.AccessibilityNodeInfo;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** What the agent saw on one screen: a numbered list of elements and an optional screenshot. */
+public final class ScreenState {
+    public static final class Element {
+        public int id;
+        public AccessibilityNodeInfo node;
+        public Rect screenBounds;   // real screen pixels
+        public String label;        // text / description used for display and safety checks
+        public boolean clickable, editable, scrollable;
+    }
+
+    public final List<Element> elements = new ArrayList<Element>();
+    public String packageName = "";
+    public int screenW, screenH;      // real screen pixels
+    public int shotW, shotH;          // size of the image sent to the model
+    public String screenshotB64;      // JPEG, may be null
+    public String screenshotNote;     // why there is no screenshot, if any
+    public String treeText = "";
+
+    public double scale() { return screenW == 0 ? 1.0 : (double) shotW / (double) screenW; }
+
+    public int toScreenX(int x) { return (int) Math.round(x / scale()); }
+    public int toScreenY(int y) { return (int) Math.round(y / scale()); }
+    public int toShot(int v) { return (int) Math.round(v * scale()); }
+
+    /** The element with exactly this label (after the screen moved, e.g. a scroll), or null. */
+    public Element byLabel(String label) {
+        if (label == null || label.isEmpty()) return null;
+        for (Element e : elements) if (label.equals(e.label)) return e;
+        return null;
+    }
+
+    /**
+     * Which chat or page this is, for the double-send guard: the app plus the title near the top (the contact or
+     * group name in a chat app). Two chats in the same app have different titles.
+     */
+    public String chatKey() {
+        String title = "";
+        int top = (int) (screenH * 0.03), bottom = (int) (screenH * 0.17);
+        for (Element e : elements) {
+            if (e.screenBounds == null || e.label == null) continue;
+            String l = e.label.trim();
+            if (l.isEmpty() || l.length() > 60 || e.editable) continue;
+            if (l.matches("(?i)(navigate up|back|more options|search|menu|call|video call|voice call)")) continue;
+            if (e.screenBounds.top >= top && e.screenBounds.bottom <= bottom) { title = l; break; }
+        }
+        return packageName + "|" + title;
+    }
+
+    /** Texts on screen outside any text box (messages in a conversation, labels). */
+    public java.util.List<String> shownTexts() {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        for (Element e : elements) if (e.label != null && !e.editable && !e.label.trim().isEmpty()) out.add(e.label);
+        return out;
+    }
+
+    public Element byId(int id) {
+        for (Element e : elements) if (e.id == id) return e;
+        return null;
+    }
+
+    /** The smallest element whose bounds contain the point (screenshot coordinates). */
+    public Element atShotPoint(int x, int y) {
+        int sx = toScreenX(x), sy = toScreenY(y);
+        Element best = null;
+        long bestArea = Long.MAX_VALUE;
+        for (Element e : elements) {
+            if (e.screenBounds.contains(sx, sy)) {
+                long a = (long) e.screenBounds.width() * e.screenBounds.height();
+                if (a < bestArea) { bestArea = a; best = e; }
+            }
+        }
+        return best;
+    }
+}
