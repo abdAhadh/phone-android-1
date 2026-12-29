@@ -60,6 +60,9 @@ public final class Prefs {
     public static int tutorial(Context c) { return p(c).getInt("tutorial", 0); }
     public static void setTutorial(Context c, int s) { p(c).edit().putInt("tutorial", s).apply(); }
     /** Realtime voice: a Live model hears the audio and opens the right app mid-sentence (falls back to the transcript). */
+    /** Pilot turns itself off when a payment app opens, so the app takes the payment. */
+    public static boolean offForPayments(Context c) { return p(c).getBoolean("off_for_payments", true); }
+    public static void setOffForPayments(Context c, boolean on) { p(c).edit().putBoolean("off_for_payments", on).apply(); }
     public static boolean realtimeVoice(Context c) { return p(c).getBoolean("realtime_voice", true); }
     /** Start acting while the person is still speaking. */
     public static boolean earlyStart(Context c) { return p(c).getBoolean("early_start", true); }

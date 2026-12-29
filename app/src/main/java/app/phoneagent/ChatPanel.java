@@ -39,7 +39,6 @@ final class ChatPanel {
     static final int INK_TOP = Color.rgb(16, 26, 52), INK_BOTTOM = Color.rgb(6, 11, 24);   // opaque: icons behind never show through
     static final int RIM = Color.argb(46, 140, 180, 255);
     static final int TEXT = Color.rgb(244, 246, 252), MUTED = Color.rgb(148, 158, 184), SOFT = Color.rgb(201, 210, 230);
-    static final int CHIP_BG = Color.rgb(28, 40, 72), CHIP_RIM = Color.argb(60, 140, 180, 255);
     private static final long AUTO_HIDE_MS = 12000;
 
     private final AgentService svc;
@@ -151,18 +150,12 @@ final class ChatPanel {
             if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble hidden while dragging");
             card.animate().alpha(0f).scaleX(0.8f).scaleY(0.8f).translationX(dotOnRight ? dp(14) : -dp(14))
                     .setDuration(240).setInterpolator(new PathInterpolator(.4f, 0f, .2f, 1f)).start();
-            lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-            try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
         } else {
             if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble back after the drag");
             card.setTranslationX(dotOnRight ? dp(14) : -dp(14));
             card.animate().alpha(1f).scaleX(1f).scaleY(1f).translationX(0f).setStartDelay(60)
                     .setDuration(380).setInterpolator(new android.view.animation.OvershootInterpolator(1.1f))
                     .withEndAction(new Runnable() { @Override public void run() { card.setTranslationX(0f); } }).start();
-            if (!hidden && !passThroughNow) {
-                lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-                try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
-            }
         }
     }
 
@@ -170,8 +163,6 @@ final class ChatPanel {
         hidden = h;
         if (island != null) island.setHidden(h);
         if (root == null) return;
-        if (h) lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-        else if (!passThroughNow) lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         // The window's own alpha, not the view's visibility: the screen compositor applies it in the next frame,
         // with no redraw, so the bubble and the dot hide and come back together (on a slow phone a redraw lagged by seconds).
         lp.alpha = h ? 0f : 1f;
@@ -180,13 +171,7 @@ final class ChatPanel {
 
     /** During Pilot's own taps and swipes: touches go through the bubble, but it stays on screen. */
     private boolean passThroughNow;
-    void setPassThrough(boolean on) {
-        passThroughNow = on;
-        if (root == null) return;
-        if (on || hidden) lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-        else lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
-        try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
-    }
+    void setPassThrough(boolean on) { passThroughNow = on; }   // the bubble never takes touches, so nothing to change
 
     /** Test check: the bubble is on screen right now (not hidden, not faded out). */
     boolean onScreen() { return root != null && card != null && lp.alpha > 0f && root.getAlpha() > .05f && card.getHeight() > 0; }
@@ -245,8 +230,7 @@ final class ChatPanel {
         if ("live".equals(key)) {
             String words = liveEmpty ? placeholder : live;
             if ("live".equals(contentKey) && content instanceof TextView) {
-                ((TextView) content).setText(words);
-                ((TextView) content).setTextColor(liveEmpty ? MUTED : TEXT);
+                setLiveText((TextView) content, words, liveEmpty);
                 resizeTo(content, true);
             } else {
                 swap(textView(words, liveEmpty ? MUTED : TEXT, false), "live");
@@ -257,6 +241,32 @@ final class ChatPanel {
         lastShown = System.currentTimeMillis();
         main.removeCallbacks(autoHide);
         if (key.startsWith("msg:") || key.startsWith("note:")) main.postDelayed(autoHide, AUTO_HIDE_MS);
+    }
+
+    /**
+     * New words fade in over a few frames instead of popping in; the words already shown stay exactly as they are.
+     */
+    private ValueAnimator wordFade;
+    private void setLiveText(final TextView tv, final String words, boolean placeholderText) {
+        String old = tv.getText().toString();
+        tv.setTextColor(placeholderText ? MUTED : TEXT);
+        if (wordFade != null) wordFade.cancel();
+        if (placeholderText || words.isEmpty() || !words.startsWith(old) || old.isEmpty() || old.equals(words)) { tv.setText(words); return; }
+        final int from = old.length();
+        final SpannableString sp = new SpannableString(words);
+        final ForegroundColorSpan[] span = { new ForegroundColorSpan(Color.TRANSPARENT) };
+        sp.setSpan(span[0], from, words.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        tv.setText(sp);
+        wordFade = ValueAnimator.ofInt(0, 255);
+        wordFade.setDuration(160);
+        wordFade.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator a) {
+                SpannableString cur = new SpannableString(words);
+                cur.setSpan(new ForegroundColorSpan(Color.argb((Integer) a.getAnimatedValue(), 244, 246, 252)), from, words.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                tv.setText(cur);
+            }
+        });
+        wordFade.start();
     }
 
     private final Runnable autoHide = new Runnable() {
@@ -318,22 +328,6 @@ final class ChatPanel {
         return tv;
     }
 
-    private TextView chip(String t, boolean primary) {
-        TextView c = new TextView(svc);
-        c.setText(t);
-        c.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        c.setTypeface(svc.brandFont(true));
-        c.setTextColor(primary ? Color.rgb(8, 14, 30) : TEXT);
-        c.setGravity(Gravity.CENTER);
-        c.setPadding(dp(14), 0, dp(14), 0);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(10));        // bubble radius 22 minus its 12 dp inset
-        if (primary) bg.setColor(TEXT); else { bg.setColor(CHIP_BG); bg.setStroke(dp(1), CHIP_RIM); }
-        c.setBackground(bg);
-        c.setMinHeight(dp(34));
-        return c;
-    }
-
     private View questionView(final Session.Msg q) {
         LinearLayout col = new LinearLayout(svc);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -353,32 +347,30 @@ final class ChatPanel {
             col.addView(list, lp);
             if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST question options as text: " + sb.toString().replace('\n', '|'));
         }
-        TextView hint = textView("Just say your answer", MUTED, false);
-        hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hp.topMargin = dp(8);
-        col.addView(hint, hp);
+        col.addView(hintView("Just say your answer"), hintParams());
         return col;
     }
 
+    /** The Allow step: answered by voice ("yes", "no"), never with a tap. The microphone opens by itself. */
     private View allowView() {
         LinearLayout col = new LinearLayout(svc);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(textView("Allow this step? " + allowText.replace("\n", " "), TEXT, false), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout row = new LinearLayout(svc);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.END);
-        TextView deny = chip("Don't allow", false), allow = chip("Allow", true);
-        deny.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { Runnable r = onDeny; allowText = null; refresh(); if (r != null) r.run(); } });
-        allow.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { Runnable r = onAllow; allowText = null; refresh(); if (r != null) r.run(); } });
-        row.addView(deny, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
-        ap.leftMargin = dp(8);
-        row.addView(allow, ap);
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rp.topMargin = dp(12); rp.rightMargin = -dp(6);
-        col.addView(row, rp);
+        col.addView(textView("OK to go ahead? " + allowText.replace("\n", " "), TEXT, true),
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(hintView("Just say yes or no"), hintParams());
         return col;
+    }
+
+    private TextView hintView(String t) {
+        TextView hint = textView(t, MUTED, false);
+        hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        return hint;
+    }
+
+    private LinearLayout.LayoutParams hintParams() {
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hp.topMargin = dp(8);
+        return hp;
     }
 
     // ------------------------------------------------------------------ window, size and motion
@@ -399,28 +391,31 @@ final class ChatPanel {
         card.setBackground(bg);
         card.setElevation(dp(10));
         card.setClipToOutline(true);
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (question == null && allowText == null && live == null && !working) { open = false; replyWaiting = false; refresh(); }
-            }
-        });
         FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(dp(44), dp(44));
         cp.setMargins(dp(4), dp(4), dp(4), dp(10));    // room for the shadow
         root.addView(card, cp);
         curW = dp(44); curH = dp(44); winCardW = winCardH = 0;
         if (dragHidden) card.setAlpha(0f);   // made while the dot is held: it shows once the dot settles
-        lp = new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+        // One window at the bubble's largest size, never resized: only the card inside it animates, so the window
+        // manager never has to catch up with the card (that lag was the flicker). Nothing in the bubble takes a tap
+        // (answers are spoken), so the window lets every touch through to the app below.
+        lp = new WindowManager.LayoutParams(maxCardW() + dp(8), maxCardH() + dp(14),
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                         | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT);
+        lp.alpha = hidden ? 0f : 1f;
         place();
-        root.setAlpha(0f);
-        root.setScaleX(.86f); root.setScaleY(.86f);
+        fixWindow(0, 0);
+        card.setAlpha(0f);
         try { wm.addView(root, lp); } catch (Exception e) { AgentLog.add("Could not show the bubble: " + e.getMessage()); root = null; card = null; return; }
-        root.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
-        if (hidden) setHidden(true);
-        else if (passThroughNow) setPassThrough(true);
+        card.post(new Runnable() { @Override public void run() {
+            if (card == null || dragHidden) return;
+            boolean dotOnRight = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
+            card.setPivotX(dotOnRight ? card.getWidth() : 0); card.setPivotY(card.getHeight() / 2f);
+            card.setScaleX(.86f); card.setScaleY(.86f);
+            card.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(280).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
+        } });
     }
 
     /** Beside the dot: to its left when the dot is on the right half, otherwise to its right; one line sits level with it. */
@@ -433,7 +428,7 @@ final class ChatPanel {
         lp.x = dot.isEmpty() ? dp(80) : (rightSide ? dm.widthPixels - dot.left + dp(10) - dp(4) : dot.right + dp(10) - dp(4));
         int lineTop = dot.isEmpty() ? dm.heightPixels / 3 : dot.centerY() - dp(22) - dp(4);
         lp.y = low ? dm.heightPixels - dot.centerY() - dp(22) - dp(10) : Math.max(dp(24), lineTop);
-        if (root != null) { try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } }
+        if (root != null) { try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } fixWindow(0, 0); }
         main.post(new Runnable() { @Override public void run() { reportRect(); } });
         if (Tests.on() && root != null && root.getVisibility() == View.VISIBLE) {
             long now = System.currentTimeMillis();
@@ -467,12 +462,15 @@ final class ChatPanel {
 
     private void resizeTo(View v, final boolean liveWords) {
         int maxW = maxContentW();
-        v.measure(View.MeasureSpec.makeMeasureSpec(maxW, View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        // Words as you speak: the bubble takes the full width at once and only grows a line at a time, so the words
+        // never shift sideways as more come.
+        v.measure(View.MeasureSpec.makeMeasureSpec(maxW, liveWords ? View.MeasureSpec.EXACTLY : View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         // The content is laid out at exactly the size it was measured at, so its lines wrap the same way while the
         // card grows (it used to re-wrap narrower mid-animation, so a question's last lines were cut off).
         ViewGroup.LayoutParams vp = v.getLayoutParams();
         if (vp != null) { vp.width = Math.min(v.getMeasuredWidth(), maxW); vp.height = v.getMeasuredHeight(); v.setLayoutParams(vp); }
-        final int tw = v.getMeasuredWidth() + 2 * dp(18), th = Math.max(dp(44), v.getMeasuredHeight() + 2 * dp(11));
+        final int tw = v.getMeasuredWidth() + 2 * dp(18), th = Math.min(maxCardH(), Math.max(dp(44), v.getMeasuredHeight() + 2 * dp(11)));
         if (sizeAnim != null) sizeAnim.cancel();
         final int fw = curW, fh = curH;
         // The spring overshoots a little: never past the room beside the dot, or the window manager pushes the
@@ -481,10 +479,7 @@ final class ChatPanel {
         // The window is sized once, to the larger of the two sizes, and the card grows inside it from the dot's
         // side. (Resizing a wrap-content window on every frame let the window manager lag a frame behind the card,
         // so words jumped sideways as the bubble grew: the glitch between the first and second word.)
-        // Grow-only while words come in, in big steps (the full width at once, two lines of height at a time), so
-        // the window is resized rarely: each resize costs a frame where the old surface can show, which flickered.
-        int winW = Math.max(winCardW, tw > fw ? capW : tw), winH = Math.max(winCardH, th + (liveWords ? dp(44) : 0));
-        fixWindow(winW, winH);
+        fixWindow(0, 0);
         sizeAnim = ValueAnimator.ofFloat(0f, 1f);
         // Words as you speak: a quick ease-out with no overshoot, so the bubble grows smoothly word by word.
         // New content: a soft spring with a touch of overshoot.
@@ -492,7 +487,6 @@ final class ChatPanel {
         sizeAnim.setInterpolator(liveWords ? new PathInterpolator(.25f, .8f, .3f, 1f) : new PathInterpolator(.22f, 1.18f, .36f, 1f));
         sizeAnim.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(android.animation.Animator an) {
-                if (!liveWords) fixWindow(curW, curH);
                 if (Tests.on() && card != null && content != null) main.postDelayed(new Runnable() { @Override public void run() {
                     if (card == null || content == null || root == null) return;
                     android.util.Log.i("PhoneAgent", "TEST bubble layout " + contentKey.split(":")[0] + ": card " + card.getWidth() + "x" + card.getHeight()
@@ -535,22 +529,23 @@ final class ChatPanel {
     }
 
     /** Sets the window to hold a card of w x h (plus its shadow margins), with the card on the dot's side. */
-    private int winCardW, winCardH;   // the card size the window is currently sized for
-    private void fixWindow(int w, int h) {
+    private int winCardW, winCardH;   // kept for the collapse reset
+
+    /** The largest card: the room beside the dot, and at most half the screen tall. */
+    private int maxCardW() { return maxContentW() + 2 * dp(18); }
+    private int maxCardH() { return Math.min(dp(460), screen().heightPixels / 2); }
+
+    /** Puts the card on the dot's side of the fixed window (the window itself never changes size). */
+    private void fixWindow(int unusedW, int unusedH) {
         if (root == null || lp == null || card == null) return;
-        winCardW = w; winCardH = h;
-        int ww = w + dp(8), wh = h + dp(14);
         DisplayMetrics dm = screen();
         boolean rightSide = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
         boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
         FrameLayout.LayoutParams cp = (FrameLayout.LayoutParams) card.getLayoutParams();
         int g = (rightSide ? Gravity.RIGHT : Gravity.LEFT) | (low ? Gravity.BOTTOM : Gravity.TOP);
-        boolean changed = cp.gravity != g;
-        cp.gravity = g;
-        if (changed) card.setLayoutParams(cp);
-        if (lp.width == ww && lp.height == wh) return;
-        lp.width = ww; lp.height = wh;
-        try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { }
+        if (cp.gravity != g) { cp.gravity = g; card.setLayoutParams(cp); }
+        int ww = maxCardW() + dp(8), wh = maxCardH() + dp(14);
+        if (lp.width != ww || lp.height != wh) { lp.width = ww; lp.height = wh; try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } }
     }
 
     /** Tells the overlay owner where the bubble is, so Pilot's own taps there hide it first. */

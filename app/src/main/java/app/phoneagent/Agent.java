@@ -192,6 +192,47 @@ public class Agent extends Thread {
     }
 
     /** New things from the person since the model last heard from them, as text to add to its next input. */
+    private static final Pattern NEXT_STEP = Pattern.compile("^[,.;]*\\s*(and then|and after that|after that|then|and also|also|and)\\b",
+            Pattern.CASE_INSENSITIVE);
+    /**
+     * True when the final words only add another step after the words the AI chose from ("open the clock and start a
+     * timer for 3 minutes" + "and then open display settings"): the chosen action still fits, so it runs at once and the
+     * new step comes with the next turn, instead of a second round trip to ask again.
+     */
+    static boolean onlyAddsSteps(String partial, String fin) {
+        String a = norm(partial), b = norm(fin);
+        if (a.isEmpty() || !b.startsWith(a) || b.length() == a.length()) return false;
+        return NEXT_STEP.matcher(fin.trim().substring(Math.min(fin.trim().length(), lenOfPrefix(fin.trim(), a)))).find();
+    }
+    /** Length in the raw text that covers the normalised prefix. */
+    private static int lenOfPrefix(String raw, String normPrefix) {
+        for (int i = 1; i <= raw.length(); i++) if (norm(raw.substring(0, i)).length() >= normPrefix.length()) return i;
+        return raw.length();
+    }
+
+    private static final Pattern OPEN_APP = Pattern.compile(
+            "^(?:please |hey pilot,? |ok,? )?(?:open|launch|start|go to)\\s+(?:the |my |up )?(.+?)(?:\\s+app)?(?:[.,!?]|\\s+(?:and|then)\\b|$)",
+            Pattern.CASE_INSENSITIVE);
+    /** Opens an app named at the start of the words, when that name is exactly one launcher app's. */
+    private String openNamedApp(String words) {
+        java.util.regex.Matcher m = OPEN_APP.matcher(words.trim());
+        if (!m.find()) return null;
+        String want = m.group(1).trim().toLowerCase(java.util.Locale.ROOT);
+        String hit = null;
+        for (String[] a : svc.launcherApps()) {
+            if (a[0] != null && a[0].trim().toLowerCase(java.util.Locale.ROOT).equals(want)) {
+                if (hit != null && !hit.equals(a[0])) return null;   // two apps with that name: the AI picks
+                hit = a[0];
+            }
+        }
+        if (hit == null) return null;
+        long t0 = System.currentTimeMillis();
+        String r = svc.openApp(hit);
+        AgentLog.add("Opened " + hit + " from your first words in " + (System.currentTimeMillis() - t0) + " ms, before the AI (" + r + ")");
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST opened " + hit + " from first words without the AI");
+        return hit;
+    }
+
     private String news() {
         StringBuilder sb = new StringBuilder(svc.takeHeadStarts());
         if (speaking) {
@@ -263,6 +304,9 @@ public class Agent extends Thread {
         AgentService.sleep("voice".equals(source) ? 150 : 600);
         checkStop();
 
+        // "Open <app> ..." needs no AI: open it the moment the words are heard, while the AI reads the rest.
+        String opened = speaking ? openNamedApp(speech) : null;
+
         long tc = System.currentTimeMillis();
         ScreenState screen = read(false);
         AgentLog.add("Timing: first screen read in " + (System.currentTimeMillis() - tc) + " ms");
@@ -275,6 +319,7 @@ public class Agent extends Thread {
         } else {
             ask = "Request from the user: " + goal;
         }
+        if (opened != null) ask += " (Pilot already opened " + opened + " from their first words.)";
         String first = Prompt.nowLine() + "\n" + ask + svc.takeHeadStarts() + (session.guideOnly ? "\n\n(Guide mode is on: show the user where to tap with point_at; don't tap for them.)" : "")
                 + "\n\nThe current screen:\n" + screen.treeText;
 
@@ -346,7 +391,7 @@ public class Agent extends Thread {
                 String fin = speech;
                 finalTold = true;
                 speechSeen = fin;
-                if (fin.isEmpty() || !norm(fin).equals(norm(snap))) {
+                if (fin.isEmpty() || !(norm(fin).equals(norm(snap)) || onlyAddsSteps(snap, fin))) {
                     AgentLog.add("You said more; asking the AI again");
                     screen = read(false);
                     brain.answer(t, "Not run: you chose this while the user was still speaking, and their request changed. "
@@ -360,7 +405,8 @@ public class Agent extends Thread {
                 AgentLog.add("You finished speaking; same request, running " + name);
             }
             // They let go while the AI was thinking: an answer chosen from partial words is checked against the final words.
-            else if (fromPartial && !speaking && !SAFE_WHILE_SPEAKING.contains(name) && !norm(speech).equals(norm(knew))) {
+            else if (fromPartial && !speaking && !SAFE_WHILE_SPEAKING.contains(name) && !norm(speech).equals(norm(knew))
+                    && !onlyAddsSteps(knew, speech)) {
                 finalTold = true;
                 speechSeen = speech;
                 AgentLog.add("Your full words came in while the AI chose " + name + "; asking again with them");

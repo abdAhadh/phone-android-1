@@ -154,6 +154,8 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   echo "$expect" > "$d/expect.txt"
   # "@allow <task>": answer Allow when the app asks before a risky step (default: Deny).
   allow=0; case "$task" in @allow\ *) allow=1; task="${task#@allow }";; esac
+  # "@sayyes <task>": nothing answers for the test; when Allow shows, "yes, go ahead" is spoken into the phone.
+  sayyes=0; case "$task" in @sayyes\ *) sayyes=1; allow=2; task="${task#@sayyes }";; esac
   # "@followup <task>": continues the chat from the task before. Every other task starts a fresh chat.
   follow=0; case "$task" in @followup\ *) follow=1; task="${task#@followup }";; esac
   # "@ask <answer> | <task>": answer the agent's question in the chat; "@typed": the same, typed into the chat box.
@@ -161,7 +163,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   case "$task" in @ask\ *|@typed\ *|@tapask\ *) amode="${task%% *}"; rest="${task#* }"; answer="${rest%% | *}"; task="${rest#* | }";; esac
   guide=0; case "$task" in @guide\ *) guide=1; task="${task#@guide }";; esac
   [ $follow = 0 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd endsession >/dev/null
-  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd confirm --es answer "$([ $allow = 1 ] && echo allow || echo "${CONFIRM:-deny}")" >/dev/null
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd confirm --es answer "$([ $allow = 1 ] && echo allow || { [ $allow = 2 ] && echo ask; } || echo "${CONFIRM:-deny}")" >/dev/null
   echo "$task" > "$d/task.txt"
   echo "=== Task $n: $task"
   rec_start "$(printf %02d $n)"
@@ -173,6 +175,15 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   ( i=0; while [ ! -f "$d/.done" ]; do i=$((i+1)); $A exec-out screencap -p > "$d/shots/$(printf %03d $i).png" 2>/dev/null; [ $i -gt 14 ] && sleep 3; done ) &
   shotpid=$!
   start=$(date +%s)
+  if [ $sayyes = 1 ]; then
+    espeak-ng -v en-us -s 150 -w /tmp/y.wav "yes, go ahead" && python3 ci/wav16k.py /tmp/y.wav /tmp/y.pcm
+    $A push /tmp/y.pcm /data/local/tmp/y.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/y.pcm
+    ( for i in $(seq 1 120); do
+        if $A logcat -d -s PhoneAgent:I | grep -q "TEST allow asked"; then
+          sleep 1.5; $A exec-out screencap -p > "$d/shots/allow.png"
+          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/y.pcm >/dev/null; break
+        fi; sleep 1; done ) &
+  fi
   case "$task" in
     @voice\ *)
       # Record the screen while the words play into the bubble; frames are pulled out after the task.
@@ -417,7 +428,8 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   touch "$d/.done"; wait $shotpid 2>/dev/null
   case "$task" in @voice\ *)
     sleep 2; $A pull /sdcard/voice.mp4 "$d/voice.mp4" >/dev/null 2>&1 && command -v ffmpeg >/dev/null &&
-      ffmpeg -loglevel error -i "$d/voice.mp4" -vf fps=3,scale=360:-1 "$d/shots/v%03d.jpg" && rm -f "$d/voice.mp4" ;;
+      ffmpeg -loglevel error -i "$d/voice.mp4" -vf fps=3,scale=360:-1 "$d/shots/v%03d.jpg" &&
+      { [ -n "$KEEP_VIDEO" ] || rm -f "$d/voice.mp4"; } ;;
   esac
   secs=$(( $(date +%s) - start ))
   rec_stop

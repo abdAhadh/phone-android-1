@@ -17,7 +17,8 @@ final class Actions {
     static final Pattern RISKY = Pattern.compile(
             "\\b(send|pay|payment|buy|purchase|order|checkout|check out|place order|delete|remove|"
             + "confirm|book|transfer|post|publish|submit|subscribe|uninstall|call|reply|share|"
-            + "accept|sign|donate|unfollow|block|report|cancel)\\b",
+            + "accept|sign|donate|unfollow|block|report|"
+            + "cancel (?:my |the |your )?(?:subscription|order|booking|membership|plan|ride|trip|reservation|account|payment))\\b",
             Pattern.CASE_INSENSITIVE);
     /** Actions that work on a locked phone (called up from the lock screen). Everything else waits for an unlock. */
     private static final java.util.Set<String> NO_PHONE_NEEDED = new java.util.HashSet<String>(java.util.Arrays.asList(

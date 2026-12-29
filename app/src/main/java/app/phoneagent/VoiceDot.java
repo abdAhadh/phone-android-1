@@ -834,6 +834,14 @@ final class VoiceDot {
         }, 150);
     }
 
+    /** A question or an Allow step showed: listen for the spoken answer, unless tap to talk is listening already. */
+    void listenForAnswer() {
+        if (dot == null || state == State.LISTENING || mode == Mode.TAP) return;
+        AgentLog.add("Voice: listening for your answer");
+        svc.chatPlaceholder(null);
+        startHandsFree();
+    }
+
     void startHandsFree() {
         if (dot == null) return;
         if (state == State.LISTENING) return;

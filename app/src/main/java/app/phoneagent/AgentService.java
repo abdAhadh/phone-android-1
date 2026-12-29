@@ -145,6 +145,8 @@ public class AgentService extends AccessibilityService {
         CharSequence pkg = event.getPackageName();
         if (pkg != null && getPackageName().contentEquals(pkg)) return;
         lastEventAt = System.currentTimeMillis();
+        if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && pkg != null
+                && PaymentApps.blocksAccessibility(pkg.toString()) && Prefs.offForPayments(this)) { stepAsideFor(pkg.toString()); return; }
         // Setup may have finished while this service was being bound again: the tutorial shows once the dot is up.
         if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && voice != null
                 && lastEventAt - tutorialCheckAt > 1000) { tutorialCheckAt = lastEventAt; voice.maybeTutorial(); }
@@ -383,8 +385,11 @@ public class AgentService extends AccessibilityService {
         if (options != null) for (String o : options) clean.add(plain(o));
         final Session.Msg m = session().add(Session.Msg.QUESTION, plain(q), clean);
         questionOpen = true;
-        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setQuestion(m); } });
+        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setQuestion(m); listenForAnswer(); } });
     }
+
+    /** A question or an Allow step is showing: the microphone opens by itself, so the answer is spoken, never tapped. */
+    private void listenForAnswer() { if (voice != null) voice.listenForAnswer(); }
 
     void clearQuestion() { questionOpen = false; main.post(new Runnable() { @Override public void run() { if (chat != null) chat.setQuestion(null); } }); }
 
@@ -590,6 +595,8 @@ public class AgentService extends AccessibilityService {
                 chat.setAllow(text,
                         new Runnable() { @Override public void run() { allowed.set(true); answered.countDown(); } },
                         new Runnable() { @Override public void run() { allowed.set(false); answered.countDown(); } });
+                listenForAnswer();
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST allow asked, listening for yes or no");
             }
         });
         Agent a = current;
@@ -638,6 +645,26 @@ public class AgentService extends AccessibilityService {
     String setTimer(int seconds, String label) { return phone.setTimer(seconds, label); }
     String openSettings(String page) { return phone.openSettings(page); }
     String openUrl(String url) { return phone.openUrl(url); }
+
+    // ---------------------------------------------------------------- payment apps
+
+    private boolean steppingAside;
+    /**
+     * UPI apps such as Google Pay refuse to take a payment while an app like Pilot has accessibility turned on.
+     * Pilot doesn't try to hide from that check: it turns its own service off, so the payment goes through, and says
+     * how to turn it back on (the accessibility shortcut, if they set one up, is one press).
+     */
+    private void stepAsideFor(String pkg) {
+        if (steppingAside) return;
+        steppingAside = true;
+        AgentLog.add("Turning Pilot off so " + PaymentApps.name(pkg) + " can take your payment");
+        stopByUser();
+        main.post(new Runnable() { @Override public void run() {
+            android.widget.Toast.makeText(AgentService.this, "Pilot turned itself off so " + PaymentApps.name(pkg)
+                    + " can take your payment. Turn it back on with your accessibility shortcut, or in Pilot.", android.widget.Toast.LENGTH_LONG).show();
+        } });
+        main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); } }, 400);
+    }
 
     // ---------------------------------------------------------------- helpers
 
