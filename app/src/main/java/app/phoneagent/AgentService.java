@@ -87,6 +87,18 @@ public class AgentService extends AccessibilityService {
         main.postDelayed(aloneCheck, 1000);
         Server.warm(this);
         new Thread("pa-apps") { @Override public void run() { launcherApps(); } }.start();
+        // The list of apps (names only) stays current: an install or uninstall reads it again.
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter();
+            f.addAction(android.content.Intent.ACTION_PACKAGE_ADDED);
+            f.addAction(android.content.Intent.ACTION_PACKAGE_REMOVED);
+            f.addDataScheme("package");
+            android.content.BroadcastReceiver r = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(android.content.Context c, android.content.Intent i) { phone.appsChanged(); }
+            };
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED);
+            else registerReceiver(r, f);
+        } catch (Exception ignored) { }
         refreshDot();
     }
 
