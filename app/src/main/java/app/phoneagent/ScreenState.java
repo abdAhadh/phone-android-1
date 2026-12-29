@@ -49,7 +49,7 @@ public final class ScreenState {
             String l = e.label.trim();
             if (l.isEmpty() || l.length() > 60 || e.editable) continue;
             // Buttons in a chat's top bar are not its name ("Make a call", "Video call", "Details").
-            if (l.matches("(?i)(navigate up|back|more options|search|menu|(make a |start a )?(video |voice )?call|details|info|conversation details)")) continue;
+            if (l.matches("(?i)(navigate up|back|more (conversation )?options|search|menu|(make a |start a )?(video |voice )?call|details|info|conversation details)")) continue;
             if (e.screenBounds.top >= top && e.screenBounds.bottom <= bottom) { title = l; break; }
         }
         return packageName + "|" + title;
