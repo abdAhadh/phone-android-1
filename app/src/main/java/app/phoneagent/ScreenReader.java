@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
+import android.os.Build;
+import android.graphics.Color;
+import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.hardware.HardwareBuffer;
@@ -69,7 +72,9 @@ final class ScreenReader {
         s.shotH = (int) Math.round(s.screenH * f);
 
         long t0 = System.currentTimeMillis();
-        boolean hid = withScreenshot;
+        // Android 14 and later: the screenshot is put together from the apps' own windows, so Pilot's dot, bubble and
+        // pill stay on screen the whole time. Older phones hide them for the moment of the screenshot.
+        boolean hid = withScreenshot && !windowShots();
         if (hid) svc.overlays.hideForScreenshot();   // the element list skips Pilot's own windows, so only a screenshot needs them hidden
         long tHide = System.currentTimeMillis();
         try {
@@ -108,7 +113,74 @@ final class ScreenReader {
         return s;
     }
 
+    private static volatile boolean windowShotsFailed;
+    private static boolean windowShots() { return Build.VERSION.SDK_INT >= 34 && !windowShotsFailed; }
+
+    /**
+     * The screen without Pilot's own windows: each other window's own screenshot, drawn where it sits, bottom layer
+     * first. Null if any window couldn't be taken (then Pilot falls back to hiding its windows for one screenshot).
+     */
+    private Bitmap windowsShot(int screenW, int screenH) {
+        if (Build.VERSION.SDK_INT < 34) return null;
+        List<AccessibilityWindowInfo> ws = new ArrayList<AccessibilityWindowInfo>();
+        for (AccessibilityWindowInfo w : svc.getWindows()) {
+            Rect r = new Rect();
+            w.getBoundsInScreen(r);
+            if (w.getType() != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY && !r.isEmpty()) ws.add(w);
+        }
+        if (ws.isEmpty()) return null;
+        Collections.sort(ws, new Comparator<AccessibilityWindowInfo>() {
+            @Override public int compare(AccessibilityWindowInfo a, AccessibilityWindowInfo b) { return a.getLayer() - b.getLayer(); }
+        });
+        final int n = ws.size();
+        final Bitmap[] shots = new Bitmap[n];
+        final int[] errs = new int[n];
+        final CountDownLatch done = new CountDownLatch(n);
+        for (int i = 0; i < n; i++) {
+            final int k = i;
+            try {
+                svc.takeScreenshotOfWindow(ws.get(i).getId(), svc.getMainExecutor(), new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
+                    @Override public void onSuccess(android.accessibilityservice.AccessibilityService.ScreenshotResult r) {
+                        try {
+                            HardwareBuffer hb = r.getHardwareBuffer();
+                            Bitmap hw = Bitmap.wrapHardwareBuffer(hb, r.getColorSpace());
+                            if (hw != null) shots[k] = hw.copy(Bitmap.Config.ARGB_8888, false);
+                            hb.close();
+                        } catch (Exception e) { errs[k] = -1; }
+                        done.countDown();
+                    }
+                    @Override public void onFailure(int code) { errs[k] = code; done.countDown(); }
+                });
+            } catch (Exception e) { errs[k] = -1; done.countDown(); }
+        }
+        AgentService.await(done, 3000);
+        Bitmap out = Bitmap.createBitmap(screenW, screenH, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(out);
+        c.drawColor(Color.BLACK);
+        boolean ok = done.getCount() == 0;
+        for (int i = 0; i < n && ok; i++) {
+            if (shots[i] != null) {
+                Rect r = new Rect();
+                ws.get(i).getBoundsInScreen(r);
+                c.drawBitmap(shots[i], null, r, null);
+            } else if (errs[i] != android.accessibilityservice.AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW) {
+                AgentLog.add("Window screenshot failed (code " + errs[i] + "); hiding Pilot for screenshots instead");
+                ok = false;
+            }
+        }
+        for (Bitmap b : shots) if (b != null) b.recycle();
+        if (!ok) { out.recycle(); return null; }
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST screenshot from " + n + " app windows, Pilot stays on screen");
+        return out;
+    }
+
     private void takeShot(final ScreenState s) {
+        if (windowShots()) {
+            Bitmap w = windowsShot(s.screenW, s.screenH);
+            if (w != null) { useShot(s, w); return; }
+            windowShotsFailed = true;
+            svc.overlays.hideForScreenshot();   // capture() shows them again after this
+        }
         for (int attempt = 0; attempt < 2; attempt++) {
             final CountDownLatch done = new CountDownLatch(1);
             final AtomicReference<Bitmap> bmp = new AtomicReference<Bitmap>();
@@ -135,18 +207,7 @@ final class ScreenReader {
             AgentService.await(done, 5000);
             Bitmap b = bmp.get();
             if (b != null) {
-                // Use the bitmap's real size, in case the display reported differently.
-                s.screenW = b.getWidth();
-                s.screenH = b.getHeight();
-                double f = Math.min(1.0, (double) shotLongEdge / Math.max(s.screenW, s.screenH));
-                s.shotW = Math.max(1, (int) Math.round(s.screenW * f));
-                s.shotH = Math.max(1, (int) Math.round(s.screenH * f));
-                Bitmap small = Bitmap.createScaledBitmap(b, s.shotW, s.shotH, true);
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                small.compress(Bitmap.CompressFormat.JPEG, 62, out);
-                s.screenshotB64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
-                if (small != b) small.recycle();
-                b.recycle();
+                useShot(s, b);
                 return;
             }
             if (err[0] == android.accessibilityservice.AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) { AgentService.sleep(400); continue; }
@@ -158,6 +219,21 @@ final class ScreenReader {
             return;
         }
         s.screenshotNote = "screenshot failed";
+    }
+
+    private void useShot(ScreenState s, Bitmap b) {
+        // Use the bitmap's real size, in case the display reported differently.
+        s.screenW = b.getWidth();
+        s.screenH = b.getHeight();
+        double f = Math.min(1.0, (double) shotLongEdge / Math.max(s.screenW, s.screenH));
+        s.shotW = Math.max(1, (int) Math.round(s.screenW * f));
+        s.shotH = Math.max(1, (int) Math.round(s.screenH * f));
+        Bitmap small = Bitmap.createScaledBitmap(b, s.shotW, s.shotH, true);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        small.compress(Bitmap.CompressFormat.JPEG, 62, out);
+        s.screenshotB64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+        if (small != b) small.recycle();
+        b.recycle();
     }
 
     private void readTree(ScreenState s) {

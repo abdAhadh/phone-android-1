@@ -137,27 +137,37 @@ final class ChatPanel {
      * While the dot is dragged the bubble isn't shown: it shrinks into the dot and fades as the drag starts, and once
      * the dot settles it springs back beside it (Apple-like: quick out, a soft spring in).
      */
-    private boolean dragHidden;
+    private boolean dragging;
+    private Boolean dragRight;   // the side the bubble keeps while the dot is dragged
+    /**
+     * While the dot is dragged the bubble stays up and moves with it, on the side it started on; once the dot is let
+     * go, the bubble settles on the side with room (a quick cross-fade if that side changed).
+     */
     void setDragging(boolean d) {
-        if (d == dragHidden) return;
-        dragHidden = d;
-        if (card == null) return;
-        boolean dotOnRight = dot == null || dot.centerX() > svc.getResources().getDisplayMetrics().widthPixels / 2;
-        card.setPivotX(dotOnRight ? card.getWidth() : 0);
-        card.setPivotY(card.getHeight() / 2f);
-        card.animate().cancel();
+        if (d == dragging) return;
+        dragging = d;
+        DisplayMetrics dm = screen();
         if (d) {
-            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble hidden while dragging");
-            card.animate().alpha(0f).scaleX(0.8f).scaleY(0.8f).translationX(dotOnRight ? dp(14) : -dp(14))
-                    .setDuration(240).setInterpolator(new PathInterpolator(.4f, 0f, .2f, 1f)).start();
-        } else {
-            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble back after the drag");
-            card.setTranslationX(dotOnRight ? dp(14) : -dp(14));
-            card.animate().alpha(1f).scaleX(1f).scaleY(1f).translationX(0f).setStartDelay(60)
-                    .setDuration(380).setInterpolator(new android.view.animation.OvershootInterpolator(1.1f))
-                    .withEndAction(new Runnable() { @Override public void run() { card.setTranslationX(0f); } }).start();
+            dragRight = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble moves with the dot while dragging");
+            return;
         }
+        final boolean was = dragRight == null || dragRight;
+        dragRight = null;
+        boolean now = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble settled after the drag");
+        if (card == null || now == was) { place(); return; }
+        card.animate().cancel();
+        card.animate().alpha(0f).setDuration(110).setInterpolator(new PathInterpolator(.4f, 0f, 1f, 1f))
+                .withEndAction(new Runnable() { @Override public void run() {
+                    if (card == null) return;
+                    place();
+                    boolean right = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
+                    card.setTranslationX(right ? dp(12) : -dp(12));
+                    card.animate().alpha(1f).translationX(0f).setDuration(260).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
+                } }).start();
     }
+    private boolean side(DisplayMetrics dm) { return dragRight != null ? dragRight : dot.isEmpty() || dot.centerX() > dm.widthPixels / 2; }
 
     void setHidden(boolean h) {
         hidden = h;
@@ -395,7 +405,6 @@ final class ChatPanel {
         cp.setMargins(dp(4), dp(4), dp(4), dp(10));    // room for the shadow
         root.addView(card, cp);
         curW = dp(44); curH = dp(44); winCardW = winCardH = 0;
-        if (dragHidden) card.setAlpha(0f);   // made while the dot is held: it shows once the dot settles
         // One window at the bubble's largest size, never resized: only the card inside it animates, so the window
         // manager never has to catch up with the card (that lag was the flicker). Nothing in the bubble takes a tap
         // (answers are spoken), so the window lets every touch through to the app below.
@@ -410,8 +419,8 @@ final class ChatPanel {
         card.setAlpha(0f);
         try { wm.addView(root, lp); } catch (Exception e) { AgentLog.add("Could not show the bubble: " + e.getMessage()); root = null; card = null; return; }
         card.post(new Runnable() { @Override public void run() {
-            if (card == null || dragHidden) return;
-            boolean dotOnRight = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
+            if (card == null) return;
+            boolean dotOnRight = side(screen());
             card.setPivotX(dotOnRight ? card.getWidth() : 0); card.setPivotY(card.getHeight() / 2f);
             card.setScaleX(.86f); card.setScaleY(.86f);
             card.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(280).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
@@ -422,7 +431,7 @@ final class ChatPanel {
     private void place() {
         if (lp == null) return;
         DisplayMetrics dm = screen();
-        boolean rightSide = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
+        boolean rightSide = side(dm);
         boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
         lp.gravity = (rightSide ? Gravity.RIGHT : Gravity.LEFT) | (low ? Gravity.BOTTOM : Gravity.TOP);
         lp.x = dot.isEmpty() ? dp(80) : (rightSide ? dm.widthPixels - dot.left + dp(10) - dp(4) : dot.right + dp(10) - dp(4));
@@ -520,7 +529,7 @@ final class ChatPanel {
         boolean rightSide = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
         int edge = rightSide ? at[0] + card.getWidth() : at[0];
         long now = android.os.SystemClock.uptimeMillis();
-        if (lastEdge != Integer.MIN_VALUE && now - lastEdgeAt < 100 && Math.abs(edge - lastEdge) > dp(2) && !dragHidden
+        if (lastEdge != Integer.MIN_VALUE && now - lastEdgeAt < 100 && Math.abs(edge - lastEdge) > dp(2) && !dragging
                 && now - lastSteadyLog > 500) {
             lastSteadyLog = now;
             android.util.Log.i("PhoneAgent", "TEST bubble edge jumped " + Math.abs(edge - lastEdge) + " px while growing");
@@ -539,13 +548,13 @@ final class ChatPanel {
     private void fixWindow(int unusedW, int unusedH) {
         if (root == null || lp == null || card == null) return;
         DisplayMetrics dm = screen();
-        boolean rightSide = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
+        boolean rightSide = side(dm);
         boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
         FrameLayout.LayoutParams cp = (FrameLayout.LayoutParams) card.getLayoutParams();
         int g = (rightSide ? Gravity.RIGHT : Gravity.LEFT) | (low ? Gravity.BOTTOM : Gravity.TOP);
         if (cp.gravity != g) { cp.gravity = g; card.setLayoutParams(cp); }
         int ww = maxCardW() + dp(8), wh = maxCardH() + dp(14);
-        if (lp.width != ww || lp.height != wh) { lp.width = ww; lp.height = wh; try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } }
+        if (!dragging && (lp.width != ww || lp.height != wh)) { lp.width = ww; lp.height = wh; try { wm.updateViewLayout(root, lp); } catch (Exception ignored) { } }
     }
 
     /** Tells the overlay owner where the bubble is, so Pilot's own taps there hide it first. */
