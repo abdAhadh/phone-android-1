@@ -337,7 +337,9 @@ final class ChatPanel {
     private View questionView(final Session.Msg q) {
         LinearLayout col = new LinearLayout(svc);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(textView(q.text, TEXT, true));
+        // WRAP_CONTENT, not LinearLayout's default MATCH_PARENT: a match-parent child in a wrap-content column is
+        // squeezed to the widest other line (the short hint), which wrapped the question two words a line.
+        col.addView(textView(q.text, TEXT, true), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!q.options.isEmpty()) {
             // Plain text, no buttons: the person answers by voice ("the second one", "7 AM").
             StringBuilder sb = new StringBuilder();
@@ -362,7 +364,7 @@ final class ChatPanel {
     private View allowView() {
         LinearLayout col = new LinearLayout(svc);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(textView("Allow this step? " + allowText.replace("\n", " "), TEXT, false));
+        col.addView(textView("Allow this step? " + allowText.replace("\n", " "), TEXT, false), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout row = new LinearLayout(svc);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.END);
