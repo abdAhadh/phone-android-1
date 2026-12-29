@@ -36,7 +36,7 @@ final class ChatPanel {
     }
 
     // Dark black-blue glass
-    static final int INK_TOP = Color.argb(246, 16, 26, 52), INK_BOTTOM = Color.argb(246, 6, 11, 24);
+    static final int INK_TOP = Color.rgb(16, 26, 52), INK_BOTTOM = Color.rgb(6, 11, 24);   // opaque: icons behind never show through
     static final int RIM = Color.argb(46, 140, 180, 255);
     static final int TEXT = Color.rgb(244, 246, 252), MUTED = Color.rgb(148, 158, 184), SOFT = Color.rgb(201, 210, 230);
     static final int CHIP_BG = Color.rgb(28, 40, 72), CHIP_RIM = Color.argb(60, 140, 180, 255);
