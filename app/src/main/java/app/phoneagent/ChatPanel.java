@@ -233,6 +233,16 @@ final class ChatPanel {
             case ALLOW: key = "allow:" + allowText; next = allowView(); break;
             case QUESTION: key = "q:" + question.text; next = questionView(question); break;
             case STEP: {
+                // Pilot said something during the task (an answer to "What happened?"): it shows until the person
+                // speaks again or the task ends.
+                Session.Msg newest = newestMsg();
+                if (newest != null && newest.kind == Session.Msg.AGENT && live == null) {
+                    key = "msg:" + newest.text;
+                    next = key.equals(contentKey) ? null : streamView(newest.text, !newest.text.equals(lastAgentText));
+                    lastAgentText = newest.text;
+                    if (Tests.on() && !key.equals(contentKey)) android.util.Log.i("PhoneAgent", "TEST bubble shows Pilot's answer during the task");
+                    break;
+                }
                 // The bubble never goes away while a task runs: it keeps the words of the request (the steps go to
                 // the island at the top).
                 String w = heard != null ? heard : lastUserText();
@@ -307,6 +317,12 @@ final class ChatPanel {
             if (live == null && question == null && allowText == null && !working && !yourTurn) { open = false; replyWaiting = false; refresh(); }
         }
     };
+
+    private Session.Msg newestMsg() {
+        if (session == null) return null;
+        List<Session.Msg> msgs = session.snapshot();
+        return msgs.isEmpty() ? null : msgs.get(msgs.size() - 1);
+    }
 
     /** The newest thing the person said or typed in this chat. */
     private String lastUserText() {

@@ -7,7 +7,7 @@ case "$MODE" in
   speed)
     # Same emulator, same tasks: published, this build, this build, published (ABBA), so a warming or slowing
     # emulator favours neither. The published version is the one on the download page.
-    export SKIP_TOUR=1 GATE=0 TASKS=ci/speed-tasks.txt
+    export SKIP_TOUR=1 GATE=0 TASKS=${SPEED_TASKS:-ci/speed-tasks.txt}
     run() { adb uninstall app.phoneagent >/dev/null 2>&1 || true; OUT="$PWD/ci-out/$1" APK="$2" bash ci/run-tests.sh; }
     [ -f ci/previous.apk ] && mv ci/previous.apk ci/prev.apk
     run a-published ci/prev.apk

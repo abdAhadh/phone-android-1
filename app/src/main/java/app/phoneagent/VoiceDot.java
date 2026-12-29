@@ -242,6 +242,7 @@ final class VoiceDot {
         else if (state == State.WORKING || state == State.THINKING) setState(State.IDLE);
     }
 
+    private long lastWarm = -100000;
     private State shownLook;
     private void setState(State s) {
         state = s;
@@ -437,6 +438,8 @@ final class VoiceDot {
     private void startListening(Mode m) {
         earlyAllowed = Prefs.earlyStart(svc);   // a request starts mid-sentence whenever no task is running
         early = null;
+        // A request is about to come: open the connection to Pilot's server now, so the first AI step doesn't wait for it.
+        if (SystemClock.uptimeMillis() - lastWarm > 20000) { lastWarm = SystemClock.uptimeMillis(); Server.warm(svc); }
         lastWords = "";
         heardSpeech = false;
         lastLoudAt = SystemClock.uptimeMillis();
