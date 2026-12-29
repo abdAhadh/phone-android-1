@@ -155,7 +155,9 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   # "@allow <task>": answer Allow when the app asks before a risky step (default: Deny).
   allow=0; case "$task" in @allow\ *) allow=1; task="${task#@allow }";; esac
   # "@sayyes <task>": nothing answers for the test; when Allow shows, "yes, go ahead" is spoken into the phone.
-  sayyes=0; case "$task" in @sayyes\ *) sayyes=1; allow=2; task="${task#@sayyes }";; esac
+  sayyes=0; say="yes, go ahead"; case "$task" in @sayyes\ *) sayyes=1; allow=2; task="${task#@sayyes }";; esac
+  # "@say <words> | <task>": the same for a question: when it shows, <words> are spoken into the phone.
+  case "$task" in @say\ *) sayyes=1; allow=2; rest="${task#@say }"; say="${rest%% | *}"; task="${rest#* | }";; esac
   # "@followup <task>": continues the chat from the task before. Every other task starts a fresh chat.
   follow=0; case "$task" in @followup\ *) follow=1; task="${task#@followup }";; esac
   # "@ask <answer> | <task>": answer the agent's question in the chat; "@typed": the same, typed into the chat box.
@@ -176,10 +178,10 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   shotpid=$!
   start=$(date +%s)
   if [ $sayyes = 1 ]; then
-    espeak-ng -v en-us -s 150 -w /tmp/y.wav "yes, go ahead" && python3 ci/wav16k.py /tmp/y.wav /tmp/y.pcm
+    espeak-ng -v en-us -s 150 -w /tmp/y.wav "$say" && python3 ci/wav16k.py /tmp/y.wav /tmp/y.pcm
     $A push /tmp/y.pcm /data/local/tmp/y.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/y.pcm
     ( for i in $(seq 1 120); do
-        if $A logcat -d -s PhoneAgent:I | grep -q "TEST allow asked"; then
+        if $A logcat -d -s PhoneAgent:I | grep -q "TEST allow asked\|Question: "; then
           sleep 1.5; $A exec-out screencap -p > "$d/shots/allow.png"
           $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/y.pcm >/dev/null; break
         fi; sleep 1; done ) &
@@ -294,7 +296,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
       D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
       cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 62 / 100 ))
-      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'I hide while you drag the dot.'" >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'I move with the dot while you drag it.'" >/dev/null
       sleep 2; $A exec-out screencap -p > "$d/shots/drag-before.png"
       at=$(dot_at)
       [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }; echo "dot at $cx,$cy"
@@ -308,6 +310,16 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       sleep 2; $A exec-out screencap -p > "$d/shots/drag-after.png"
       $A logcat -d -s PhoneAgent:I | grep "TEST bubble next to the dot" | tail -15
       $A shell log -t PhoneAgent -p i "Done: drag test finished" ;;
+    @payapp)
+      # A payment app opens (the Clock stands in for Google Pay here): Pilot turns itself off and says how to turn it back on.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd payapp --es text com.google.android.deskclock >/dev/null
+      sleep 2; $A shell am start -n com.google.android.deskclock/com.android.deskclock.DeskClock >/dev/null 2>&1 || $A shell monkey -p com.google.android.deskclock 1 >/dev/null 2>&1
+      sleep 1.2; $A exec-out screencap -p > "$d/shots/pay-toast.png"; sleep 3
+      $A shell settings get secure enabled_accessibility_services > "$d/a11y-after.txt"
+      echo "accessibility after: $(cat "$d/a11y-after.txt")"
+      $A shell log -t PhoneAgent -p i "Done: payment app check, service list now: $(tr -d '\r' < "$d/a11y-after.txt")"
+      # Turned back on for any later part.
+      $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService; sleep 4 ;;
     @assist)
       # The side button: the dot should start listening without a hold (the emulator has no mic, so it hears nothing).
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd assist >/dev/null
@@ -501,7 +513,9 @@ cat "$OUT/summary.tsv"
   # Gate: at least 90% back within 0.5 s and none later than 2 s (the emulator's main thread sometimes stalls).
   hs=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -o 'TEST overlays back [0-9]* ms after the screenshot' | awk '{print $4}' | sort -n)
   hn=$(echo "$hs" | grep -c .); hl=$(echo "$hs" | awk '$1>500' | wc -l); hm=$(echo "$hs" | tail -1); hmed=$(echo "$hs" | awk '{a[NR]=$1} END{print a[int((NR+1)/2)]}')
-  if [ "$hn" -gt 0 ] && [ $((hl * 100)) -le $((hn * 10)) ] && [ "${hm:-0}" -le 2000 ]; then echo -e "hide\tPASS: median ${hmed} ms, ${hl} of ${hn} over 0.5 s, max ${hm} ms\tdot back right after each screenshot"
+  ws=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST screenshot from [0-9]* app windows')
+  if [ "$hn" = 0 ] && [ "$ws" -gt 0 ]; then echo -e "hide\tPASS: never hidden, $ws screenshots taken from the apps' own windows\tPilot stays on screen during screenshots"
+  elif [ "$hn" -gt 0 ] && [ $((hl * 100)) -le $((hn * 10)) ] && [ "${hm:-0}" -le 2000 ]; then echo -e "hide\tPASS: median ${hmed} ms, ${hl} of ${hn} over 0.5 s, max ${hm} ms\tdot back right after each screenshot"
   else echo -e "hide\tFAIL: median ${hmed} ms, ${hl} of ${hn} over 0.5 s, max ${hm} ms\tdot back right after each screenshot"; fi
 } >> "$OUT/checks.tsv"
 echo "=== Checks"; cat "$OUT/checks.tsv"

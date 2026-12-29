@@ -10,8 +10,10 @@ final class PaymentApps {
             {"in.org.npci.upiapp", "BHIM"},
             {"com.dreamplug.androidapp", "CRED"},
     };
-    static boolean blocksAccessibility(String pkg) { return name(pkg) != null && !name(pkg).isEmpty(); }
+    static volatile String testPackage;   // tests only: an app that stands in for a payment app
+    static boolean blocksAccessibility(String pkg) { return name(pkg) != null; }
     static String name(String pkg) {
+        if (pkg != null && pkg.equals(testPackage)) return "the payment app";
         for (String[] a : APPS) if (a[0].equals(pkg)) return a[1];
         return null;
     }

@@ -699,7 +699,7 @@ final class VoiceDot {
 
     /** Test hook: streams a 16 kHz mono PCM file through the live transcriber as if it were spoken, then lets go. */
     void simulateFile(final String path) {
-        if (dot == null || svc.isRunning() || !useLive()) { AgentLog.add("Voice: file test needs the dot and Gemini voice"); return; }
+        if (dot == null || (svc.isRunning() && !svc.waitingOnUser()) || !useLive()) { AgentLog.add("Voice: file test needs the dot and Gemini voice"); return; }
         if (live != null) { live.cancel(); live = null; micOn = false; }   // tap to talk was listening: the file takes its place
         simulatedAudio = true;
         holding = true;

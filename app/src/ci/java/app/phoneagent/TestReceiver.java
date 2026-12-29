@@ -25,6 +25,7 @@ public class TestReceiver extends BroadcastReceiver {
             Tests.autoConfirm = a;   // "ask": tests stay on, but the person (or a spoken answer) answers
             return;
         }
+        if ("payapp".equals(cmd)) { PaymentApps.testPackage = i.getStringExtra("text"); return; }
         if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }
         if ("server".equals(cmd)) { Prefs.setServerOverride(c, String.valueOf(i.getStringExtra("value"))); return; }
         if ("dump".equals(cmd)) { Prefs.setDumpSteps(c, !"off".equals(i.getStringExtra("state"))); return; }
