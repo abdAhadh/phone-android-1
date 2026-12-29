@@ -1,0 +1,17 @@
+1	PASS	@tapvoicefile Open the Clock app and then start a timer for three minutes and after that open the display settings
+2	PASS	@tapoff
+3	PASS	@voice Open the Clock app and then start a timer for two minutes and after that open the display settings please
+4	PASS	Send the text happy new year to 5554
+5	PASS	Set an alarm called gym for tomorrow morning. Ask me which time first and give me three times to pick from.
+6	PASS	@drag
+7	PASS	@payapp
+tour	PASS	tutorial after setup
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 1362 ms over 3, warm connection 2 times)
+side	FAIL: 1 of 2 seen	setup opens the assistant setting, Pilot shows as the digital assistant and its assistant session starts the dot
+frames-drag	FAIL: 88% slow	bubble hiding and coming back on drag: 27 frames (90th percentile: 150ms, emulator without a GPU)
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: median 2 ms, 0 of 28 over 0.5 s, max 110 ms	dot back right after each screenshot
