@@ -383,7 +383,8 @@ final class ChatPanel {
 
     private int maxContentW() {
         DisplayMetrics dm = screen();
-        int side = dot.isEmpty() ? dm.widthPixels / 2 : (dot.centerX() > dm.widthPixels / 2 ? dot.left : dm.widthPixels - dot.right);
+        // Room beside the dot (the whole width but a margin if the dot's place isn't known yet).
+        int side = dot.isEmpty() ? dm.widthPixels - dp(80) : (dot.centerX() > dm.widthPixels / 2 ? dot.left : dm.widthPixels - dot.right);
         return Math.max(dp(160), Math.min(dp(300), side - dp(10) - dp(28))) - 2 * dp(18);
     }
 
@@ -465,8 +466,10 @@ final class ChatPanel {
     private void resizeTo(View v, final boolean liveWords) {
         int maxW = maxContentW();
         v.measure(View.MeasureSpec.makeMeasureSpec(maxW, View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        // The content is laid out at exactly the size it was measured at, so its lines wrap the same way while the
+        // card grows (it used to re-wrap narrower mid-animation, so a question's last lines were cut off).
         ViewGroup.LayoutParams vp = v.getLayoutParams();
-        if (vp != null && v.getMeasuredWidth() >= maxW) { vp.width = maxW; v.setLayoutParams(vp); }   // wrap at the limit
+        if (vp != null) { vp.width = Math.min(v.getMeasuredWidth(), maxW); vp.height = v.getMeasuredHeight(); v.setLayoutParams(vp); }
         final int tw = v.getMeasuredWidth() + 2 * dp(18), th = Math.max(dp(44), v.getMeasuredHeight() + 2 * dp(11));
         if (sizeAnim != null) sizeAnim.cancel();
         final int fw = curW, fh = curH;
@@ -486,7 +489,16 @@ final class ChatPanel {
         sizeAnim.setDuration(liveWords ? 180 : 420);
         sizeAnim.setInterpolator(liveWords ? new PathInterpolator(.25f, .8f, .3f, 1f) : new PathInterpolator(.22f, 1.18f, .36f, 1f));
         sizeAnim.addListener(new android.animation.AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(android.animation.Animator an) { if (!liveWords) fixWindow(curW, curH); }
+            @Override public void onAnimationEnd(android.animation.Animator an) {
+                if (!liveWords) fixWindow(curW, curH);
+                if (Tests.on() && card != null && content != null) main.postDelayed(new Runnable() { @Override public void run() {
+                    if (card == null || content == null || root == null) return;
+                    android.util.Log.i("PhoneAgent", "TEST bubble layout " + contentKey.split(":")[0] + ": card " + card.getWidth() + "x" + card.getHeight()
+                            + ", content " + content.getWidth() + "x" + content.getHeight() + ", window " + root.getWidth() + "x" + root.getHeight()
+                            + ", max text width " + maxContentW() + ", dot " + dot.toShortString()
+                            + (content.getHeight() + 2 * dp(11) > card.getHeight() + 1 || content.getWidth() + 2 * dp(18) > card.getWidth() + 1 || card.getWidth() > root.getWidth() ? " CUT" : " fits"));
+                } }, 120);
+            }
         });
         sizeAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override public void onAnimationUpdate(ValueAnimator a) {
