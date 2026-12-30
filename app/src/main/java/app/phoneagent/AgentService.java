@@ -1,45 +1,21 @@
 package app.phoneagent;
 
 import android.accessibilityservice.AccessibilityService;
-import android.accessibilityservice.GestureDescription;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.hardware.HardwareBuffer;
-import android.hardware.display.DisplayManager;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.Display;
-import android.view.Gravity;
-import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.accessibility.AccessibilityWindowInfo;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * The accessibility service: reads the screen, takes screenshots, performs taps, typing and
@@ -87,6 +63,18 @@ public class AgentService extends AccessibilityService {
         main.postDelayed(aloneCheck, 1000);
         Server.warm(this);
         new Thread("pa-apps") { @Override public void run() { launcherApps(); } }.start();
+        // The list of apps (names only) stays current: an install or uninstall reads it again.
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter();
+            f.addAction(android.content.Intent.ACTION_PACKAGE_ADDED);
+            f.addAction(android.content.Intent.ACTION_PACKAGE_REMOVED);
+            f.addDataScheme("package");
+            android.content.BroadcastReceiver r = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(android.content.Context c, android.content.Intent i) { phone.appsChanged(); }
+            };
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED);
+            else registerReceiver(r, f);
+        } catch (Exception ignored) { }
         refreshDot();
     }
 
@@ -104,9 +92,37 @@ public class AgentService extends AccessibilityService {
 
     /** Starts a task from the voice dot, with the same settings as the main screen. */
     void startVoiceTask(String text) {
-        if (!Server.configured(this)) { showPanel("This copy of Pilot has no server address yet.", false); return; }
-        Prefs.setLastTask(this, text);
+        if (!Server.configured(this)) { showPanel("This copy of me has no server address yet.", false); return; }
         startTask(text, "voice", false);
+    }
+
+    /**
+     * They said yes to the side button: Pilot adds "talk to pilot" to the app list and sets the button itself, as a
+     * task. When the task ends, the bubble says how to call Pilot now.
+     */
+    void setUpSideButton() {
+        SideButton.enableTalkEntry(this);
+        AgentLog.add("Side button: setting it up for you");
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button setup started");
+        final long began = android.os.SystemClock.uptimeMillis();
+        // A moment for the app list to take in "talk to pilot" before Settings reads it.
+        main.postDelayed(new Runnable() { @Override public void run() { startTask(SideButton.task(), "voice", false); } }, 600);
+        main.postDelayed(new Runnable() {
+            @Override public void run() {
+                long t = android.os.SystemClock.uptimeMillis() - began;
+                if (isRunning() && t < 240000) { main.postDelayed(this, 1000); return; }
+                if (t < 3000) { main.postDelayed(this, 1000); return; }
+                Boolean set = SideButton.isSet(AgentService.this);
+                String line = Boolean.FALSE.equals(set)
+                        ? "I couldn't finish the side button. Tap me and start speaking. You can try it again from Pilot's settings."
+                        : "All set. Now just tap me, or " + SideButton.how() + ", and start speaking.";
+                AgentLog.add("Side button: " + (set == null ? "can't read the setting" : set ? "set" : "not set"));
+                Prefs.setSideButton(AgentService.this, !Boolean.FALSE.equals(set));
+                Prefs.setSideOffered(AgentService.this, true);
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button setup ended: " + (set == null ? "unknown" : set) + ", said: " + line);
+                chatNote(line, 20000);
+            }
+        }, 3000);
     }
 
     /** Setup just finished: the first-run tutorial shows on the dot. */
@@ -131,6 +147,11 @@ public class AgentService extends AccessibilityService {
 
     void simulateVoiceFile(final String path) {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    }
+
+    /** Test hook: a tap-to-talk session fed with revised transcripts, frames split by " / ". */
+    void simulateFrames(final String frames, final long paceMs) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFrames(frames.split(" / "), paceMs); } });
     }
 
     /** Test hook: types a fake transcript into the voice bubble and lets go. */
@@ -481,7 +502,6 @@ public class AgentService extends AccessibilityService {
     void earlyFinal(Agent a, String text) {
         if (text == null || text.trim().isEmpty()) { userStopped = true; AgentLog.add("Early start dropped: nothing more was said"); a.speechFinal(""); a.requestStop(); return; }
         if (text != null && !text.trim().isEmpty()) {
-            Prefs.setLastTask(this, text.trim());
             session().add(Session.Msg.USER, text.trim(), null);
             refreshChat();
             AgentLog.add("You said: " + text.trim());
@@ -520,7 +540,6 @@ public class AgentService extends AccessibilityService {
     void onAgentFinished(String raw, final boolean ok, boolean stopped) {
         final String message = plain(raw);
         AssistActivity.release();   // called up on the lock screen: done with it
-        Prefs.setLastResult(this, message);
         if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
         else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
         main.post(new Runnable() {
@@ -535,10 +554,6 @@ public class AgentService extends AccessibilityService {
     }
 
     // ---------------------------------------------------------------- status (shown in the chat)
-
-    private int dp(int v) {
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
-    }
 
     android.graphics.Typeface brandFont(boolean bold) {
         try {
@@ -660,8 +675,8 @@ public class AgentService extends AccessibilityService {
         AgentLog.add("Turning Pilot off so " + PaymentApps.name(pkg) + " can take your payment");
         stopByUser();
         main.post(new Runnable() { @Override public void run() {
-            android.widget.Toast.makeText(AgentService.this, "Pilot turned itself off so " + PaymentApps.name(pkg)
-                    + " can take your payment. Turn it back on with your accessibility shortcut, or in Pilot.", android.widget.Toast.LENGTH_LONG).show();
+            android.widget.Toast.makeText(AgentService.this, Style.low("I turned myself off so " + PaymentApps.name(pkg)
+                    + " can take your payment. Turn me back on with your accessibility shortcut, or in my app."), android.widget.Toast.LENGTH_LONG).show();
         } });
         main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); } }, 400);
     }

@@ -1,41 +1,19 @@
 package app.phoneagent;
 
-import android.Manifest;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.HapticFeedbackConstants;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.WindowManager;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 
 
-import org.json.JSONArray;
 
-import app.phoneagent.VoiceRules.Mode;
 import app.phoneagent.VoiceRules.State;
 
 
@@ -65,14 +43,14 @@ final class DotView extends View {
         android.graphics.drawable.Drawable d = null;
         try { d = c.getDrawable(R.drawable.ic_plane); } catch (Exception ignored) { }
         plane = d;
-        setContentDescription("Pilot. Tap to talk.");
+        setContentDescription("pilot. tap me to talk.");
     }
 
     void setState(State s) {
         state = s; level = 0;
         if (s != State.LISTENING) early = false;
-        setContentDescription(s == State.LISTENING ? "Pilot is listening. Tap again when you are done."
-                : s == State.IDLE ? "Pilot. Tap to talk." : "Pilot is working. Tap to stop.");
+        setContentDescription(s == State.LISTENING ? "pilot is listening. tap again when you are done."
+                : s == State.IDLE ? "pilot. tap me to talk." : "pilot is working. tap me to stop.");
         invalidate();
     }
     void setLevel(float l) { level = l; invalidate(); }

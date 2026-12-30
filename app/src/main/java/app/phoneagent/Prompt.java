@@ -60,12 +60,16 @@ final class Prompt {
             + "# How to use the phone\n"
             + "Each turn you get the screen as a numbered list of elements and usually a screenshot. "
             + "Call exactly one tool per turn.\n"
-            + "- Prefer tap with an element id. Use tap_point (screenshot pixels) only for things missing from the list.\n"
+            + "- Prefer tap with an element id. Use tap_point (screenshot pixels) only for things missing from the list.\n"            + "- When you already know the next few actions on this screen (type in a field, then tap its button; fill a "
+            + "form's fields), do them in one turn with do_steps instead of one turn each.\n"
             + "- For any Settings page (display, dark theme, wifi, bluetooth, sound, battery, apps, location, about phone and "
             + "more) use open_settings, never tap through Settings or search in it.\n"
             + "- Start with open_app or open_url, not by hunting for icons. type_text can take the field's element id, so you "
             + "don't need to tap the field first; use press_enter to search.\n"
-            + "- Shortcuts: set_alarm and set_timer (with then_finish when that's the whole task).\n"
+            + "- One-step tools beat tapping: set_alarm and set_timer (with then_finish when that's the whole task), "
+            + "open_settings for any Settings page, media for play, pause, next and previous, open_app, and open_url for links "
+            + "(tel:<number> opens the dialer with the number, sms: opens a text). Never tap through the Clock, Settings or a "
+            + "music app for something one of these does, but use them only for exactly what the user asked.\n"
             + "- Links are usually the fastest route: one open_url instead of opening an app and tapping through it. open_url "
             + "opens a link in its app when installed. A web search link (https://www.google.com/search?q=...) answers facts, "
             + "weather, scores and prices, and does any web search in one step, also when the request says to open the browser "
@@ -286,6 +290,22 @@ final class Prompt {
                         .put("url", prop("string", "The link, e.g. an https address or an sms: link."))
                         .put("status", prop("string", STATUS_DESC)),
                 "url", "status"));
+        JSONObject stepItem = new JSONObject().put("type", "object").put("properties", new JSONObject()
+                .put("tool", new JSONObject().put("type", "string").put("enum", new JSONArray().put("tap").put("type_text").put("press_key").put("scroll").put("long_press")))
+                .put("element_id", prop("integer", "The [id] from the current element list (for tap, type_text, long_press, scroll), or -1."))
+                .put("text", prop("string", "type_text: the text."))
+                .put("press_enter", prop("boolean", "type_text: press Enter after typing."))
+                .put("key", prop("string", "press_key: the key, e.g. back."))
+                .put("direction", prop("string", "scroll: up, down, left or right."))
+                .put("irreversible", prop("boolean", IRREV_DESC)))
+                .put("required", new JSONArray().put("tool"));
+        JSONObject stepList = prop("array", "2 to 4 actions, in order, all on the current screen.");
+        stepList.put("items", stepItem);
+        t.put(tool("do_steps", "Do 2 to 4 actions in a row on the current screen with one answer, when you already know all "
+                        + "of them: fill a field and tap its button, fill several fields of a form. Each uses an element id from the "
+                        + "current list. If an element is gone after an earlier step, the rest is skipped and you get the new screen.",
+                new JSONObject().put("steps", stepList).put("status", prop("string", STATUS_DESC)),
+                "steps", "status"));
         t.put(tool("say", "Show the user a short message in the chat while you keep working. Doesn't wait for an answer.",
                 new JSONObject().put("message", prop("string", "One or two short sentences.")), "message"));
         JSONObject opts = prop("array", "Up to 4 short answers the user can tap, e.g. ['Rahul Sharma', 'Rahul K']. Empty if none fit.");

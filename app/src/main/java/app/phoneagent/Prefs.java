@@ -41,7 +41,6 @@ public final class Prefs {
     }
 
     public static boolean fast(Context c) { return p(c).getBoolean("fast", false); }
-    public static void setFast(Context c, boolean b) { p(c).edit().putBoolean("fast", b).apply(); }
 
     // ---- Voice dot (v0.4)
     public static boolean voiceDot(Context c) { return p(c).getBoolean("voice_dot", true); }
@@ -59,14 +58,22 @@ public final class Prefs {
     /** First-run tutorial on the dot: 0 not started, 1 tap shown, 2 tried a request, 3 done. */
     public static int tutorial(Context c) { return p(c).getInt("tutorial", 0); }
     public static void setTutorial(Context c, int s) { p(c).edit().putInt("tutorial", s).apply(); }
+    /** The home screen's summary of Pilot's notes, and which version of the notes it was written for. */
+    public static String memSummary(Context c) { return p(c).getString("mem_summary", ""); }
+    public static String memSummaryKey(Context c) { return p(c).getString("mem_summary_key", ""); }
+    public static void setMemSummary(Context c, String key, String json) { p(c).edit().putString("mem_summary_key", key).putString("mem_summary", json).apply(); }
+    /** The side button calls Pilot (set up by Pilot itself; off in Settings stops it). */
+    public static boolean sideButton(Context c) { return p(c).getBoolean("side_on", AgentService.isAssistant(c)); }
+    public static void setSideButton(Context c, boolean b) { p(c).edit().putBoolean("side_on", b).apply(); }
+    /** Pilot offered once to set up the side button itself (after it says hi). */
+    public static boolean sideOffered(Context c) { return p(c).getBoolean("side_offered", false); }
+    public static void setSideOffered(Context c, boolean b) { p(c).edit().putBoolean("side_offered", b).apply(); }
     /** Realtime voice: a Live model hears the audio and opens the right app mid-sentence (falls back to the transcript). */
     /** Pilot turns itself off when a payment app opens, so the app takes the payment. */
     public static boolean offForPayments(Context c) { return p(c).getBoolean("off_for_payments", true); }
-    public static void setOffForPayments(Context c, boolean on) { p(c).edit().putBoolean("off_for_payments", on).apply(); }
     public static boolean realtimeVoice(Context c) { return p(c).getBoolean("realtime_voice", true); }
     /** Start acting while the person is still speaking. */
     public static boolean earlyStart(Context c) { return p(c).getBoolean("early_start", true); }
-    public static void setEarlyStart(Context c, boolean b) { p(c).edit().putBoolean("early_start", b).apply(); }
 
     public static boolean dumpSteps(Context c) { return p(c).getBoolean("dump_steps", false); }
     public static void setDumpSteps(Context c, boolean b) { p(c).edit().putBoolean("dump_steps", b).apply(); }
@@ -79,22 +86,4 @@ public final class Prefs {
         AgentService s = AgentService.get();
         if (b && s != null) s.setupFinished();   // the dot shows its first-run tutorial now
     }
-    /** The last few tasks, newest first, separated by new lines. */
-    public static String recent(Context c) { return p(c).getString("recent", ""); }
-    public static void addRecent(Context c, String task) {
-        String t = task.replace('\n', ' ').trim();
-        if (t.isEmpty()) return;
-        StringBuilder sb = new StringBuilder(t);
-        int n = 1;
-        for (String old : recent(c).split("\n")) {
-            if (old.isEmpty() || old.equalsIgnoreCase(t)) continue;
-            if (n++ >= 5) break;
-            sb.append('\n').append(old);
-        }
-        p(c).edit().putString("recent", sb.toString()).apply();
-    }
-    public static String lastResult(Context c) { return p(c).getString("last_result", ""); }
-    public static void setLastResult(Context c, String r) { p(c).edit().putString("last_result", r).apply(); }
-
-    public static void setLastTask(Context c, String t) { p(c).edit().putString("last_task", t).apply(); addRecent(c, t); }
 }
