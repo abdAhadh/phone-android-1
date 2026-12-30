@@ -10,7 +10,7 @@ public final class PilotTile extends TileService {
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(AgentService.get() != null ? Tile.STATE_INACTIVE : Tile.STATE_UNAVAILABLE);
-        t.setLabel("Pilot");
+        t.setLabel("pilot");
         t.setSubtitle("Tap and talk");
         t.updateTile();
     }

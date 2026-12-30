@@ -1,0 +1,4 @@
+# v0.7.3 follow-up checks: what Pilot knows on the home screen, and the side button switch in Settings.
+@memhome => TEST memory write: && TEST memory summary: && !couldn't write it
+@sidebutton => TEST side button setup ended: true && !I got stuck
+@sideoff => TEST settings: side button off && TEST talk to pilot entry 2 && Side button: off in settings
