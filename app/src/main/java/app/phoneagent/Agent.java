@@ -573,6 +573,20 @@ public class Agent extends Thread {
                     open = null;
                     continue;
                 }
+                // From a v0.8 test: Send was tapped and the box was empty, yet the answer said "not sent" (it read an old screen).
+                if (!notSentChecked && actions.sentAny() && actions.unsentText() == null && SAYS_NOT_SENT.matcher(msg).find()) {
+                    notSentChecked = true;
+                    AgentLog.add("Send check: the answer says not sent, but Send was tapped after the text was typed");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST send check: says not sent after a send");
+                    AgentService.sleep(800);
+                    screen = read(false);
+                    brain.answer(t, "Check before you finish: you tapped Send after typing the text, and an empty message box after "
+                            + "Send means it went. Look at the chat in this new screenshot. If the message shows in the conversation, "
+                            + "it was sent: finish and say so. Only if the box still holds the text, tap Send." + news()
+                            + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, false);
+                    open = null;
+                    continue;
+                }
                 if (!finishChecked && handsBack(msg, ok)) {
                     // One check before ending: from the traces, the agent often stopped with work it could still do.
                     finishChecked = true;
@@ -745,7 +759,9 @@ public class Agent extends Thread {
 
     // ------------------------------------------------------------------ screens and extra calls
 
-    private boolean finishChecked, claimChecked, unsentChecked;
+    private boolean finishChecked, claimChecked, unsentChecked, notSentChecked;
+    private static final java.util.regex.Pattern SAYS_NOT_SENT = java.util.regex.Pattern.compile(
+            "(?i)\\b(not|never|wasn.t|isn.t|hasn.t)\\s+(been\\s+|yet\\s+)?sent\\b|\\b(didn.t|did not)\\s+send\\b");
     private static final java.util.regex.Pattern SAYS_SENT = java.util.regex.Pattern.compile("(?i)\\b(sent|texted|messaged|delivered)\\b");
 
     private static final Pattern MONTH_DAY = Pattern.compile(
