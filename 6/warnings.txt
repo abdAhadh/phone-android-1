@@ -1,0 +1,550 @@
+--------- beginning of main
+12-30 19:57:32.474  7111  7111 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:32.474  7111  7111 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+12-30 19:57:32.885   543   543 W AccessibilityManagerService:  wait for adding window timeout: 42
+12-30 19:57:32.943   543   543 W AccessibilityManagerService:  wait for adding window timeout: 43
+12-30 19:57:33.972  2840  7059 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 19:57:33.972  2840  7059 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 19:57:33.970  2840  2840 W binder:2840_B: type=1400 audit(0.0:44): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 19:57:33.970  2840  2840 W binder:2840_B: type=1400 audit(0.0:45): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 19:57:34.078  6019  6774 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-30 19:57:34.131  6019  6774 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-30 19:57:34.131  6019  6774 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:34.131  6019  6774 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	... 6 more
+12-30 19:57:34.131  6019  6774 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 19:57:34.131  6019  6774 W GLSUser : 	... 9 more
+12-30 19:57:34.183   543  2586 W ProcessStats: Tracking association SourceState{869b226 com.google.android.gms.persistent/10125 BTop #11761} whose proc state 2 is better than process ProcessState{9cf0aee com.google.android.gms/10125 pkg=com.google.android.gms} proc state 9 (4320 skipped)
+12-30 19:57:34.563   543  2586 W JobScheduler: Job didn't exist in JobStore: c5f4d3b #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-30 19:57:35.036   907   958 W Looper  : Slow dispatch took 37ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@de25d2f m=0
+12-30 19:57:35.036   907   958 W Looper  : Slow delivery took 34ms wmshell.main h=android.os.Handler c=null m=16
+12-30 19:57:35.039   907   958 W Looper  : Drained
+12-30 19:57:35.067   543   573 W ActivityManager: Slow operation: 56ms so far, now at startProcess: returned from zygote!
+12-30 19:57:35.071   543   573 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-30 19:57:35.071   543   573 W ActivityManager: Slow operation: 60ms so far, now at startProcess: building log message
+12-30 19:57:35.071   543   573 W ActivityManager: Slow operation: 60ms so far, now at startProcess: starting to update pids map
+12-30 19:57:35.071   543   573 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating pids map
+12-30 19:57:35.139  1781  2193 E HwDetectorWithState: a: 3
+12-30 19:57:35.144  7137  7137 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:35.145  7137  7137 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:35.148  7138  7138 W .android.chrome: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:35.148  7138  7138 W .android.chrome: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:35.174  7138  7138 E .android.chrome: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:35.190   543  2584 W ActivityTaskManager: takeTaskSnapshot: taskId=15 not found or not visible
+12-30 19:57:35.236  4100  4114 W System  : A resource failed to call release. 
+12-30 19:57:35.236  4100  4114 W System  : A resource failed to call release. 
+12-30 19:57:35.236  4100  4114 W System  : A resource failed to call release. 
+12-30 19:57:35.251  7138  7138 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:35.251  7138  7138 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:35.251  7138  7138 W .android.chrome: Entry not found
+12-30 19:57:35.254  1918  3245 W LocationOracle: getBestLocation(): no location is available
+12-30 19:57:35.265  1918  2291 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-30 19:57:35.378  1918  2290 W LocationOracle: No location returned by GMS core getLastLocation()
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: Exception in upload method
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:35.387  1918  2315 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 19:57:35.411  1918  1918 E A       : onError
+12-30 19:57:35.411  1918  1918 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 19:57:35.411  1918  1918 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 19:57:35.411  1918  1918 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 19:57:35.411  1918  1918 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:35.411  1918  1918 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:35.411  1918  1918 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 19:57:35.411  1918  1918 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-30 19:57:35.411  1918  1918 E A       : 	... 15 more
+12-30 19:57:35.411  1918  1918 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-30 19:57:35.411  1918  1918 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-30 19:57:35.411  1918  1918 E A       : 	... 12 more
+12-30 19:57:35.424  1918  1918 W A       : Failed to sync device settings.
+12-30 19:57:35.492   543  2584 W JobScheduler: Job didn't exist in JobStore: 1cf6c5f #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-30 19:57:35.493  1918  2376 W SearchServiceCore: Abort, client detached.
+12-30 19:57:35.494  1918  2376 W SearchServiceCore: Abort, client detached.
+12-30 19:57:35.494  1918  2376 W SearchServiceCore: Abort, client detached.
+12-30 19:57:35.827  7138  7158 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-30 19:57:35.842  7138  7158 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-30 19:57:35.842  7138  7158 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-30 19:57:35.855   543  1902 W ActivityTaskManager: takeTaskSnapshot: taskId=16 not found or not visible
+12-30 19:57:35.978  7138  7138 W cr_SplitCompatClassLoader: No class android.widget.View amongst android.util.MapCollections$KeySet@0
+12-30 19:57:35.978  7138  7138 W cr_SplitCompatClassLoader: No class android.webkit.View amongst android.util.MapCollections$KeySet@0
+12-30 19:57:35.982  7138  7138 W cr_SplitCompatClassLoader: No class android.app.View amongst android.util.MapCollections$KeySet@0
+12-30 19:57:36.043   907   968 W Looper  : Slow dispatch took 45ms wmshell.anim h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda1@d763365 m=0
+12-30 19:57:36.045   907   968 W Looper  : Slow delivery took 36ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1d2b40e m=0
+12-30 19:57:36.047   907   958 W Looper  : Slow dispatch took 92ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@91ba0e1 m=0
+12-30 19:57:36.048  7138  7158 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+12-30 19:57:36.048  7138  7158 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+12-30 19:57:36.180  7138  7156 W cr_tabmodel: Starting to perform legacy migration.
+12-30 19:57:36.181  7138  7156 W cr_tabmodel: Finished performing legacy migration.
+12-30 19:57:36.181  7138  7156 W cr_tabmodel: Starting to perform multi-instance migration.
+12-30 19:57:36.181  7138  7156 W cr_tabmodel: Finished performing multi-instance migration.
+12-30 19:57:36.254   543   543 W AccessibilityManagerService:  wait for adding window timeout: 44
+12-30 19:57:36.403  7138  7138 W OpenGLRenderer: Unknown dataspace 0
+12-30 19:57:36.436   422  1222 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10149 pid=0
+12-30 19:57:36.436   422  1222 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10149 pid=0
+12-30 19:57:36.436   422  1222 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10149 pid=0
+12-30 19:57:36.437   356   356 W Zygote  : forkRepeatedly terminated due to non-simple command
+12-30 19:57:36.467  7138  7164 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 19:57:36.609  6019  6774 E bwfc    : Phenotype API error. Event # edax@564beab0, EventCode: 7 [CONTEXT service_id=51 ]
+12-30 19:57:36.609  6019  6774 E bwfc    : bwdx: 29505: No config packages for log source, or config package not registered
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at bwfz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at bwfw.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:36.609  6019  6774 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: operation=GetExperimentTokensOperationCall, opStatusCode=29505 [CONTEXT service_id=51 ]
+12-30 19:57:36.612  6019  6774 W AsyncOperation: OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:36.612  6019  6774 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:36.761   543   573 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 19:57:36.772   543   571 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-30 19:57:36.772   543   571 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-30 19:57:36.819  7198  7198 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:36.820  7198  7198 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:36.821  7198  7198 W d.chrome_zygote: Entry not found
+12-30 19:57:36.895  7208  7208 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:36.895  7208  7208 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:36.898  7208  7208 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:36.911   543   573 W ActivityManager: Slow operation: 481ms so far, now at startProcess: returned from zygote!
+12-30 19:57:36.912   543   573 W ActivityManager: Slow operation: 482ms so far, now at startProcess: done updating battery stats
+12-30 19:57:36.912   543   573 W ActivityManager: Slow operation: 482ms so far, now at startProcess: building log message
+12-30 19:57:36.912   543   573 W ActivityManager: Slow operation: 483ms so far, now at startProcess: starting to update pids map
+12-30 19:57:36.912   543   573 W ActivityManager: Slow operation: 483ms so far, now at startProcess: done updating pids map
+12-30 19:57:36.929  7208  7208 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:36.931  7208  7208 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:36.953  7138  7167 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-30 19:57:36.956  7138  7156 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-30 19:57:37.036   543   543 W AccessibilityManagerService:  wait for adding window timeout: 45
+12-30 19:57:37.169  7138  7138 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-30 19:57:37.172   543  2584 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10149 pid=0
+12-30 19:57:37.172   543  2584 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10149 pid=0
+12-30 19:57:37.172   543  2584 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10149 pid=0
+12-30 19:57:37.274   543  1902 W InputManager-JNI: Input channel object 'd8e7143 Splash Screen com.android.chrome (client)' was disposed without first being removed with the input manager!
+12-30 19:57:37.298  6082  7223 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 19:57:37.306  6082  7223 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-30 19:57:37.334  6019  6777 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:37.334  6019  6777 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:37.399  6082  7223 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-30 19:57:37.403  6082  7223 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-30 19:57:37.437  6082  6735 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 19:57:37.439  6082  6735 W Vision  : Would have logged:
+12-30 19:57:37.439  6082  6735 W Vision  : # dsae@37884fe7
+12-30 19:57:37.950  7282  7282 W ileged_process0: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:37.950  7282  7282 W ileged_process0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:37.956  7282  7282 E ileged_process0: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:38.018  7281  7281 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:38.019  7281  7281 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:38.036  7282  7282 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:38.036  7282  7282 W ziparchive: Unable to open '/data/app/~~qNOBqIhjp8a6nwo7Of2PRg==/com.google.android.trichromelibrary_567263637-ceOzzL6kHuseFFPxBzqbPw==/TrichromeLibrary.dm': No such file or directory
+12-30 19:57:38.037  7282  7282 W ileged_process0: Entry not found
+12-30 19:57:38.213  7138  7138 W cr_KnoxSettingsProvider: Permission to read device policy denied.
+12-30 19:57:38.415  7138  7277 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-30 19:57:38.415  7138  7277 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-30 19:57:38.631  7282  7305 E platform: Failed to open rendernode: No such file or directory
+12-30 19:57:38.700   543  3497 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 19:57:38.770  7334  7334 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:38.770  7334  7334 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:38.855  6019  6596 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-30 19:57:38.855  6019  6596 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 19:57:38.855  6019  6596 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:39.099  1918  3245 W A       : [Download] response code: 400
+12-30 19:57:39.437   910  7358 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-30 19:57:39.438   910  7358 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-30 19:57:39.438   910  7358 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-30 19:57:39.450   543   571 E system_server: No package ID 7f found for resource ID 0x7f0904e0.
+12-30 19:57:39.450   543   571 E system_server: No package ID 7f found for resource ID 0x7f14068d.
+12-30 19:57:39.450   543   571 E system_server: No package ID 7f found for resource ID 0x7f0904df.
+12-30 19:57:39.450   543   571 E system_server: No package ID 7f found for resource ID 0x7f1401ac.
+12-30 19:57:39.456   543   571 E system_server: No package ID 7f found for resource ID 0x7f14068c.
+12-30 19:57:39.456   543   571 E system_server: No package ID 7f found for resource ID 0x7f140454.
+12-30 19:57:39.456   543   571 E ShortcutService: Ignoring excessive intent tag.
+12-30 19:57:39.501  1739  1779 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 19:57:39.503  1739  1779 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 19:57:39.505  1739  1779 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 19:57:39.505  1739  1779 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 19:57:39.526  3874  5741 E AccessibilityService: bindInput must be paired with unbindInput.
+12-30 19:57:39.618  7361  7361 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:39.621  7361  7361 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:39.942  6082  6095 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+12-30 19:57:40.029  6019  6774 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:40.093   543   543 W AccessibilityManagerService:  wait for adding window timeout: 46
+12-30 19:57:40.095  6019  6774 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:40.134  6082  6150 W Icing   : Package com.android.chrome targets Android P and isn't allowed to use AppDataSearch indexing API
+12-30 19:57:40.148   422   438 W ServiceManagerCppClient: Permission failure: android.permission.READ_FRAME_BUFFER from uid=10149 pid=7138
+12-30 19:57:40.163   422   438 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=10149 pid=7138
+12-30 19:57:40.478  7376  7376 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:40.478  7376  7376 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:40.809  6082  6144 W ZappDownloader: No successful module downloads for requested features [].
+12-30 19:57:41.153  7138  7267 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-30 19:57:41.153  7138  7267 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-30 19:57:41.153  7138  7267 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-30 19:57:41.517   543  2584 W PackageConfigPersister: App-specific configuration not found for packageName: com.android.chrome and userId: 0
+12-30 19:57:41.662  7388  7388 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:41.665  7388  7388 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:42.371  1739  1779 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 19:57:42.534   910  7358 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-30 19:57:42.540   910  7358 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-30 19:57:42.540   910  7358 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-30 19:57:42.692  7399  7399 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:42.698  7399  7399 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:42.786   543   560 W Looper  : Slow dispatch took 101ms android.fg h=android.os.Handler c=<recycled PooledLambda@da3367c> m=0
+12-30 19:57:42.836   543   571 E system_server: No package ID 7f found for resource ID 0x7f0904e0.
+12-30 19:57:42.864   543   571 E system_server: No package ID 7f found for resource ID 0x7f14068d.
+12-30 19:57:42.870   543   571 E system_server: No package ID 7f found for resource ID 0x7f0904df.
+12-30 19:57:42.870   543   571 E system_server: No package ID 7f found for resource ID 0x7f1401ac.
+12-30 19:57:42.870   543   571 E system_server: No package ID 7f found for resource ID 0x7f14068c.
+12-30 19:57:42.870   543   571 E system_server: No package ID 7f found for resource ID 0x7f140454.
+12-30 19:57:42.870   543   571 E ShortcutService: Ignoring excessive intent tag.
+12-30 19:57:43.116   907   958 W Looper  : Slow delivery took 106ms wmshell.main h=android.content.pm.LauncherApps$CallbackMessageHandler c=null m=3
+12-30 19:57:43.222   907   958 W Looper  : Drained
+12-30 19:57:43.331  6019  6774 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:43.331  6019  6774 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 19:57:43.652  6082  6119 W Icing   : Package com.android.chrome targets Android P and isn't allowed to use AppDataSearch indexing API
+12-30 19:57:43.800  7407  7407 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:43.808  7407  7407 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:44.322   543  1000 W ProcessStats: Tracking association SourceState{9496102 com.google.android.gms/10125 BTop #12061} whose proc state 2 is better than process ProcessState{bae56ef com.google.android.gms.persistent/10125 pkg=com.google.android.gms} proc state 4 (5179 skipped)
+12-30 19:57:44.376  7138  7138 E cr_BkgrdTaskJS: Tried finishing non-current BackgroundTask.
+12-30 19:57:44.732  7416  7416 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:44.733  7416  7416 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:45.008  1918  2315 W A       : Batch timed out; batchId=1 taskId=-1000006
+12-30 19:57:45.014   543  1000 W JobScheduler: Job didn't exist in JobStore: c5ea9b1 #u0a132/-1000006 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-30 19:57:45.080  1918  2376 W SearchServiceCore: Abort, client detached.
+12-30 19:57:45.080  1918  2376 W SearchServiceCore: Abort, client detached.
+12-30 19:57:45.093  1918  2238 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769922
+12-30 19:57:45.094  1918  6642 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769920
+12-30 19:57:45.129  1918  6632 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769921
+12-30 19:57:45.155  1918  6643 E SingleDataFileGroupPop: Failed to add file group 
+12-30 19:57:45.260  1918  2238 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769923_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
+12-30 19:57:45.392  1918  6642 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769924_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
+12-30 19:57:45.475  1918  6643 W earchbox:search: Long monitor contention with owner BG Thread #0 (2271) at java.util.Map com.google.android.libraries.phenotype.client.d.c()(PG:7) waiters=0 in java.util.Map com.google.android.libraries.phenotype.client.d.c() for 319ms
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@ec8dd3d} with executor MoreExecutors.directExecutor()
+12-30 19:57:45.475  1918  6643 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-30 19:57:45.475  1918  6643 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:45.475  1918  6643 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-30 19:57:45.475  1918  6643 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-30 19:57:45.475  1918  6643 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.475  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:45.476  1918  6643 W A       : Locale en-US is not compatible, please check manifest exists
+12-30 19:57:45.583  1918  6632 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769925_5e9da2701f510020f2592c1e5b468922569445d7
+12-30 19:57:45.684  1918  2743 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798640769926_b56351a773b9354cf1ebcacf86f309b6489173ac
+12-30 19:57:45.728  7138  7147 W .android.chrome: Cleared Reference was only reachable from finalizer (only reported once)
+12-30 19:57:45.760  7423  7423 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:45.761  7423  7423 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:46.168  1918  6643 E SingleDataFileGroupPop: Failed to add file group 
+12-30 19:57:46.168  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.168  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.171  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.171  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.171  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.171  1918  6643 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@6f8e1bf} with executor MoreExecutors.directExecutor()
+12-30 19:57:46.171  1918  6643 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-30 19:57:46.171  1918  6643 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 19:57:46.171  1918  6643 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-30 19:57:46.171  1918  6643 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-30 19:57:46.171  1918  6643 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 19:57:46.171  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.171  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.172  1918  6643 E PhFileGroupPop: Failed to add file group 
+12-30 19:57:46.177  1918  6643 W A       : Locale en-US is not compatible, please check manifest exists
+12-30 19:57:47.068  7428  7428 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:47.100  7428  7428 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:48.269  6019  7017 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-30 19:57:48.296  7441  7441 W artnerbookmarks: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:48.296  7441  7441 W artnerbookmarks: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:48.465  7441  7441 E artnerbookmarks: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:48.732  7449  7449 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:48.732  7449  7449 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:49.631  7138  7138 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Dialog$$ExternalSyntheticLambda2@4e7f7d
+12-30 19:57:49.634   543   971 W InputManager-JNI: Input channel object '865d6de com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity (client)' was disposed without first being removed with the input manager!
+12-30 19:57:49.658   418  2649 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-30 19:57:49.703  7138  7265 E cr_PartnerBMReader: ATTENTION: not using partner bookmarks as none were provided
+12-30 19:57:50.071  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:265059
+12-30 19:57:50.085  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5398
+12-30 19:57:50.198   543   573 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-30 19:57:50.198   543   573 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating battery stats
+12-30 19:57:50.198   543   573 W ActivityManager: Slow operation: 62ms so far, now at startProcess: building log message
+12-30 19:57:50.198   543   573 W ActivityManager: Slow operation: 62ms so far, now at startProcess: starting to update pids map
+12-30 19:57:50.199   543   573 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating pids map
+12-30 19:57:50.210  7476  7476 W ocessService0:1: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.210  7476  7476 W ocessService0:1: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:50.280   543   573 W ActivityManager: Slow operation: 118ms so far, now at startProcess: returned from zygote!
+12-30 19:57:50.280  7477  7477 W ocessService0:2: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.280  7477  7477 W ocessService0:2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:50.280   543   573 W ActivityManager: Slow operation: 118ms so far, now at startProcess: done updating battery stats
+12-30 19:57:50.280   543   573 W ActivityManager: Slow operation: 118ms so far, now at startProcess: building log message
+12-30 19:57:50.280   543   573 W ActivityManager: Slow operation: 118ms so far, now at startProcess: starting to update pids map
+12-30 19:57:50.280   543   573 W ActivityManager: Slow operation: 118ms so far, now at startProcess: done updating pids map
+12-30 19:57:50.350  7477  7477 E ocessService0:2: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.351  7476  7476 E ocessService0:1: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.355  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5225
+12-30 19:57:50.365  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5112
+12-30 19:57:50.491  7502  7502 W ocessService0:3: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.491  7502  7502 W ocessService0:3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:50.502  7502  7502 E ocessService0:3: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.528  7513  7513 W ocessService0:4: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.528  7513  7513 W ocessService0:4: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:50.529  7513  7513 E ocessService0:4: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.554  7475  7475 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:50.554  7475  7475 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:50.564   543   573 W ActivityManager: Slow operation: 65ms so far, now at startProcess: returned from zygote!
+12-30 19:57:50.565   543   573 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating battery stats
+12-30 19:57:50.565   543   573 W ActivityManager: Slow operation: 66ms so far, now at startProcess: building log message
+12-30 19:57:50.565   543   573 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
+12-30 19:57:50.565   543   573 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating pids map
+12-30 19:57:50.620  7477  7477 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:50.621  7477  7477 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:50.621  7476  7476 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:50.622  7476  7476 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:50.631  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5154
+12-30 19:57:50.672  7138  7138 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:45147
+12-30 19:57:50.684  7502  7502 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:50.701  7513  7513 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:50.707  7502  7502 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:50.724  7513  7513 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:50.771  7532  7532 W ocessService0:5: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.771  7532  7532 W ocessService0:5: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:50.776  7532  7532 E ocessService0:5: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.795   543   573 W ActivityManager: Slow operation: 61ms so far, now at startProcess: returned from zygote!
+12-30 19:57:50.805   543   573 W ActivityManager: Slow operation: 71ms so far, now at startProcess: done updating battery stats
+12-30 19:57:50.806   543   573 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+12-30 19:57:50.806   543   573 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+12-30 19:57:50.807   543   573 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating pids map
+12-30 19:57:50.894  7476  7476 W ThreadPoolForeg: type=1400 audit(0.0:46): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=336236 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:50.917  7532  7532 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:50.910  7477  7477 W ThreadPoolForeg: type=1400 audit(0.0:47): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=336237 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:50.931  7532  7532 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:50.933   543   543 W AccessibilityManagerService:  wait for adding window timeout: 47
+12-30 19:57:50.945   543   573 W ActivityManager: Slow operation: 178ms so far, now at startProcess: returned from zygote!
+12-30 19:57:50.945  7556  7556 W ocessService0:6: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:50.945  7556  7556 W ocessService0:6: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+--------- beginning of kernel
+12-30 19:57:51.224     0     0 W audit   : audit_lost=1 audit_rate_limit=5 audit_backlog_limit=64
+12-30 19:57:50.910  7477  7477 W ThreadPoolForeg: type=1400 audit(0.0:48): avc:  denied  { setattr } for  name="model.tflite" dev="dm-40" ino=336239 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:50.954   543   573 W ActivityManager: Slow operation: 187ms so far, now at startProcess: done updating battery stats
+12-30 19:57:50.954   543   573 W ActivityManager: Slow operation: 187ms so far, now at startProcess: building log message
+12-30 19:57:50.954   543   573 W ActivityManager: Slow operation: 187ms so far, now at startProcess: starting to update pids map
+12-30 19:57:50.954   543   573 W ActivityManager: Slow operation: 188ms so far, now at startProcess: done updating pids map
+12-30 19:57:50.922  7476  7476 W ThreadPoolForeg: type=1400 audit(0.0:49): avc:  denied  { setattr } for  name="model.tflite" dev="dm-40" ino=336238 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:51.230     0     0 E audit   : rate limit exceeded
+12-30 19:57:50.984  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7477)
+12-30 19:57:50.942  7502  7502 W ThreadPoolForeg: type=1400 audit(0.0:50): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=336240 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:51.002   543  1860 E IPCThreadState: Binder transaction failure: 691342/29189/-3
+12-30 19:57:51.003   543  1860 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2
+12-30 19:57:51.003   543  1860 W ActivityManager: android.os.DeadObjectException
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-30 19:57:51.003   543  1860 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 19:57:51.005   153   153 W lowmemorykiller: Failed to open /proc/7477/oom_score_adj; errno=2: process 7477 might have been killed
+12-30 19:57:51.008  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7502)
+12-30 19:57:51.019  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7476)
+12-30 19:57:51.019  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7513)
+12-30 19:57:51.020  7556  7556 E ocessService0:6: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:50.946  7513  7513 W ThreadPoolForeg: type=1400 audit(0.0:51): avc:  denied  { setattr } for  name="model-info.pb" dev="dm-40" ino=336224 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 19:57:51.058   543   579 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-30 19:57:51.063   543  1000 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3 in 1000ms for connection
+12-30 19:57:51.067   543  2587 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:1 in 10996ms for connection
+12-30 19:57:51.068   543   861 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4 in 20995ms for connection
+12-30 19:57:51.087  4745  4837 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-30 19:57:51.223   543   578 W system_server: Long monitor contention with owner batterystats-worker (579) at void com.android.server.power.stats.BatteryStatsImpl.updateCpuTimesForAllUids()(BatteryStatsImpl.java:717) waiters=0 in void com.android.server.am.BatteryStatsService.lambda$noteServiceStopRunning$104(int, java.lang.String, java.lang.String, long, long) for 127ms
+12-30 19:57:51.251  7556  7556 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:51.254  7556  7556 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:51.254  3874  3874 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@15e708
+12-30 19:57:51.261   543  2587 W InputManager-JNI: Input channel object '7e28bab app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 19:57:51.496  7596  7596 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:51.497  7596  7596 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:51.513   543   861 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5 in 1000ms for connection
+12-30 19:57:51.864  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7532)
+12-30 19:57:51.886  7138  7138 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7556)
+12-30 19:57:54.419   543   861 W ProcessStats: Tracking association SourceState{869b226 com.google.android.gms.persistent/10125 BTop #12187} whose proc state 2 is better than process ProcessState{9cf0aee com.google.android.gms/10125 pkg=com.google.android.gms} proc state 9 (1234 skipped)
+12-30 19:57:54.719  7613  7613 W ocessService0:7: Unexpected CPU variant for x86: x86_64.
+12-30 19:57:54.719  7613  7613 W ocessService0:7: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 19:57:54.762  7613  7613 E ocessService0:7: Not starting debugger since process cannot load the jdwp agent.
+12-30 19:57:54.873  7613  7613 W SystemServiceRegistry: No service published for: uimode
+12-30 19:57:54.878  7613  7613 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 19:57:55.119  3874  3874 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c8d8bea
+12-30 19:57:55.126   543   861 W InputManager-JNI: Input channel object '970e195 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 19:57:56.432  7642  7642 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 19:57:56.432  7642  7642 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 19:57:57.665  2915  3340 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-30 19:57:57.689  2915  3340 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-30 19:57:57.882   543   579 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time

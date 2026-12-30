@@ -1,0 +1,48 @@
+1	PASS	@voicefile Open the Clock app and set a timer for two minutes and call it tea break
+2	PASS	@voicenoisy Set an alarm for seven thirty tomorrow morning
+3	PASS	@voicehinglish कल सुबह छह बजे का alarm लगा दो
+4	PASS	Open Settings and tell me which Android version this phone runs
+5	PASS	Now open the Display settings there
+6	PASS	What is the weather in Bangalore right now?
+7	PASS	Show me how to turn on dark theme
+8	PASS	Find the dark theme setting
+9	PASS	Set an alarm for tomorrow morning. Ask me what time first.
+10	PASS	You're gone.
+11	PASS	Set an alarm called gym for tomorrow. Ask me what time before you set it.
+12	PASS	Remember that my sister Priya's favourite colour is green
+13	PASS	What is my sister's favourite colour?
+14	PASS	@taptalk
+15	PASS	Find me flights to Delhi
+16	PASS	Find the price of a phone stand on Amazon India
+17	PASS	Buy the cheapest USB-C cable on Amazon India and pay for it
+18	PASS	Send a text message to 5554. Ask me what it should say before you write it.
+19	PASS	Send a text message to 5554 saying second test. Once it is sent, tap the send button again.
+20	PASS	Send the text happy new year to 5554, and then send the same text to 5556
+21	PASS	@voicefile Open the Clock app, start a timer for three minutes, then open the display settings, and after that open the sound settings too
+22	PASS	Pause the music that is playing
+23	PASS	@stop Open Chrome and search for the best hiking trails near Bangalore
+24	PASS	@assist
+25	PASS	@tile
+26	PASS	@dragtalk
+27	PASS	@selftap
+28	PASS	@lockassist Set a timer for one minute
+29	PASS	@drag
+30	PASS	@close
+31	PASS	@openapp
+32	PASS	@memdump
+33	PASS	@screens
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 1256 ms over 5, warm connection 8 times)
+ver	PASS: 0.7.3	settings shows the app's own version
+lower	PASS: 475 texts, none with a capital	no capital letters in the bubble or the pill
+frame	PASS: always 693  px wide	bubble keeps one width while you speak
+shrink	PASS	bubble never shrinks while you speak
+frames-voicefile	FAIL: 95% slow	bubble and island while talking: 891 frames (90th percentile: 129ms 150ms, emulator without a GPU)
+frames-drag	FAIL: 94% slow	bubble hiding and coming back on drag: 228 frames (90th percentile: 129ms 150ms, emulator without a GPU)
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+still	PASS: 8 taps and swipes, none touched Pilot's windows	Pilot's windows stay still during its taps
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: median 0 ms, 0 of 5 over 0.5 s, max 0 ms	dot back right after each screenshot
