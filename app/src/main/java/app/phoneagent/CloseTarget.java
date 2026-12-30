@@ -1,42 +1,18 @@
 package app.phoneagent;
 
-import android.Manifest;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
 import android.util.DisplayMetrics;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
 import android.view.WindowManager;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 
 
-import org.json.JSONArray;
 
-import app.phoneagent.VoiceRules.Mode;
-import app.phoneagent.VoiceRules.State;
 
 
 /** Drag-to-close target: a ✕ in a circle that grows when the dot is over it. */
@@ -63,7 +39,7 @@ final class CloseTarget {
                 cv.drawLine(cx + s, cy - s, cx - s, cy + s, p);
             }
         };
-        v.setContentDescription("Drop here to hide the dot");
+        v.setContentDescription("drop me here to hide me");
     }
     void show() {
         if (shown) return;

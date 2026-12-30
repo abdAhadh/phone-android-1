@@ -2,21 +2,9 @@ package app.phoneagent;
 
 import android.Manifest;
 import android.animation.ValueAnimator;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -29,8 +17,6 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 
 
 import org.json.JSONArray;
@@ -242,6 +228,7 @@ final class VoiceDot {
         else if (state == State.WORKING || state == State.THINKING) setState(State.IDLE);
     }
 
+    private long lastWarm = -100000;
     private State shownLook;
     private void setState(State s) {
         state = s;
@@ -418,7 +405,7 @@ final class VoiceDot {
         tempShown = false;
         remove();
         // A short system toast, not the bubble: the bubble goes away with the dot.
-        android.widget.Toast.makeText(svc, "Pilot hidden. Open Pilot or long-press the side button to bring it back.",
+        android.widget.Toast.makeText(svc, "i'm hidden now. open my app or press the side button to bring me back.",
                 android.widget.Toast.LENGTH_SHORT).show();
     }
 
@@ -437,11 +424,13 @@ final class VoiceDot {
     private void startListening(Mode m) {
         earlyAllowed = Prefs.earlyStart(svc);   // a request starts mid-sentence whenever no task is running
         early = null;
+        // A request is about to come: open the connection to Pilot's server now, so the first AI step doesn't wait for it.
+        if (SystemClock.uptimeMillis() - lastWarm > 20000) { lastWarm = SystemClock.uptimeMillis(); Server.warm(svc); }
         lastWords = "";
         heardSpeech = false;
         lastLoudAt = SystemClock.uptimeMillis();
         if (!micAllowed()) {
-            flash("Allow the microphone first. Opening Pilot…", 2500);
+            flash("I need the microphone first. I'm opening my app…", 2500);
             Intent i = new Intent(svc, MainActivity.class).putExtra(MainActivity.EXTRA_ASK_MIC, true)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try { svc.startActivity(i); } catch (Exception ignored) { }
@@ -467,7 +456,7 @@ final class VoiceDot {
     // ------------------------------------------------------------------ live transcription (Gemini)
 
     private void startLive() {
-        segStart = 0;
+        sentSoFar = "";
         holding = true;
         delivered = false;
         committed.setLength(0);
@@ -551,7 +540,7 @@ final class VoiceDot {
                             }
                         } else if (mode == Mode.SIDE && session == listenSession) {
                             long now = SystemClock.uptimeMillis();
-                            if ((heardSpeech && now - lastLoudAt > 1300) || now - began > 20000 || (!heardSpeech && now - began > 6000)) {
+                            if ((heardSpeech && now - lastLoudAt > 1300) || now - began > 20000 || (!heardSpeech && now - began > (askingSide ? 12000 : 6000))) {
                                 main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
                             }
                         }
@@ -603,6 +592,12 @@ final class VoiceDot {
             continueSticky();
             return;
         }
+        if ((text == null || text.trim().isEmpty()) && askingSide) {
+            hideBubble();
+            AssistActivity.release();
+            sideAnswer("");   // no answer to the side button question: it stays up for the next words
+            return;
+        }
         if (text == null || text.trim().isEmpty()) {
             hideBubble();
             Agent e = early;
@@ -611,13 +606,13 @@ final class VoiceDot {
             setState(svc.isRunning() ? State.WORKING : State.IDLE);
             if (micSilenced || (micPeak == 0 && !simulatedAudio)) {
                 AgentLog.add("Voice: the microphone gave only silence (peak " + micPeak + ")");
-                flash("Your phone kept the microphone from Pilot just now. Tap me to try again.", 4500);
+                flash("Your phone kept the microphone from me just now. Tap me to try again.", 4500);
             } else if (error != null) {
                 AgentLog.add("Voice: " + error);
                 flash(error, 3500);
             } else {
                 AgentLog.add("Voice: let go, heard nothing"); AssistActivity.release();
-                flash("I didn't catch that. Tap the dot and speak.", 2500);
+                flash("I didn't catch that. Tap me and speak.", 2500);
             }
             return;
         }
@@ -630,9 +625,11 @@ final class VoiceDot {
     /**
      * Tap to talk is one listening session from tap to tap. Each pause after speech closes a request: its words go
      * (to the run that started on them mid-sentence, to the running task, or as a new task), and the session keeps
-     * listening. segStart marks where the current request's words begin in the session's transcript.
+     * listening. sentSoFar is the session's transcript as it stood when the last request went: the next request is
+     * the words after it, found by whole words (the transcript gets revised as it goes, so a count of characters cut
+     * the next request mid-word and lost its first words: "s to Palakkad").
      */
-    private int segStart;
+    private String sentSoFar = "";
 
     private static final java.util.regex.Pattern DANGLING = java.util.regex.Pattern.compile(
             "(?i)\\b(a|an|the|my|your|to|of|for|from|in|on|at|and|or|but|so|with|about|can you|could you|will you|please|"
@@ -651,16 +648,17 @@ final class VoiceDot {
 
     private String segment(String all) {
         if (all == null) return "";
-        return (segStart > 0 && all.length() >= segStart ? all.substring(segStart) : segStart > 0 ? "" : all).trim();
+        return SegWords.after(all, sentSoFar);
     }
 
     private void segmentDone() {
         String seg = segment(partial);
         if (seg.isEmpty()) return;
-        segStart = partial.length();
+        sentSoFar = partial;
         showLook();
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST request done, still listening: " + seg);
         hideBubble();
+        if (sideAnswer(seg)) return;
         Agent e = early;
         early = null;
         if (e != null && e.working()) { svc.earlyFinal(e, seg); return; }
@@ -674,6 +672,7 @@ final class VoiceDot {
     private void handOver(String text) {
         hideBubble();
         continueSticky();
+        if (early == null && sideAnswer(text)) return;
         Agent e = early;
         early = null;
         if (e != null && e.working()) {
@@ -683,7 +682,7 @@ final class VoiceDot {
         }
         if (text == null || text.trim().isEmpty()) {
             setState(svc.isRunning() ? State.WORKING : State.IDLE);
-            flash("I didn't catch that. Tap the dot and speak.", 2500);
+            flash("I didn't catch that. Tap me and speak.", 2500);
             return;
         }
         if (svc.isRunning()) {
@@ -694,7 +693,7 @@ final class VoiceDot {
         if (text.trim().split("\\s+").length < 2) {
             AgentLog.add("Voice: only heard \"" + text + "\"; not starting");
             setState(State.IDLE);
-            flash("I only caught \"" + text + "\". Tap the dot and say the whole thing.", 3000);
+            flash("I only caught \"" + text + "\". Tap me and say the whole thing.", 3000);
             return;
         }
         AgentLog.add("You said: " + text);
@@ -707,7 +706,7 @@ final class VoiceDot {
         if (words == null) return;
         Agent e = early;
         if (e != null) { if (e.working()) e.updateSpeech(words); return; }
-        if (!earlyAllowed || svc.isRunning()) return;
+        if (!earlyAllowed || svc.isRunning() || askingSide) return;
         if (!words.equals(lastWords)) { lastWords = words; lastWordsAt = SystemClock.uptimeMillis(); }
         final String snap = words;
         final int session = listenSession;
@@ -740,6 +739,7 @@ final class VoiceDot {
         earlyAllowed = Prefs.earlyStart(svc);   // same as a real hold, so the test covers starting early
         delivered = false;
         partial = "";
+        sentSoFar = "";   // a new listening session: no request of it has gone yet
         final int session = ++listenSession;
         setState(State.LISTENING);
         showBubble("", true);
@@ -793,10 +793,11 @@ final class VoiceDot {
         if (mode != Mode.TAP) mode = Mode.NONE;
         listenSession++;
         String text = spoken();
+        if (text.isEmpty() && sideAnswer("")) { AssistActivity.release(); return; }
         if (text.isEmpty()) {
             AgentLog.add("Voice: let go, heard nothing"); AssistActivity.release();
             setState(State.IDLE);
-            flash("I didn't catch that. Tap the dot and speak.", 2500);
+            flash("I didn't catch that. Tap me and speak.", 2500);
             return;
         }
         handOver(text);
@@ -811,12 +812,62 @@ final class VoiceDot {
      * finishes (the dot usually appears first, during setup).
      */
     void maybeTutorial() {
-        if (dot == null || !Prefs.setupDone(svc) || Prefs.tutorial(svc) != 0) return;
+        if (dot == null || !Prefs.setupDone(svc)) return;
+        if (!Prefs.sideOffered(svc) && micAllowed()) { offerSideButton(); return; }
+        if (Prefs.tutorial(svc) != 0) return;
         Prefs.setTutorial(svc, 1);
         main.postDelayed(new Runnable() { @Override public void run() {
-            if (dot != null && state == State.IDLE) flash("Hi, I'm Pilot. Tap me to start talking to me.", 60000);
+            if (dot != null && state == State.IDLE) flash("Hey, I'm Pilot. Tap me and tell me what you need.", 60000);
         } }, 900);
         AgentLog.add("Tutorial: showing how to tap the dot");
+    }
+
+    /**
+     * The last setup step, done by Pilot itself: it says hi, asks whether to set up the side button, listens for the
+     * answer, and on a yes does it as a task. Asked once (also once for people who set up an older Pilot).
+     */
+    private boolean askingSide;
+    private static final String SIDE_ASK = "Hey, I'm Pilot. I can use your apps for you. Want me to set up your side button, "
+            + "so you can call me with it? Just say yes or no.";
+    private void offerSideButton() {
+        Prefs.setSideOffered(svc, true);
+        if (Prefs.tutorial(svc) == 0) Prefs.setTutorial(svc, 1);
+        main.postDelayed(new Runnable() { @Override public void run() {
+            if (dot == null || state != State.IDLE || svc.isRunning()) { askingSide = false; return; }
+            askingSide = true;
+            AgentLog.add("Tutorial: asked whether to set up the side button");
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button offer shown");
+            svc.chatPlaceholder(SIDE_ASK);
+            startListening(Mode.SIDE);
+            if (state != State.LISTENING) { mode = Mode.NONE; flash(SIDE_ASK.replace("Just say", "Tap me and say"), 60000); }
+        } }, 900);
+    }
+
+    /** Their answer to the side button question. True if it was handled here (a yes, a no, or nothing said). */
+    private boolean sideAnswer(String said) {
+        if (!askingSide) return false;
+        String t = said == null ? "" : said.trim();
+        if (t.isEmpty()) {
+            // Nothing heard: the question stays up, and the next words they say answer it.
+            svc.chatPlaceholder(null);
+            flash("Hey, I'm Pilot. Want me to set up your side button? Tap me and say yes or no.", 60000);
+            setState(svc.isRunning() ? State.WORKING : State.IDLE);
+            return true;
+        }
+        int yn = SideButton.yesNo(t);
+        askingSide = false;
+        svc.chatPlaceholder(null);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button answer " + yn + ": " + t);
+        if (yn < 0) return false;   // they asked for something else: that goes as a request
+        if (yn == 0) {
+            AgentLog.add("Side button: you said not now");
+            setState(State.IDLE);
+            flash("Okay. Tap me any time and start speaking.", 8000);
+            return true;
+        }
+        setState(State.WORKING);
+        svc.setUpSideButton();
+        return true;
     }
 
     /** Tap to talk: start listening, greet, and keep listening across requests until the next tap. */
@@ -922,6 +973,38 @@ final class VoiceDot {
                             @Override public void run() { if (session == listenSession) deliver(); }
                         }, 600);
                     }
+                }
+            }, Math.max(100L, Math.min(2000L, paceMs)) * (i + 1));
+        }
+    }
+
+    /**
+     * Test hook: one tap-to-talk session fed with transcripts as the live transcriber sends them (each one the whole
+     * session so far, revised as it goes), through the same path as real speech. "|" is a pause after speech.
+     */
+    void simulateFrames(final String[] frames, final long paceMs) {
+        if (dot == null) return;
+        if (live != null) { live.cancel(); live = null; micOn = false; }
+        mode = Mode.TAP;
+        holding = true;
+        delivered = false;
+        committed.setLength(0);
+        partial = "";
+        sentSoFar = "";
+        final int session = ++listenSession;
+        setState(State.LISTENING);
+        showBubble("", true);
+        for (int i = 0; i < frames.length; i++) {
+            final String f = frames[i].trim();
+            main.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (session != listenSession) return;
+                    if (f.equals("|")) { segmentDone(); return; }
+                    partial = f;
+                    String seg = segment(f);
+                    if (seg.isEmpty()) return;
+                    showLook();
+                    showBubble(seg, false);
                 }
             }, Math.max(100L, Math.min(2000L, paceMs)) * (i + 1));
         }
