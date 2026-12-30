@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.getValue
@@ -14,19 +15,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
 /** The app's one screen host: setup steps first, then the home screen and settings. */
-class MainActivity : ComponentActivity(), AgentLog.Listener {
+class MainActivity : ComponentActivity() {
     companion object {
         /** Sent by the voice dot when the microphone isn't allowed yet. */
         const val EXTRA_ASK_MIC = "ask_mic"
     }
 
     private val tick = mutableIntStateOf(0)
-    private val log = mutableStateOf("")
     private val askMic = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Light screens: dark status and navigation bar icons, whatever the phone's own theme.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+        )
         askMic.value = intent?.getBooleanExtra(EXTRA_ASK_MIC, false) == true
         setContent {
             PhoneAgentTheme {
@@ -42,7 +46,7 @@ class MainActivity : ComponentActivity(), AgentLog.Listener {
                 Crossfade(targetState = screen, label = "screen") { s ->
                     when (s) {
                         "setup" -> Onboarding(start, tick.intValue) { Prefs.setSetupDone(this, true); screen = "home" }
-                        "settings" -> SettingsScreen(log.value) { screen = "home" }
+                        "settings" -> SettingsScreen { screen = "home" }
                         else -> Home(tick.intValue, onSettings = { screen = "settings" }, onFix = { st -> start = st; screen = "setup" })
                     }
                 }
@@ -57,18 +61,8 @@ class MainActivity : ComponentActivity(), AgentLog.Listener {
 
     override fun onResume() {
         super.onResume()
-        AgentLog.addListener(this)
-        log.value = AgentLog.text()
         tick.intValue++
         Server.warm(this)
     }
 
-    override fun onPause() {
-        AgentLog.removeListener(this)
-        super.onPause()
-    }
-
-    override fun onLogChanged() {
-        runOnUiThread { log.value = AgentLog.text() }
-    }
 }

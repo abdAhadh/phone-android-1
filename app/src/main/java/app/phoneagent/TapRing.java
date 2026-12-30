@@ -44,8 +44,8 @@ final class TapRing extends View {
         float t = Math.min(1f, (SystemClock.uptimeMillis() - start) / (float) MS);
         float e = 1f - (1f - t) * (1f - t);   // ease out
         int a = (int) (230 * (1f - t));
-        ring.setColor(Color.argb(a, 140, 196, 255));
-        fill.setColor(Color.argb((int) (70 * (1f - t)), 61, 123, 255));
+        ring.setColor(Color.argb(a, 0x5e, 0x6a, 0xd2));
+        fill.setColor(Color.argb((int) (40 * (1f - t)), 0x5e, 0x6a, 0xd2));
         c.drawCircle(x, y, (10 + 22 * e) * d, fill);
         c.drawCircle(x, y, (10 + 22 * e) * d, ring);
         if (t < 1f) postInvalidateOnAnimation();

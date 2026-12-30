@@ -10,7 +10,7 @@ public final class PilotTile extends TileService {
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(AgentService.get() != null ? Tile.STATE_INACTIVE : Tile.STATE_UNAVAILABLE);
-        t.setLabel("Pilot");
+        t.setLabel("pilot");
         t.setSubtitle("Tap and talk");
         t.updateTile();
     }
@@ -29,6 +29,6 @@ public final class PilotTile extends TileService {
             return;
         }
         s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE);
-        s.onAssist();
+        s.onAssist(true);   // the Quick Settings tile is its own way in, apart from the side button
     }
 }
