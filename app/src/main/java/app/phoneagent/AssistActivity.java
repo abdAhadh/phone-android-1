@@ -38,6 +38,12 @@ public class AssistActivity extends Activity {
             main.postDelayed(new Runnable() { @Override public void run() { finish(); } }, 120000);
             return;
         }
+        if (!Prefs.sideButton(this) && !"android.intent.action.MAIN".equals(getIntent() == null ? null : getIntent().getAction())) {
+            // Turned off in Settings: the side button doesn't call Pilot.
+            AgentLog.add("Side button: off in settings, so I'm not listening");
+            finish();
+            return;
+        }
         AgentLog.add("Side button: Pilot called up" + (locked ? " on the lock screen" : ""));
         AgentService s = AgentService.get();
         if (s == null) {

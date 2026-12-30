@@ -63,7 +63,7 @@ final class CloseTarget {
                 cv.drawLine(cx + s, cy - s, cx - s, cy + s, p);
             }
         };
-        v.setContentDescription("Drop here to hide the dot");
+        v.setContentDescription("drop me here to hide me");
     }
     void show() {
         if (shown) return;

@@ -43,7 +43,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,46 +62,65 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-enum class Step { Welcome, Access, Mic, Assistant, Try }
+/**
+ * Setup order (his ask): restricted settings first (on Android 13 and up the screen access switch is almost always
+ * greyed out until they're allowed), then screen access, then the microphone. The side button is the last step,
+ * done by Pilot itself after it says hi on the dot, so it isn't a screen here. Assistant stays only so a step saved
+ * by an older Pilot still opens.
+ */
+enum class Step { Welcome, Restricted, Access, Mic, Assistant, Try }
 
-private const val TOTAL = 4
+private val needsRestricted = Build.VERSION.SDK_INT >= 33
+private val TOTAL = if (needsRestricted) 4 else 3
+private fun number(s: Step) = when (s) {
+    Step.Welcome -> 0
+    Step.Restricted -> 1
+    Step.Access -> if (needsRestricted) 2 else 1
+    Step.Mic -> if (needsRestricted) 3 else 2
+    else -> TOTAL
+}
 
 /** One setup step per screen, with a progress bar. Each step checks itself when the person comes back. */
 @Composable
 fun Onboarding(start: Step, tick: Int, onDone: () -> Unit) {
-    var step by rememberSaveable { mutableStateOf(start) }
+    var step by rememberSaveable { mutableStateOf(if (start == Step.Assistant) Step.Try else start) }
     // Saved, so the person lands back on this step even if Android restarted the app while they were in Settings.
     val ctx = LocalContext.current
-    LaunchedEffect(step) { Prefs.setSetupStep(ctx, step.name) }
+    LaunchedEffect(step) { Prefs.setSetupStep(ctx, step.name); AgentLog.add("TEST setup step: ${step.name}") }
     val next: () -> Unit = {
         step = when (step) {
-            Step.Welcome -> Step.Access
+            Step.Welcome -> if (needsRestricted && !Setup.accessibilityOn(ctx)) Step.Restricted else Step.Access
+            Step.Restricted -> Step.Access
             Step.Access -> Step.Mic
-            Step.Mic -> Step.Assistant
-            Step.Assistant -> Step.Try
+            Step.Mic, Step.Assistant -> Step.Try
             Step.Try -> { onDone(); Step.Try }
         }
     }
     Column(Modifier.fillMaxSize().background(Brand.Dawn).systemBarsPadding().padding(horizontal = 24.dp)) {
         if (step != Step.Welcome) {
-            Header(step.ordinal, onBack = {
-                step = when (step) { Step.Mic -> Step.Access; Step.Assistant -> Step.Mic; Step.Try -> Step.Assistant; else -> Step.Welcome }
+            Header(number(step), onBack = {
+                step = when (step) {
+                    Step.Access -> if (needsRestricted) Step.Restricted else Step.Welcome
+                    Step.Mic -> Step.Access
+                    Step.Assistant, Step.Try -> Step.Mic
+                    else -> Step.Welcome
+                }
             })
         }
         AnimatedContent(
             targetState = step, modifier = Modifier.weight(1f), label = "step",
             transitionSpec = {
-                val fwd = targetState.ordinal > initialState.ordinal
+                val fwd = number(targetState) > number(initialState)
                 (slideInHorizontally(tween(320)) { if (fwd) it / 3 else -it / 3 } + fadeIn(tween(320))) togetherWith
                     (slideOutHorizontally(tween(260)) { if (fwd) -it / 3 else it / 3 } + fadeOut(tween(200)))
             }
         ) { s ->
             when (s) {
                 Step.Welcome -> Welcome(next)
+                Step.Restricted -> RestrictedStep(tick, next)
                 Step.Access -> AccessStep(tick, next)
                 Step.Mic -> MicStep(tick, next)
-                Step.Assistant -> AssistantStep(tick, next)
-                Step.Try -> TryStep(onDone)
+                Step.Assistant, Step.Try -> TryStep(onDone)
             }
         }
     }
@@ -133,7 +151,7 @@ private fun Header(index: Int, onBack: () -> Unit) {
 @Composable
 private fun StepPage(
     hero: @Composable () -> Unit, title: String, lines: List<String>,
-    issue: (@Composable () -> Unit)? = null, buttons: @Composable ColumnScope.() -> Unit,
+    issue: (@Composable () -> Unit)? = null, note: String? = null, buttons: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
         Column(
@@ -147,6 +165,11 @@ private fun StepPage(
                 Spacer(Modifier.height(24.dp))
                 Pointers(lines, Modifier.fillMaxWidth().background(Brand.Card, RoundedCornerShape(24.dp))
                     .padding(horizontal = 20.dp, vertical = 20.dp))
+            }
+            if (note != null) {
+                Spacer(Modifier.height(14.dp))
+                Text(note, style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 12.dp))
             }
             if (issue != null) { Spacer(Modifier.height(20.dp)); issue() }
             Spacer(Modifier.height(16.dp))
@@ -171,16 +194,16 @@ private fun Welcome(next: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 48.dp)) {
             BrandMark()
             Spacer(Modifier.height(28.dp))
-            Text("Your phone,\non autopilot.", style = MaterialTheme.typography.displaySmall, color = Brand.Ink)
+            Text("Hi, I'm Pilot.\nI use your phone for you.", style = MaterialTheme.typography.displaySmall, color = Brand.Ink)
             Spacer(Modifier.height(28.dp))
-            Feature(Icons.Rounded.Mic, "Say any task")
-            Feature(Icons.Rounded.TouchApp, "It taps through your apps for you")
-            Feature(Icons.Rounded.Shield, "It asks before it sends, pays or deletes")
+            Feature(Icons.Rounded.Mic, "Tell me any task")
+            Feature(Icons.Rounded.TouchApp, "I tap through your apps for you")
+            Feature(Icons.Rounded.Shield, "I ask before I send, pay or delete anything")
         }
         Column(Modifier.padding(bottom = 16.dp)) {
-            BigButton("Get started", next)
+            BigButton("Let's set me up", next)
             Spacer(Modifier.height(10.dp))
-            Text("4 quick steps", style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft,
+            Text("$TOTAL quick steps", style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft,
                 modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         }
     }
@@ -206,6 +229,37 @@ private fun Done(title: String, next: () -> Unit) {
     )
 }
 
+/**
+ * Step 1 on Android 13 and up: allow restricted settings, so the screen access switch isn't greyed out. Android
+ * doesn't reliably say whether it's allowed, so this step always shows; screen access already on skips it.
+ */
+@Composable
+private fun RestrictedStep(tick: Int, next: () -> Unit) {
+    val ctx = LocalContext.current
+    var tried by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(tick) { if (Setup.accessibilityOn(ctx)) next() }
+    StepPage(
+        hero = { Hero(Icons.Rounded.Shield, Brand.Sunset, Brand.SunsetSoft) },
+        title = "First, let me past Android's lock",
+        lines = listOf(
+            "Tap **Open app info**",
+            "Tap **⋮** at the top right",
+            "Tap **Allow restricted settings**",
+            "Come back to me here",
+        ),
+        note = "Android asks this for apps from a website, like me. Without it, the switch in the next step stays greyed out.",
+        buttons = {
+            BigButton(if (tried) "Done, next" else "Open app info", {
+                if (tried) { AgentLog.add("TEST setup: restricted settings step done"); next() }
+                else { tried = true; AgentLog.add("TEST setup: opened app info for restricted settings"); Setup.openAppInfo(ctx) }
+            }, icon = if (tried) null else Icons.Rounded.OpenInNew)
+            QuietButton(if (tried) "Open app info again" else "It's already allowed") {
+                if (tried) Setup.openAppInfo(ctx) else next()
+            }
+        }
+    )
+}
+
 @Composable
 private fun AccessStep(tick: Int, next: () -> Unit) {
     val ctx = LocalContext.current
@@ -224,17 +278,17 @@ private fun AccessStep(tick: Int, next: () -> Unit) {
     }
     LaunchedEffect(on) { if (on) { delay(900); next() } }
 
-    if (on) { Done("Screen access is on", next); return }
+    if (on) { Done("I can see your screen now", next); return }
     val blocked = restricted || showRestricted
     if (blocked) {
         StepPage(
             hero = { Hero(Icons.Rounded.Shield, Brand.Sunset, Brand.SunsetSoft) },
-            title = "First, allow restricted settings",
+            title = "First, let me past Android's lock",
             lines = listOf(
                 "Tap **Open app info**",
                 "Tap **⋮** at the top right",
                 "Tap **Allow restricted settings**",
-                "Come back here",
+                "Come back to me here",
             ),
             buttons = {
                 BigButton("Open app info", { tried = true; Setup.openAppInfo(ctx) }, icon = Icons.Rounded.OpenInNew)
@@ -245,19 +299,20 @@ private fun AccessStep(tick: Int, next: () -> Unit) {
     }
     StepPage(
         hero = { Hero(Icons.Rounded.TouchApp) },
-        title = "Turn on screen access",
+        title = "Let me see your screen",
         lines = listOf(
             "Tap **Open settings**",
-            "Tap **Pilot**, turn it on",
+            "Tap **Pilot**, turn me on",
             "Tap **Allow**",
-            "Come back here",
+            "Come back to me here",
         ),
+        note = "I only read your screen while I do a task for you. I also read the names of your apps, so I know what I can open.",
         issue = if (tried) {
             {
                 IssueCard(
-                    "Screen access is still off",
+                    "I still can't see your screen",
                     if (Build.VERSION.SDK_INT >= 33) listOf("Switch greyed out? Tap **Switch was greyed out** below")
-                    else listOf("Turn on **Pilot**, then tap **Allow**")
+                    else listOf("Turn me on under **Pilot**, then tap **Allow**")
                 )
             }
         } else null,
@@ -285,52 +340,23 @@ private fun MicStep(tick: Int, next: () -> Unit) {
     }
     LaunchedEffect(on) { if (on) { delay(800); next() } }
 
-    if (on) { Done("Microphone is on", next); return }
+    if (on) { Done("I can hear you now", next); return }
     StepPage(
         hero = { Hero(Icons.Rounded.Mic) },
-        title = "Allow the microphone",
+        title = "Let me hear you",
         lines = if (blockedForGood) listOf(
             "Tap **Open app info**",
             "Tap **Permissions**, then **Microphone**",
             "Choose **Allow only while using the app**",
-            "Come back here",
+            "Come back to me here",
         ) else listOf(
             "Tap **Allow microphone**",
             "Choose **While using the app**",
         ),
-        issue = if (denied) { { IssueCard("Microphone is still off", emptyList()) } } else null,
+        issue = if (denied) { { IssueCard("I still can't hear you", emptyList()) } } else null,
         buttons = {
             if (blockedForGood) BigButton("Open app info", { Setup.openAppInfo(ctx) }, icon = Icons.Rounded.OpenInNew)
             else BigButton("Allow microphone", { ask.launch(Manifest.permission.RECORD_AUDIO) }, icon = Icons.Rounded.Mic)
-            QuietButton("Skip for now", onClick = next)
-        }
-    )
-}
-
-/** Optional: Pilot as the phone's digital assistant, so a long-press of the side button starts it. */
-@Composable
-private fun AssistantStep(tick: Int, next: () -> Unit) {
-    val ctx = LocalContext.current
-    var on by remember { mutableStateOf(AgentService.isAssistant(ctx)) }
-    var tried by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(tick) {
-        while (true) { on = AgentService.isAssistant(ctx); if (on) break; delay(700) }
-    }
-    LaunchedEffect(on) { if (on) { AgentLog.add("TEST setup: Pilot is the digital assistant"); delay(800); next() } }
-
-    if (on) { Done("Side button is set", next); return }
-    StepPage(
-        hero = { Hero(Icons.Rounded.TouchApp) },
-        title = "Start Pilot from the side button",
-        lines = listOf(
-            "Tap **Open assistant settings**",
-            "Tap **Default digital assistant app**",
-            "Choose **Pilot**",
-            "Come back here",
-        ),
-        issue = if (tried) { { IssueCard("Pilot isn't the assistant yet", listOf("On Samsung, also set **Side button** > **Press and hold** to **Digital assistant**")) } } else null,
-        buttons = {
-            BigButton("Open assistant settings", { tried = true; AgentLog.add("TEST setup: opened assistant settings"); openAssistantSettings(ctx) }, icon = Icons.Rounded.OpenInNew)
             QuietButton("Skip for now", onClick = next)
         }
     )
@@ -342,13 +368,14 @@ private fun TryStep(onDone: () -> Unit) {
     val dotOn = Setup.accessibilityOn(ctx) && Prefs.voiceDot(ctx)
     StepPage(
         hero = { Hero(Icons.Rounded.Mic) },
-        title = "Tap the dot and talk",
+        title = "Nice to meet you",
         lines = listOf(
-            "**Tap** the dot",
-            "**Say** a task, like “Set a timer”",
-            "**Tap** it again to stop listening",
+            "Tap **Finish setup**",
+            "I'll say hi from the dot",
+            "Say **yes** and I'll set up your side button, or **no** to skip",
+            "Then **tap** me and tell me a task",
         ),
-        issue = if (!dotOn) { { IssueCard("The dot shows once screen access is on", emptyList()) } } else null,
+        issue = if (!dotOn) { { IssueCard("My dot shows once I can see your screen", emptyList()) } } else null,
         buttons = { BigButton("Finish setup", onDone) }
     )
 }

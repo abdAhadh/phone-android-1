@@ -59,6 +59,16 @@ public final class Prefs {
     /** First-run tutorial on the dot: 0 not started, 1 tap shown, 2 tried a request, 3 done. */
     public static int tutorial(Context c) { return p(c).getInt("tutorial", 0); }
     public static void setTutorial(Context c, int s) { p(c).edit().putInt("tutorial", s).apply(); }
+    /** The home screen's summary of Pilot's notes, and which version of the notes it was written for. */
+    public static String memSummary(Context c) { return p(c).getString("mem_summary", ""); }
+    public static String memSummaryKey(Context c) { return p(c).getString("mem_summary_key", ""); }
+    public static void setMemSummary(Context c, String key, String json) { p(c).edit().putString("mem_summary_key", key).putString("mem_summary", json).apply(); }
+    /** The side button calls Pilot (set up by Pilot itself; off in Settings stops it). */
+    public static boolean sideButton(Context c) { return p(c).getBoolean("side_on", AgentService.isAssistant(c)); }
+    public static void setSideButton(Context c, boolean b) { p(c).edit().putBoolean("side_on", b).apply(); }
+    /** Pilot offered once to set up the side button itself (after it says hi). */
+    public static boolean sideOffered(Context c) { return p(c).getBoolean("side_offered", false); }
+    public static void setSideOffered(Context c, boolean b) { p(c).edit().putBoolean("side_offered", b).apply(); }
     /** Realtime voice: a Live model hears the audio and opens the right app mid-sentence (falls back to the transcript). */
     /** Pilot turns itself off when a payment app opens, so the app takes the payment. */
     public static boolean offForPayments(Context c) { return p(c).getBoolean("off_for_payments", true); }

@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity(), AgentLog.Listener {
                 Crossfade(targetState = screen, label = "screen") { s ->
                     when (s) {
                         "setup" -> Onboarding(start, tick.intValue) { Prefs.setSetupDone(this, true); screen = "home" }
-                        "settings" -> SettingsScreen(log.value) { screen = "home" }
+                        "settings" -> SettingsScreen { screen = "home" }
                         else -> Home(tick.intValue, onSettings = { screen = "settings" }, onFix = { st -> start = st; screen = "setup" })
                     }
                 }

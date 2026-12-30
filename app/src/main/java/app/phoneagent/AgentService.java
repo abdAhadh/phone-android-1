@@ -87,6 +87,18 @@ public class AgentService extends AccessibilityService {
         main.postDelayed(aloneCheck, 1000);
         Server.warm(this);
         new Thread("pa-apps") { @Override public void run() { launcherApps(); } }.start();
+        // The list of apps (names only) stays current: an install or uninstall reads it again.
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter();
+            f.addAction(android.content.Intent.ACTION_PACKAGE_ADDED);
+            f.addAction(android.content.Intent.ACTION_PACKAGE_REMOVED);
+            f.addDataScheme("package");
+            android.content.BroadcastReceiver r = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(android.content.Context c, android.content.Intent i) { phone.appsChanged(); }
+            };
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED);
+            else registerReceiver(r, f);
+        } catch (Exception ignored) { }
         refreshDot();
     }
 
@@ -104,9 +116,38 @@ public class AgentService extends AccessibilityService {
 
     /** Starts a task from the voice dot, with the same settings as the main screen. */
     void startVoiceTask(String text) {
-        if (!Server.configured(this)) { showPanel("This copy of Pilot has no server address yet.", false); return; }
+        if (!Server.configured(this)) { showPanel("This copy of me has no server address yet.", false); return; }
         Prefs.setLastTask(this, text);
         startTask(text, "voice", false);
+    }
+
+    /**
+     * They said yes to the side button: Pilot adds "talk to pilot" to the app list and sets the button itself, as a
+     * task. When the task ends, the bubble says how to call Pilot now.
+     */
+    void setUpSideButton() {
+        SideButton.enableTalkEntry(this);
+        AgentLog.add("Side button: setting it up for you");
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button setup started");
+        final long began = android.os.SystemClock.uptimeMillis();
+        // A moment for the app list to take in "talk to pilot" before Settings reads it.
+        main.postDelayed(new Runnable() { @Override public void run() { startTask(SideButton.task(), "voice", false); } }, 600);
+        main.postDelayed(new Runnable() {
+            @Override public void run() {
+                long t = android.os.SystemClock.uptimeMillis() - began;
+                if (isRunning() && t < 240000) { main.postDelayed(this, 1000); return; }
+                if (t < 3000) { main.postDelayed(this, 1000); return; }
+                Boolean set = SideButton.isSet(AgentService.this);
+                String line = Boolean.FALSE.equals(set)
+                        ? "I couldn't finish the side button. Tap me and start speaking. You can try it again from Pilot's settings."
+                        : "All set. Now just tap me, or " + SideButton.how() + ", and start speaking.";
+                AgentLog.add("Side button: " + (set == null ? "can't read the setting" : set ? "set" : "not set"));
+                Prefs.setSideButton(AgentService.this, !Boolean.FALSE.equals(set));
+                Prefs.setSideOffered(AgentService.this, true);
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST side button setup ended: " + (set == null ? "unknown" : set) + ", said: " + line);
+                chatNote(line, 20000);
+            }
+        }, 3000);
     }
 
     /** Setup just finished: the first-run tutorial shows on the dot. */
@@ -131,6 +172,11 @@ public class AgentService extends AccessibilityService {
 
     void simulateVoiceFile(final String path) {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    }
+
+    /** Test hook: a tap-to-talk session fed with revised transcripts, frames split by " / ". */
+    void simulateFrames(final String frames, final long paceMs) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFrames(frames.split(" / "), paceMs); } });
     }
 
     /** Test hook: types a fake transcript into the voice bubble and lets go. */
@@ -660,8 +706,8 @@ public class AgentService extends AccessibilityService {
         AgentLog.add("Turning Pilot off so " + PaymentApps.name(pkg) + " can take your payment");
         stopByUser();
         main.post(new Runnable() { @Override public void run() {
-            android.widget.Toast.makeText(AgentService.this, "Pilot turned itself off so " + PaymentApps.name(pkg)
-                    + " can take your payment. Turn it back on with your accessibility shortcut, or in Pilot.", android.widget.Toast.LENGTH_LONG).show();
+            android.widget.Toast.makeText(AgentService.this, Style.low("I turned myself off so " + PaymentApps.name(pkg)
+                    + " can take your payment. Turn me back on with your accessibility shortcut, or in my app."), android.widget.Toast.LENGTH_LONG).show();
         } });
         main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); } }, 400);
     }

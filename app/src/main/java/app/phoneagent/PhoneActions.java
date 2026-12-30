@@ -178,6 +178,8 @@ final class PhoneActions {
     }
 
     private volatile List<String[]> appsCache;
+    /** An app was installed or removed: the list is read again the next time it's needed. */
+    void appsChanged() { appsCache = null; }
     private volatile long appsAt;
 
     /** Launcher apps as label to package, cached for a few minutes (reading every app's name can take seconds). */
