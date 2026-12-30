@@ -64,6 +64,22 @@
             </intent-filter>
         </activity>
 
+        <!-- "talk to pilot": a second app entry that starts the dot listening. Phones that let the side button open
+             an app (Samsung: Double press > Open app) can open this one, so the button starts listening. Off until
+             the side button is set up, so it isn't in the app list for nothing. -->
+        <activity-alias
+            android:name=".TalkToPilot"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/talk_name"
+            android:targetActivity=".AssistActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".AgentService"
             android:exported="true"

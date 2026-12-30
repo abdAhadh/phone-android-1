@@ -1,6 +1,6 @@
 package app.phoneagent;
 
 final class BuildInfo {
-    static final String VERSION = "0.7";
+    static final String VERSION = "0.7.3";   // keep equal to versionName in build.gradle.kts
     private BuildInfo() {}
 }
