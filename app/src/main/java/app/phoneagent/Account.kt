@@ -82,7 +82,12 @@ object Account {
     @Volatile private var pendingEmail: (() -> Unit)? = null
 
     /** EmailSignInActivity calls this when the email account is signed in and confirmed. */
-    fun emailDone() { val f = pendingEmail; pendingEmail = null; Server.warm(app?.applicationContext ?: return); f?.invoke() }
+    fun emailDone() {
+        val f = pendingEmail; pendingEmail = null
+        AgentService.get()?.refreshDot()
+        app?.applicationContext?.let { Server.warm(it) }
+        f?.invoke()
+    }
 
     private fun testBuild(ctx: Context) = ctx.resources.getBoolean(R.bool.test_build)
 
@@ -107,6 +112,7 @@ object Account {
                     else -> signInWithGoogle(act)
                 }
                 AgentLog.add("TEST signed in: " + provider(act))
+                AgentService.get()?.refreshDot()
                 Server.warm(act)
                 onDone()
             } catch (e: GetCredentialCancellationException) {
@@ -136,6 +142,15 @@ object Account {
             throw IllegalStateException("unexpected credential " + c.type)
         val google = GoogleIdTokenCredential.createFrom(c.data)
         auth(act).signInWithCredential(GoogleAuthProvider.getCredential(google.idToken, null)).await()
+    }
+
+    /** Test build only (TestReceiver "signin"): the anonymous test account, for runs that skip the setup tour. */
+    fun signInForTest(ctx: Context) {
+        if (!testBuild(ctx)) return
+        auth(ctx).signInAnonymously().addOnCompleteListener {
+            AgentLog.add("TEST signed in: " + (if (it.isSuccessful) "test" else "failed " + it.exception?.message))
+            AgentService.get()?.refreshDot()
+        }
     }
 
     /** "google", "email" or "test", for the settings row. */
@@ -170,6 +185,8 @@ object Account {
     fun signOut(ctx: Context) {
         AgentLog.add("TEST signed out")
         auth(ctx).signOut()
+        AgentService.get()?.stopTask("signed out")
+        AgentService.get()?.refreshDot()
         (ctx as? ComponentActivity)?.lifecycleScope?.launch {
             runCatching { CredentialManager.create(ctx).clearCredentialState(ClearCredentialStateRequest()) }
         }

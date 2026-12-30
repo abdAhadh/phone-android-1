@@ -80,6 +80,8 @@ if [ -n "${SKIP_TOUR:-}" ]; then
   $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
   $A shell settings put secure accessibility_enabled 1
   $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 6
+  # No tasks without an account: these runs skip welcome, so the test account signs in by command.
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd signin >/dev/null; sleep 5
   $A shell input keyevent KEYCODE_HOME; sleep 2
 else
 $A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
@@ -518,6 +520,10 @@ if [ -z "${SKIP_TOUR:-}" ]; then
   tap_text "settings"; sleep 3; $A exec-out screencap -p > "$TA/2-settings.png"
   $A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $A exec-out cat /sdcard/ui.xml > "$TA/settings-ui.xml" 2>/dev/null
   tap_text "sign out"; sleep 6; $A exec-out screencap -p > "$TA/3-after-sign-out.png"
+  # Signed out: a task (as from the dot or side button) is refused, and the dot is gone.
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "Open the Clock app" >/dev/null; sleep 4
+  $A shell input keyevent KEYCODE_HOME; sleep 2; $A exec-out screencap -p > "$TA/3b-home-screen-signed-out.png"
+  $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
   tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
   $A logcat -d -s PhoneAgent:I > "$TA/app-log.txt"
   echo "--- account log ---"; grep -E "TEST (sign|credits|setup step)|Sign" "$TA/app-log.txt" | cut -c1-200
@@ -557,11 +563,13 @@ cat "$OUT/summary.tsv"
   # Accounts: sign-in on welcome, free credits counted on the account, account rows in settings, sign out, sign in again.
   if [ -z "${SKIP_TOUR:-}" ]; then
     grep -q "TEST signed in: test" "$T/app-log.txt" && echo -e "signin\tPASS\tcontinue with email signs in (the test build's anonymous account)" || echo -e "signin\tFAIL\tcontinue with email signs in (the test build's anonymous account)"
-    cu=$(grep -o 'TEST credits: used [0-9]* of [0-9]*' "$OUT/account/app-log.txt" 2>/dev/null | tail -1)
+    # The account the tasks ran on: its last credits line before sign out (signing in again makes a fresh test account).
+    cu=$(sed '/TEST signed out/q' "$OUT/account/app-log.txt" 2>/dev/null | grep -o 'TEST credits: used [0-9]* of [0-9]*' | tail -1)
     un=$(echo "$cu" | awk '{print $4}')
     [ -n "$un" ] && [ "$un" -gt 0 ] && echo -e "credits\tPASS: ${cu#TEST credits: }\tthe account gets free credits and its tasks spend them" || echo -e "credits\tFAIL: ${cu:-no credits line}\tthe account gets free credits and its tasks spend them"
     grep -q 'text="sign out"' "$OUT/account/settings-ui.xml" 2>/dev/null && grep -q 'signed in with test' "$OUT/account/settings-ui.xml" && echo -e "rows\tPASS\tsettings shows the account and sign out" || echo -e "rows\tFAIL\tsettings shows the account and sign out"
     if grep -q "TEST signed out" "$OUT/account/app-log.txt" 2>/dev/null && sed -n '/TEST signed out/,$p' "$OUT/account/app-log.txt" | grep -q "TEST setup step: Welcome"; then echo -e "signout\tPASS\tsign out goes back to the sign-in buttons on welcome"; else echo -e "signout\tFAIL\tsign out goes back to the sign-in buttons on welcome"; fi
+    grep -q "TEST task refused: not signed in" "$OUT/account/app-log.txt" 2>/dev/null && ! sed -n '/TEST signed out/,/TEST signed in/p' "$OUT/account/app-log.txt" | grep -q " Step 1:" && echo -e "locked\tPASS\tsigned out, Pilot runs no task" || echo -e "locked\tFAIL\tsigned out, Pilot runs no task"
     sed -n '/TEST signed out/,$p' "$OUT/account/app-log.txt" 2>/dev/null | grep -q "TEST signed in: test" && echo -e "again\tPASS\tsigning in again after sign out works" || echo -e "again\tFAIL\tsigning in again after sign out works"
   fi
   vn=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2); bv=$(grep -o 'VERSION = "[^"]*"' app/src/main/java/app/phoneagent/BuildInfo.java | cut -d'"' -f2)

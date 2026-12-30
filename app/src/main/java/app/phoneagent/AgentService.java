@@ -84,7 +84,8 @@ public class AgentService extends AccessibilityService {
             @Override public void run() {
                 if (wm == null) return;
                 if (voice == null) voice = new VoiceDot(AgentService.this, wm);
-                if (Prefs.voiceDot(AgentService.this)) voice.show(); else voice.remove();
+                // No account, no dot: a signed-out phone shows the dot again once it signs in.
+                if (Prefs.voiceDot(AgentService.this) && Account.signedIn(AgentService.this)) voice.show(); else voice.remove();
                 overlays.attach(voice, chat, guide);
             }
         });
@@ -371,6 +372,11 @@ public class AgentService extends AccessibilityService {
     /** The side button (or "talk to pilot"): the dot listens. Off in Settings, the side button doesn't call Pilot. */
     void onAssist(boolean talkEntry) {
         if (!talkEntry && !Prefs.sideButton(this)) { AgentLog.add("Side button: off in settings, so I'm not listening"); return; }
+        if (!Account.signedIn(this)) {
+            AgentLog.add("TEST side button: not signed in, opening the app");
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return;
+        }
         main.post(new Runnable() {
             @Override public void run() {
                 if (wm == null) return;
@@ -487,6 +493,12 @@ public class AgentService extends AccessibilityService {
 
     /** inChat: the words are in the chat already (a late message), so they aren't shown twice. */
     synchronized void startTask(String goal, String source, boolean stillSpeaking, boolean inChat) {
+        if (!Account.signedIn(this)) {
+            // Signing up comes first (his ask): no tasks without an account.
+            AgentLog.add("TEST task refused: not signed in");
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return;
+        }
         if (isRunning()) {
             // A new message while a task runs goes to that task, so it isn't lost.
             userMessage(goal, source);
