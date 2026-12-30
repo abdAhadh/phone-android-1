@@ -575,14 +575,22 @@ public class Agent extends Thread {
                 }
                 // From a v0.8 test: the chat showed the same text from an earlier task, and the answer said "sent" with no Send
                 // in this one.
-                if (ok && !noSendChecked && !actions.sentAny() && SAYS_SENT.matcher(msg).find() && !SAYS_NOT_SENT.matcher(msg).find()) {
+                boolean claimsSent = ok && !actions.sentAny() && SAYS_SENT.matcher(msg).find() && !SAYS_NOT_SENT.matcher(msg).find();
+                if (claimsSent && noSendChecked && asksToSend()) {
+                    // Still no Send: never tell them it went.
+                    AgentLog.add("Send check: still nothing sent, so I say so");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST send check: answer replaced, nothing was sent");
+                    return "Couldn't finish: I didn't send it this time. The same words in the chat are from before. Ask me again and I'll send it.";
+                }
+                if (claimsSent && !noSendChecked) {
                     noSendChecked = true;
                     AgentLog.add("Send check: the answer says sent, but nothing was sent in this task");
                     if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST send check: says sent with no send");
                     brain.answer(t, "Not finished yet: your message says it was sent, but you haven't tapped Send (or pressed Enter in a "
-                            + "message box) in this task. A message already in the chat is from before. If the task asks you to send "
-                            + "something, type it and tap Send now. If the person only asked about a message from before, call finish again with "
-                            + "the same message." + news()
+                            + "message box) in this task. A message already in the chat is from before, not from this task. If the "
+                            + "person asked you to send something, they want it sent now, even if the same words show from before: type "
+                            + "it in the message box and tap Send. If they only asked about a message from before, call finish again "
+                            + "with the same message." + news()
                             + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, false);
                     open = null;
                     continue;
@@ -774,6 +782,9 @@ public class Agent extends Thread {
     // ------------------------------------------------------------------ screens and extra calls
 
     private boolean finishChecked, claimChecked, unsentChecked, notSentChecked, noSendChecked;
+    /** True if the request asks to send something (a text, a message, an email), not only to look. */
+    private boolean asksToSend() { String g = goal; return g != null && SENDS.matcher(g).find(); }
+    private static final java.util.regex.Pattern SENDS = java.util.regex.Pattern.compile("(?i)\\b(send|text|message|mail|reply|tell)\\b");
     private static final java.util.regex.Pattern SAYS_NOT_SENT = java.util.regex.Pattern.compile(
             "(?i)\\b(not|never|wasn.t|isn.t|hasn.t)\\s+(been\\s+|yet\\s+)?sent\\b|\\b(didn.t|did not)\\s+send\\b");
     private static final java.util.regex.Pattern SAYS_SENT = java.util.regex.Pattern.compile("(?i)\\b(sent|texted|messaged|delivered)\\b");
