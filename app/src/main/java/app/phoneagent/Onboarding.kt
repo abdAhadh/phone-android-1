@@ -369,7 +369,7 @@ private fun BoxScope.MicPreview() {
         Box(Modifier.fillMaxWidth().height(30.dp).background(Brand.Fill, RoundedCornerShape(8.dp)))
     }
     Box(Modifier.fillMaxSize().background(Color(0x66000000)))
-    Column(Modifier.align(Alignment.TopCenter).padding(top = 70.dp).width(210.dp).clip(RoundedCornerShape(20.dp)).background(AndroidBg)
+    Column(Modifier.align(Alignment.TopCenter).padding(top = 40.dp).width(210.dp).clip(RoundedCornerShape(20.dp)).background(AndroidBg)
         .padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Glyph(R.drawable.g_mic, 18.dp, AndroidBlue)
         Spacer(Modifier.height(8.dp))
@@ -382,7 +382,7 @@ private fun BoxScope.MicPreview() {
             }
         }
     }
-    TapRing(Modifier.align(Alignment.TopCenter).offset(x = 80.dp, y = 126.dp))
+    TapRing(Modifier.align(Alignment.TopCenter).offset(x = 80.dp, y = 96.dp))
 }
 
 // ---------------------------------------------------------------- the steps

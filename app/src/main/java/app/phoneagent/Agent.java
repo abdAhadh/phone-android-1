@@ -573,6 +573,20 @@ public class Agent extends Thread {
                     open = null;
                     continue;
                 }
+                // From a v0.8 test: the chat showed the same text from an earlier task, and the answer said "sent" with no Send
+                // in this one.
+                if (ok && !noSendChecked && !actions.sentAny() && SAYS_SENT.matcher(msg).find() && !SAYS_NOT_SENT.matcher(msg).find()) {
+                    noSendChecked = true;
+                    AgentLog.add("Send check: the answer says sent, but nothing was sent in this task");
+                    if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST send check: says sent with no send");
+                    brain.answer(t, "Not finished yet: your message says it was sent, but you haven't tapped Send (or pressed Enter in a "
+                            + "message box) in this task. A message already in the chat is from before. If the task asks you to send "
+                            + "something, type it and tap Send now. If the person only asked about a message from before, call finish again with "
+                            + "the same message." + news()
+                            + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, false);
+                    open = null;
+                    continue;
+                }
                 // From a v0.8 test: Send was tapped and the box was empty, yet the answer said "not sent" (it read an old screen).
                 if (!notSentChecked && actions.sentAny() && actions.unsentText() == null && SAYS_NOT_SENT.matcher(msg).find()) {
                     notSentChecked = true;
@@ -759,7 +773,7 @@ public class Agent extends Thread {
 
     // ------------------------------------------------------------------ screens and extra calls
 
-    private boolean finishChecked, claimChecked, unsentChecked, notSentChecked;
+    private boolean finishChecked, claimChecked, unsentChecked, notSentChecked, noSendChecked;
     private static final java.util.regex.Pattern SAYS_NOT_SENT = java.util.regex.Pattern.compile(
             "(?i)\\b(not|never|wasn.t|isn.t|hasn.t)\\s+(been\\s+|yet\\s+)?sent\\b|\\b(didn.t|did not)\\s+send\\b");
     private static final java.util.regex.Pattern SAYS_SENT = java.util.regex.Pattern.compile("(?i)\\b(sent|texted|messaged|delivered)\\b");
