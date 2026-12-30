@@ -36,7 +36,7 @@ final class StatusIsland {
     private FrameLayout root, pill;
     private Loader loader;
     private View greenDot;
-    private TextView text, oldText;
+    private TextView text;
     private WindowManager.LayoutParams lp;
     private ValueAnimator widthAnim;
     private int curW;
@@ -184,6 +184,8 @@ final class StatusIsland {
     /** The new words slide up into place as the old ones slide out, while the pill's width eases to fit. */
     private void setText(String s) {
         shown = s;
+        s = Style.low(s);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST island says: " + s);
         final TextView next = new TextView(ctx);
         next.setText(s);
         next.setTextColor(TEXT);
