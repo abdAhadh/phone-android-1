@@ -34,11 +34,13 @@ class MainActivity : ComponentActivity() {
         askMic.value = intent?.getBooleanExtra(EXTRA_ASK_MIC, false) == true
         setContent {
             PhoneAgentTheme {
+                // No account, no Pilot: a signed-out phone (new, or signed out in settings) starts at welcome's sign-in.
+                val signedIn = Account.signedIn(this)
                 var screen by rememberSaveable {
-                    mutableStateOf(if (Prefs.setupDone(this) && !askMic.value) "home" else "setup")
+                    mutableStateOf(if (signedIn && Prefs.setupDone(this) && !askMic.value) "home" else "setup")
                 }
                 var start by rememberSaveable {
-                    mutableStateOf(if (askMic.value) Step.Mic else if (Prefs.setupDone(this)) Step.Access
+                    mutableStateOf(if (!signedIn) Step.Welcome else if (askMic.value) Step.Mic else if (Prefs.setupDone(this)) Step.Access
                         else runCatching { Step.valueOf(Prefs.setupStep(this)) }.getOrDefault(Step.Welcome))
                 }
                 if (askMic.value) { askMic.value = false; start = Step.Mic; screen = "setup" }

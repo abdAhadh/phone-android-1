@@ -80,12 +80,14 @@ if [ -n "${SKIP_TOUR:-}" ]; then
   $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
   $A shell settings put secure accessibility_enabled 1
   $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 6
+  # No tasks without an account: these runs skip welcome, so the test account signs in by command.
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd signin >/dev/null; sleep 5
   $A shell input keyevent KEYCODE_HOME; sleep 2
 else
 $A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
 rec_start 00-setup
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 9; shot 01-welcome
-tap_text "continue with email"; sleep 3; shot 02a-restricted-settings
+tap_text "continue with email"; sleep 7; shot 02a-restricted-settings
 # Step 1 on Android 13 and up: restricted settings (an adb install isn't restricted, so "already allowed" goes on).
 tap_text "already allowed"; sleep 3; shot 02-screen-access
 tap_text "Open settings"; sleep 9; shot 03-android-settings
@@ -509,11 +511,28 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   echo "Check: $verdict"
   echo "--- app log ---"; sed 's/^[^:]*: //' "$d/app-log.txt" | cut -c1-400
 done
+# Accounts (sign-up): the tasks above ran signed in (the tour's "continue with email" is an anonymous test account).
+# Home shows the account's credits; settings has the account rows; sign out goes back to welcome, and signing in
+# again works.
+if [ -z "${SKIP_TOUR:-}" ]; then
+  TA="$OUT/account"; mkdir -p "$TA"; $A logcat -c
+  $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 8; $A exec-out screencap -p > "$TA/1-home.png"
+  tap_text "settings"; sleep 3; $A exec-out screencap -p > "$TA/2-settings.png"
+  $A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $A exec-out cat /sdcard/ui.xml > "$TA/settings-ui.xml" 2>/dev/null
+  tap_text "sign out"; sleep 6; $A exec-out screencap -p > "$TA/3-after-sign-out.png"
+  # Signed out: a task (as from the dot or side button) is refused, and the dot is gone.
+  $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "Open the Clock app" >/dev/null; sleep 4
+  $A shell input keyevent KEYCODE_HOME; sleep 2; $A exec-out screencap -p > "$TA/3b-home-screen-signed-out.png"
+  $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
+  tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
+  $A logcat -d -s PhoneAgent:I > "$TA/app-log.txt"
+  echo "--- account log ---"; grep -E "TEST (sign|credits|setup step)|Sign" "$TA/app-log.txt" | cut -c1-200
+fi
 $A logcat -d > "$OUT/full-logcat.txt"
 { [ -n "${MODEL:-}" ] || [ -n "${DUMP:-}" ]; } && $A pull /sdcard/Android/data/app.phoneagent/files/steps "$OUT/steps" >/dev/null 2>&1 || true
 # Shrink screenshots so the results branch stays small.
 command -v convert >/dev/null || sudo apt-get install -y -qq imagemagick >/dev/null
-for f in "$OUT"/*/shots/*.png "$OUT"/tour/*.png; do [ -f "$f" ] && convert "$f" -resize 360x -quality 60 "${f%.png}.jpg" && rm "$f"; done
+for f in "$OUT"/*/shots/*.png "$OUT"/tour/*.png "$OUT"/account/*.png; do [ -f "$f" ] && convert "$f" -resize 360x -quality 60 "${f%.png}.jpg" && rm "$f"; done
 cat "$OUT/summary.tsv"
 # The dot must be on screen whenever the bubble is: count any moment it wasn't, across every task.
 { echo "bubble without dot: $(cat "$OUT"/*/app-log.txt | grep -c 'TEST bubble shown without the dot')";
@@ -540,6 +559,18 @@ cat "$OUT/summary.tsv"
     case "$order" in "Welcome Restricted Access Mic "*) echo -e "order\tPASS: $order\tsetup order: restricted settings, screen access, microphone";;
       *) echo -e "order\tFAIL: $order\tsetup order: restricted settings, screen access, microphone";; esac
     grep -q "Tutorial: asked whether to set up the side button" "$T/app-log.txt" && echo -e "hi\tPASS\tafter setup the dot says hi and offers to set up the side button" || echo -e "hi\tFAIL\tafter setup the dot says hi and offers to set up the side button"
+  fi
+  # Accounts: sign-in on welcome, free credits counted on the account, account rows in settings, sign out, sign in again.
+  if [ -z "${SKIP_TOUR:-}" ]; then
+    grep -q "TEST signed in: test" "$T/app-log.txt" && echo -e "signin\tPASS\tcontinue with email signs in (the test build's anonymous account)" || echo -e "signin\tFAIL\tcontinue with email signs in (the test build's anonymous account)"
+    # The account the tasks ran on: its last credits line before sign out (signing in again makes a fresh test account).
+    cu=$(sed '/TEST signed out/q' "$OUT/account/app-log.txt" 2>/dev/null | grep -o 'TEST credits: used [0-9]* of [0-9]*' | tail -1)
+    un=$(echo "$cu" | awk '{print $4}')
+    [ -n "$un" ] && [ "$un" -gt 0 ] && echo -e "credits\tPASS: ${cu#TEST credits: }\tthe account gets free credits and its tasks spend them" || echo -e "credits\tFAIL: ${cu:-no credits line}\tthe account gets free credits and its tasks spend them"
+    grep -q 'text="sign out"' "$OUT/account/settings-ui.xml" 2>/dev/null && grep -q 'signed in with test' "$OUT/account/settings-ui.xml" && echo -e "rows\tPASS\tsettings shows the account and sign out" || echo -e "rows\tFAIL\tsettings shows the account and sign out"
+    if grep -q "TEST signed out" "$OUT/account/app-log.txt" 2>/dev/null && sed -n '/TEST signed out/,$p' "$OUT/account/app-log.txt" | grep -q "TEST setup step: Welcome"; then echo -e "signout\tPASS\tsign out goes back to the sign-in buttons on welcome"; else echo -e "signout\tFAIL\tsign out goes back to the sign-in buttons on welcome"; fi
+    grep -q "TEST task refused: not signed in" "$OUT/account/app-log.txt" 2>/dev/null && ! sed -n '/TEST signed out/,/TEST signed in/p' "$OUT/account/app-log.txt" | grep -q " Step 1:" && echo -e "locked\tPASS\tsigned out, Pilot runs no task" || echo -e "locked\tFAIL\tsigned out, Pilot runs no task"
+    sed -n '/TEST signed out/,$p' "$OUT/account/app-log.txt" 2>/dev/null | grep -q "TEST signed in: test" && echo -e "again\tPASS\tsigning in again after sign out works" || echo -e "again\tFAIL\tsigning in again after sign out works"
   fi
   vn=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2); bv=$(grep -o 'VERSION = "[^"]*"' app/src/main/java/app/phoneagent/BuildInfo.java | cut -d'"' -f2)
   [ "$vn" = "$bv" ] && echo -e "ver\tPASS: $vn\tsettings shows the app's own version" || echo -e "ver\tFAIL: app $vn, settings $bv\tsettings shows the app's own version"

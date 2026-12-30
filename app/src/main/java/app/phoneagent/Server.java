@@ -99,10 +99,11 @@ final class Server {
         for (int attempt = 0; attempt < 2; attempt++) {
             Map<String, String> h = new LinkedHashMap<String, String>();
             h.put("authorization", "Bearer " + token(c));
+            Account.addUser(c, h);
             Http.Result r = Http.send("POST", base(c) + "/api/v1/voice/token", h,
                     new JSONObject().put("vocabulary", vocabulary == null ? new JSONArray() : vocabulary)
                             .put("languages", LiveTranscriber.skipLanguages ? new JSONArray() : spokenLanguages()).toString(), 15000);
-            if (r.code == 401) { forgetToken(c); continue; }
+            if (r.code == 401) { if (signinRefused(c, r)) continue; forgetToken(c); continue; }
             if (r.code != 200) throw new Exception(errorText(r, "Voice is unavailable right now"));
             return new JSONObject(r.body);
         }
@@ -114,9 +115,10 @@ final class Server {
         for (int attempt = 0; attempt < 2; attempt++) {
             Map<String, String> h = new LinkedHashMap<String, String>();
             h.put("authorization", "Bearer " + token(c));
+            Account.addUser(c, h);
             Http.Result r = Http.send("POST", base(c) + "/api/v1/voice/realtime", h,
                     new JSONObject().put("apps", apps == null ? new JSONArray() : apps).toString(), 15000);
-            if (r.code == 401) { forgetToken(c); continue; }
+            if (r.code == 401) { if (signinRefused(c, r)) continue; forgetToken(c); continue; }
             if (r.code != 200) throw new Exception(errorText(r, "Realtime voice is unavailable right now"));
             return new JSONObject(r.body);
         }
@@ -129,13 +131,21 @@ final class Server {
             for (int attempt = 0; attempt < 2; attempt++) {
                 Map<String, String> h = new LinkedHashMap<String, String>();
                 h.put("authorization", "Bearer " + token(c));
+            Account.addUser(c, h);
                 Http.Result r = Http.send("GET", base(c) + "/api/v1/status", h, null, 20000);
-                if (r.code == 401) { forgetToken(c); continue; }
+                if (r.code == 401) { if (signinRefused(c, r)) continue; forgetToken(c); continue; }
                 if (r.code != 200) return errorText(r, "The server didn't answer properly");
                 JSONObject j = new JSONObject(r.body);
                 JSONObject m = j.optJSONObject("models");
                 Prefs.setServerModels(c, Prefs.GEMINI, list(m == null ? null : m.optJSONArray("gemini")));
                 JSONObject d = j.optJSONObject("device");
+                // A signed-in account: its credits (Home reads "used N of M" from this line).
+                JSONObject cr = j.optJSONObject("credits");
+                if (cr != null && cr.optInt("total") > 0) {
+                    AgentLog.add("TEST credits: used " + (cr.optInt("total") - cr.optInt("left")) + " of " + cr.optInt("total"));
+                    return "Connected. This account has used " + (cr.optInt("total") - cr.optInt("left")) + " of "
+                            + cr.optInt("total") + " credits.";
+                }
                 if (j.optBoolean("server_busy")) return "Connected, but the server has reached today's limit. Try tomorrow.";
                 if (d != null && d.optInt("request_limit") > 0) {
                     return "Connected. This phone has used " + d.optInt("requests_today") + " of "
@@ -146,8 +156,22 @@ final class Server {
             return "The server didn't accept this install. Try again in a minute.";
         } catch (Exception e) {
             String m = e.getMessage();
+            if (m != null && m.startsWith("sign in")) return m;
             return m != null && m.startsWith("This copy") ? m : "Couldn't reach Pilot's server. Check your internet connection.";
         }
+    }
+
+    /**
+     * A 401 about the account, not the install: an expired sign-in gets a fresh token (true: retry). A phone with
+     * no account at all throws, since retrying can't help; the person signs in from the welcome screen.
+     */
+    static boolean signinRefused(Context c, Http.Result r) throws Exception {
+        String code = "";
+        try { JSONObject e = new JSONObject(r.body).optJSONObject("error"); if (e != null) code = e.optString("code"); }
+        catch (Exception ignored) { }
+        if ("signin_expired".equals(code)) { Account.refresh(c); return true; }
+        if ("signin_needed".equals(code)) throw new Exception(errorText(r, "sign in to keep using pilot."));
+        return false;
     }
 
     private static String list(JSONArray a) {

@@ -4,3 +4,7 @@
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
+
+# Credential Manager finds its Play services provider by name (google sign-in).
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }

@@ -11,7 +11,7 @@ import android.content.Intent;
  * cmd: run (task), stop, confirm (answer: allow|deny|ask), voice (text: fake transcript, for the dot's UI),
  *      voicefile (path: 16 kHz mono PCM or WAV, streamed through Gemini live transcription), engine (value),
  *      dot (state: on|off), reply (text: a typed chat message), endsession, guide (state), assist (side button),
- *      memwipe, memdump
+ *      memwipe, memdump, signin (the test build's anonymous account, for runs that skip the setup tour)
  */
 public class TestReceiver extends BroadcastReceiver {
 
@@ -28,6 +28,7 @@ public class TestReceiver extends BroadcastReceiver {
         if ("payapp".equals(cmd)) { PaymentApps.testPackage = i.getStringExtra("text"); return; }
         if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }
         if ("server".equals(cmd)) { Prefs.setServerOverride(c, String.valueOf(i.getStringExtra("value"))); return; }
+        if ("signin".equals(cmd)) { Account.signInForTest(c); return; }
         if ("dump".equals(cmd)) { Prefs.setDumpSteps(c, !"off".equals(i.getStringExtra("state"))); return; }
         if (s == null) { AgentLog.add("TEST: accessibility service not connected"); return; }
         if ("run".equals(cmd)) {

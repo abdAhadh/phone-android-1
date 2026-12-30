@@ -106,12 +106,12 @@ private fun UsageCard(used: Int, limit: Int) {
             }
         }
         Spacer(Modifier.height(12.dp))
-        Text(if (known) "of $limit free credits today" else "i'm checking what you have left",
+        Text(if (known) "of $limit free credits" else "i'm checking what you have left",
             style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
         Spacer(Modifier.height(14.dp))
         Box(Modifier.height(36.dp).clip(RoundedCornerShape(50)).background(Brand.Ink).clickable {
             AgentLog.add("TEST home: buy credits")
-            android.widget.Toast.makeText(ctx, "buying credits comes soon. for now you get $limit free credits every day.", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(ctx, "buying credits comes soon. for now you have $limit free credits.", android.widget.Toast.LENGTH_LONG).show()
         }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             Text("buy credits", style = MaterialTheme.typography.labelMedium, color = Color.White)
         }
