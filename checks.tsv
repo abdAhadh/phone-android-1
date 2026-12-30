@@ -1,0 +1,21 @@
+1	FAIL: missing TEST memory summary:	@memhome
+2	PASS	@sidebutton
+3	FAIL: missing TEST settings: side button off; missing TEST talk to pilot entry 2; missing Side button: off in settings	@sideoff
+4	PASS	@voicefile Open the Clock app and set a timer for two minutes and call it tea break
+5	PASS	Set an alarm called gym for tomorrow. Ask me what time before you set it.
+6	PASS	@drag
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 630 ms over 1, warm connection 2 times)
+ver	PASS: 0.7.3	settings shows the app's own version
+lower	PASS: 115 texts, none with a capital	no capital letters in the bubble or the pill
+frame	PASS: always 693  px wide	bubble keeps one width while you speak
+shrink	PASS	bubble never shrinks while you speak
+frames-voicefile	FAIL: 94% slow	bubble and island while talking: 298 frames (90th percentile: 150ms, emulator without a GPU)
+frames-drag	FAIL: 92% slow	bubble hiding and coming back on drag: 27 frames (90th percentile: 117ms, emulator without a GPU)
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+still	PASS: 6 taps and swipes, none touched Pilot's windows	Pilot's windows stay still during its taps
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: never hidden, 20 screenshots taken from the apps' own windows	Pilot stays on screen during screenshots
