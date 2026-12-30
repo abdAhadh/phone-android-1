@@ -145,6 +145,7 @@ object Account {
     }
 
     /** Test build only (TestReceiver "signin"): the anonymous test account, for runs that skip the setup tour. */
+    @JvmStatic
     fun signInForTest(ctx: Context) {
         if (!testBuild(ctx)) return
         auth(ctx).signInAnonymously().addOnCompleteListener {
