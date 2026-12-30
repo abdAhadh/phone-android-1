@@ -1,0 +1,8 @@
+# v0.7.3 follow-up checks: what Pilot knows on the home screen, the side button switch in Settings, and three
+# older checks updated to how Pilot works now (answers by voice, the bubble moves with the dot).
+@memhome => TEST memory write: && TEST memory summary: && !couldn't write it
+@sidebutton => TEST side button setup ended: true && !I got stuck
+@sideoff => TEST settings: side button off && TEST talk to pilot entry 2 && Side button: off in settings
+@voicefile Open the Clock app and set a timer for two minutes and call it tea break => set_timer .*"seconds": ?120 && TEST island shown at the top && TEST bubble keeps your words while the island shows the step && TEST island done with a green dot
+@tapask 7:30 AM | Set an alarm called gym for tomorrow. Ask me what time before you set it. => Question: && !Done: Stopped && set_alarm .*"hour": ?7.*"minute": ?30
+@drag => TEST bubble next to the dot at && TEST bubble settled after the drag && !TEST bubble hidden while dragging
