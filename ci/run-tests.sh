@@ -164,7 +164,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   answer=""; amode=""
   case "$task" in @ask\ *|@typed\ *|@tapask\ *) amode="${task%% *}"; rest="${task#* }"; answer="${rest%% | *}"; task="${rest#* | }";; esac
   guide=0; case "$task" in @guide\ *) guide=1; task="${task#@guide }";; esac
-  # "@midask <question> | <task>": once the task is on its second step, <question> is said to Pilot (as a message
+  # "@midask <question> | <task>": once the task has taken its first step, <question> is said to Pilot (as a message
   # while it works); the answer should show in the bubble.
   midq=""; midsent=0; case "$task" in @midask\ *) rest="${task#@midask }"; midq="${rest%% | *}"; task="${rest#* | }";; esac
   [ $follow = 0 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd endsession >/dev/null
@@ -403,7 +403,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
     log=$($A logcat -d -s PhoneAgent:I)
     line=$(echo "$log" | grep -m1 ' Done: ' || true)
     if [ -n "$line" ]; then result="${line#*Done: }"; break; fi
-    if [ -n "$midq" ] && [ $midsent = 0 ] && echo "$log" | grep -q ' Step 2:'; then
+    if [ -n "$midq" ] && [ $midsent = 0 ] && echo "$log" | grep -q ' Step 1:'; then
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd reply --es text "$(printf '%q' "$midq")" >/dev/null
       midsent=1; echo "said during the task: $midq"
     fi
