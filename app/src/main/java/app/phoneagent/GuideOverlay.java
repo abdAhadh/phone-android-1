@@ -70,16 +70,18 @@ final class GuideOverlay {
             super(c);
             float d = getResources().getDisplayMetrics().density;
             ring.setStyle(Paint.Style.STROKE);
-            ring.setStrokeWidth(3.5f * d);
-            ring.setColor(Color.rgb(96, 165, 250));   // Pilot blue, not the old orange
+            ring.setStrokeWidth(2f * d);
+            ring.setColor(Tokens.ACCENT);
             glow.setStyle(Paint.Style.STROKE);
-            pill.setColor(Color.argb(240, 10, 26, 58));
-            txt.setColor(Color.WHITE);
+            pill.setColor(Tokens.RAISED);
+            pill.setShadowLayer(6 * d, 0, 2 * d, Tokens.SHADOW);
+            txt.setColor(Tokens.TEXT);
             txt.setTextSize(15 * d);
-            txt.setTypeface(Typeface.create(font, Typeface.BOLD));
+            txt.setFontFeatureSettings(Tokens.FEATURES);
+            txt.setTypeface(Typeface.create(font, 520, false));
         }
 
-        void set(Rect r, String l) { target.set(r); label = l == null ? "" : l; invalidate(); }
+        void set(Rect r, String l) { target.set(r); label = l == null ? "" : Style.low(l); invalidate(); }
 
         @Override protected void onDraw(Canvas c) {
             float d = getResources().getDisplayMetrics().density;
@@ -95,7 +97,7 @@ final class GuideOverlay {
             // Pulse: a fading ring that grows outward, then the solid ring.
             float grow = 14 * d * t;
             glow.setStrokeWidth(6 * d * (1 - t) + 1);
-            glow.setColor(Color.argb((int) (150 * (1 - t)), 96, 165, 250));
+            glow.setColor(Color.argb((int) (60 * (1 - t)), 0x5e, 0x6a, 0xd2));
             c.drawRoundRect(new RectF(r.left - grow, r.top - grow, r.right + grow, r.bottom + grow), rad + grow, rad + grow, glow);
             c.drawRoundRect(r, rad, rad, ring);
 

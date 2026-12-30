@@ -2,7 +2,7 @@ name: emulator-test
 on:
   push:
     branches: [main, 'ci-*']
-    paths-ignore: ["ci/voice-accuracy/**", ".github/workflows/voice-accuracy.yml", "ci/screens.sh", ".github/workflows/screens.yml", "ci/compare.txt", ".github/workflows/model-compare.yml", "ci/gw-credits.mjs"]
+    paths-ignore: ["ci/voice-accuracy/**", ".github/workflows/voice-accuracy.yml", "ci/compare.txt", ".github/workflows/model-compare.yml", "ci/gw-credits.mjs"]
   workflow_dispatch:
 concurrency:
   group: emulator-${{ github.ref_name }}

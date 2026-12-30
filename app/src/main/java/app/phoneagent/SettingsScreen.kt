@@ -1,179 +1,124 @@
 package app.phoneagent
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
+/**
+ * Settings (his ask): the floating voice dot, the side button and the version, as plain rows on the page
+ * (the redesign spec, section 11). Account rows join once sign-in is in.
+ */
 @Composable
-fun SettingsScreen(log: String, onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     var dot by remember { mutableStateOf(Prefs.voiceDot(ctx)) }
-    var fast by remember { mutableStateOf(Prefs.fast(ctx)) }
-    var serverStatus by remember { mutableStateOf("Checking…") }
-    var showLog by remember { mutableStateOf(false) }
-    var early by remember { mutableStateOf(Prefs.earlyStart(ctx)) }
-    var assistant by remember { mutableStateOf(AgentService.isAssistant(ctx)) }
-    var memFiles by remember { mutableStateOf(Memory.list(ctx)) }
-    var openFile by remember { mutableStateOf<String?>(null) }
+    var side by remember { mutableStateOf(Prefs.sideButton(ctx)) }
+    // The side button turns on when my setup task finishes: check again while this screen shows.
+    LaunchedEffect(Unit) { while (true) { side = Prefs.sideButton(ctx); kotlinx.coroutines.delay(1500) } }
 
-    // The assistant setting changes in Android's own settings screen; check again while this screen shows.
-    LaunchedEffect(Unit) {
-        while (true) { assistant = AgentService.isAssistant(ctx); memFiles = Memory.list(ctx); kotlinx.coroutines.delay(1500) }
-    }
-
-    LaunchedEffect(Unit) {
-        serverStatus = withContext(Dispatchers.IO) { Server.check(ctx) }
-    }
-
-    Column(Modifier.fillMaxSize().background(Brand.Cloud).systemBarsPadding().imePadding()
-        .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Brand.Ink) }
-            Text("Settings", style = MaterialTheme.typography.headlineSmall, color = Brand.Ink)
-        }
-        Spacer(Modifier.height(12.dp))
-
-        Section("Voice") {
-            SwitchRow("Floating voice dot", "Tap it on any screen to talk", dot) {
+    Column(Modifier.fillMaxSize().background(Brand.Ground).statusBarsPadding()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            Spacer(Modifier.height(24.dp))
+            Text("settings", style = MaterialTheme.typography.titleLarge, color = Brand.Ink)
+            Spacer(Modifier.height(16.dp))
+            SwitchRow(R.drawable.g_plane, "floating voice dot", "tap me on any screen to talk", dot) {
                 dot = it; Prefs.setVoiceDot(ctx, it); AgentService.get()?.refreshDot()
             }
-            Divider()
-            SwitchRow("Start while I speak", "Opens the app you need before you finish", early) {
-                early = it; Prefs.setEarlyStart(ctx, it)
+            SwitchRow(R.drawable.g_side, "side button",
+                if (side) "${SideButton.how()} to talk to me" else "turn it on and i'll set it up for you", side) { on ->
+                if (on) {
+                    val svc = AgentService.get()
+                    if (svc != null) { AgentLog.add("TEST settings: side button on"); svc.setUpSideButton() } else Setup.openAccessibility(ctx)
+                } else { AgentLog.add("TEST settings: side button off"); SideButton.turnOff(ctx); side = false }
+            }
+            Account.rows(ctx)
+            SectionLabel("about")
+            Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+                Glyph(R.drawable.g_log, 20.dp, Brand.Ink2)
+                Spacer(Modifier.width(12.dp))
+                Text("version", style = MaterialTheme.typography.bodyLarge, color = Brand.Ink, modifier = Modifier.weight(1f))
+                Text(BuildInfo.VERSION, style = MaterialTheme.typography.bodyLarge, color = Brand.Ink3)
             }
         }
-        Section("Side button") {
-            Text(if (assistant) "On. Long-press the side button to talk." else "Set Pilot as the default assistant app.",
-                style = MaterialTheme.typography.bodyMedium, color = Brand.InkSoft, modifier = Modifier.padding(vertical = 6.dp))
-            if (!assistant) {
-                PillButton("Open assistant settings", Modifier.padding(top = 4.dp, bottom = 10.dp)) { openAssistantSettings(ctx) }
-            }
-        }
-        Section("Memory") {
-            Text(if (memFiles.isEmpty()) "Nothing saved yet. Notes stay on this phone." else "Saved on this phone only.",
-                style = MaterialTheme.typography.bodyMedium, color = Brand.InkSoft, modifier = Modifier.padding(vertical = 6.dp))
-            memFiles.forEach { f ->
-                Divider()
-                Row(Modifier.fillMaxWidth().clickable { openFile = if (openFile == f) null else f }.padding(vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(f, style = MaterialTheme.typography.titleSmall, color = Brand.Ink, modifier = Modifier.weight(1f))
-                    PillButton("Delete") { Memory.delete(ctx, f); memFiles = Memory.list(ctx); if (openFile == f) openFile = null }
-                }
-                if (openFile == f) {
-                    Text(Memory.read(ctx, f) ?: "", style = MaterialTheme.typography.bodySmall, color = Brand.Ink,
-                        modifier = Modifier.fillMaxWidth().background(Brand.Cloud, RoundedCornerShape(14.dp)).padding(12.dp))
-                }
-            }
-            if (memFiles.isNotEmpty()) {
-                Divider()
-                PillButton("Wipe all memory", Modifier.padding(vertical = 10.dp), color = Brand.Bad) { Memory.wipe(ctx); memFiles = Memory.list(ctx); openFile = null }
-            }
-        }
-        Section("Speed") {
-            SwitchRow("Quickest thinking", "Faster steps, a little less careful", fast) { fast = it; Prefs.setFast(ctx, it) }
-        }
-        Section("Server") {
-            Text(serverStatus, style = MaterialTheme.typography.bodyMedium, color = Brand.InkSoft, modifier = Modifier.padding(vertical = 6.dp))
-        }
-        Section("Activity log") {
-            Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PillButton(if (showLog) "Hide" else "Show") { showLog = !showLog }
-                PillButton("Copy") { copy(ctx, log) }
-                PillButton("Clear") { AgentLog.clear() }
-            }
-            if (showLog) {
-                Text(
-                    log.ifEmpty { "Nothing yet." },
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).background(Brand.Cloud, RoundedCornerShape(14.dp))
-                        .verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()).padding(12.dp),
-                    fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = Brand.Ink,
-                )
-            }
-        }
-        Text("Pilot ${BuildInfo.VERSION}", style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft,
-            modifier = Modifier.padding(vertical = 20.dp))
+        TabBar(home = false, onHome = onBack, onSettings = {})
     }
 }
 
-internal fun openAssistantSettings(c: Context) {
-    val tries = listOf(android.provider.Settings.ACTION_VOICE_INPUT_SETTINGS, android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS,
-        android.provider.Settings.ACTION_SETTINGS)
-    for (a in tries) {
-        try { c.startActivity(android.content.Intent(a).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (e: Exception) { }
-    }
-}
-
-private fun copy(c: Context, text: String) {
-    val cm = c.getSystemService(ClipboardManager::class.java)
-    cm.setPrimaryClip(ClipData.newPlainText("Pilot log", text))
+@Composable
+fun SectionLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = Brand.Ink3,
+        modifier = Modifier.padding(top = 24.dp, bottom = 6.dp))
 }
 
 @Composable
-private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
-    FieldLabel(title)
-    Spacer(Modifier.height(8.dp))
-    Column(Modifier.fillMaxWidth().background(Brand.Card, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 8.dp), content = content)
-    Spacer(Modifier.height(20.dp))
-}
-
-@Composable
-private fun Divider() {
-    Spacer(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(1.dp).background(Brand.Line))
-}
-
-@Composable
-private fun SwitchRow(title: String, sub: String, on: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun SwitchRow(icon: Int, title: String, sub: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().height(56.dp).clickable(role = Role.Switch) { onChange(!on) }, verticalAlignment = Alignment.CenterVertically) {
+        Glyph(icon, 20.dp, Brand.Ink2)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = Brand.Ink)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft)
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = Brand.Ink)
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
         }
         Spacer(Modifier.width(12.dp))
-        Switch(on, onChange, colors = SwitchDefaults.colors(
-            checkedThumbColor = Color.White, checkedTrackColor = Brand.Sky, checkedBorderColor = Brand.Sky,
-            uncheckedThumbColor = Brand.InkSoft, uncheckedTrackColor = Brand.Card, uncheckedBorderColor = Brand.Line))
+        PilotSwitch(on)
+    }
+}
+
+/** The spec's switch: 40 x 24, a 20 dp knob, accent when on, the off gray when off. */
+@Composable
+fun PilotSwitch(on: Boolean) {
+    val track by animateColorAsState(if (on) Brand.Accent else Brand.Off, label = "track")
+    val x by animateDpAsState(if (on) 18.dp else 2.dp, spring(dampingRatio = 0.7f, stiffness = 1500f), label = "knob")
+    Box(Modifier.width(40.dp).height(24.dp).background(track, CircleShape)) {
+        Box(Modifier.offset(x = x, y = 2.dp).size(20.dp).background(Color.White, CircleShape))
+    }
+}
+
+/** Two solid glyphs at 1/4 and 3/4 of the width, no labels (spec section 10.5). */
+@Composable
+fun TabBar(home: Boolean, onHome: () -> Unit, onSettings: () -> Unit) {
+    Column(Modifier.fillMaxWidth().background(Brand.Ground).navigationBarsPadding()) {
+        Spacer(Modifier.fillMaxWidth().height(1.dp).background(Brand.Line))
+        Row(Modifier.fillMaxWidth().height(56.dp).padding(bottom = 0.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).fillMaxSize().semantics { contentDescription = "home" }.clickable(role = Role.Tab, onClick = onHome), contentAlignment = Alignment.Center) {
+                Glyph(R.drawable.g_home, 22.dp, if (home) Brand.Ink else Brand.Ink3)
+            }
+            Box(Modifier.weight(1f).fillMaxSize().semantics { contentDescription = "settings" }.clickable(role = Role.Tab, onClick = onSettings), contentAlignment = Alignment.Center) {
+                Glyph(R.drawable.g_gear, 22.dp, if (home) Brand.Ink3 else Brand.Ink)
+            }
+        }
     }
 }

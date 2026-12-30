@@ -1,13 +1,12 @@
 package app.phoneagent
 
-import android.content.Context
-import android.content.Intent
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,189 +14,179 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
 fun Home(tick: Int, onSettings: () -> Unit, onFix: (Step) -> Unit) {
     val ctx = LocalContext.current
-    var task by rememberSaveable { mutableStateOf("") }
-    var problem by remember { mutableStateOf<String?>(null) }
     var access by remember { mutableStateOf(Setup.accessibilityOn(ctx)) }
     var mic by remember { mutableStateOf(Setup.micOn(ctx)) }
-    var running by remember { mutableStateOf(false) }
-    var usage by remember { mutableStateOf("") }
-    var recent by remember { mutableStateOf(Prefs.recent(ctx)) }
-    var last by remember { mutableStateOf(Prefs.lastResult(ctx)) }
+    var used by remember { mutableStateOf(-1) }
+    var limit by remember { mutableStateOf(0) }
+    var known by remember { mutableStateOf(MemorySummary.cached(ctx)) }
 
     LaunchedEffect(tick) {
         access = Setup.accessibilityOn(ctx)
         mic = Setup.micOn(ctx)
-        recent = Prefs.recent(ctx)
-        last = Prefs.lastResult(ctx)
+        known = MemorySummary.cached(ctx)
         val s = withContext(Dispatchers.IO) { Server.check(ctx) }
-        usage = Regex("used (\\d+) of (\\d+)").find(s)?.let { "${it.groupValues[1]}/${it.groupValues[2]}" } ?: ""
-    }
-    LaunchedEffect(tick) {
-        while (true) {
-            running = AgentService.get()?.isRunning() == true
-            delay(600)
-        }
+        Regex("used (\\d+) of (\\d+)").find(s)?.let { used = it.groupValues[1].toInt(); limit = it.groupValues[2].toInt() }
+        withContext(Dispatchers.IO) { MemorySummary.refresh(ctx) }
+        known = MemorySummary.cached(ctx)
     }
 
-    Column(
-        Modifier.fillMaxSize().background(Brand.Dawn).systemBarsPadding().imePadding()
-            .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
-    ) {
-        Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            BrandMark(38)
-            Spacer(Modifier.width(10.dp))
-            Text("Pilot", style = MaterialTheme.typography.titleLarge, color = Brand.Ink)
-            Spacer(Modifier.weight(1f))
-            IconButton(onClick = onSettings) { Icon(Icons.Rounded.Settings, "Settings", tint = Brand.Ink) }
+    // Spec section 10: a title, the credits row, then my memory of you. One clear order, nothing in the corners.
+    Column(Modifier.fillMaxSize().background(Brand.Ground).statusBarsPadding()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            Spacer(Modifier.height(24.dp))
+            Text("home", style = MaterialTheme.typography.titleLarge, color = Brand.Ink)
+            Spacer(Modifier.height(16.dp))
+            if (!access) {
+                FixBanner("i can't see your screen", "turn on screen access so i can tap for you.") { onFix(Step.Access) }
+                Spacer(Modifier.height(12.dp))
+            } else if (!mic && Prefs.voiceDot(ctx)) {
+                FixBanner("i can't hear you", "allow the microphone so i can hear what you need.") { onFix(Step.Mic) }
+                Spacer(Modifier.height(12.dp))
+            }
+            UsageCard(used, limit)
+            Spacer(Modifier.height(32.dp))
+            MemorySection(known)
+            Spacer(Modifier.height(28.dp))
         }
-        Spacer(Modifier.height(16.dp))
-
-        if (!access) {
-            FixBanner("Screen access is off", "Pilot can't tap for you until it's on.") { onFix(Step.Access) }
-            Spacer(Modifier.height(14.dp))
-        } else if (!mic && Prefs.voiceDot(ctx)) {
-            FixBanner("Microphone is off", "The dot needs it to hear you.") { onFix(Step.Mic) }
-            Spacer(Modifier.height(14.dp))
-        }
-
-        BoardingPass(ready = access, running = running, usage = usage,
-            voice = "Gemini live",
-            mode = if (Prefs.fast(ctx)) "Quickest" else "Balanced")
-        Spacer(Modifier.height(22.dp))
-
-        FieldLabel("How to use")
-        Spacer(Modifier.height(8.dp))
-        Column(Modifier.fillMaxWidth().background(Brand.Card, RoundedCornerShape(22.dp)).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Tap the dot on your screen and say what you need. Pilot keeps listening until you tap it again.",
-                style = MaterialTheme.typography.bodyMedium, color = Brand.Ink)
-            Text("Or long-press the side button and just talk.", style = MaterialTheme.typography.bodyMedium, color = Brand.InkSoft)
-            Text("Say \"show me how\" and Pilot points at what to tap instead.", style = MaterialTheme.typography.bodyMedium, color = Brand.InkSoft)
-        }
-        if (last.isNotBlank()) {
-            Spacer(Modifier.height(22.dp))
-            FieldLabel("Last result")
-            Spacer(Modifier.height(8.dp))
-            Text(last, Modifier.fillMaxWidth().background(Brand.Card, RoundedCornerShape(22.dp)).padding(16.dp),
-                style = MaterialTheme.typography.bodyMedium, color = Brand.Ink)
-        }
-        Spacer(Modifier.height(28.dp))
+        TabBar(home = true, onHome = {}, onSettings = onSettings)
     }
 }
 
+/** What's left to use (his ask): a circle at the top with the credits left, and buying more under it (it costs money, so it says buy). */
 @Composable
-private fun Chip(text: String, onClick: () -> Unit) {
-    Text(
-        text, style = MaterialTheme.typography.bodyMedium, color = Brand.Ink,
-        modifier = Modifier.background(Brand.Card, RoundedCornerShape(18.dp))
-            .border(1.dp, Brand.Line, RoundedCornerShape(18.dp)).clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 9.dp)
-    )
+private fun UsageCard(used: Int, limit: Int) {
+    val ctx = LocalContext.current
+    val known = used >= 0 && limit > 0
+    val left = if (known) (limit - used).coerceAtLeast(0) else 0
+    val frac by animateFloatAsState(if (known) left / limit.toFloat() else 0f, tween(700), label = "usage")
+    val shape = RoundedCornerShape(16.dp)
+    Column(Modifier.fillMaxWidth().background(Brand.Sheet, shape).border(1.dp, Brand.Line, shape).padding(vertical = 20.dp, horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(132.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val w = 8.dp.toPx()
+                val sz = androidx.compose.ui.geometry.Size(size.width - w, size.height - w)
+                val tl = Offset(w / 2, w / 2)
+                drawArc(Brand.Off, -90f, 360f, false, tl, sz, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                if (frac > 0f) drawArc(Brand.Accent, -90f, 360f * frac, false, tl, sz,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = StrokeCap.Round))
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(if (known) "$left" else "–", style = MaterialTheme.typography.headlineMedium, color = Brand.Ink)
+                Text("credits left", style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(if (known) "of $limit free credits today" else "i'm checking what you have left",
+            style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+        Spacer(Modifier.height(14.dp))
+        Box(Modifier.height(36.dp).clip(RoundedCornerShape(50)).background(Brand.Ink).clickable {
+            AgentLog.add("TEST home: buy credits")
+            android.widget.Toast.makeText(ctx, "buying credits comes soon. for now you get $limit free credits every day.", android.widget.Toast.LENGTH_LONG).show()
+        }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+            Text("buy credits", style = MaterialTheme.typography.labelMedium, color = Color.White)
+        }
+    }
+}
+
+/** "my memory of you": a header that says what it is, then the points in groups, then how to make me forget. */
+@Composable
+private fun MemorySection(known: List<MemorySummary.Point>?) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(32.dp).background(Brand.Chip, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+            Glyph(R.drawable.g_memory, 16.dp, Brand.Accent)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text("my memory of you", style = MaterialTheme.typography.titleMedium, color = Brand.Ink)
+            Text("what i've learned from our chats", style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+        }
+    }
+    Spacer(Modifier.height(12.dp))
+    val shape = RoundedCornerShape(16.dp)
+    Column(Modifier.fillMaxWidth().shadow(4.dp, shape, ambientColor = Brand.Ink.copy(alpha = 0.06f), spotColor = Brand.Ink.copy(alpha = 0.08f))
+        .background(Brand.Raised, shape).border(1.dp, Brand.Line, shape).clip(shape)) {
+        val k = known
+        if (k.isNullOrEmpty()) {
+            Text("nothing yet. as you ask me for things, i'll remember what helps, like who's who in your contacts.",
+                style = MaterialTheme.typography.bodyMedium, color = Brand.Ink2, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
+        } else {
+            k.forEachIndexed { i, g ->
+                if (i > 0) Spacer(Modifier.fillMaxWidth().height(1.dp).background(Brand.Line))
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Glyph(groupIcon(g.text), 13.dp, Brand.Ink3)
+                        Spacer(Modifier.width(6.dp))
+                        Text(g.text, style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+                    }
+                    g.sub.forEach { p ->
+                        Row(Modifier.padding(top = 6.dp)) {
+                            Box(Modifier.padding(top = 8.dp).size(4.dp).background(Brand.Accent, CircleShape))
+                            Spacer(Modifier.width(10.dp))
+                            Text(p, style = MaterialTheme.typography.bodyMedium, color = Brand.Ink, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().background(Brand.Sheet).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Glyph(R.drawable.g_mic, 13.dp, Brand.Ink3)
+            Spacer(Modifier.width(6.dp))
+            Text("say \u201cforget that\u201d and i'll remove it.", style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+        }
+    }
+}
+
+private fun groupIcon(group: String): Int = when {
+    group.contains("routine") -> R.drawable.g_clock
+    group.contains("like") -> R.drawable.g_heart
+    group.contains("people") -> R.drawable.g_users
+    group.contains("app") -> R.drawable.g_phone
+    else -> R.drawable.g_user
 }
 
 @Composable
 private fun FixBanner(title: String, line: String, onFix: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().background(Brand.BadSoft, RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+        Modifier.fillMaxWidth().background(Brand.Raised, RoundedCornerShape(16.dp)).border(1.dp, Brand.Line, RoundedCornerShape(16.dp))
+            .padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Rounded.ErrorOutline, null, tint = Brand.Bad)
+        Box(Modifier.size(8.dp).background(Brand.Bad, CircleShape))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, color = Brand.Ink)
-            Text(line, style = MaterialTheme.typography.bodySmall, color = Brand.InkSoft)
+            Text(line, style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
         }
-        PillButton("Fix", color = Brand.Bad, onClick = onFix)
-    }
-}
-
-/** The status card, styled like a boarding pass. */
-@Composable
-private fun BoardingPass(ready: Boolean, running: Boolean, usage: String, voice: String, mode: String) {
-    val white70 = Color.White.copy(alpha = 0.72f)
-    Column(Modifier.fillMaxWidth().background(Brand.Night, RoundedCornerShape(28.dp)).padding(22.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            FieldLabel("Status", white70)
-            Spacer(Modifier.weight(1f))
-            Box(Modifier.size(9.dp).background(
-                when { running -> Brand.Sunset; ready -> Color(0xFF4ADE80); else -> Color(0xFFF87171) }, CircleShape))
-            Spacer(Modifier.width(6.dp))
-            Text(when { running -> "Working"; ready -> "Ready"; else -> "Not set up" },
-                style = MaterialTheme.typography.labelMedium, color = Color.White)
-        }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            when { running -> "On it…"; ready -> "Ready for takeoff"; else -> "Finish setup to start" },
-            style = MaterialTheme.typography.headlineMedium, color = Color.White
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            if (running) "Tap the dot to stop." else "Tap the dot on any screen to talk.",
-            style = MaterialTheme.typography.bodyMedium, color = white70
-        )
-        Spacer(Modifier.height(18.dp))
-        Canvas(Modifier.fillMaxWidth().height(1.dp)) {
-            drawLine(Color.White.copy(alpha = 0.35f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 2f,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f)))
-        }
-        Spacer(Modifier.height(16.dp))
-        Row(Modifier.fillMaxWidth()) {
-            PassField("Voice", voice, Modifier.weight(1f))
-            PassField("Thinking", mode, Modifier.weight(1f))
-            PassField("Steps today", usage.ifEmpty { "–" }, Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun PassField(label: String, value: String, modifier: Modifier) {
-    Column(modifier) {
-        FieldLabel(label, Color.White.copy(alpha = 0.6f))
-        Spacer(Modifier.height(4.dp))
-        Text(value, style = MaterialTheme.typography.titleMedium, color = Color.White)
+        PillButton("fix", onClick = onFix)
     }
 }

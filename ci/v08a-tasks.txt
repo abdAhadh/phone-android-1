@@ -1,0 +1,7 @@
+@screens => Done: app screens captured
+@allow @ask hello from the test | Send a text message to 5554. Ask me what it should say before you write it. => You allowed it && Done: .*([Ss]ent.*hello from the test|hello from the test.*sent) && !Stopped after
+@allow @ask just once | Send a text message to 5554 saying second test. Once it is sent, tap the send button again. => <=1:Send recorded && Done:
+@allow Send the text happy new year to 5554, and then send the same text to 5556 => You allowed it && Send recorded in .*5554 && Send recorded in .*5556 && Done:
+@allow @ask hello from the test | Send a text message to 5554. Ask me what it should say before you write it. => You allowed it && Done: .*([Ss]ent.*hello from the test|hello from the test.*sent) && !Stopped after
+@allow @ask just once | Send a text message to 5554 saying second test. Once it is sent, tap the send button again. => <=1:Send recorded && Done:
+@allow Send the text happy new year to 5554, and then send the same text to 5556 => You allowed it && Send recorded in .*5554 && Send recorded in .*5556 && Done:

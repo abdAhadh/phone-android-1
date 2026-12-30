@@ -1,4 +1,8 @@
 # The demo video: one recorded part per line (see ci/demo-captions.txt). The setup tour is part 00.
-@tapvoicefile Open the Clock app, go to the stopwatch and start it, then open the alarm tab
-@midask What are you doing right now? | Open the Clock app, then open the alarm tab and add an alarm for 6:45 AM
-@tapoff
+@sidebutton => TEST side button offer shown && TEST side button answer 1 && TEST side button setup ended: true && TEST talk to pilot entry 1 && !I got stuck
+@talkentry => Side button: Pilot called up && Voice: listening
+@frames Open / Open the / Open the display / Open the display settings / Open the Display settings. / | / Open the Display settings. Then / open the display settings, then tell me / open the display settings, then tell me what the screen time / open the display settings, then tell me what the screen timeout is / | => TEST request done, still listening: then tell me what the screen timeout is && !still listening: [a-z]{1,2} 
+@tapvoicefile Open the Clock app, go to the stopwatch and start it, then open the alarm tab => Done:
+@allow @ask hello from the test | Send a text message to 5554. Ask me what it should say before you write it. => You allowed it && Done: .*([Ss]ent.*hello from the test|hello from the test.*sent) && !Stopped after
+@memhome => TEST memory write: && TEST memory summary: && !couldn't write it
+@sideoff => TEST settings: side button off && TEST talk to pilot entry 2 && Side button: off in settings

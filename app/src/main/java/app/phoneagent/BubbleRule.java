@@ -16,6 +16,7 @@ final class BubbleRule {
         boolean working;       // a step is running
         boolean hasStatus;
         boolean replyWaiting;  // a reply or guide line came in and hasn't been shown and closed yet
+        boolean held;          // words just handed over, before the task shows its first step
     }
 
     static Show pick(State s) {
@@ -24,6 +25,7 @@ final class BubbleRule {
         if (s.allow) return Show.ALLOW;
         if (s.question) return Show.QUESTION;
         if (s.listening) return Show.LIVE;
+        if (s.held && !s.working) return Show.LIVE;
         if (s.note) return Show.NOTE;
         if (s.working && s.hasStatus) return Show.STEP;
         // An older reply never comes back by itself: only one that came in since the person last spoke.
