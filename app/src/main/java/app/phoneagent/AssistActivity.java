@@ -38,6 +38,9 @@ public class AssistActivity extends Activity {
             main.postDelayed(new Runnable() { @Override public void run() { finish(); } }, 120000);
             return;
         }
+        // "talk to pilot" itself always works (it's in the app list only while the side button is on).
+        boolean talkEntry = getIntent() != null && getIntent().getComponent() != null
+                && getIntent().getComponent().getClassName().endsWith("TalkToPilot");
         AgentLog.add("Side button: Pilot called up" + (locked ? " on the lock screen" : ""));
         AgentService s = AgentService.get();
         if (s == null) {
@@ -45,7 +48,7 @@ public class AssistActivity extends Activity {
             finish();
             return;
         }
-        s.onAssist();
+        s.onAssist(talkEntry);
         if (!locked) { finish(); overridePendingTransition(0, 0); return; }
         shown = new WeakReference<AssistActivity>(this);
         // Nothing asked for the phone within 2 minutes: step aside.

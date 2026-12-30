@@ -4,21 +4,14 @@ import android.accessibilityservice.GestureDescription;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.graphics.Bitmap;
 import android.graphics.Path;
-import android.graphics.Rect;
-import android.hardware.HardwareBuffer;
-import android.hardware.display.DisplayManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
-import android.util.DisplayMetrics;
-import android.view.Display;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -26,7 +19,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 
 /** What Pilot does on the phone: gestures, typing, keys, and opening apps, settings pages, links, alarms and timers. */
 final class PhoneActions {
@@ -178,6 +170,8 @@ final class PhoneActions {
     }
 
     private volatile List<String[]> appsCache;
+    /** An app was installed or removed: the list is read again the next time it's needed. */
+    void appsChanged() { appsCache = null; }
     private volatile long appsAt;
 
     /** Launcher apps as label to package, cached for a few minutes (reading every app's name can take seconds). */
