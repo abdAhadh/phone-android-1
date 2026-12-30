@@ -1,0 +1,636 @@
+--------- beginning of main
+12-30 18:59:21.771  7959  7959 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:21.772  7959  7959 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+12-30 18:59:22.254   547   547 W AccessibilityManagerService:  wait for adding window timeout: 55
+12-30 18:59:22.305   547   547 W AccessibilityManagerService:  wait for adding window timeout: 56
+12-30 18:59:24.021  7977  7977 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:24.022  7977  7977 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:24.215  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:24.499   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(864):Initialize] Could not load oemcrypto from path liboemcrypto.so.  dlopen failed: library "liboemcrypto.so" not found
+12-30 18:59:24.499   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(868):Initialize] Could not load oemcrypto. Falling back to L3.
+12-30 18:59:24.499   404   404 E WVCdm   : [oemcrypto_adapter_dynamic.cpp(1337):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+12-30 18:59:24.499   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(1549):OEMCrypto_InitializeAndCheckKeybox] Keybox error: 25. Falling back to L3.
+12-30 18:59:24.502  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:24.507   404   404 W WVCdm   : [device_files.cpp(2050):RetrieveHashedFile] File does not exist: path = /data/vendor/mediadrm/IDM1013/L3/usgtable.bin, error = FileNotFound_ENoEnt
+12-30 18:59:24.507   404   404 W WVCdm   : [device_files.cpp(1747):RetrieveUsageTableInfo] Unable to retrieve usage table file
+12-30 18:59:24.507   404   404 W WVCdm   : [cdm_usage_table.cpp(199):RestoreTable] Could not retrieve usage table
+12-30 18:59:24.513  7092  7092 E cr_media: EventListener: No session for event 1.
+12-30 18:59:24.615  1150  1150 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@6b8cc78
+12-30 18:59:24.681   547  2003 W InputManager-JNI: Input channel object '9e22ae4 com.android.settings/com.android.settings.Settings$DarkThemeSettingsActivity (client)' was disposed without first being removed with the input manager!
+12-30 18:59:24.683   547   575 W UsageStatsService: Unexpected activity event reported! (com.android.settings/com.android.settings.Settings$DarkThemeSettingsActivity event : 23 instanceId : 30606294)
+12-30 18:59:24.810   547   627 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{71e229b u0 com.android.settings/.Settings$DarkThemeSettingsActivity t13 f}}
+12-30 18:59:24.876   911   953 W Looper  : Slow dispatch took 41ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@a92ed90 m=0
+12-30 18:59:24.881  1150  1150 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@9b62dd5
+12-30 18:59:24.911   547  2252 W InputManager-JNI: Input channel object '64409b5 com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity (client)' was disposed without first being removed with the input manager!
+12-30 18:59:24.996   547   982 E UserRestrictionsUtils: Unknown restriction queried by uid 1000 (com.android.wallpaperbackup et al): null
+12-30 18:59:24.997  1150  1150 W InstrumentedPrefFrag: Screen title missing for fragment com.android.settings.homepage.TopLevelSettings
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:178)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1135)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:475)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.setContentView(Activity.java:3679)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.activity.ComponentActivity.setContentView(ComponentActivity.java:464)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onCreate(SettingsHomepageActivity.java:199)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8595)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8573)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5946)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:187)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1135)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:475)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.setContentView(Activity.java:3679)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at androidx.activity.ComponentActivity.setContentView(ComponentActivity.java:464)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onCreate(SettingsHomepageActivity.java:199)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8595)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8573)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5946)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.144  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:178)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1245)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:475)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.Activity.setContentView(Activity.java:3679)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at androidx.activity.ComponentActivity.setContentView(ComponentActivity.java:464)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onCreate(SettingsHomepageActivity.java:199)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8595)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8573)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5946)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.146  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:187)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1245)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1275)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.android.internal.policy.PhoneWindow.setContentView(PhoneWindow.java:475)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.Activity.setContentView(Activity.java:3679)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at androidx.activity.ComponentActivity.setContentView(ComponentActivity.java:464)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onCreate(SettingsHomepageActivity.java:199)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8595)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.Activity.performCreate(Activity.java:8573)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5946)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5842)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:76)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.147  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:178)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:75)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3104)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:557)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:272)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:114)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1451)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3029)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:350)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:261)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:8628)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:187)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:75)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3104)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:557)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:272)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:114)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1451)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3029)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:350)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:261)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:8628)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-30 18:59:25.157  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.158  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.159  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:178)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:75)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3104)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:557)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:272)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:114)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1451)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3029)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:350)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:261)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:8628)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140211com.android.settings:style/SettingsPreferenceTheme, id=0x7f1401d5com.android.settings:style/PreferenceTheme.SettingsLib, id=0x7f1401d7com.android.settings:style/PreferenceThemeOverlay, id=0x7f140135com.android.settings:style/BasePreferenceThemeOverlay], Themes=[com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:187)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:75)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3104)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:557)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:272)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:114)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1451)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3029)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:350)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:261)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:8628)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:294)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 18:59:25.160  1150  1150 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 18:59:25.161  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.170  1150  1150 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1220 android.content.ContextWrapper.sendBroadcast:504 com.google.android.settings.search.SearchFeatureProviderGoogleImpl.sendPreIndexIntent:28 com.android.settings.homepage.TopLevelSettings.onStart:181 androidx.fragment.app.Fragment.performStart:3173 
+12-30 18:59:25.239  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.242  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.243  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.284  7987  7987 W ocessService0:8: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:25.284  7987  7987 W ocessService0:8: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:25.286  7987  7987 E ocessService0:8: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:25.298  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.299  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.355   547   547 W AccessibilityManagerService:  wait for adding window timeout: 57
+12-30 18:59:25.361   547   577 W ActivityManager: Slow operation: 155ms so far, now at startProcess: returned from zygote!
+12-30 18:59:25.361   547   577 W ActivityManager: Slow operation: 155ms so far, now at startProcess: done updating battery stats
+12-30 18:59:25.361   547   577 W ActivityManager: Slow operation: 155ms so far, now at startProcess: building log message
+12-30 18:59:25.361   547   577 W ActivityManager: Slow operation: 155ms so far, now at startProcess: starting to update pids map
+12-30 18:59:25.361   547   577 W ActivityManager: Slow operation: 155ms so far, now at startProcess: done updating pids map
+12-30 18:59:25.478   404   404 E WVCdm   : App requested L1 security on a non-L1 device.
+12-30 18:59:25.479  7092  7191 E cr_media: Security level L1 not supported!
+12-30 18:59:25.504  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.507  7987  7987 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:25.513  7987  7987 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:25.543  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.543  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.543  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.543  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.544  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.544  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.544  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.544  1192  1208 W System  : A resource failed to call release. 
+12-30 18:59:25.556   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(864):Initialize] Could not load oemcrypto from path liboemcrypto.so.  dlopen failed: library "liboemcrypto.so" not found
+12-30 18:59:25.556   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(868):Initialize] Could not load oemcrypto. Falling back to L3.
+12-30 18:59:25.556   404   404 E WVCdm   : [oemcrypto_adapter_dynamic.cpp(1337):ValidateOrInstallL1KeyboxOrCert] L1 not initialized. Falling back to L3
+12-30 18:59:25.556   404   404 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(1549):OEMCrypto_InitializeAndCheckKeybox] Keybox error: 25. Falling back to L3.
+12-30 18:59:25.566  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.530  7987  7987 W ThreadPoolForeg: type=1400 audit(0.0:62): avc:  denied  { setattr } for  name="cr_en-us_100000_index.bin" dev="dm-40" ino=320617 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:25.558  7987  7987 W ThreadPoolForeg: type=1400 audit(0.0:63): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=320618 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:25.562  7987  7987 W ThreadPoolForeg: type=1400 audit(0.0:64): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=320658 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:25.605  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.608  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.609  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.625  7092  7092 E cr_media: EventListener: No session for event 1.
+12-30 18:59:25.646  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7987)
+12-30 18:59:25.675   911   953 W Looper  : Slow delivery took 58ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@2513689 m=0
+12-30 18:59:25.719   911   953 W Looper  : Drained
+12-30 18:59:25.770  1150  6644 W SharedPreferencesLogger: Tried to log unloggable object=None
+12-30 18:59:25.771  1150  1150 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 18:59:25.798  1150  1150 W ListPreference: Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-30 18:59:25.798  1150  1150 W ListPreference: Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-30 18:59:25.808  1150  1150 W ListPreference: Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-30 18:59:25.857  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.875  7092  7191 E DrmHalHidl: Failed to find passthrough drm factories
+12-30 18:59:25.886   404   404 E WVCdm   : App requested L1 security on a non-L1 device.
+12-30 18:59:25.893  7092  7191 E cr_media: Security level L1 not supported!
+12-30 18:59:26.064   547  2244 W InputManager-JNI: Input channel object 'c324d77 Splash Screen com.android.settings (client)' was disposed without first being removed with the input manager!
+12-30 18:59:26.082  1875  2801 W SearchServiceCore: Abort, client detached.
+12-30 18:59:26.107   547   547 W AccessibilityManagerService:  wait for adding window timeout: 58
+12-30 18:59:26.121  3077  3158 E AccessibilityService: bindInput must be paired with unbindInput.
+12-30 18:59:26.467  8017  8017 W ocessService0:9: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:26.467  8017  8017 W ocessService0:9: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:26.472  8017  8017 E ocessService0:9: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:26.537  8017  8017 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:26.541  8017  8017 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:26.578  8017  8017 W ThreadPoolForeg: type=1400 audit(0.0:65): avc:  denied  { setattr } for  name="LICENSE.txt" dev="dm-40" ino=320742 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:26.594  8017  8017 W ThreadPoolForeg: type=1400 audit(0.0:66): avc:  denied  { setattr } for  name=46696C746572696E672052756C6573 dev="dm-40" ino=320744 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:26.606  8017  8017 W ThreadPoolForeg: type=1400 audit(0.0:67): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=320745 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:26.626  8017  8017 W ThreadPoolForeg: type=1400 audit(0.0:68): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=320748 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:26.649  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8017)
+12-30 18:59:26.894  8040  8040 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:26.894  8040  8040 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:27.400  8046  8046 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:27.401  8046  8046 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:27.913  8053  8053 W cessService0:10: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:27.913  8053  8053 W cessService0:10: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:27.921  8053  8053 E cessService0:10: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:27.987  8053  8053 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:27.988  8053  8053 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:28.002  8053  8053 W ThreadPoolForeg: type=1400 audit(0.0:69): avc:  denied  { setattr } for  name="optimization-hints.pb" dev="dm-40" ino=321207 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:28.002  8053  8053 W ThreadPoolForeg: type=1400 audit(0.0:70): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321224 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:28.038  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8053)
+12-30 18:59:28.044   547   982 E IPCThreadState: Binder transaction failure: 770739/29189/-3
+12-30 18:59:28.044   547   982 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:10
+12-30 18:59:28.044   547   982 W ActivityManager: android.os.DeadObjectException
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-30 18:59:28.044   547   982 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 18:59:28.044   156   156 W lowmemorykiller: Failed to open /proc/8053/oom_score_adj; errno=2: process 8053 might have been killed
+12-30 18:59:28.002  8053  8053 W ThreadPoolForeg: type=1400 audit(0.0:71): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321231 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:28.162   547  3355 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 18:59:28.211  3389  7916 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:59:28.211  3389  7916 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:59:28.190  3389  3389 W binder:3389_C: type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 18:59:28.202  3389  3389 W binder:3389_C: type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 18:59:28.296  8083  8083 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:28.296  8083  8083 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:28.314  5933  6970 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-30 18:59:28.440  5933  6970 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-30 18:59:28.440  5933  6970 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 18:59:28.440  5933  6970 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	... 6 more
+12-30 18:59:28.440  5933  6970 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 18:59:28.440  5933  6970 W GLSUser : 	... 9 more
+12-30 18:59:28.892  3389  8080 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 18:59:28.896  3389  8080 W libc    : Access denied finding property "service.adb.tls.port"
+12-30 18:59:28.897  8096  8096 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:28.897  8096  8096 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:28.870  3389  3389 W IntentService[D: type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+--------- beginning of kernel
+12-30 18:59:29.096     0     0 W audit   : audit_lost=4 audit_rate_limit=5 audit_backlog_limit=64
+12-30 18:59:29.097     0     0 E audit   : rate limit exceeded
+12-30 18:59:29.093  6009  6147 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-30 18:59:29.185  3389  8080 W SystemServiceRegistry: No service published for: persistent_data_block
+12-30 18:59:29.381  8101  8101 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:29.381  8101  8101 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:29.410  8103  8103 W cessService0:11: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:29.410  8103  8103 W cessService0:11: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:29.412  8103  8103 E cessService0:11: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:29.491  8103  8103 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:29.492  8103  8103 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:29.518  8103  8103 W ThreadPoolForeg: type=1400 audit(0.0:76): avc:  denied  { setattr } for  name="ssl_error_assistant.pb" dev="dm-40" ino=321313 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:29.518  8103  8103 W ThreadPoolForeg: type=1400 audit(0.0:77): avc:  denied  { setattr } for  name="ssl_error_assistant.pb" dev="dm-40" ino=321313 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:29.530  8103  8103 W ThreadPoolForeg: type=1400 audit(0.0:78): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321346 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:29.534  8103  8103 W ThreadPoolForeg: type=1400 audit(0.0:79): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321401 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:29.550  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8103)
+12-30 18:59:29.591  8125  8125 W cessService0:12: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:29.591  8125  8125 W cessService0:12: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:29.593  8125  8125 E cessService0:12: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:29.655  8125  8125 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:29.659  8125  8125 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:29.666  8125  8125 W ThreadPoolForeg: type=1400 audit(0.0:80): avc:  denied  { setattr } for  name="download_file_types.pb" dev="dm-40" ino=321452 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-30 18:59:29.679  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8125)
+12-30 18:59:29.682   547   982 W ProcessStats: Tracking association SourceState{2ec30fa com.google.android.gms.persistent/10126 BTop #13763} whose proc state 2 is better than process ProcessState{e5793f com.google.android.gms.unstable/10126 pkg=com.google.android.gms} proc state 8 (102 skipped)
+12-30 18:59:29.732  8144  8144 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:29.732  8144  8144 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:29.756  3077  3077 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@1e8368a
+12-30 18:59:29.757   547   982 W InputManager-JNI: Input channel object 'dfd828f app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 18:59:29.910  8151  8151 W cessService0:13: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:29.910  8151  8151 W cessService0:13: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:29.912  8151  8151 E cessService0:13: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:29.943  8151  8151 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:29.955  8151  8151 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:30.166     0     0 W audit   : audit_lost=8 audit_rate_limit=5 audit_backlog_limit=64
+12-30 18:59:30.168     0     0 E audit   : rate limit exceeded
+12-30 18:59:29.978  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8151)
+12-30 18:59:30.063  8178  8178 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:30.063  8178  8178 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:30.278  8182  8182 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:30.278  8182  8182 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:30.332  8184  8184 W cessService0:14: Unexpected CPU variant for x86: x86_64.
+12-30 18:59:30.332  8184  8184 W cessService0:14: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 18:59:30.334  8184  8184 E cessService0:14: Not starting debugger since process cannot load the jdwp agent.
+12-30 18:59:30.368  8184  8184 W SystemServiceRegistry: No service published for: uimode
+12-30 18:59:30.369  8184  8184 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 18:59:30.402  7092  7092 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8184)
+12-30 18:59:30.517  8207  8207 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:30.518  8207  8207 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:30.743  8211  8211 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:30.744  8211  8211 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:30.968  8215  8215 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:30.968  8215  8215 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:31.182  8224  8224 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:31.182  8224  8224 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 18:59:31.400  8228  8228 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 18:59:31.400  8228  8228 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
