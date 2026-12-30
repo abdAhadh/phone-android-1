@@ -91,10 +91,11 @@ final class ChatPanel {
     void setDot(Rect r) { if (r != null) dot = new Rect(r); if (root != null) place(); }
     /** What the bubble says while listening before any words come ("Listening…", or a greeting or tip). */
     private String placeholder = "Listening…";
-    void setPlaceholder(String p) { placeholder = p == null ? "Listening…" : p; if (live != null && liveEmpty) { contentKey = ""; refresh(); } }
+    void setPlaceholder(String p) { placeholder = Style.low(p == null ? "Listening…" : p); if (live != null && liveEmpty) { contentKey = ""; refresh(); } }
     void setLive(String words) {
+        words = Style.low(words);
         // What they said stays in the bubble while the steps show in the status pill at the top.
-        if (words == null && live != null && !live.isEmpty()) heard = live;
+        if (words == null && live != null && !live.isEmpty()) { heard = live; heldUntil = android.os.SystemClock.uptimeMillis() + HOLD_MS; main.postDelayed(new Runnable() { @Override public void run() { refresh(); } }, HOLD_MS + 20); }
         else if (words != null && !words.isEmpty()) heard = null;
         // While a task runs, tap to talk keeps listening between requests. Listening with no words yet must not
         // take over the bubble: from the traces it swapped the bubble to "Listening" and back (or away) every few
@@ -111,6 +112,13 @@ final class ChatPanel {
     }
     /** The words they said for the task now running (shown while it works; the steps go to the island). */
     private String heard;
+    /**
+     * Just after a request is handed over, the task isn't showing its first step yet: the words stay in the same frame
+     * for that moment instead of the bubble closing and opening again (it shrank and grew between sentences).
+     */
+    private long heldUntil;
+    private boolean keptLogged;   // test log, once per task
+    private static final long HOLD_MS = 4000;
     private StatusIsland island;
     private StatusIsland island() { if (island == null) island = new StatusIsland(svc, wm); return island; }
 
@@ -121,6 +129,7 @@ final class ChatPanel {
             heard = null;
             if (island != null) { if (s == null && lastAgentMsg() != null) island.finished(); else island.clear(); }
         }
+        if (!isWorking) keptLogged = false;
         status = s; working = isWorking; if (isWorking) open = true; refresh();
     }
     void setQuestion(Session.Msg q) { question = q; if (q != null) open = true; refresh(); }
@@ -227,19 +236,35 @@ final class ChatPanel {
         BubbleRule.State st = new BubbleRule.State();
         st.listening = live != null; st.note = note != null; st.allow = allowText != null; st.question = question != null;
         st.working = working; st.hasStatus = status != null; st.replyWaiting = replyWaiting && open && last != null;
+        st.held = heard != null && !working && android.os.SystemClock.uptimeMillis() < heldUntil;
+        String talkText = null; int talkColor = TEXT;
         switch (BubbleRule.pick(st)) {
-            case LIVE: key = "live"; next = null; break;
+            case LIVE:
+                key = "live"; next = null;
+                if (live != null) { talkText = liveEmpty ? placeholder : live; talkColor = liveEmpty ? MUTED : TEXT; }
+                else { talkText = heard; talkColor = SOFT; }
+                break;
             case NOTE: key = "note:" + note; next = textView(note, TEXT, false); break;
             case ALLOW: key = "allow:" + allowText; next = allowView(); break;
             case QUESTION: key = "q:" + question.text; next = questionView(question); break;
             case STEP: {
+                // Pilot said something during the task (an answer to "What happened?"): it shows until the person
+                // speaks again or the task ends.
+                Session.Msg newest = newestMsg();
+                if (newest != null && newest.kind == Session.Msg.AGENT && live == null) {
+                    key = "msg:" + newest.text;
+                    next = key.equals(contentKey) ? null : streamView(newest.text, !newest.text.equals(lastAgentText));
+                    lastAgentText = newest.text;
+                    if (Tests.on() && !key.equals(contentKey)) android.util.Log.i("PhoneAgent", "TEST bubble shows Pilot's answer during the task");
+                    break;
+                }
                 // The bubble never goes away while a task runs: it keeps the words of the request (the steps go to
                 // the island at the top).
+                // They show in the same fixed frame as the words while speaking, so the bubble keeps its size.
                 String w = heard != null ? heard : lastUserText();
-                if (w == null || w.isEmpty()) w = contentKey.startsWith("heard:") ? contentKey.substring(6) : "On it.";
-                key = "heard:" + w;
-                next = key.equals(contentKey) ? null : textView(w, SOFT, false);
-                if (Tests.on() && !key.equals(contentKey)) android.util.Log.i("PhoneAgent", "TEST bubble keeps your words while the island shows the step");
+                if (w == null || w.isEmpty()) w = talkShown != null ? talkShown : "On it.";
+                key = "live"; next = null; talkText = w; talkColor = SOFT;
+                if (Tests.on() && !keptLogged) { keptLogged = true; android.util.Log.i("PhoneAgent", "TEST bubble keeps your words while the island shows the step"); }
                 break;
             }
             case REPLY:
@@ -255,12 +280,14 @@ final class ChatPanel {
         if (root == null) build();
         if (root == null) return;
         if ("live".equals(key)) {
-            String words = liveEmpty ? placeholder : live;
             if ("live".equals(contentKey) && content instanceof TextView) {
-                setLiveText((TextView) content, words, liveEmpty);
+                setTalk((TextView) content, talkText, talkColor);
                 resizeTo(content, true);
             } else {
-                swap(textView(words, liveEmpty ? MUTED : TEXT, false), "live");
+                talkLines = 2;
+                TextView tv = talkView();
+                setTalk(tv, talkText, talkColor);
+                swap(tv, "live");
             }
         } else if (!key.equals(contentKey) && next != null) {
             swap(next, key);
@@ -268,7 +295,7 @@ final class ChatPanel {
         if ((key.startsWith("allow:") || key.startsWith("q:")) && hint != null) {
             boolean said = live != null && !liveEmpty;
             String t = said ? live : hintDefault;
-            if (!t.contentEquals(hint.getText())) { hint.setText(t); hint.setTextColor(said ? TEXT : MUTED); resizeTo(content, false); }
+            t = Style.low(t); if (!t.contentEquals(hint.getText())) { hint.setText(t); hint.setTextColor(said ? TEXT : MUTED); resizeTo(content, false); }
         }
         lastShown = System.currentTimeMillis();
         main.removeCallbacks(autoHide);
@@ -279,11 +306,11 @@ final class ChatPanel {
      * New words fade in over a few frames instead of popping in; the words already shown stay exactly as they are.
      */
     private ValueAnimator wordFade;
-    private void setLiveText(final TextView tv, final String words, boolean placeholderText) {
+    private void setLiveText(final TextView tv, final String words, int color) {
         String old = tv.getText().toString();
-        tv.setTextColor(placeholderText ? MUTED : TEXT);
+        tv.setTextColor(color);
         if (wordFade != null) wordFade.cancel();
-        if (placeholderText || words.isEmpty() || !words.startsWith(old) || old.isEmpty() || old.equals(words)) { tv.setText(words); return; }
+        if (color != TEXT || words.isEmpty() || !words.startsWith(old) || old.isEmpty() || old.equals(words)) { tv.setText(words); return; }
         final int from = old.length();
         final SpannableString sp = new SpannableString(words);
         final ForegroundColorSpan[] span = { new ForegroundColorSpan(Color.TRANSPARENT) };
@@ -308,6 +335,12 @@ final class ChatPanel {
         }
     };
 
+    private Session.Msg newestMsg() {
+        if (session == null) return null;
+        List<Session.Msg> msgs = session.snapshot();
+        return msgs.isEmpty() ? null : msgs.get(msgs.size() - 1);
+    }
+
     /** The newest thing the person said or typed in this chat. */
     private String lastUserText() {
         if (session == null) return null;
@@ -329,9 +362,41 @@ final class ChatPanel {
 
     // ------------------------------------------------------------------ views
 
+    /**
+     * The words they say (and the words of the request while it runs) sit in one frame of fixed size: the full width
+     * from the first word, two lines high, growing once to three at most and never shrinking while it shows. When the
+     * words need more room, the oldest line moves out of the top, a whole line at a time, so the words on screen never
+     * re-wrap or jump. (From the video stills: the bubble went from a one-word pill to full width and back between
+     * sentences, and it showed only the end of a cut-off sentence.)
+     */
+    private int talkLines = 2;
+    private String talkShown;
+    private TextView talkView() {
+        TextView tv = textView("", TEXT, false);
+        // Greedy line breaks: adding a word only ever changes the last line, so the lines above stay exactly as they are.
+        tv.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+        tv.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+        return tv;
+    }
+    private void setTalk(TextView tv, String words, int color) {
+        talkShown = words == null ? "" : words;
+        // A greeting or question while nothing is said yet shows whole (up to 5 lines); spoken words keep to 3.
+        talkMax = color == MUTED ? 5 : 3;
+        String shown = TalkFrame.lastLines(Style.low(talkShown), tv.getPaint(), maxContentW(), this);
+        tv.setMinLines(talkLines); tv.setMaxLines(talkLines);
+        setLiveText(tv, shown, color);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame " + talkLines + " lines, " + maxContentW() + " wide: " + shown);
+    }
+    /** Called by TalkFrame with the number of lines the words take: the frame grows to three once, never shrinks. */
+    private int talkMax = 3;
+    void talkNeeds(int lines) { talkLines = Math.max(talkLines, Math.min(talkMax, Math.max(2, lines))); }
+    int talkLines() { return talkLines; }
+
     private TextView textView(String s, int color, boolean medium) {
         TextView tv = new TextView(svc);
+        s = Style.low(s);
         tv.setText(s);
+        if (Tests.on() && s != null && !s.isEmpty()) android.util.Log.i("PhoneAgent", "TEST bubble text: " + s.replace("\n", " "));
         tv.setTextColor(color);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         tv.setLineSpacing(0, 1.12f);
@@ -340,7 +405,8 @@ final class ChatPanel {
     }
 
     /** A reply: its size is final at once, and its words appear one by one. */
-    private View streamView(final String s, boolean animate) {
+    private View streamView(String s0, boolean animate) {
+        final String s = Style.low(s0);
         final TextView tv = textView(s, TEXT, false);
         if (!animate) return tv;
         final String[] words = s.split(" ");
@@ -501,7 +567,7 @@ final class ChatPanel {
         }
         next.animate().alpha(1f).translationY(0).setStartDelay(old == null ? 40 : 110).setDuration(260)
                 .setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
-        resizeTo(next, false);
+        resizeTo(next, "live".equals(key));
         android.util.Log.i("PhoneAgent", "TEST bubble shows " + key);
     }
 

@@ -85,7 +85,9 @@ else
 $A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
 rec_start 00-setup
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 9; shot 01-welcome
-tap_text "Get started"; sleep 3; shot 02-screen-access
+tap_text "set me up"; sleep 3; shot 02a-restricted-settings
+# Step 1 on Android 13 and up: restricted settings (an adb install isn't restricted, so "already allowed" goes on).
+tap_text "already allowed"; sleep 3; shot 02-screen-access
 tap_text "Open settings"; sleep 9; shot 03-android-settings
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 2
 $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
@@ -96,17 +98,12 @@ tap_text "Allow microphone"; sleep 3; shot 06-mic-dialog
 tap_text "While using the app"; sleep 2
 # If the system dialog didn't take the tap, grant it the way the dialog would, and come back to the app.
 $A shell pm grant app.phoneagent android.permission.RECORD_AUDIO 2>/dev/null || true
-$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3; shot 07a-side-button-step
-tap_text "Open assistant settings"; sleep 5; shot 07b-assistant-settings
-echo "assistant settings open: $($A shell dumpsys activity activities | grep -m1 -oE 'topResumedActivity=[^ ]+ [^ ]+ [^ ]+')"
-# Choosing Pilot in that list is the person's own tap; the test sets it the same way Android does.
-$A shell cmd role add-role-holder android.app.role.ASSISTANT app.phoneagent >/dev/null 2>&1 || true
-$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 4; shot 07-try-it
-echo "voice interaction service: $($A shell settings get secure voice_interaction_service)"
-$A shell cmd voiceinteraction show >/dev/null 2>&1 || true; sleep 3
-$A shell cmd voiceinteraction hide >/dev/null 2>&1 || true
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 4; shot 07-meet-pilot
 $A logcat -d -s PhoneAgent:I | grep -E "Side button|TEST setup" | tail -6
 tap_text "Finish setup"; sleep 3; shot 08-home
+# The dot says hi and asks about the side button (no answer here: the @sidebutton test answers it).
+$A shell input keyevent KEYCODE_HOME; sleep 3; shot 08b-dot-says-hi; sleep 14; shot 08c-dot-question-stays
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
 tap_text "Settings"; sleep 2; shot 09-settings
 $A shell input keyevent KEYCODE_BACK; sleep 1
 $A shell input keyevent KEYCODE_HOME; sleep 3; shot 10-dot-on-home-screen
@@ -164,7 +161,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
   answer=""; amode=""
   case "$task" in @ask\ *|@typed\ *|@tapask\ *) amode="${task%% *}"; rest="${task#* }"; answer="${rest%% | *}"; task="${rest#* | }";; esac
   guide=0; case "$task" in @guide\ *) guide=1; task="${task#@guide }";; esac
-  # "@midask <question> | <task>": once the task is on its second step, <question> is said to Pilot (as a message
+  # "@midask <question> | <task>": once the task has taken its first step, <question> is said to Pilot (as a message
   # while it works); the answer should show in the bubble.
   midq=""; midsent=0; case "$task" in @midask\ *) rest="${task#@midask }"; midq="${rest%% | *}"; task="${rest#* | }";; esac
   [ $follow = 0 ] && $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd endsession >/dev/null
@@ -323,6 +320,29 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell log -t PhoneAgent -p i "Done: payment app check, service list now: $(tr -d '\r' < "$d/a11y-after.txt")"
       # Turned back on for any later part.
       $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService; sleep 4 ;;
+    @sidebutton)
+      # The last setup step, by Pilot itself: it says hi and asks; "yes please" is said; Pilot sets the side button
+      # (on the emulator, not a Samsung: Pilot as the digital assistant), then says how to call it.
+      $A shell pm grant app.phoneagent android.permission.RECORD_AUDIO 2>/dev/null || true
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd sideoffer >/dev/null
+      for k in $(seq 1 10); do sleep 1; $A logcat -d -s PhoneAgent:I | grep -q "TEST side button offer shown" && break; done
+      sleep 2; $A exec-out screencap -p > "$d/shots/side-offer.png"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'yes please'" --el pace 300 >/dev/null
+      for k in $(seq 1 150); do sleep 2; $A logcat -d -s PhoneAgent:I | grep -q "TEST side button setup ended" && break; done
+      sleep 2; $A exec-out screencap -p > "$d/shots/side-closing-line.png"
+      echo "assistant role: $($A shell cmd role get-role-holders android.app.role.ASSISTANT 2>/dev/null)"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd talkentry >/dev/null; sleep 1
+      $A shell log -t PhoneAgent -p i "Done: side button test finished" ;;
+    @talkentry)
+      # "talk to pilot", the app entry the side button opens on a Samsung: it must start the dot listening.
+      $A shell am start -n app.phoneagent/.TalkToPilot >/dev/null 2>&1; sleep 2
+      $A exec-out screencap -p > "$d/shots/talk-entry.png"; sleep 6
+      $A shell log -t PhoneAgent -p i "Done: talk entry test finished" ;;
+    @frames\ *)
+      # One tap-to-talk session with transcripts as the live transcriber sends them (revised as it goes), "|" a pause.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voiceframes --es text "$(printf '%q' "${task#@frames }")" --el pace 350 >/dev/null
+      for k in $(seq 1 90); do sleep 2; $A logcat -d -s PhoneAgent:I | grep -q " Done: " && break; done
+      sleep 2 ;;
     @assist)
       # The side button: the dot should start listening without a hold (the emulator has no mic, so it hears nothing).
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd assist >/dev/null
@@ -348,15 +368,34 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell input text 1111; $A shell input keyevent KEYCODE_ENTER
       sleep 2; $A shell locksettings clear --old 1111 >/dev/null 2>&1 || true ;;
     @screens)
-      # The app's own screens after real use (memory has files now), for the theme check.
+      # The app's own screens after real use: home (usage left, what Pilot knows) and settings.
       $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 4; shot 11-home-after-tasks
-      tap_text "Settings"; sleep 2; shot 12-settings-top
-      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
-      $A shell input swipe $((W/2)) $((H*8/10)) $((W/2)) $((H*3/10)) 500; sleep 1.5; shot 13-settings-memory
-      tap_text "user.md"; sleep 1.5; shot 14-memory-file
-      $A shell input swipe $((W/2)) $((H*8/10)) $((W/2)) $((H*2/10)) 500; sleep 1.5; shot 15-settings-bottom
+      sleep 12; shot 12-home-what-i-know
+      $A logcat -d -s PhoneAgent:I | grep "Memory summary" | tail -3
+      tap_text "Settings"; sleep 2; shot 13-settings
       $A shell input keyevent KEYCODE_BACK; sleep 1; $A shell input keyevent KEYCODE_HOME; sleep 1
       $A shell log -t PhoneAgent -p i "Done: app screens captured" ;;
+    @memhome)
+      # What Pilot knows, on the home screen: notes as the agent keeps them, summed up in short points.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd memwrite --es file user.md --es text "'- Mom is saved as Ammi in contacts | - Prefers aisle seats on flights | - Works from home on Fridays | - Usual cab: Uber Go'" >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd memwrite --es file swiggy --es text "'- Usual order: masala dosa | - Search box is at the top of the home tab'" >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd setupdone >/dev/null
+      # A fresh activity, so it opens on home now that setup is done (the one from the start of the run is still on setup).
+      sleep 1; $A shell am start -n app.phoneagent/.MainActivity -f 0x10008000 >/dev/null
+      for k in $(seq 1 30); do sleep 1; $A logcat -d -s PhoneAgent:I | grep -q "Memory summary:" && break; done
+      sleep 2; $A exec-out screencap -p > "$d/shots/home-what-i-know.png"
+      $A shell input keyevent KEYCODE_HOME
+      $A shell log -t PhoneAgent -p i "Done: home memory test finished" ;;
+    @sideoff)
+      # Settings: turning the side button off takes "talk to pilot" away, and the side button no longer calls Pilot.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd setupdone >/dev/null
+      $A shell am start -n app.phoneagent/.MainActivity -f 0x10008000 >/dev/null; sleep 3
+      tap_text "Settings"; sleep 2; $A exec-out screencap -p > "$d/shots/settings-on.png"
+      tap_text "side button"; sleep 2; $A exec-out screencap -p > "$d/shots/settings-off.png"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd talkentry >/dev/null; sleep 1
+      $A shell input keyevent KEYCODE_BACK; $A shell input keyevent KEYCODE_HOME; sleep 1
+      $A shell cmd voiceinteraction show >/dev/null 2>&1; sleep 4; $A shell cmd voiceinteraction hide >/dev/null 2>&1
+      $A shell log -t PhoneAgent -p i "Done: side button off test finished" ;;
     @openapp)
       # Names people say ("Google Chrome") should open the app labelled "Chrome".
       for appn in "Google Chrome" "Google Clock" "Google Messages" "Settings"; do
@@ -403,7 +442,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
     log=$($A logcat -d -s PhoneAgent:I)
     line=$(echo "$log" | grep -m1 ' Done: ' || true)
     if [ -n "$line" ]; then result="${line#*Done: }"; break; fi
-    if [ -n "$midq" ] && [ $midsent = 0 ] && echo "$log" | grep -q ' Step 2:'; then
+    if [ -n "$midq" ] && [ $midsent = 0 ] && echo "$log" | grep -q ' Step 1:'; then
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd reply --es text "$(printf '%q' "$midq")" >/dev/null
       midsent=1; echo "said during the task: $midq"
     fi
@@ -479,7 +518,7 @@ cat "$OUT/summary.tsv"
 # Checks across the whole run: the tutorial shows after a real setup, and the dot is never hidden for long.
 { if [ -f "$OUT/upgrade.txt" ]; then grep -q "update over the published version: PASS" "$OUT/upgrade.txt" && echo -e "upd\tPASS\tinstalls over the published version" || echo -e "upd\tFAIL\tinstalls over the published version"; fi
   if [ -z "${SKIP_TOUR:-}" ]; then
-    if grep -q "Tutorial: showing" "$T/app-log.txt" "$OUT"/1/app-log.txt 2>/dev/null; then echo -e "tour\tPASS\ttutorial after setup"; else echo -e "tour\tFAIL: no tutorial after setup\ttutorial after setup"; fi
+    if grep -q "Tutorial: showing\|Tutorial: asked whether to set up the side button" "$T/app-log.txt" "$OUT"/1/app-log.txt 2>/dev/null; then echo -e "tour\tPASS\ttutorial after setup"; else echo -e "tour\tFAIL: no tutorial after setup\ttutorial after setup"; fi
   fi
   if [ -f ci-out/release-check.txt ] || [ -f "$OUT/../release-check.txt" ]; then
     rc=$(cat ci-out/release-check.txt "$OUT/../release-check.txt" 2>/dev/null | grep -v ": 0$" | grep -c "mentions")
@@ -492,8 +531,24 @@ cat "$OUT/summary.tsv"
     n=$(echo "$fw" | wc -l); med=$(echo "$fw" | sed -n "$(( (n + 1) / 2 ))p"); warmn=$(cat "$OUT"/*/app-log.txt | grep -c 'using the warm connection')
     [ "$med" -lt 1500 ] && echo -e "words\tPASS\tfirst words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median ${med} ms over ${n}, warm connection ${warmn} times)" || echo -e "words\tFAIL: median ${med} ms\tfirst words show within 1.5 s of speaking (warm connection ${warmn} times)"
   fi
-  sb=$(cat "$OUT"/../setup-log.txt "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST setup: Pilot is the digital assistant\|Side button: assistant session opened')
-  [ -f "$T/app-log.txt" ] && { [ "$sb" -ge 2 ] && echo -e "side\tPASS\tsetup opens the assistant setting, Pilot shows as the digital assistant and its assistant session starts the dot" || echo -e "side\tFAIL: $sb of 2 seen\tsetup opens the assistant setting, Pilot shows as the digital assistant and its assistant session starts the dot"; }
+  # v0.7.3: setup order (restricted settings, screen access, microphone, then Pilot says hi and offers the side button).
+  if [ -f "$T/app-log.txt" ]; then
+    order=$(grep -o 'TEST setup step: [A-Za-z]*' "$T/app-log.txt" | sed 's/.*: //' | awk '!s[$0]++' | tr '\n' ' ')
+    case "$order" in "Welcome Restricted Access Mic Try "*) echo -e "order\tPASS: $order\tsetup order: restricted settings, screen access, microphone";;
+      *) echo -e "order\tFAIL: $order\tsetup order: restricted settings, screen access, microphone";; esac
+    grep -q "Tutorial: asked whether to set up the side button" "$T/app-log.txt" && echo -e "hi\tPASS\tafter setup the dot says hi and offers to set up the side button" || echo -e "hi\tFAIL\tafter setup the dot says hi and offers to set up the side button"
+  fi
+  vn=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2); bv=$(grep -o 'VERSION = "[^"]*"' app/src/main/java/app/phoneagent/BuildInfo.java | cut -d'"' -f2)
+  [ "$vn" = "$bv" ] && echo -e "ver\tPASS: $vn\tsettings shows the app's own version" || echo -e "ver\tFAIL: app $vn, settings $bv\tsettings shows the app's own version"
+  # v0.7.3: no capital letters in anything Pilot shows (bubble, pill, the words in the bubble).
+  caps=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -hoE 'TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): .*' | sed -E 's/^TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): //' | grep '[A-Z]')
+  shownn=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -cE 'TEST (bubble text|island says|talk frame)')
+  [ -z "$caps" ] && echo -e "lower\tPASS: $shownn texts, none with a capital\tno capital letters in the bubble or the pill" || echo -e "lower\tFAIL: $(echo "$caps" | head -3 | tr '\n' '|')\tno capital letters in the bubble or the pill"
+  # v0.7.3: the words while speaking sit in one frame of the same width; it never shrinks while it shows.
+  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -oE 'TEST talk frame [0-9]+ lines, [0-9]+ wide' | awk '{print $6}' | sort -u | tr '\n' ' ')
+  [ -n "$fw" ] && { [ "$(echo $fw | wc -w)" = 1 ] && echo -e "frame\tPASS: always $fw px wide\tbubble keeps one width while you speak" || echo -e "frame\tFAIL: widths $fw\tbubble keeps one width while you speak"; }
+  sh=0; for f in "$OUT"/*/app-log.txt; do sh=$((sh + $(grep -oE 'TEST talk frame [0-9]+ lines|TEST bubble shows [a-z]+' "$f" | awk '/shows/{p=0; next} {n=$4; if (p && n<p) c++; p=n} END{print c+0}'))); done
+  [ -n "$fw" ] && { [ "$sh" = 0 ] && echo -e "shrink\tPASS\tbubble never shrinks while you speak" || echo -e "shrink\tFAIL: $sh times\tbubble never shrinks while you speak"; }
   # Animation smoothness: frames of the bubble growing (voice tasks), the drag, and the island, from Android's own timing.
   for kind in "voicefile:bubble and island while talking" "drag:bubble hiding and coming back on drag"; do
     k="${kind%%:*}"; label="${kind#*:}"; tot=0; jank=0; p90=""

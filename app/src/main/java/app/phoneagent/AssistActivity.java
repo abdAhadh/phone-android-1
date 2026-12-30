@@ -38,6 +38,15 @@ public class AssistActivity extends Activity {
             main.postDelayed(new Runnable() { @Override public void run() { finish(); } }, 120000);
             return;
         }
+        // "talk to pilot" itself always works (it's in the app list only while the side button is on).
+        boolean talkEntry = getIntent() != null && getIntent().getComponent() != null
+                && getIntent().getComponent().getClassName().endsWith("TalkToPilot");
+        if (!Prefs.sideButton(this) && !talkEntry) {
+            // Turned off in Settings: the side button doesn't call Pilot.
+            AgentLog.add("Side button: off in settings, so I'm not listening");
+            finish();
+            return;
+        }
         AgentLog.add("Side button: Pilot called up" + (locked ? " on the lock screen" : ""));
         AgentService s = AgentService.get();
         if (s == null) {

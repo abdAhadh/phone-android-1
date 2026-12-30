@@ -44,6 +44,23 @@ public class TestReceiver extends BroadcastReceiver {
             String text = i.getStringExtra("text");
             long pace = i.getLongExtra("pace", 250L);
             if (text != null && !text.trim().isEmpty()) s.simulateVoice(text, pace);
+        } else if ("voiceframes".equals(cmd)) {
+            String text = i.getStringExtra("text");
+            if (text != null) s.simulateFrames(text, i.getLongExtra("pace", 300L));
+        } else if ("memwrite".equals(cmd)) {
+            // A note as the agent would keep it (file and text from the test).
+            AgentLog.add("TEST memory write: " + Memory.write(c, i.getStringExtra("file"), i.getStringExtra("text").replace(" | ", "\n"), false));
+        } else if ("setupdone".equals(cmd)) {
+            // Setup finished, without the side button question (the @sidebutton test asks it on purpose).
+            Prefs.setSideOffered(c, true);
+            Prefs.setSetupDone(c, true);
+        } else if ("sideoffer".equals(cmd)) {
+            // The side button offer again, as right after setup (it's asked only once otherwise).
+            Prefs.setSideOffered(c, false);
+            Prefs.setSetupDone(c, true);
+        } else if ("talkentry".equals(cmd)) {
+            AgentLog.add("TEST talk to pilot entry " + c.getPackageManager().getComponentEnabledSetting(
+                    new android.content.ComponentName(c, "app.phoneagent.TalkToPilot")));
         } else if ("selftap".equals(cmd)) {
             // Pilot taps where its own dot is (as a model might, for a button behind it): the tap must reach the app.
             final AgentService svc = s;

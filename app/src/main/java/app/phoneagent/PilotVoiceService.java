@@ -30,7 +30,7 @@ public class PilotVoiceService extends VoiceInteractionService {
                 startAssistantActivity(new Intent(getContext(), AssistActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } catch (Exception e) {
                 AgentService s = AgentService.get();
-                if (s != null) s.onAssist();
+                if (s != null && Prefs.sideButton(getContext())) s.onAssist();
             }
             hide();
         }
