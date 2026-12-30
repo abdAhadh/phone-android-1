@@ -1,0 +1,60 @@
+--------- beginning of main
+12-30 04:58:42.589 15643 15643 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:42.589 15643 15643 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+12-30 04:58:43.078   548   548 W AccessibilityManagerService:  wait for adding window timeout: 78
+12-30 04:58:43.330   548   548 W AccessibilityManagerService:  wait for adding window timeout: 79
+12-30 04:58:44.775 15661 15661 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:44.775 15661 15661 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 04:58:45.353 15663 15663 W droid.deskclock: Unexpected CPU variant for x86: x86_64.
+12-30 04:58:45.353 15663 15663 W droid.deskclock: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 04:58:45.359 15663 15663 E droid.deskclock: Not starting debugger since process cannot load the jdwp agent.
+12-30 04:58:45.551   548  2631 W ActivityTaskManager: takeTaskSnapshot: taskId=16 not found or not visible
+12-30 04:58:45.628 15663 15685 W droid.deskclock: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-30 04:58:45.628 15663 15685 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-30 04:58:45.637 15663 15685 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-30 04:58:45.651 15663 15663 E droid.deskclock: Invalid resource ID 0x00000000.
+12-30 04:58:45.737 15663 15663 W OpenGLRenderer: Unknown dataspace 0
+12-30 04:58:45.883 15663 15686 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 04:58:46.303   548   548 W AccessibilityManagerService:  wait for adding window timeout: 80
+12-30 04:58:46.462   908   968 W Looper  : Slow dispatch took 31ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@299ff84 m=0
+12-30 04:58:46.487   548  1762 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-30 04:58:46.755   548   570 W system_server: Long monitor contention with owner binder:548_13 (2095) at android.window.TaskSnapshot com.android.server.wm.SnapshotCache.getSnapshot(java.lang.Integer)(SnapshotCache.java:53) waiters=0 in void com.android.server.wm.InputMonitor$UpdateInputWindows.run() for 334ms
+12-30 04:58:46.756   548   569 W system_server: Long monitor contention with owner binder:548_13 (2095) at android.window.TaskSnapshot com.android.server.wm.SnapshotCache.getSnapshot(java.lang.Integer)(SnapshotCache.java:53) waiters=1 in void com.android.server.wm.AccessibilityController.onWindowFocusChangedNot(int) for 329ms
+12-30 04:58:46.756   548  2631 W system_server: Long monitor contention with owner binder:548_13 (2095) at android.window.TaskSnapshot com.android.server.wm.SnapshotCache.getSnapshot(java.lang.Integer)(SnapshotCache.java:53) waiters=2 in void com.android.server.wm.ActivityClientController.activityResumed(android.os.IBinder, boolean) for 328ms
+12-30 04:58:46.767   908   959 W Looper  : Slow dispatch took 305ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@9310b84 m=0
+12-30 04:58:46.770   548   548 W system_server: Long monitor contention with owner binder:548_19 (2624) at void com.android.server.accessibility.AccessibilityManagerService.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent, int)(AccessibilityManagerService.java:1149) waiters=0 in void com.android.server.accessibility.AccessibilityManagerService.sendAccessibilityEventToInputFilter(android.view.accessibility.AccessibilityEvent) for 282ms
+12-30 04:58:46.770   548   548 W Looper  : Slow dispatch took 283ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@714bea8> m=0
+12-30 04:58:46.771   548   548 W Looper  : Slow delivery took 267ms main h=com.android.server.accessibility.AbstractAccessibilityServiceConnection$1 c=null m=32
+12-30 04:58:46.771   548   548 W Looper  : Drained
+12-30 04:58:47.080 15663 15663 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@d13f079
+12-30 04:58:47.101  1178  1192 W System  : A resource failed to call release. 
+12-30 04:58:47.101  1178  1192 W System  : A resource failed to call release. 
+12-30 04:58:47.101  1178  1192 W System  : A resource failed to call release. 
+12-30 04:58:47.130   548  2817 W InputManager-JNI: Input channel object 'd640ae1 com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls (client)' was disposed without first being removed with the input manager!
+12-30 04:58:47.131 15705 15705 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:47.141 15705 15705 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 04:58:47.283   548   548 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-30 04:58:47.290  1768  2354 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-30 04:58:47.291  1768  2354 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-30 04:58:47.650   908  1540 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 04:58:47.704 15495 15495 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4b30b43
+12-30 04:58:47.705   548  1006 W InputManager-JNI: Input channel object '26f3fa0 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 04:58:48.584 15711 15711 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:48.584 15711 15711 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 04:58:48.746 15663 15685 E IPCThreadState: Binder transaction failure: 772998/29202/0
+12-30 04:58:48.746 15663 15685 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 536)
+12-30 04:58:48.749   548  1954 E IPCThreadState: Binder transaction failure: 773003/29202/0
+12-30 04:58:48.755   548  1954 W ActivityManager: ProcessRecord{b8c35e0 0:com.google.process.gservices/u0a131} is attached to a previous process 1763
+12-30 04:58:48.785 15716 15716 W ocess.gservices: Unexpected CPU variant for x86: x86_64.
+12-30 04:58:48.785 15716 15716 W ocess.gservices: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 04:58:48.787 15716 15716 E ocess.gservices: Not starting debugger since process cannot load the jdwp agent.
+12-30 04:58:49.334 15736 15736 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:49.334 15736 15736 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 04:58:50.053 15740 15740 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:50.053 15740 15740 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 04:58:50.229   908   908 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cc418fa
+12-30 04:58:50.231   548  2453 W InputManager-JNI: Input channel object 'c5f5966 Toast (client)' was disposed without first being removed with the input manager!
+12-30 04:58:50.233   548  2453 W NotificationService: Toast already killed. pkg=com.google.android.deskclock token=android.os.BinderProxy@6695411
+12-30 04:58:50.860 15744 15744 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 04:58:50.860 15744 15744 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
