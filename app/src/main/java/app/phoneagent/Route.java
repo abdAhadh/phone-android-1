@@ -23,6 +23,7 @@ final class Route {
     Map<String, String> auth() throws Exception {
         Map<String, String> h = new LinkedHashMap<String, String>();
         h.put("authorization", "Bearer " + Server.token(ctx));
+        Account.addUser(ctx, h);
         if (!runId.isEmpty()) {
             h.put("x-pa-run", runId);
             if (!sessionId.isEmpty()) h.put("x-pa-session", sessionId);
@@ -48,6 +49,7 @@ final class Route {
             s.code = e.optString("code");
             s.message = e.optString("message", "Pilot's server refused the request.");
             if ("bad_token".equals(s.code)) { Server.forgetToken(ctx); s.retry = true; }
+            if ("signin_expired".equals(s.code)) { Account.refresh(ctx); s.retry = true; }
             return s;
         } catch (JSONException ex) {
             return null;

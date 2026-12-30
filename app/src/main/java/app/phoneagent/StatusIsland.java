@@ -25,9 +25,10 @@ import android.widget.TextView;
  * just below the camera cutout and shrinks back. The loader is a small circle; when the task is done it turns into a green dot.
  */
 final class StatusIsland {
-    static final int BG = Color.rgb(11, 15, 26), TEXT = Color.rgb(231, 234, 242);
-    static final int TRACK = Color.rgb(47, 54, 72), ARC = Color.rgb(157, 187, 255), GREEN = Color.rgb(52, 199, 123);
-    private static final float H = 24, ICON = 14, PAD = 5, GAP = 8, END_PAD = 14;   // dp; the icon sits 5 dp from top, bottom and left
+    // The light look: raised white with a 1 dp line, ink words, the accent for the loader, green when done.
+    static final int BG = Tokens.RAISED, TEXT = Tokens.TEXT;
+    static final int TRACK = Tokens.LINE, ARC = Tokens.ACCENT, GREEN = Tokens.GREEN;
+    private static final float H = 32, ICON = 14, PAD = 10, GAP = 7, END_PAD = 14;   // dp, as on the design canvas
     private static final long DONE_MS = 1100;
 
     private final Context ctx;
@@ -36,7 +37,7 @@ final class StatusIsland {
     private FrameLayout root, pill;
     private Loader loader;
     private View greenDot;
-    private TextView text, oldText;
+    private TextView text;
     private WindowManager.LayoutParams lp;
     private ValueAnimator widthAnim;
     private int curW;
@@ -118,9 +119,12 @@ final class StatusIsland {
         pill = new FrameLayout(ctx);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(BG);
+        bg.setStroke(Math.max(1, dp(1)), Tokens.LINE);
         bg.setCornerRadius(dp(H / 2));
         pill.setBackground(bg);
-        pill.setElevation(dp(6));
+        pill.setElevation(dp(4));
+        pill.setOutlineAmbientShadowColor(Tokens.SHADOW);
+        pill.setOutlineSpotShadowColor(Tokens.SHADOW);
         pill.setClipToOutline(true);
         curW = dp(H);
         FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(curW, dp(H), Gravity.CENTER_HORIZONTAL | Gravity.TOP);
@@ -184,15 +188,18 @@ final class StatusIsland {
     /** The new words slide up into place as the old ones slide out, while the pill's width eases to fit. */
     private void setText(String s) {
         shown = s;
+        s = Style.low(s);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST island says: " + s);
         final TextView next = new TextView(ctx);
         next.setText(s);
         next.setTextColor(TEXT);
-        next.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        next.setLetterSpacing(.01f);
+        next.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        next.setLetterSpacing(-0.004f);
+        next.setFontFeatureSettings(Tokens.FEATURES);
         next.setSingleLine(true);
         next.setEllipsize(android.text.TextUtils.TruncateAt.END);
         next.setGravity(Gravity.CENTER_VERTICAL);
-        if (ctx instanceof AgentService) next.setTypeface(((AgentService) ctx).brandFont(false));
+        if (ctx instanceof AgentService) next.setTypeface(((AgentService) ctx).brandFont(520));
         int max = lp.width - dp(PAD + ICON + GAP + END_PAD) - dp(8);
         next.setMaxWidth(max);
         next.measure(View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST), View.MeasureSpec.UNSPECIFIED);

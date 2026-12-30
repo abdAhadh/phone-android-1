@@ -4,7 +4,6 @@ import android.graphics.Rect;
 import android.view.accessibility.AccessibilityNodeInfo;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.regex.Pattern;
@@ -34,6 +33,77 @@ final class Actions {
 
     /** Set by a shortcut tool called with then_finish: the run ends with this message if the action works. */
     String finishAfter;
+
+    private static final java.util.Set<String> STEP_TOOLS = new java.util.HashSet<String>(java.util.Arrays.asList(
+            "tap", "type_text", "press_key", "scroll", "long_press"));
+
+    /**
+     * Several actions from one AI answer, on the screen the AI saw (fill a field and tap Send, fill two fields). Each
+     * later step's element is found again on the screen as it is now, by its label and place; if it is gone (the
+     * screen changed), the rest is left for the AI to decide. Every step goes through the same checks as on its own,
+     * Allow included.
+     */
+    private String doSteps(JSONObject in, ScreenState screen) throws Exception {
+        JSONArray st = in.optJSONArray("steps");
+        if (st == null || st.length() == 0) return "No steps given.";
+        StringBuilder out = new StringBuilder();
+        ScreenState cur = screen;
+        int n = Math.min(4, st.length());
+        for (int i = 0; i < n; i++) {
+            JSONObject s = st.optJSONObject(i);
+            String tool = s == null ? "" : s.optString("tool", "");
+            if (!STEP_TOOLS.contains(tool)) { out.append("Step ").append(i + 1).append(": ").append(tool).append(" can't be part of do_steps; stopped. "); break; }
+            JSONObject a = new JSONObject(s.toString());
+            a.remove("tool");
+            if (!a.has("status")) a.put("status", in.optString("status", ""));
+            int id = a.optInt("element_id", -1);
+            if (i > 0 && id > 0) {
+                svc.waitForIdle(900);
+                ScreenState now = svc.capture(false);
+                ScreenState.Element was = screen.byId(id), match = sameElement(now, was);
+                if (match == null) { out.append("Stopped before step ").append(i + 1).append(": its element isn't on the screen any more. "); break; }
+                a.put("element_id", match.id);
+                cur = now;
+            }
+            String r = execute(tool, a, cur);
+            AgentLog.add("  step " + (i + 1) + " of " + n + ": " + tool + " -> " + r);
+            out.append("Step ").append(i + 1).append(" (").append(tool).append("): ").append(r).append(" ");
+            String low = r.toLowerCase(java.util.Locale.ROOT);
+            if (low.startsWith("not run") || low.contains("did not go through") || low.contains("there is no element")
+                    || low.contains("declined") || low.contains("said no")) break;
+        }
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST several actions from one AI answer: " + n);
+        return out.toString().trim();
+    }
+
+    /** "Screen timeout Not set" and "Screen timeout After 10 minutes": the same row with a different summary. */
+    static boolean sameLead(String a, String b) {
+        String[] x = a.toLowerCase(java.util.Locale.ROOT).trim().split("\\s+"), y = b.toLowerCase(java.util.Locale.ROOT).trim().split("\\s+");
+        int n = 0;
+        while (n < x.length && n < y.length && x[n].equals(y[n])) n++;
+        return n >= 2 || (n == 1 && x[0].length() >= 5 && (x.length == 1 || y.length == 1));
+    }
+
+    /** The element on the new screen that is the same as one on the old screen: same label, about the same place. */
+    static ScreenState.Element sameElement(ScreenState now, ScreenState.Element was) {
+        if (now == null || was == null) return null;
+        ScreenState.Element best = null;
+        long bestD = Long.MAX_VALUE;
+        for (ScreenState.Element e : now.elements) {
+            boolean sameLabel = was.label != null && !was.label.isEmpty() && e.label != null && !e.label.isEmpty()
+                    && (was.label.equalsIgnoreCase(e.label) || (Math.min(was.label.length(), e.label.length()) >= 4
+                        && (e.label.toLowerCase(java.util.Locale.ROOT).startsWith(was.label.toLowerCase(java.util.Locale.ROOT))
+                            || was.label.toLowerCase(java.util.Locale.ROOT).startsWith(e.label.toLowerCase(java.util.Locale.ROOT))))
+                        || (sameLead(was.label, e.label) && Math.abs(e.screenBounds.centerY() - was.screenBounds.centerY()) < 150));
+            long dx = e.screenBounds.centerX() - was.screenBounds.centerX(), dy = e.screenBounds.centerY() - was.screenBounds.centerY();
+            long d = dx * dx + dy * dy;
+            boolean near = d < 60L * 60L;
+            if ((sameLabel && d < 400L * 400L) || (near && (was.label == null || was.label.isEmpty()) && e.editable == was.editable)) {
+                if (d < bestD) { bestD = d; best = e; }
+            }
+        }
+        return best;
+    }
 
     String execute(String name, JSONObject in, ScreenState screen) throws Exception {
         if (!NO_PHONE_NEEDED.contains(name) && !svc.awaitUnlock(agent)) {
@@ -84,6 +154,7 @@ final class Actions {
             }
             return r;
         }
+        if ("do_steps".equals(name)) return doSteps(in, screen);
         if ("tap".equals(name)) {
             ScreenState.Element e = screen.byId(in.getInt("element_id"));
             if (e == null) return "There is no element " + in.optInt("element_id") + " on this screen.";
@@ -150,7 +221,7 @@ final class Actions {
             boolean ok = svc.setText(node, t);
             if (!ok) return "Could not type into that field.";
             guard.clearSpot();   // new text typed: a fresh send is fine
-            if (!t.trim().isEmpty()) { lastTyped = t.trim(); lastTypedChat = chat; }
+            if (!t.trim().isEmpty()) { lastTyped = t.trim(); lastTypedChat = chat; unsent = lastTyped; }
             String out = "Typed \"" + t + "\".";
             if (enter) {
                 // Enter in a message box sends, like the Send button: it goes through Allow and the double-send guard.
@@ -158,7 +229,7 @@ final class Actions {
                 if (sends && !confirmIfRisky(in, "", "Send \"" + t + "\"", true)) return "Typed \"" + t + "\" but did not press Enter. " + declined();
                 AgentService.sleep(250);
                 boolean pressed = svc.pressEnter(node);
-                if (pressed && sends) { guard.noteSent(chat, t); AgentLog.add("  (Send recorded in " + chat + ", by Enter)"); }
+                if (pressed && sends) { unsent = null; guard.noteSent(chat, t); AgentLog.add("  (Send recorded in " + chat + ", by Enter)"); }
                 out += pressed ? " Pressed Enter." : " Enter could not be pressed; tap the send or search button instead.";
             }
             return out;
@@ -260,6 +331,10 @@ final class Actions {
     /** Double-send guard, per chat (the same words may go to two people). */
     private final SendGuard guard = new SendGuard();
     private String lastTyped, lastTypedChat;
+    /** Words typed into a field with no Send (button or Enter) after them yet. */
+    private String unsent;
+    /** Text typed after the last Send, or null. From a v0.7.3 test: Pilot typed the text after tapping Send and still said "Sent". */
+    String unsentText() { return unsent; }
 
     /** A field's hint and view id, for telling a search box from a message box. */
     private static String fieldInfo(AccessibilityNodeInfo n) {
@@ -275,6 +350,7 @@ final class Actions {
         if (!send) return;
         String chat = screen.chatKey();
         guard.noteSendSpot(chat, x, y);
+        unsent = null;
         AgentLog.add("  (Send recorded in " + chat + ")");
         // The typed text went with this Send (in the chat it was typed in).
         // Kept under both names: the chat's title can read differently when typing and when sending.
