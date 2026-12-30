@@ -1,0 +1,580 @@
+--------- beginning of system
+12-30 06:51:35.016   550   977 D ActivityManager: freezer override set to true
+12-30 06:51:35.017   550   977 D ActivityManager: freezer override set to false
+--------- beginning of main
+12-30 06:51:35.038   550   977 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+12-30 06:51:35.039   550   977 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-30 06:51:35.039  8461  8461 I PhoneAgent: Test command: run
+12-30 06:51:35.039  8461  8920 I PhoneAgent: Task: Open the display settings, then open screen timeout  (gemini-3.5-flash-lite)
+12-30 06:51:35.039  8461  8920 I PhoneAgent: Using Pilot's server.
+12-30 06:51:35.040   550   569 I ActivityManager: Broadcast completed: result=0
+12-30 06:51:35.045  8461  8461 I PhoneAgent: TEST island shown at the top, below the camera at y=139
+12-30 06:51:35.064   550   977 D CoreBackPreview: Window{6f65238 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ce56977, mPriority=0, mIsAnimationCallback=false}
+12-30 06:51:35.127  8913  8913 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:35.127  8913  8913 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:35.160  8461  8490 D EGL_emulation: app_time_stats: avg=944.47ms min=21.39ms max=9040.01ms count=10
+12-30 06:51:35.199   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:35.199  8913  8922 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-30 06:51:35.378     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:35.573   550   550 W AccessibilityManagerService:  wait for adding window timeout: 133
+12-30 06:51:35.884  8461  8920 I PhoneAgent: TEST screenshot from 2 app windows, Pilot stays on screen
+12-30 06:51:35.927  8461  8920 I PhoneAgent: Timing: hide 0 ms, screenshot 285 ms, element list 200 ms, 21 elements
+12-30 06:51:35.927  8461  8920 I PhoneAgent: Timing: first screen read in 287 ms
+12-30 06:51:35.929  8461  8920 I PhoneAgent: TEST request carries 1 screenshot(s)
+12-30 06:51:35.975  8461  8474 I app.phoneagent: NativeAlloc concurrent copying GC freed 15736(974KB) AllocSpace objects, 26(940KB) LOS objects, 49% free, 5489KB/10MB, paused 21us,17us total 121.808ms
+12-30 06:51:36.165  8461  8490 D EGL_emulation: app_time_stats: avg=73.68ms min=16.15ms max=131.08ms count=13
+12-30 06:51:36.220  8461  8490 D EGL_emulation: app_time_stats: avg=68.06ms min=32.82ms max=166.04ms count=16
+12-30 06:51:36.547  8927  8927 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:36.549  8927  8927 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:36.683   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:36.869     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:36.684  8927  8928 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:37.288     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8929 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:37.161   550   647 D ActivityManager: freezing 921 com.google.android.permissioncontroller
+12-30 06:51:37.189  8461  8490 D EGL_emulation: app_time_stats: avg=59.77ms min=38.50ms max=93.97ms count=17
+12-30 06:51:37.301  8461  8490 D EGL_emulation: app_time_stats: avg=62.27ms min=11.07ms max=112.47ms count=17
+12-30 06:51:38.023  8461  8920 I PhoneAgent: Timing: request of 46 KB took 2094 ms
+12-30 06:51:38.024  8461  8920 I PhoneAgent: Timing: AI answered in 2095 ms
+12-30 06:51:38.024  8461  8920 I PhoneAgent: Step 1: open_settings {"page":"display","status":"Opening display settings"}
+12-30 06:51:38.056   914   960 V WindowManagerShell: Transition requested: android.os.BinderProxy@e8f935e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=2 lastActiveTime=310392 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@abc933f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8e2140c com.android.settings.Settings$DisplaySettingsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:38.062   550   977 I ActivityTaskManager: START u0 {act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity} with LAUNCH_MULTIPLE from uid 10195 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 06:51:38.063   550  1284 W WindowManager: Failed looking up window session=Session{55d966f 914:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-30 06:51:38.065  1148  1148 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@2e32e35
+12-30 06:51:38.082   550  1845 D CoreBackPreview: Window{a3b08e9 u0 com.android.settings/com.android.settings.SubSettings}: Setting back callback null
+12-30 06:51:38.084   550   572 D OomAdjuster: Not killing cached processes
+12-30 06:51:38.092   914   960 W Looper  : Slow dispatch took 34ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@7a66155 m=0
+12-30 06:51:38.092   914   960 W Looper  : Slow delivery took 30ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@3d876a m=0
+12-30 06:51:38.092   914   960 W Looper  : Drained
+12-30 06:51:38.100   914   984 V SnapshotDrawerUtils: Drawing snapshot surface sizeMismatch=true
+12-30 06:51:38.106  4060  4203 D EGL_emulation: app_time_stats: avg=816.68ms min=14.99ms max=4562.37ms count=6
+12-30 06:51:38.109   550  2346 W InputManager-JNI: Input channel object 'a3b08e9 com.android.settings/com.android.settings.SubSettings (client)' was disposed without first being removed with the input manager!
+12-30 06:51:38.115   422   422 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 06:51:38.135  1148  1148 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@a180db2
+12-30 06:51:38.138   550   580 W UsageStatsService: Unexpected activity event reported! (com.android.settings/com.android.settings.SubSettings event : 23 instanceId : 201745347)
+12-30 06:51:38.139   550  1284 D CoreBackPreview: Window{5fb6f3f u0 com.android.settings/com.android.settings.Settings$DisplaySettingsActivity}: Setting back callback null
+12-30 06:51:38.158   550  1284 W InputManager-JNI: Input channel object '5fb6f3f com.android.settings/com.android.settings.Settings$DisplaySettingsActivity (client)' was disposed without first being removed with the input manager!
+12-30 06:51:38.171  1759  1759 I GsaVoiceInteractionSrv: Handling ACTION_STOP_HOTWORD
+12-30 06:51:38.171  1759  2173 E HwDetectorWithState: a: 3
+12-30 06:51:38.184   914   960 V WindowManagerShell: onTransitionReady android.os.BinderProxy@e8f935e: {id=56 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9ba660d} m=TO_FRONT f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a8399c2} leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0xb8bdd1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@edc3d3} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x924b036 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f18db10} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x213ab37 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.184   914   960 V WindowManagerShell: Playing animation for (#56)android.os.BinderProxy@e8f935e@0
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@3ccfea0
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@39d5a59
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@55cc61e
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@611aeff
+12-30 06:51:38.184   914   960 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@11364cc
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@fc04315
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@8b262a
+12-30 06:51:38.184   914   960 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=56 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9ba660d} m=TO_FRONT f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a8399c2} leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0xb8bdd1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@edc3d3} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x924b036 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f18db10} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x213ab37 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.184   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@283a247, appThread = android.app.IApplicationThread$Stub$Proxy@767ea74, debugName = LauncherToDream }}
+12-30 06:51:38.184   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a665b9d, appThread = android.app.IApplicationThread$Stub$Proxy@5ed0812, debugName = QuickstepLaunchHome }}
+12-30 06:51:38.184   914   960 V WindowManagerShell:  Delegate animation for #56 to null
+12-30 06:51:38.184   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:38.184   914   960 V WindowManagerShell: start default transition animation, info = {id=56 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9ba660d} m=TO_FRONT f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a8399c2} leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0xb8bdd1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@edc3d3} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x924b036 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f18db10} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x213ab37 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.184   914   960 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@8f5900e animAttr=0x13 type=OPEN isEntrance=false
+12-30 06:51:38.185   914   960 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@94349c5 animAttr=0x12 type=OPEN isEntrance=true
+12-30 06:51:38.189   550   569 V WindowManager: Sent Transition #56 createdAt=12-30 06:51:38.027 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=2 lastActiveTime=310392 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3de852f Task{8cc958b #10 type=standard A=1000:com.android.settings}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{11448b com.android.settings.Settings$DisplaySettingsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:38.189   550   569 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 06:51:38.189   914   960 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:38.190   550   569 V WindowManager:     info={id=56 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d2a04a4 TaskFragment{181187c mode=fullscreen}}} m=TO_FRONT f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW p=WCT{RemoteToken{3de852f Task{8cc958b #10 type=standard A=1000:com.android.settings}}} leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0xeb2fc36 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{3de852f Task{8cc958b #10 type=standard A=1000:com.android.settings}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0xb28d909 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{15c9ead Task{a93fc98 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xadba065 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.193  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.193   550   580 W UsageStatsService: Unexpected activity event reported! (com.android.settings/com.android.settings.Settings$DisplaySettingsActivity event : 23 instanceId : 101007464)
+12-30 06:51:38.199   914   960 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#56)android.os.BinderProxy@e8f935e@0
+12-30 06:51:38.200   550   569 V WindowManager: Finish Transition #56: created at 12-30 06:51:38.027 collect-started=0.02ms request-sent=28.51ms started=55.73ms ready=149.822ms sent=151.942ms finished=172.554ms
+12-30 06:51:38.201   914   960 V WindowManagerShell: Track 0 became idle
+12-30 06:51:38.204   914   960 V WindowManagerShell: All active transition animations finished
+12-30 06:51:38.232   914   960 V WindowManagerShell: Transition requested: android.os.BinderProxy@613bd41 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=1 lastActiveTime=315652 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b5792e6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6efd027 com.android.settings.homepage.DeepLinkHomepageActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:38.235   550  1840 I ActivityTaskManager: START u0 {act=android.settings.SETTINGS_EMBED_DEEP_LINK_ACTIVITY flg=0x2000000 pkg=com.android.settings cmp=com.android.settings/.homepage.DeepLinkHomepageActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-30 06:51:38.241   550  1840 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{ab3ee4d u0 com.android.settings/.Settings$DisplaySettingsActivity t10 f}}
+12-30 06:51:38.245   914   960 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity}
+12-30 06:51:38.258  8934  8934 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:38.258  8934  8934 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:38.267   550  1284 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{ab3ee4d u0 com.android.settings/.Settings$DisplaySettingsActivity t10 f}}
+12-30 06:51:38.277   422   422 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 06:51:38.279  1148  1148 I TopLevelSettings: Set default menu key
+12-30 06:51:38.279  1148  1148 D TopLevelHighlightMixin: Menu key: top_level_network
+12-30 06:51:38.283  1148  1148 D HighlightableTopLevelAdapter: Request highlight position 0
+12-30 06:51:38.283  1148  1148 D HighlightableTopLevelAdapter: Is highlight needed: false
+12-30 06:51:38.285  1148  1148 D BatteryBroadcastRcvr: updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-30 06:51:38.288  1148  1148 D BatteryBroadcastRcvr: Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-30 06:51:38.288  1148  1148 D TopLvBatteryPrefControl: onBatteryChanged: type=0
+12-30 06:51:38.292  1148  8455 D BatteryInfo: time for getStats: 0ms
+12-30 06:51:38.293  1148  1148 D DashboardFragment: register observer: @27b8ee5, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-30 06:51:38.295  1148  1148 D TopLevelHighlightMixin: Menu key: top_level_display
+12-30 06:51:38.295  1148  1148 D TopLevelHighlightMixin: reloadHighlightMenuKey, pref key: top_level_display
+12-30 06:51:38.295  1148  1148 D HighlightableTopLevelAdapter: Request highlight position 7
+12-30 06:51:38.295  1148  1148 D HighlightableTopLevelAdapter: Is highlight needed: false
+12-30 06:51:38.295  1148  8455 D BatteryInfo: time for regular BatteryInfo: 3ms
+12-30 06:51:38.296  1148  8455 D BatteryInfo: time for getBatteryInfo: 1ms
+12-30 06:51:38.296  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.296  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.311   550  2451 I ActivityTaskManager: START u0 {act=android.settings.DISPLAY_SETTINGS flg=0x6400000 cmp=com.android.settings/.Settings$DisplaySettingsActivity (has extras)} with LAUNCH_MULTIPLE from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 06:51:38.318  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.321  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.324  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.331  1148  1148 D TopLvBatteryPrefControl: getDashboardLabel: null batteryStatusUpdate=true
+12-30 06:51:38.357  1148  8455 W TileUtils: Found com.google.android.gms.auth.proximity.multidevice.SettingsMaterialNextActivity for intent Intent { act=com.android.settings.action.IA_SETTINGS } missing metadata 
+12-30 06:51:38.371  8461  8490 D EGL_emulation: app_time_stats: avg=78.29ms min=35.76ms max=295.30ms count=15
+12-30 06:51:38.378   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:38.569     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:38.380  8934  8936 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:38.455  8461  8490 D EGL_emulation: app_time_stats: avg=72.33ms min=32.73ms max=219.98ms count=15
+12-30 06:51:38.459  1148  4960 D ContextualSuggestFrag: Start loading suggestions
+12-30 06:51:38.459  1148  4963 D ContextualSuggestFrag: Start loading suggestions
+12-30 06:51:38.460  4815  5298 W MetricsFeatureProvider: Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-30 06:51:38.461  1148  4960 D ContextualSuggestFrag: Loaded suggests: 0
+12-30 06:51:38.461  4815  4829 W MetricsFeatureProvider: Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-30 06:51:38.462  1148  4963 D ContextualSuggestFrag: Loaded suggests: 0
+12-30 06:51:38.472  1148  1148 D BatteryBroadcastRcvr: updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-30 06:51:38.472  1148  1148 D BatteryBroadcastRcvr: Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-30 06:51:38.523   550   977 D ActivityManager: sync unfroze 921 com.google.android.permissioncontroller for 6
+12-30 06:51:38.528  1148  1148 D TopLvBatteryPrefControl: getBatteryInfo: com.android.settings.fuelgauge.BatteryInfo@bd3b4e
+12-30 06:51:38.528  1148  1148 D TopLvBatteryPrefControl: getDashboardLabel: null batteryStatusUpdate=true
+12-30 06:51:38.531  1148  1148 D BatteryInfo: time for callback: 3ms
+12-30 06:51:38.537  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.538  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.538  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.551  4060  4135 I ImeTracker: com.google.android.apps.nexuslauncher:46d5dc27: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 06:51:38.552  1148  1148 D ContextualSuggestFrag: Remove suggestion
+12-30 06:51:38.552  1148  1148 D ContextualSuggestFrag: Total loading time: 94 ms
+12-30 06:51:38.552  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.552   550   628 I ImeTracker: com.google.android.apps.nexuslauncher:46d5dc27: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 06:51:38.553  1148  1148 D ContextualSuggestFrag: Remove suggestion
+12-30 06:51:38.553  1148  1148 D ContextualSuggestFrag: Total loading time: 94 ms
+12-30 06:51:38.553  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.553  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.553  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.553  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.554  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.554  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.554  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.566  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.568  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.568  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.569  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.569  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.569  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.569  1148  1148 D TopLevelSettings: Start waiting observers
+12-30 06:51:38.572  4060  4416 D OneSearchSuggestProvider: Shut down the binder channel
+12-30 06:51:38.578  4060  4838 I IPCThreadState: oneway function results for code 2 on binder at 0x761d6ccc9850 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-30 06:51:38.583  8461  8920 I PhoneAgent:   -> OK, opened the display settings page.
+12-30 06:51:38.619  1148  1148 D TopLevelSettings: Stop waiting observers
+12-30 06:51:38.628  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:38.647  1148  1148 D SettingsActivity: Starting onCreate
+12-30 06:51:38.652  1148  1148 D SettingsActivity: Starting to set activity title
+12-30 06:51:38.652  1148  1148 D SettingsActivity: Done setting title
+12-30 06:51:38.652  1148  1148 D SettingsActivity: Switching to fragment com.android.settings.DisplaySettings
+12-30 06:51:38.659  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.AutoBrightnessPreferenceController
+12-30 06:51:38.659  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.screenlock.LockScreenPreferenceController
+12-30 06:51:38.659  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.ScreenTimeoutPreferenceController
+12-30 06:51:38.659  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.DarkUIPreferenceController
+12-30 06:51:38.661  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.ScreenSaverPreferenceController
+12-30 06:51:38.661  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.TextReadingFragmentForDisplaySettingsController
+12-30 06:51:38.661  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.gestures.SystemNavigationPreferenceController
+12-30 06:51:38.661  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.DisplayWhiteBalancePreferenceController
+12-30 06:51:38.661  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.NightDisplayPreferenceController
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.ColorModePreferenceController
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.SmartAutoRotatePreferenceController
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.DeviceStateAutoRotateOverviewController
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.ScreenResolutionController
+12-30 06:51:38.663  1148  1148 E ScreenResolutionController: No support
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.PeakRefreshRatePreferenceController
+12-30 06:51:38.663  1148  1148 D RefreshRatePrefCtr: DEFAULT_REFRESH_RATE : 60.0 mPeakRefreshRate : 60.0
+12-30 06:51:38.663  1148  1148 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.touch.TouchSensitivityPreferenceController
+12-30 06:51:38.665  1148  1148 D SettingsActivity: MetricsCategory is 46
+12-30 06:51:38.669   550  1840 E UserRestrictionsUtils: Unknown restriction queried by uid 1000 (com.android.providers.settings et al): null
+12-30 06:51:38.669   550  1843 E UserRestrictionsUtils: Unknown restriction queried by uid 1000 (com.android.providers.settings et al): null
+12-30 06:51:38.672   550  2622 E UserRestrictionsUtils: Unknown restriction queried by uid 1000 (com.android.providers.settings et al): null
+12-30 06:51:38.675   550  2622 E UserRestrictionsUtils: Unknown restriction queried by uid 1000 (com.android.providers.settings et al): null
+12-30 06:51:38.707  1148  1148 D DisplaySettings: NO dashboard tiles for DisplaySettings
+12-30 06:51:38.707  1148  1148 D DisplaySettings: All preferences added, reporting fully drawn
+12-30 06:51:38.708  1148  1148 D SettingsActivity: Executed frag manager pendingTransactions
+12-30 06:51:38.709  1148  1148 D SettingsActivity: MetricsCategory is 46
+12-30 06:51:38.718   550  2622 W ActivityManager: Receiver with filter android.content.IntentFilter@e8ca36b already registered for pid 1148, callerPackage is com.android.settings
+12-30 06:51:38.730  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:38.732  1148  8455 D SettingsActivity: No enabled state changed, skipping updateCategory call
+12-30 06:51:38.736   550  2622 W DreamManagerService: Falling back to default dream ComponentInfo{com.google.android.deskclock/com.android.deskclock.Screensaver}
+12-30 06:51:38.745  1148  1148 D CategoryMixin: Skip categories update
+12-30 06:51:38.758   914   960 V WindowManagerShell: onTransitionReady android.os.BinderProxy@613bd41: {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@77f47c3} m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{ddf29f3 mode=fullscreen})/@0xab1b2d4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ce12840} m=CLOSE f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0x61dec7d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.758   914   960 V WindowManagerShell: Playing animation for (#57)android.os.BinderProxy@613bd41@0
+12-30 06:51:38.758   550   569 V WindowManager: Sent Transition #57 createdAt=12-30 06:51:38.202 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=1 lastActiveTime=315652 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3de852f Task{8cc958b #10 type=standard A=1000:com.android.settings}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{cad3ec5 com.android.settings.homepage.DeepLinkHomepageActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:38.758   550   569 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@3ccfea0
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@39d5a59
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@55cc61e
+12-30 06:51:38.758   550   569 V WindowManager:     info={id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{4fb7d7d TaskFragment{ddf29f3 mode=fullscreen}}} m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{ddf29f3 mode=fullscreen})/@0x224b927 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{d2a04a4 TaskFragment{181187c mode=fullscreen}}} m=CLOSE f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0xeb2fc36 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@611aeff
+12-30 06:51:38.758   914   960 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@11364cc
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@fc04315
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@8b262a
+12-30 06:51:38.758   914   960 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@77f47c3} m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{ddf29f3 mode=fullscreen})/@0xab1b2d4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ce12840} m=CLOSE f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0x61dec7d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.758   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@283a247, appThread = android.app.IApplicationThread$Stub$Proxy@767ea74, debugName = LauncherToDream }}
+12-30 06:51:38.758   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a665b9d, appThread = android.app.IApplicationThread$Stub$Proxy@5ed0812, debugName = QuickstepLaunchHome }}
+12-30 06:51:38.758   914   960 V WindowManagerShell:  Delegate animation for #57 to null
+12-30 06:51:38.758   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:38.758   914   960 V WindowManagerShell: start default transition animation, info = {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@77f47c3} m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{ddf29f3 mode=fullscreen})/@0xab1b2d4 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ce12840} m=CLOSE f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=TaskFragment{181187c mode=fullscreen})/@0x61dec7d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:38.759   914   960 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#57)android.os.BinderProxy@613bd41@0
+12-30 06:51:38.762   550   569 V WindowManager: Finish Transition #57: created at 12-30 06:51:38.202 collect-started=0.032ms request-sent=28.297ms started=39.46ms ready=551.697ms sent=555.437ms finished=558.084ms
+12-30 06:51:38.767   914   960 V WindowManagerShell: Track 0 became idle
+12-30 06:51:38.767   914   960 V WindowManagerShell: All active transition animations finished
+12-30 06:51:38.768   914   960 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:38.768   914   960 V WindowManagerShell: Track 0 became idle
+12-30 06:51:38.768   914   960 V WindowManagerShell: All active transition animations finished
+12-30 06:51:38.781   914  1007 D EGL_emulation: app_time_stats: avg=2667.31ms min=35.76ms max=5298.86ms count=2
+12-30 06:51:38.832   550  2622 D CoreBackPreview: Window{3e02d3c u0 com.android.settings/com.android.settings.Settings$DisplaySettingsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@afeb472, mPriority=-1, mIsAnimationCallback=false}
+12-30 06:51:38.840   914  1007 D EGL_emulation: app_time_stats: avg=5298.53ms min=5298.53ms max=5298.53ms count=1
+12-30 06:51:38.863   550   550 W AccessibilityManagerService:  wait for adding window timeout: 107
+12-30 06:51:38.910  8944  8944 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:38.917  8944  8944 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:38.962   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:39.150     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:38.964  8944  8946 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:38.983   550   569 I ActivityTaskManager: Displayed com.android.settings/.Settings$DisplaySettingsActivity for user 0: +950ms
+12-30 06:51:38.983   550   569 I ActivityTaskManager: Fully drawn com.android.settings/.Settings$DisplaySettingsActivity: +950ms
+12-30 06:51:39.064   550   977 D ActivityTaskManager: Remove task fragment: removeLastChild ActivityRecord{ab3ee4d u0 com.android.settings/.Settings$DisplaySettingsActivity t-1 f}}
+12-30 06:51:39.124  1148  1148 D DashboardFragment: unregister observer: @27b8ee5, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-30 06:51:39.154   550   628 I ImeTracker: com.android.settings:90b66cd0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 06:51:39.155   550   628 I ImeTracker: com.android.settings:90b66cd0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 06:51:39.158  8461  8482 E AccessibilityService: bindInput must be paired with unbindInput.
+12-30 06:51:39.159  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 06:51:39.163  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 06:51:39.163  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-30 06:51:39.164  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 06:51:39.167  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 06:51:39.235  8461  8461 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@aa6faf8
+12-30 06:51:39.235  8461  8461 V A11yInputMethod: CALL: doFinishInput
+12-30 06:51:39.236  8461  8461 V A11yInputMethod: CALL: onFinishInput
+12-30 06:51:39.481     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8947 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:39.390  8461  8490 D EGL_emulation: app_time_stats: avg=67.35ms min=24.38ms max=127.08ms count=15
+12-30 06:51:39.457  8461  8490 D EGL_emulation: app_time_stats: avg=62.49ms min=15.92ms max=132.30ms count=16
+12-30 06:51:39.667  8952  8952 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:39.670  8952  8952 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:39.683   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:39.684  8952  8953 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:39.877     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:39.945  8461  8920 I PhoneAgent: Timing: new app in front after 1360 ms
+12-30 06:51:40.032  8957  8957 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:40.032  8957  8957 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:40.248     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:40.060   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:40.060  8957  8958 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:40.100  8461  8920 I PhoneAgent: TEST screenshot from 2 app windows, Pilot stays on screen
+12-30 06:51:40.105  8461  8920 I PhoneAgent: Timing: hide 0 ms, screenshot 159 ms, element list 127 ms, 20 elements
+12-30 06:51:40.105  8461  8920 I PhoneAgent: Timing: settled in 1361 ms, screen read in 160 ms
+12-30 06:51:40.106  8461  8920 I PhoneAgent: TEST request carries 1 screenshot(s)
+12-30 06:51:40.329  8962  8962 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:40.330  8962  8962 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:40.358  1148  1208 D EGL_emulation: app_time_stats: avg=331.90ms min=69.03ms max=1052.62ms count=4
+12-30 06:51:40.366   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:40.555     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:40.381  8962  8963 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:40.396  8461  8490 D EGL_emulation: app_time_stats: avg=55.86ms min=22.23ms max=115.40ms count=18
+12-30 06:51:40.489  8461  8490 D EGL_emulation: app_time_stats: avg=50.20ms min=11.54ms max=115.12ms count=20
+12-30 06:51:40.820   914   914 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 06:51:40.906  8966  8966 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:40.906  8966  8966 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:40.926   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:40.926  8966  8967 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:41.118     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:41.218  8970  8970 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:41.219  8970  8970 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:41.432     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:41.243   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:41.246  8970  8971 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:41.584     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8972 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:41.414  8461  8490 D EGL_emulation: app_time_stats: avg=53.60ms min=31.09ms max=83.41ms count=19
+12-30 06:51:41.518  8461  8490 D EGL_emulation: app_time_stats: avg=51.44ms min=17.62ms max=88.64ms count=20
+12-30 06:51:41.558   550  3461 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 06:51:41.570  8977  8977 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:41.570  8977  8977 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:41.591   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:41.779     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:41.591  8977  8978 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:41.899  8461  8920 I PhoneAgent: Timing: request of 53 KB took 1792 ms
+12-30 06:51:41.899  8461  8920 I PhoneAgent: Timing: AI answered in 1793 ms
+12-30 06:51:41.899  8461  8920 I PhoneAgent: Step 2: tap {"element_id":9,"status":"Opening screen timeout","irreversible":false}
+12-30 06:51:41.904  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:41.907   416  4061 D audioserver: FGS Logger Transaction failed
+12-30 06:51:41.907   416  4061 D audioserver: -129
+12-30 06:51:41.910   550  1845 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+12-30 06:51:41.911   914   960 V WindowManagerShell: Transition requested: android.os.BinderProxy@5d0886c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.SubSettings} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=3 lastActiveTime=319333 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2e32e35} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4cd02ca com.android.settings.SubSettings} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:41.911   550  1845 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cmp=com.android.settings/.SubSettings (has extras)} with LAUNCH_MULTIPLE from uid 1000 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 06:51:41.912  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:41.915  8982  8982 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:41.917   416   515 D AudioFlinger: mixer(0x735019101930) throttle end: throttle time(22)
+12-30 06:51:41.919  8982  8982 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:41.936  8461  8920 I PhoneAgent:   -> Tapped element 9.
+12-30 06:51:42.131     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:41.939   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:41.940  1148  1148 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-30 06:51:41.942  8982  8984 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:41.945   422   422 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 06:51:41.953  1148  1148 D SettingsActivity: Starting onCreate
+12-30 06:51:41.957  1148  1148 D SettingsActivity: Starting to set activity title
+12-30 06:51:41.963  1148  1148 D SettingsActivity: Done setting title
+12-30 06:51:41.963  1148  1148 D SettingsActivity: Switching to fragment com.android.settings.display.ScreenTimeoutSettings
+12-30 06:51:41.963  1148  1148 D SubSettings: Launching fragment com.android.settings.display.ScreenTimeoutSettings
+12-30 06:51:42.002  1148  1148 D SettingsActivity: MetricsCategory is 1852
+12-30 06:51:42.003  1148  1148 D SettingsActivity: Executed frag manager pendingTransactions
+12-30 06:51:42.007  1148  1148 D SettingsActivity: MetricsCategory is 1852
+12-30 06:51:42.018  8461  8461 I PhoneAgent: TEST tap ring at 540,1383
+12-30 06:51:42.045  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:42.047  1148  1148 D CategoryMixin: Skip categories update
+12-30 06:51:42.052   550   628 D CoreBackPreview: Window{6befa6e u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@294db1e, mPriority=0, mIsAnimationCallback=false}
+12-30 06:51:42.054  1148  8455 D SettingsActivity: No enabled state changed, skipping updateCategory call
+12-30 06:51:42.062   550   628 D CoreBackPreview: Window{88fcba0 u0 com.android.settings/com.android.settings.SubSettings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3b601cc, mPriority=-1, mIsAnimationCallback=false}
+12-30 06:51:42.122   416   515 D audioserver: FGS Logger Transaction failed
+12-30 06:51:42.122   416   515 D audioserver: -129
+12-30 06:51:42.272   550   569 I ActivityTaskManager: Displayed com.android.settings/.SubSettings for user 0: +352ms
+12-30 06:51:42.274   550   569 V WindowManager: Sent Transition #58 createdAt=12-30 06:51:41.906 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.settings.DISPLAY_SETTINGS flg=0x14000000 cmp=com.android.settings/.Settings$DisplaySettingsActivity } baseActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.DeepLinkHomepageActivity} topActivity=ComponentInfo{com.android.settings/com.android.settings.SubSettings} origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.Settings$DisplaySettingsActivity} numActivities=3 lastActiveTime=319333 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3de852f Task{8cc958b #10 type=standard A=1000:com.android.settings}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{440be64 com.android.settings.SubSettings} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 06:51:42.279   914   960 V WindowManagerShell: onTransitionReady android.os.BinderProxy@5d0886c: {id=58 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{9091e22 u0 com.android.settings/.SubSettings)/@0x45fec3b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{44244ae u0 com.android.settings/.Settings$DisplaySettingsActivity)/@0x773bf58 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:42.279   914   960 V WindowManagerShell: Playing animation for (#58)android.os.BinderProxy@5d0886c@0
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@3ccfea0
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@39d5a59
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@55cc61e
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@611aeff
+12-30 06:51:42.279   914   960 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@11364cc
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@fc04315
+12-30 06:51:42.279   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@8b262a
+12-30 06:51:42.279   914   960 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=58 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{9091e22 u0 com.android.settings/.SubSettings)/@0x45fec3b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{44244ae u0 com.android.settings/.Settings$DisplaySettingsActivity)/@0x773bf58 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:42.279   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@283a247, appThread = android.app.IApplicationThread$Stub$Proxy@767ea74, debugName = LauncherToDream }}
+12-30 06:51:42.280   914   960 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a665b9d, appThread = android.app.IApplicationThread$Stub$Proxy@5ed0812, debugName = QuickstepLaunchHome }}
+12-30 06:51:42.280   914   960 V WindowManagerShell:  Delegate animation for #58 to null
+12-30 06:51:42.280   914   960 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:42.280   914   960 V WindowManagerShell: start default transition animation, info = {id=58 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{9091e22 u0 com.android.settings/.SubSettings)/@0x45fec3b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{44244ae u0 com.android.settings/.Settings$DisplaySettingsActivity)/@0x773bf58 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:42.281   914   960 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@67eeed animAttr=0x5 type=OPEN isEntrance=false
+12-30 06:51:42.282   550   569 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 06:51:42.282   550   569 V WindowManager:     info={id=58 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{9091e22 u0 com.android.settings/.SubSettings)/@0x8132ff6 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=IN_TASK_WITH_EMBEDDED_ACTIVITY|FILLS_TASK leash=Surface(name=ActivityRecord{44244ae u0 com.android.settings/.Settings$DisplaySettingsActivity)/@0x5d66491 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 06:51:42.327  1148  1208 D EGL_emulation: app_time_stats: avg=168.91ms min=13.48ms max=1608.15ms count=11
+12-30 06:51:42.423   914  1007 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 06:51:42.494   914   960 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@c618ce9 animAttr=0x4 type=OPEN isEntrance=true
+12-30 06:51:42.558   550   550 W AccessibilityManagerService:  wait for adding window timeout: 135
+12-30 06:51:42.633  8461  8920 I PhoneAgent: TEST screenshot from 2 app windows, Pilot stays on screen
+12-30 06:51:42.655  8461  8920 I PhoneAgent: Timing: hide 0 ms, screenshot 515 ms, element list 4 ms, 5 elements
+12-30 06:51:42.655  8461  8920 I PhoneAgent: Timing: settled in 200 ms, screen read in 519 ms
+12-30 06:51:42.656  8461  8920 I PhoneAgent: TEST request carries 1 screenshot(s)
+12-30 06:51:42.656   914  1007 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 06:51:42.666   914   960 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ff87ef7
+12-30 06:51:42.666   914   960 W Looper  : Slow dispatch took 387ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@93ce49c m=0
+12-30 06:51:42.687   914   960 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#58)android.os.BinderProxy@5d0886c@0
+12-30 06:51:42.691   550   569 V WindowManager: Finish Transition #58: created at 12-30 06:51:41.906 collect-started=0.023ms request-sent=4.394ms started=6.154ms ready=30.978ms sent=363.52ms finished=784.724ms
+12-30 06:51:42.699   914   960 V WindowManagerShell: Track 0 became idle
+12-30 06:51:42.699   914   960 V WindowManagerShell: All active transition animations finished
+12-30 06:51:42.701   550   550 W AccessibilityManagerService:  wait for adding window timeout: 136
+12-30 06:51:42.705  8461  8490 D EGL_emulation: app_time_stats: avg=91.31ms min=18.75ms max=377.06ms count=13
+12-30 06:51:42.715  8461  8474 I app.phoneagent: NativeAlloc concurrent copying GC freed 16403(1159KB) AllocSpace objects, 45(2092KB) LOS objects, 49% free, 4756KB/9512KB, paused 19us,14us total 107.332ms
+12-30 06:51:42.734   550  1843 I ImeTracker: com.android.settings:f3bcd315: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 06:51:42.737   550  1843 I ImeTracker: com.android.settings:f3bcd315: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 06:51:42.744  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 06:51:42.746  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 06:51:42.746  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-30 06:51:42.746  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 06:51:42.793  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 06:51:42.802  8461  8490 D EGL_emulation: app_time_stats: avg=99.11ms min=34.82ms max=439.51ms count=14
+12-30 06:51:42.813  8461  8461 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@3f55e27
+12-30 06:51:42.814  8461  8461 V A11yInputMethod: CALL: onStartInput
+12-30 06:51:42.924   550   647 D ActivityManager: freezing 5911 com.google.android.gms
+12-30 06:51:42.924   550   647 D ActivityManager: freezing 3126 com.google.android.gms.unstable
+12-30 06:51:42.925   550   647 D ActivityManager: freezing 5014 com.google.android.apps.messaging
+12-30 06:51:42.926   550   647 D ActivityManager: freezing 5368 com.google.android.gm
+12-30 06:51:42.926   550   647 D ActivityManager: freezing 1555 com.android.carrierconfig
+12-30 06:51:42.928   550   647 D ActivityManager: freezing 1911 com.android.printspooler
+12-30 06:51:42.928   550   647 D ActivityManager: freezing 2658 com.android.externalstorage
+12-30 06:51:42.928   550   647 D ActivityManager: freezing 2518 com.android.localtransport
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 1409 com.android.cellbroadcastreceiver
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 1885 com.google.android.googlesdksetup
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 1250 com.android.bluetooth
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 1847 com.android.carrierdefaultapp
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 3494 com.android.traceur
+12-30 06:51:42.929   550   647 D ActivityManager: freezing 3643 com.google.android.onetimeinitializer
+12-30 06:51:42.930   550   647 D ActivityManager: freezing 1351 com.google.android.cellbroadcastreceiver
+12-30 06:51:42.930   550   647 D ActivityManager: freezing 3798 com.android.camera2
+12-30 06:51:42.930   550   647 D ActivityManager: freezing 3698 com.google.android.webview:webview_service
+12-30 06:51:42.930   550   647 D ActivityManager: freezing 2846 com.android.imsserviceentitlement
+12-30 06:51:42.936   550   647 D ActivityManager: freezing 3943 com.android.dynsystem
+12-30 06:51:42.936   550   647 D ActivityManager: freezing 3989 com.android.dynsystem:dynsystem
+12-30 06:51:42.936   550   647 D ActivityManager: freezing 2372 com.android.providers.calendar
+12-30 06:51:42.936   550   647 D ActivityManager: freezing 4921 com.google.android.webview
+12-30 06:51:42.937   550   647 D ActivityManager: freezing 4996 com.google.android.healthconnect.controller
+12-30 06:51:42.937   550   647 D ActivityManager: freezing 5005 com.android.emergency
+12-30 06:51:42.937   550   647 D ActivityManager: freezing 2229 com.google.android.partnersetup
+12-30 06:51:42.937   550   647 D ActivityManager: freezing 4170 com.google.android.configupdater
+12-30 06:51:42.937   550   647 D ActivityManager: freezing 2813 com.google.android.tts
+12-30 06:51:42.941   550   647 D ActivityManager: freezing 1874 com.google.android.apps.youtube.music
+12-30 06:51:42.943   550   647 D ActivityManager: freezing 4415 com.google.android.googlequicksearchbox
+12-30 06:51:42.944   550   647 D ActivityManager: freezing 5016 com.google.android.marvin.talkback
+12-30 06:51:42.944   550   647 D ActivityManager: freezing 2868 com.google.android.apps.wallpaper
+12-30 06:51:42.944   550   647 D ActivityManager: freezing 4214 com.google.android.projection.gearhead:shared
+12-30 06:51:42.944   550   647 D ActivityManager: freezing 1943 com.google.android.youtube
+12-30 06:51:42.944   550   647 D ActivityManager: freezing 2381 com.google.android.as.oss
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 6083 com.google.android.gms.ui
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 2140 com.google.process.gapps
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 2417 com.google.android.contacts
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 1760 com.google.process.gservices
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 3751 com.google.android.rkpdapp
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 1994 com.android.keychain
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 2280 android.process.media
+12-30 06:51:42.945   550   647 D ActivityManager: freezing 1631 android.process.acore
+12-30 06:51:42.946   550   647 D ActivityManager: freezing 3138 com.google.android.documentsui
+12-30 06:51:42.963  8994  8994 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:42.963  8994  8994 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:42.970  8461  8461 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2194e3c
+12-30 06:51:42.971   550  2941 D CoreBackPreview: Window{6befa6e u0 app.phoneagent}: Setting back callback null
+12-30 06:51:42.971   550  1843 W InputManager-JNI: Input channel object '6befa6e app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 06:51:43.085   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:43.273     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:43.085  8994  8996 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:43.649     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9000 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:43.477  8999  8999 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:43.477  8999  8999 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:43.504   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:43.693     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:43.505  8999  9003 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:43.621   550  1843 D OomAdjuster: Not killing cached processes
+12-30 06:51:43.625   550  1843 W ProcessStats: Tracking association SourceState{11284e com.android.settings/1000 BTop #14938} whose proc state 2 is better than process ProcessState{df2b9d0 com.google.android.settings.intelligence/10118 pkg=com.google.android.settings.intelligence} proc state 6 (109 skipped)
+12-30 06:51:43.677  1148  1208 D EGL_emulation: app_time_stats: avg=227.52ms min=28.00ms max=749.93ms count=6
+12-30 06:51:43.719  8461  8490 D EGL_emulation: app_time_stats: avg=67.52ms min=34.64ms max=235.28ms count=15
+12-30 06:51:43.815  8461  8490 D EGL_emulation: app_time_stats: avg=67.53ms min=33.02ms max=211.33ms count=15
+12-30 06:51:43.998  9006  9006 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:44.001  9006  9006 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:44.065   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:44.066  9006  9007 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:44.246     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:44.215   550   571 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 06:51:44.216   550   571 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 06:51:44.220   550   571 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 06:51:44.221   550   571 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 06:51:44.375  9010  9010 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:44.375  9010  9010 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:44.398   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:44.398  9010  9011 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:44.588     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:44.766  8461  8490 D EGL_emulation: app_time_stats: avg=55.12ms min=29.94ms max=97.04ms count=19
+12-30 06:51:44.835  8461  8490 D EGL_emulation: app_time_stats: avg=53.65ms min=22.94ms max=97.72ms count=19
+12-30 06:51:44.914   550  3461 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 06:51:44.989   365  5806 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2183616
+12-30 06:51:45.214  8461  8920 I PhoneAgent: Timing: request of 51 KB took 2558 ms
+12-30 06:51:45.214  8461  8920 I PhoneAgent: Timing: AI answered in 2558 ms
+12-30 06:51:45.214  8461  8920 I PhoneAgent: Step 3: tap_point {"x":104,"y":548,"status":"Opening screen timeout","irreversible":false}
+12-30 06:51:45.217  8461  8461 I PhoneAgent: TEST gesture with the dot on screen
+12-30 06:51:45.272  4060  4060 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=260.0, y[0]=1370.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, classification=NONE, metaState=0, flags=0x800, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=322693, downTime=322693, deviceId=-1, source=0x1002, displayId=0, eventId=-56401336 }
+12-30 06:51:45.331  4060  4060 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=260.0, y[0]=1370.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, classification=NONE, metaState=0, flags=0x800, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=322753, downTime=322693, deviceId=-1, source=0x1002, displayId=0, eventId=-54881766 }
+12-30 06:51:45.347  8461  8920 I PhoneAgent:   -> Tapped at 104,548.
+12-30 06:51:45.366  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:45.367  1148  1148 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-30 06:51:45.373  1148  1208 D EGL_emulation: app_time_stats: avg=161.06ms min=18.74ms max=1357.22ms count=10
+12-30 06:51:45.375   416  4061 D audioserver: FGS Logger Transaction failed
+12-30 06:51:45.375   416  4061 D audioserver: -129
+12-30 06:51:45.395  8461  8461 I PhoneAgent: TEST tap ring at 260,1370
+12-30 06:51:45.403   416   515 D AudioFlinger: mixer(0x735019101930) throttle end: throttle time(32)
+12-30 06:51:45.418   550  2941 D CoreBackPreview: Window{1ae562c u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@20b64fb, mPriority=0, mIsAnimationCallback=false}
+12-30 06:51:45.445   416   515 D AudioFlinger: mixer(0x735019101930) throttle end: throttle time(11)
+12-30 06:51:45.744     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9016 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:45.562   416   515 D audioserver: FGS Logger Transaction failed
+12-30 06:51:45.562   416   515 D audioserver: -129
+12-30 06:51:45.793  8461  8490 D EGL_emulation: app_time_stats: avg=53.32ms min=12.83ms max=212.53ms count=19
+12-30 06:51:45.815  8461  8920 I PhoneAgent: TEST screenshot from 2 app windows, Pilot stays on screen
+12-30 06:51:45.924  8461  8474 I app.phoneagent: NativeAlloc concurrent copying GC freed 8017(544KB) AllocSpace objects, 3(152KB) LOS objects, 49% free, 4612KB/9225KB, paused 18us,13us total 152.067ms
+12-30 06:51:45.934  8461  8920 I PhoneAgent: Timing: hide 0 ms, screenshot 377 ms, element list 128 ms, 22 elements
+12-30 06:51:45.934  8461  8920 I PhoneAgent: Timing: settled in 209 ms, screen read in 378 ms
+12-30 06:51:45.934  8461  8920 I PhoneAgent: TEST request carries 1 screenshot(s)
+12-30 06:51:45.946  8461  8490 D EGL_emulation: app_time_stats: avg=79.36ms min=41.57ms max=224.31ms count=14
+12-30 06:51:45.958   550   550 W AccessibilityManagerService:  wait for adding window timeout: 137
+12-30 06:51:45.999  8461  8461 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d002c35
+12-30 06:51:46.000   550  2941 D CoreBackPreview: Window{1ae562c u0 app.phoneagent}: Setting back callback null
+12-30 06:51:46.002   550  1840 W InputManager-JNI: Input channel object '1ae562c app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 06:51:46.791   550  1840 D ActivityManager: sync unfroze 5911 com.google.android.gms for 6
+12-30 06:51:46.825  8461  8490 D EGL_emulation: app_time_stats: avg=50.48ms min=26.89ms max=111.76ms count=20
+12-30 06:51:46.980  8461  8490 D EGL_emulation: app_time_stats: avg=49.19ms min=22.78ms max=83.53ms count=21
+12-30 06:51:47.800     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9026 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:47.665  8461  8920 I PhoneAgent: Timing: request of 43 KB took 1730 ms
+12-30 06:51:47.665  8461  8920 I PhoneAgent: Timing: AI answered in 1731 ms
+12-30 06:51:47.666  8461  8920 I PhoneAgent: Done: Screen timeout settings are open. The current timeout is 5 minutes.
+12-30 06:51:47.666  8461  8920 I PhoneAgent: Gemini: 4 requests, 22449 tokens in (17212 cached), 284 out (gemini-3.5-flash-lite)
+12-30 06:51:47.690  8461  8461 I PhoneAgent: TEST island done with a green dot
+12-30 06:51:47.691  8461  8461 I PhoneAgent: TEST bubble next to the dot at 990,1776
+12-30 06:51:47.697  9031  9031 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:47.697  9031  9031 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:47.709   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:47.709  9031  9032 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:47.902     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:47.710  8461  8461 I PhoneAgent: TEST bubble shows msg:Screen timeout settings are open. The current timeout is 5 minutes.
+12-30 06:51:47.725   550  1843 D CoreBackPreview: Window{18d62c7 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fb02292, mPriority=0, mIsAnimationCallback=false}
+12-30 06:51:47.832  8461  8461 I PhoneAgent: TEST bubble layout msg: card 787x179, content 693x123, window 808x1236, max text width 693, dot [891,1677][1090,1876] fits
+12-30 06:51:48.247   550   550 W AccessibilityManagerService:  wait for adding window timeout: 138
+12-30 06:51:48.420   550   843 D ConnectivityService: releasing NetworkRequest [ REQUEST id=156, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-30 06:51:48.421   550   843 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
+12-30 06:51:48.422   359   400 I netd    : networkSetPermissionForNetwork(101, 1) <1.41ms>
+12-30 06:51:48.463   365  5806 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2333760
+12-30 06:51:48.702   550  1284 D OomAdjuster: Not killing cached processes
+12-30 06:51:48.797  8461  8461 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a7b1dc
+12-30 06:51:48.797   550  1284 D CoreBackPreview: Window{6f65238 u0 app.phoneagent}: Setting back callback null
+12-30 06:51:48.798   550  1840 W InputManager-JNI: Input channel object '6f65238 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-30 06:51:49.837     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9034 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:50.507   550  1840 D ActivityManager: sync unfroze 1760 com.google.process.gservices for 7
+12-30 06:51:50.541   359  9038 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10127 0}
+12-30 06:51:50.542   359  9039 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 06:51:50.542   359  9040 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 06:51:50.542   359  9040 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7cf003f11770
+12-30 06:51:50.542   359  9040 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-30 06:51:50.542   359  9039 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7cef83f06890
+12-30 06:51:50.542   359  9039 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-30 06:51:50.813   914   914 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 06:51:50.996  9043  9043 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 06:51:50.996  9043  9043 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 06:51:51.006   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 06:51:51.197     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 06:51:51.007  9043  9044 I Gralloc4: mapper 4.x is not supported
+12-30 06:51:53.491  8461  8521 I PhoneAgent: Voice: closed by Gemini (1008 The operation was aborted.)
+12-30 06:51:53.492  8461  8521 I PhoneAgent: Voice: warm connection closed (Voice stopped: The operation was aborted.)
+12-30 06:51:53.653   550  1284 W ProcessStats: Tracking association SourceState{11284e com.android.settings/1000 BTop #14962} whose proc state 2 is better than process ProcessState{df2b9d0 com.google.android.settings.intelligence/10118 pkg=com.google.android.settings.intelligence} proc state 6 (22 skipped)
+12-30 06:51:53.807   550  1840 D OomAdjuster: Not killing cached processes
+12-30 06:51:54.343     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9046 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:54.355     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9049 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 06:51:54.174   550  1840 D ActivityManager: freezer override set to true
+12-30 06:51:54.174   550  1840 D ActivityManager: sync unfroze 1555 com.android.carrierconfig for 19
+12-30 06:51:54.174   550  1840 D ActivityManager: sync unfroze 1911 com.android.printspooler for 19
+12-30 06:51:54.174   550  1840 D ActivityManager: sync unfroze 2658 com.android.externalstorage for 19
+12-30 06:51:54.174   550  1840 D ActivityManager: sync unfroze 2518 com.android.localtransport for 19
+12-30 06:51:54.174   550  1840 D ActivityManager: sync unfroze 1409 com.android.cellbroadcastreceiver for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 1885 com.google.android.googlesdksetup for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 1250 com.android.bluetooth for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 1847 com.android.carrierdefaultapp for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 3494 com.android.traceur for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 3643 com.google.android.onetimeinitializer for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 1351 com.google.android.cellbroadcastreceiver for 19
+12-30 06:51:54.175   550  1840 D ActivityManager: sync unfroze 3798 com.android.camera2 for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 3698 com.google.android.webview:webview_service for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 2846 com.android.imsserviceentitlement for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 3943 com.android.dynsystem for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 3989 com.android.dynsystem:dynsystem for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 2372 com.android.providers.calendar for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 4921 com.google.android.webview for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 4996 com.google.android.healthconnect.controller for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 5005 com.android.emergency for 19
+12-30 06:51:54.176   550  1840 D ActivityManager: sync unfroze 2229 com.google.android.partnersetup for 19
+12-30 06:51:54.177   550  1840 D ActivityManager: sync unfroze 4170 com.google.android.configupdater for 19
+12-30 06:51:54.177   550  1840 D ActivityManager: sync unfroze 2813 com.google.android.tts for 19
+12-30 06:51:54.178   550  1840 D ActivityManager: sync unfroze 1874 com.google.android.apps.youtube.music for 19
+12-30 06:51:54.178   550  1840 D ActivityManager: sync unfroze 4415 com.google.android.googlequicksearchbox for 19
+12-30 06:51:54.179   550  1840 D ActivityManager: sync unfroze 5016 com.google.android.marvin.talkback for 19
+12-30 06:51:54.179   550  1840 D ActivityManager: sync unfroze 2868 com.google.android.apps.wallpaper for 19
+12-30 06:51:54.179   550  1840 D ActivityManager: sync unfroze 4214 com.google.android.projection.gearhead:shared for 19
+12-30 06:51:54.179   550  1840 D ActivityManager: sync unfroze 5368 com.google.android.gm for 19
+12-30 06:51:54.180   550  1840 D ActivityManager: sync unfroze 1943 com.google.android.youtube for 19
+12-30 06:51:54.180   550  1840 D ActivityManager: sync unfroze 2381 com.google.android.as.oss for 19
+12-30 06:51:54.180   550  1840 D ActivityManager: sync unfroze 6083 com.google.android.gms.ui for 19
+12-30 06:51:54.180   550  1840 D ActivityManager: sync unfroze 2140 com.google.process.gapps for 19
+12-30 06:51:54.181   550  1840 D ActivityManager: sync unfroze 2417 com.google.android.contacts for 19
+12-30 06:51:54.181   550  1840 D ActivityManager: sync unfroze 5014 com.google.android.apps.messaging for 19
+12-30 06:51:54.181   550  1840 D ActivityManager: sync unfroze 3751 com.google.android.rkpdapp for 19
+12-30 06:51:54.181   550  1840 D ActivityManager: sync unfroze 3126 com.google.android.gms.unstable for 19
+12-30 06:51:54.182   550  1840 D ActivityManager: sync unfroze 1994 com.android.keychain for 19
+12-30 06:51:54.182   550  1840 D ActivityManager: sync unfroze 2280 android.process.media for 19
+12-30 06:51:54.182   550  1840 D ActivityManager: sync unfroze 1631 android.process.acore for 19
+12-30 06:51:54.182   550  1840 D ActivityManager: sync unfroze 3138 com.google.android.documentsui for 19
+12-30 06:51:54.184   550  1840 D ActivityManager: freezer override set to false
+12-30 06:51:54.186  5014  5088 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
