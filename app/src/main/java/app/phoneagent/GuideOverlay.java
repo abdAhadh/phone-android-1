@@ -79,7 +79,7 @@ final class GuideOverlay {
             txt.setTypeface(Typeface.create(font, Typeface.BOLD));
         }
 
-        void set(Rect r, String l) { target.set(r); label = l == null ? "" : l; invalidate(); }
+        void set(Rect r, String l) { target.set(r); label = l == null ? "" : Style.low(l); invalidate(); }
 
         @Override protected void onDraw(Canvas c) {
             float d = getResources().getDisplayMetrics().density;
