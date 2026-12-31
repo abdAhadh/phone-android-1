@@ -24,6 +24,8 @@ $A shell settings put global animator_duration_scale "${ANIM:-1}"
 $A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
 [ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
 $A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
+# A pretend shop on the runner for the "stop before payment" test, reachable from the phone as localhost:8765.
+( cd ci/shop 2>/dev/null && python3 -m http.server 8765 >/dev/null 2>&1 & ) ; $A reverse tcp:8765 tcp:8765 >/dev/null 2>&1 || true
 
 # ---- Setup tour: walk the new setup screens like a person would, with a screenshot of each.
 T="$OUT/tour"; mkdir -p "$T"

@@ -261,7 +261,7 @@ fun Welcome(next: () -> Unit) {
         // floor shadow is baked in. Once pilot has settled, the idle piece plays from the same resting pose.
         val frame = size * 2f
         val faceMod = Modifier.offset((cx - size).dp, (cy - size * 1.12f).dp).size(frame.dp)
-        val idle = welcomeIdle(ctx, still)
+        val idle: android.graphics.drawable.AnimatedImageDrawable? = null
         if (idle != null && t >= 2.05f) {
             androidx.compose.ui.viewinterop.AndroidView({ c ->
                 android.widget.ImageView(c).apply {
@@ -269,7 +269,7 @@ fun Welcome(next: () -> Unit) {
                 }
             }, faceMod)
         } else {
-            Image(painterResource(R.drawable.pilot_face_big), null,
+            Image(painterResource(R.drawable.pilot_face), null,
                 faceMod.graphicsLayer { scaleX = sc; scaleY = sc; alpha = prog(t, .25f, .25f); transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, .56f) })
         }
 
