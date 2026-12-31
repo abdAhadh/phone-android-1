@@ -105,15 +105,19 @@ rec_start 00-setup
 # v0.9 welcome: the intro plays once (13 s), then the lens loop; frames along the way, buttons from 12.9 s.
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 1; shot 01a-welcome-pop
 sleep 3; shot 01b-welcome-cab; sleep 2.5; shot 01c-welcome-chat; sleep 2.5; shot 01d-welcome-music; sleep 3; shot 01e-welcome-any-app
-sleep 3; shot 01-welcome; sleep 4; shot 01f-welcome-loop
+sleep 5; shot 01-welcome; sleep 4; shot 01f-welcome-loop
 # What the welcome costs: Android's frame timing for pilot since it opened, and what's using the CPU now.
 $A shell dumpsys gfxinfo app.phoneagent > "$T/welcome-gfxinfo.txt" 2>&1; $A shell top -b -n 1 -m 12 > "$T/welcome-top.txt" 2>&1
+# The settled welcome on a shorter screen (1080 x 1920), then back to the normal size.
+$A shell wm size 1080x1920; sleep 18; shot 01s-welcome-short-screen; $A shell wm size reset; sleep 18
 # Google sign-in can't finish here (no google account, and the CI key isn't registered), but it must not crash and
 # must point to email: tap it, look, close google's sheet if one shows.
 tap_text "continue with google"; sleep 6; shot 01g-google-tapped
 $A logcat -d -s PhoneAgent:I | grep -E "Sign in failed|TEST signed in" | tail -2
 $A shell input keyevent KEYCODE_BACK; sleep 2
 $A shell dumpsys activity activities | grep -q "app.phoneagent/.MainActivity" || { $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 14; }
+# If the welcome started over (google's sheet closing can recreate it), wait for its buttons to come in again.
+[ "${ANIM:-1}" != 0 ] && sleep 15
 sleep 2; shot 01h-after-google
 tap_text "continue with email"; sleep 7; shot 02a-restricted-settings
 # Step 1 on Android 13 and up: restricted settings (an adb install isn't restricted, so "already allowed" goes on).
