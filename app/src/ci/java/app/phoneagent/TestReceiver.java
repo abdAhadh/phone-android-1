@@ -82,8 +82,6 @@ public class TestReceiver extends BroadcastReceiver {
             // Only Gemini voice is left (v0.7); kept so older test scripts still run.
         } else if ("facelook".equals(cmd)) {
             s.testFaceLook(i.getStringExtra("text"));
-        } else if ("glance".equals(cmd)) {
-            s.testGlance(!"blink".equals(i.getStringExtra("text")));
         } else if ("dot".equals(cmd)) {
             Prefs.setVoiceDot(c, !"off".equals(i.getStringExtra("state")));
             s.refreshDot();

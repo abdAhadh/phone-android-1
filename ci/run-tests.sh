@@ -330,12 +330,11 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state on >/dev/null ;;
     @drag)
       # (The dot's centre comes from the app's own log line, so the test finds it wherever it is.)
-      # Drag the dot from the right edge to the upper left while a message shows: the bubble tucks into the dot while
-      # it moves, and comes back out beside it on its new side once it has settled.
+      # Drag the dot from the right edge to the upper left while a message shows: the bubble must follow the dot.
       read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
       D=$($A shell wm density | sed 's/.*: //' | tail -1); px=$(( 76 * D / 160 ))
       cx=$(( W - px / 2 + 4 * D / 160 )); cy=$(( H * 62 / 100 ))
-      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'i tuck away while you drag me.'" >/dev/null
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'I move with the dot while you drag it.'" >/dev/null
       sleep 2; $A exec-out screencap -p > "$d/shots/drag-before.png"
       at=$(dot_at)
       [ -n "$at" ] && { cx=${at%,*}; cy=${at#*,}; }; echo "dot at $cx,$cy"
@@ -347,8 +346,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A exec-out screencap -p > "$d/shots/drag-held.png"
       $A shell input motionevent UP $(( W / 4 )) $(( H * 35 / 100 ))
       sleep 2; $A exec-out screencap -p > "$d/shots/drag-after.png"
-      sleep 1; $A exec-out screencap -p > "$d/shots/drag-settled.png"
-      $A logcat -d -s PhoneAgent:I | grep "TEST bubble\|TEST gaze" | tail -15
+      $A logcat -d -s PhoneAgent:I | grep "TEST bubble next to the dot" | tail -15
       $A shell log -t PhoneAgent -p i "Done: drag test finished" ;;
     @payapp)
       # A payment app opens (the Clock stands in for Google Pay here): Pilot turns itself off and says how to turn it back on.
@@ -378,82 +376,6 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell am start -n app.phoneagent/.TalkToPilot >/dev/null 2>&1; sleep 2
       $A exec-out screencap -p > "$d/shots/talk-entry.png"; sleep 6
       $A shell log -t PhoneAgent -p i "Done: talk entry test finished" ;;
-    @gaze)
-      # His ask after v0.9: in idle pilot never glances toward the edge it sits by. Drop the dot at 24 places (middle
-      # and borders), then 5 times on one border spot, then rotate. For each: the zone the app chose, where it may look,
-      # and an independent check from the logged numbers that no allowed look points at a near edge.
-      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
-      T="$d/gaze-table.txt"; echo "drop | dot centre | visible area | zone | may look | check" > "$T"
-      drop_at() {   # $1 $2: where to let go
-        local at cx cy k
-        at=$(dot_at); [ -z "$at" ] && return
-        cx=${at%,*}; cy=${at#*,}
-        $A shell input motionevent DOWN $cx $cy
-        for k in 1 2 3 4 5 6 7 8; do $A shell input motionevent MOVE $(( cx + ($1 - cx) * k / 8 )) $(( cy + ($2 - cy) * k / 8 )); done
-        $A shell input motionevent UP $1 $2
-        sleep 1.6
-      }
-      gaze_row() {   # $1: label
-        local line pos area zone looks ok
-        line=$($A logcat -d -s PhoneAgent:I | grep "TEST gaze \(settled\|screen changed\|shown\)" | tail -1)
-        pos=$(echo "$line" | sed 's/.* dot at \([0-9-]*,[0-9-]*\) in .*/\1/')
-        area=$(echo "$line" | sed 's/.* in \([0-9,-]*\) zone .*/\1/')
-        zone=$(echo "$line" | sed 's/.* zone \([a-z-]*\) looks .*/\1/')
-        looks=$(echo "$line" | sed 's/.* looks //')
-        ok=$(echo "$pos $area $looks" | awk -F'[ ,]' '{
-          cx=$1; cy=$2; l=$3; t=$4; r=$5; b=$6; w=r-l; h=b-t; bad="";
-          if (index($7,"left") && (cx-l)/w <= .5) bad=bad" left";
-          if (index($7,"right") && (r-cx)/w <= .5) bad=bad" right";
-          if (index($7,"up") && (cy-t)/h <= .5) bad=bad" up";
-          if (index($7,"down") && (b-cy)/h <= .5) bad=bad" down";
-          # By the left edge it must look right (and never left); by the right edge, left.
-          if ((cx-l)/w < .3 && (!index($7,"right") || index($7,"left"))) bad=bad" not-inward";
-          if ((r-cx)/w < .3 && (!index($7,"left") || index($7,"right"))) bad=bad" not-inward";
-          print (bad=="" ? "ok" : "OFF SCREEN:" bad) }')
-        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd glance >/dev/null; sleep 0.5
-        echo "$1 | $pos | $area | $zone | $looks | $ok" >> "$T"
-        [ "$ok" = ok ] || echo "TEST gaze looks off screen at $1" >> "$d/gaze-bad.txt"
-      }
-      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'drag me anywhere.'" >/dev/null; sleep 1
-      n=0
-      for fy in 3 10 18 21 23 26 40 50 60 74 77 79 82 90 97; do
-        for fx in 15 85; do
-          n=$((n+1)); [ $n -gt 24 ] && break 2
-          drop_at $(( W * fx / 100 )) $(( H * fy / 100 )); gaze_row "$n: let go at ${fx}%,${fy}%"
-        done
-      done
-      # Middle of the screen (it slides to a side) and a throw across.
-      drop_at $(( W / 2 )) $(( H / 2 )); gaze_row "middle: let go at 50%,50%"
-      # The same border spot 5 times: the zone must not flip.
-      for k in 1 2 3 4 5; do drop_at $(( W * 15 / 100 )) $(( H * 22 / 100 )); gaze_row "border repeat $k: 15%,22%"; done
-      reps=$(grep "^border repeat" "$T" | cut -d'|' -f4 | sort -u | wc -l)
-      echo "border repeats gave $reps zone(s)" >> "$T"
-      [ "$reps" = 1 ] && $A shell log -t PhoneAgent -p i "TEST gaze border repeats steady"
-      # Rotate (over Settings, which turns with the screen), check, drop twice in landscape, rotate back, check.
-      $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 2
-      $A shell settings put system accelerometer_rotation 0
-      $A shell settings put system user_rotation 1; sleep 4; gaze_row "rotated to landscape"
-      $A exec-out screencap -p > "$d/shots/gaze-landscape.png"
-      read -r LW LH < <($A shell dumpsys window displays | grep -o 'cur=[0-9]*x[0-9]*' | head -1 | sed 's/cur=//; s/x/ /')
-      [ -n "$LW" ] && { drop_at $(( LW * 85 / 100 )) $(( LH * 15 / 100 )); gaze_row "landscape: 85%,15%"; drop_at $(( LW * 15 / 100 )) $(( LH * 85 / 100 )); gaze_row "landscape: 15%,85%"; }
-      $A shell settings put system user_rotation 0; sleep 4; gaze_row "rotated back"
-      cat "$T"
-      [ -s "$d/gaze-bad.txt" ] || $A shell log -t PhoneAgent -p i "TEST gaze never looks off screen"
-      $A logcat -d -s PhoneAgent:I | grep "TEST face \(blinks\|glances\)" | tail -40 > "$d/gaze-faces.txt"
-      $A shell log -t PhoneAgent -p i "Done: gaze test finished" ;;
-    @dotlook)
-      # His ask after v0.9: just the ball, no circle around it, in every state, on light and dark screens.
-      $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 2
-      for mode in no yes; do
-        $A shell cmd uimode night $mode >/dev/null; sleep 3
-        for look in idle listening working; do
-          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; sleep 1.5
-          $A exec-out screencap -p > "$d/shots/dot-$look-$( [ $mode = yes ] && echo dark || echo light ).png"
-        done
-      done
-      $A shell cmd uimode night no >/dev/null
-      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text idle >/dev/null
-      $A shell log -t PhoneAgent -p i "Done: dot look shots taken" ;;
     @facecost)
       # pilot's face: a picture of each look, a short clip, and what it costs another app while it scrolls.
       # Settings is scrolled with the dot off, resting, listening and working; Android's own frame timing for Settings,

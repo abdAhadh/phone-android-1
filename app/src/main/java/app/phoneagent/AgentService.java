@@ -552,16 +552,6 @@ public class AgentService extends AccessibilityService {
      * flight is cancelled and no further action is taken).
      */
     /** Test hook: shows the face in one look (idle, listening, working, done) without a task. */
-    void testGlance(final boolean glance) {
-        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testGlance(glance); } });
-    }
-
-    /** Rotation, fold or unfold, a new screen size: the dot keeps its side and height, and pilot's glances follow. */
-    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
-        super.onConfigurationChanged(c);
-        main.postDelayed(new Runnable() { @Override public void run() { if (voice != null) voice.onScreenChanged(); } }, 300);
-    }
-
     void testFaceLook(final String look) {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testLook(look); } });
     }
