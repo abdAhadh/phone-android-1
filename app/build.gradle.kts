@@ -15,8 +15,8 @@ android {
         applicationId = "app.phoneagent"
         minSdk = 30
         targetSdk = 34
-        versionCode = 14
-        versionName = "0.8"
+        versionCode = 15
+        versionName = "0.9"
         resValue("string", "server_url", serverUrl)
     }
 

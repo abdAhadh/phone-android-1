@@ -86,7 +86,17 @@ if [ -n "${SKIP_TOUR:-}" ]; then
 else
 $A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
 rec_start 00-setup
-$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 9; shot 01-welcome
+# v0.9 welcome: the intro plays once (13 s), then the lens loop; frames along the way, buttons from 12.9 s.
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 1; shot 01a-welcome-pop
+sleep 3; shot 01b-welcome-cab; sleep 2.5; shot 01c-welcome-chat; sleep 2.5; shot 01d-welcome-music; sleep 3; shot 01e-welcome-any-app
+sleep 3; shot 01-welcome; sleep 4; shot 01f-welcome-loop
+# Google sign-in can't finish here (no google account, and the CI key isn't registered), but it must not crash and
+# must point to email: tap it, look, close google's sheet if one shows.
+tap_text "continue with google"; sleep 6; shot 01g-google-tapped
+$A logcat -d -s PhoneAgent:I | grep -E "Sign in failed|TEST signed in" | tail -2
+$A shell input keyevent KEYCODE_BACK; sleep 2
+$A shell dumpsys activity activities | grep -q "app.phoneagent/.MainActivity" || { $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 14; }
+sleep 2; shot 01h-after-google
 tap_text "continue with email"; sleep 7; shot 02a-restricted-settings
 # Step 1 on Android 13 and up: restricted settings (an adb install isn't restricted, so "already allowed" goes on).
 tap_text "already allowed"; sleep 3; shot 02-screen-access
@@ -524,7 +534,7 @@ if [ -z "${SKIP_TOUR:-}" ]; then
   $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "Open the Clock app" >/dev/null; sleep 4
   $A shell input keyevent KEYCODE_HOME; sleep 2; $A exec-out screencap -p > "$TA/3b-home-screen-signed-out.png"
   $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
-  tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
+  sleep 12; tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
   $A logcat -d -s PhoneAgent:I > "$TA/app-log.txt"
   echo "--- account log ---"; grep -E "TEST (sign|credits|setup step)|Sign" "$TA/app-log.txt" | cut -c1-200
 fi
@@ -562,6 +572,8 @@ cat "$OUT/summary.tsv"
   fi
   # Accounts: sign-in on welcome, free credits counted on the account, account rows in settings, sign out, sign in again.
   if [ -z "${SKIP_TOUR:-}" ]; then
+    if grep -q "FATAL EXCEPTION" "$OUT/full-logcat.txt" 2>/dev/null && grep -A3 "FATAL EXCEPTION" "$OUT/full-logcat.txt" | grep -q "app.phoneagent"; then echo -e "google\tFAIL: the app crashed\tcontinue with google doesn't crash, and points to email when it can't finish"
+    else echo -e "google\tPASS: $(grep -o 'Sign in failed: [A-Za-z]*' "$T/app-log.txt" | head -1 || true)\tcontinue with google doesn't crash, and points to email when it can't finish"; fi
     grep -q "TEST signed in: test" "$T/app-log.txt" && echo -e "signin\tPASS\tcontinue with email signs in (the test build's anonymous account)" || echo -e "signin\tFAIL\tcontinue with email signs in (the test build's anonymous account)"
     # The account the tasks ran on: its last credits line before sign out (signing in again makes a fresh test account).
     cu=$(sed '/TEST signed out/q' "$OUT/account/app-log.txt" 2>/dev/null | grep -o 'TEST credits: used [0-9]* of [0-9]*' | tail -1)

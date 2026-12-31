@@ -121,7 +121,15 @@ object Account {
                 toast(act, "i couldn't find a google account on this phone. add one in your phone's settings, then try again.")
             } catch (e: Exception) {
                 AgentLog.add("Sign in failed: " + e.javaClass.simpleName + ": " + e.message)
-                toast(act, "i couldn't sign you in. check your internet and try again.")
+                // A lost connection says so; anything else from google (a setup problem on google's side, an old
+                // play services) points to the other way in, so a failed google sign-in never locks anyone out.
+                val offline = e is com.google.firebase.FirebaseNetworkException || e is java.io.IOException
+                    || (e.message ?: "").contains("network", ignoreCase = true)
+                toast(act, when {
+                    offline -> "i couldn't reach the internet. check your connection and try again."
+                    method == Method.Google -> "google sign-in didn't work on this phone. tap continue with email instead."
+                    else -> "i couldn't sign you in. try again in a moment."
+                })
             }
         }
     }

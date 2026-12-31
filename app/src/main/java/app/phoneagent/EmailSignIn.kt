@@ -113,7 +113,7 @@ private fun EmailScreen(onDone: () -> Unit, onBack: () -> Unit) {
                 if (u.isEmailVerified) { AgentLog.add("TEST signed in: email"); onDone(); return@launch }
                 u.sendEmailVerification().await()
                 waiting = true
-                note = "i sent a link to ${u.email}. open it to confirm it's you, then come back and tap continue."
+                note = "i sent a link to ${u.email}. open it to confirm it's you, then come back and tap continue. no mail? look in spam."
             } catch (x: FirebaseAuthWeakPasswordException) {
                 note = "pick a longer password, at least 6 characters."
             } catch (x: FirebaseNetworkException) {
@@ -160,7 +160,17 @@ private fun EmailScreen(onDone: () -> Unit, onBack: () -> Unit) {
         Spacer(Modifier.weight(1f))
         BigButton(if (busy) "one moment" else "continue", { if (!busy) go() }, color = Brand.Accent, enabled = !busy)
         Spacer(Modifier.height(8.dp))
-        if (waiting) QuietButton("use another email") { auth.signOut(); waiting = false; note = "" }
+        if (waiting) {
+            // The confirmation mail can land in spam or not come at all: send it again, or start over with another email.
+            QuietButton("send the link again") {
+                scope.launch {
+                    note = try { auth.currentUser?.sendEmailVerification()?.await(); "i sent it again. look in spam too." }
+                    catch (x: FirebaseNetworkException) { "i can't reach the internet. check your connection and try again." }
+                    catch (x: Exception) { AgentLog.add("Email link again failed: " + x.message); "i couldn't send it just now. wait a minute and try again." }
+                }
+            }
+            QuietButton("use another email") { auth.signOut(); waiting = false; note = "" }
+        }
         else QuietButton("forgot password?") { reset() }
         Spacer(Modifier.height(12.dp))
     }
