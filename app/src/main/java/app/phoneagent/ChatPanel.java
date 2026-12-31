@@ -128,7 +128,10 @@ final class ChatPanel {
         if (working && !isWorking) {
             replyWaiting = true;   // the task ended: its reply shows
             heard = null;
-            if (island != null) { if (s == null && lastAgentMsg() != null) island.finished(); else island.clear(); }
+            // A stopped task isn't "done": no green dot for it.
+            Session.Msg lastMsg = lastAgentMsg();
+            boolean stopped = lastMsg != null && AgentService.STOPPED.equals(lastMsg.text);
+            if (island != null) { if (s == null && lastMsg != null && !stopped) island.finished(); else island.clear(); }
         }
         if (!isWorking) keptLogged = false;
         status = s; working = isWorking; if (isWorking) open = true; refresh();
@@ -173,6 +176,11 @@ final class ChatPanel {
             return;
         }
         dragRight = null;
+        // What showed when the dot was lifted comes back, and stays its full time from now (it was hidden by its
+        // timer during a long drag before, so nothing came back).
+        lastShown = System.currentTimeMillis();
+        main.removeCallbacks(autoHide);
+        if (contentKey.startsWith("msg:") || contentKey.startsWith("note:")) main.postDelayed(autoHide, AUTO_HIDE_MS);
         place();   // one move, while the bubble is inside the dot
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble back after the drag");
         tuckTo(1f);
@@ -209,7 +217,8 @@ final class ChatPanel {
         DisplayMetrics dm = screen();
         boolean right = side(dm);
         boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
-        card.setPivotX(right ? card.getWidth() + dp(10) : -dp(10));   // the dot's middle, just outside the card
+        // The ball's near edge (the card ends 10 dp before the dot's window, the ball starts 10 dp inside it), a little in.
+        card.setPivotX(right ? card.getWidth() + dp(Motion.PIVOT_DP) : -dp(Motion.PIVOT_DP));
         card.setPivotY(low ? card.getHeight() - dp(22) : dp(22));
         float sc = Motion.tuckScale(t);
         card.setScaleX(sc); card.setScaleY(sc);
@@ -268,16 +277,17 @@ final class ChatPanel {
         st.listening = live != null; st.note = note != null; st.allow = allowText != null; st.question = question != null;
         st.working = working; st.hasStatus = status != null; st.replyWaiting = replyWaiting && open && last != null;
         st.held = heard != null && !working && android.os.SystemClock.uptimeMillis() < heldUntil;
-        String talkText = null; int talkColor = TEXT;
+        String talkText = null; int talkCol = TEXT;
         switch (BubbleRule.pick(st)) {
             case LIVE:
                 key = "live"; next = null;
-                if (live != null) { talkText = liveEmpty ? placeholder : live; talkColor = liveEmpty ? MUTED : TEXT; }
-                else { talkText = heard; talkColor = SOFT; }
+                if (live != null) { talkText = liveEmpty ? placeholder : live; talkCol = liveEmpty ? MUTED : TEXT; }
+                else { talkText = heard; talkCol = SOFT; }
                 break;
-            case NOTE: key = "note:" + note; next = textView(note, TEXT, false); break;
-            case ALLOW: key = "allow:" + allowText; next = allowView(); break;
-            case QUESTION: key = "q:" + question.text; next = questionView(question); break;
+            // Built only when the bubble is to show something new.
+            case NOTE: key = "note:" + note; next = key.equals(contentKey) ? null : textView(note, TEXT, false); break;
+            case ALLOW: key = "allow:" + allowText; next = key.equals(contentKey) ? null : allowView(); break;
+            case QUESTION: key = "q:" + question.text; next = key.equals(contentKey) ? null : questionView(question); break;
             case STEP: {
                 // Pilot said something during the task (an answer to "What happened?"): it shows until the person
                 // speaks again or the task ends.
@@ -294,7 +304,7 @@ final class ChatPanel {
                 // They show in the same fixed frame as the words while speaking, so the bubble keeps its size.
                 String w = heard != null ? heard : lastUserText();
                 if (w == null || w.isEmpty()) w = talkShown != null ? talkShown : "On it.";
-                key = "live"; next = null; talkText = w; talkColor = SOFT;
+                key = "live"; next = null; talkText = w; talkCol = SOFT;
                 if (Tests.on() && !keptLogged) { keptLogged = true; android.util.Log.i("PhoneAgent", "TEST bubble keeps your words while the island shows the step"); }
                 break;
             }
@@ -311,13 +321,20 @@ final class ChatPanel {
         if (root == null) build();
         if (root == null) return;
         if ("live".equals(key)) {
-            if ("live".equals(contentKey) && content instanceof TextView) {
-                setTalk((TextView) content, talkText, talkColor);
+            // The greeting gives way to their first words in one motion: it drifts up and out while the words rise
+            // in and the bubble springs to fit them. After that, words are added in place.
+            boolean greetingToWords = talkColor == MUTED && talkCol != MUTED;
+            if ("live".equals(contentKey) && content instanceof TextView && !greetingToWords) {
+                setTalk((TextView) content, talkText, talkCol);
                 resizeTo(content, true);
+                if (Tests.on()) { main.removeCallbacks(checkWords); main.postDelayed(checkWords, checkDelay()); }
             } else {
-                talkLines = 2; talkColor = -1;
+                // (v0.9's empty bubble on a tap: this line used to say talkColor = -1, which set the local colour, not
+                // this field, so the greeting was drawn in white on the white bubble.)
+                talkLines = 1; talkW = 0; this.talkColor = -1;
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame new turn");
                 TextView tv = talkView();
-                setTalk(tv, talkText, talkColor);
+                setTalk(tv, talkText, talkCol);
                 swap(tv, "live");
             }
         } else if (!key.equals(contentKey) && next != null) {
@@ -361,6 +378,8 @@ final class ChatPanel {
 
     private final Runnable autoHide = new Runnable() {
         @Override public void run() {
+            // Not while the dot is dragged or the bubble is tucked into it: the time starts again once it is back.
+            if (dragging || tuck < 1f) return;
             if (System.currentTimeMillis() - lastShown < AUTO_HIDE_MS - 50) return;
             if (live == null && question == null && allowText == null && !working && !yourTurn) { open = false; replyWaiting = false; refresh(); }
         }
@@ -394,45 +413,61 @@ final class ChatPanel {
     // ------------------------------------------------------------------ views
 
     /**
-     * The words they say (and the words of the request while it runs) sit in one frame of fixed size: the full width
-     * from the first word, two lines high, growing once to three at most and never shrinking while it shows. When the
-     * words need more room, the oldest line moves out of the top, a whole line at a time, so the words on screen never
-     * re-wrap or jump. (From the video stills: the bubble went from a one-word pill to full width and back between
-     * sentences, and it showed only the end of a cut-off sentence.)
+     * The words they say (his ask after v0.9: the bubble fits its words, without the white space of the old fixed
+     * frame). While they speak the bubble only grows: its width grows in a few steps of 40 dp as the first line fills,
+     * then lines are added, three at most, and the oldest line moves out of the top a whole line at a time. Lines are
+     * broken greedily at the full width, and the bubble is never narrower than its widest line, so a word once shown
+     * never moves to another line. When the turn is over (the words were handed over) it fits them exactly.
      */
-    private int talkLines = 2;
+    private int talkLines = 1;
+    private int talkW;
     private String talkShown;
     private TextView talkView() {
         TextView tv = textView("", TEXT, false);
-        // Greedy line breaks: adding a word only ever changes the last line, so the lines above stay exactly as they are.
-        tv.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
-        tv.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+        tv.setSingleLine(false);
         return tv;
     }
     private int talkColor = -1;
+    static final int TALK_STEP_DP = 40;
     private void setTalk(TextView tv, String words, int color) {
-        // A long greeting or question made the frame taller; once their own words come, it goes back to 2 lines,
-        // once (after that it never shrinks while they speak). In v0.7.3 a short "yes" sat in a 4-line bubble.
-        if (talkColor == MUTED && color != MUTED && talkLines > 2) {
-            talkLines = 2;
-            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame reset for your words");
-        }
+        if (talkColor == MUTED && color != MUTED) { talkLines = 1; talkW = 0; }
+        // The turn is over (their words stay while the task runs): fit them exactly.
+        boolean exact = color != TEXT;
+        if (talkColor == TEXT && color == SOFT) { talkLines = 1; talkW = 0; if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame fits the handed-over words"); }
         talkColor = color;
         talkShown = words == null ? "" : words;
         // A greeting or question while nothing is said yet shows whole (up to 5 lines); spoken words keep to 3.
         talkMax = color == MUTED ? 5 : 3;
-        String shown = TalkFrame.lastLines(Style.low(talkShown), tv.getPaint(), maxContentW(), this);
+        int maxW = maxContentW();
+        TalkFrame.Fit f = TalkFrame.fit(Style.low(talkShown), tv.getPaint(), maxW, talkLines, talkMax);
+        talkLines = f.lines;
+        int want = (int) Math.ceil(f.widest);
+        if (!exact && f.lines == 1) want = Math.min(maxW, ((want + dp(TALK_STEP_DP) - 1) / dp(TALK_STEP_DP)) * dp(TALK_STEP_DP));
+        if (f.lines > 1 && !exact) want = maxW;   // a second line: the full width, so the first line never re-wraps
+        talkW = exact ? want : Math.max(talkW, want);
         tv.setMinLines(talkLines); tv.setMaxLines(talkLines);
-        setLiveText(tv, shown, color);
-        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame " + talkLines + " lines, " + maxContentW() + " wide: " + shown);
+        setLiveText(tv, f.shown, color);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST talk frame " + talkLines + " lines, " + talkW + " of " + maxW + " wide: " + f.shown);
     }
-    /** Called by TalkFrame with the number of lines the words take: the frame grows to three once, never shrinks. */
     private int talkMax = 3;
-    void talkNeeds(int lines) { talkLines = Math.max(talkLines, Math.min(talkMax, Math.max(2, lines))); }
-    int talkLines() { return talkLines; }
 
     private TextView textView(String s, int color, boolean medium) {
-        TextView tv = new TextView(svc);
+        // Hugs its words: a reply or question that wraps is as wide as its widest line, not the whole room beside the
+        // dot. Lines are broken greedily, so laying them out again at that width keeps every line as it is.
+        TextView tv = new TextView(svc) {
+            @Override protected void onMeasure(int w, int h) {
+                super.onMeasure(w, h);
+                if (View.MeasureSpec.getMode(w) == View.MeasureSpec.EXACTLY) return;
+                android.text.Layout l = getLayout();
+                if (l == null || l.getLineCount() < 2) return;
+                float m = 0f;
+                for (int i = 0; i < l.getLineCount(); i++) m = Math.max(m, l.getLineWidth(i));
+                int want = (int) Math.ceil(m) + getCompoundPaddingLeft() + getCompoundPaddingRight();
+                if (want < getMeasuredWidth()) setMeasuredDimension(want, getMeasuredHeight());
+            }
+        };
+        tv.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+        tv.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
         s = Style.low(s);
         tv.setText(s);
         if (Tests.on() && s != null && !s.isEmpty()) android.util.Log.i("PhoneAgent", "TEST bubble text: " + s.replace("\n", " "));
@@ -614,13 +649,46 @@ final class ChatPanel {
                 .setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
         resizeTo(next, "live".equals(key));
         android.util.Log.i("PhoneAgent", "TEST bubble shows " + key);
+        if (Tests.on()) { main.removeCallbacks(checkWords); main.postDelayed(checkWords, checkDelay()); }
+    }
+
+    /**
+     * Test check (his v0.9 photo of an empty bubble): a bubble that shows must show words someone can read. Logged
+     * when the card is up and no text in it is both non-empty and dark enough to read on the white card.
+     */
+    private final Runnable checkWords = new Runnable() {
+        @Override public void run() {
+            if (card == null || root == null || content == null || tuck < 1f || card.getAlpha() < .5f || hidden) return;
+            if (!readable(content)) android.util.Log.i("PhoneAgent", "TEST bubble shows no words (" + contentKey.split(":")[0] + ")");
+            else android.util.Log.i("PhoneAgent", "TEST bubble words readable (" + contentKey.split(":")[0] + ")");
+        }
+    };
+    /** After the new words have faded in (longer when the phone's animations are slowed, as in the slow-motion runs). */
+    private long checkDelay() {
+        float k = android.provider.Settings.Global.getFloat(svc.getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
+        return (long) (600 * Math.max(1f, k));
+    }
+
+    private static boolean readable(View v) {
+        if (v.getVisibility() != View.VISIBLE || v.getAlpha() < .5f) return false;
+        if (v instanceof TextView) {
+            TextView t = (TextView) v;
+            int c = t.getCurrentTextColor();
+            double lum = (0.2126 * Color.red(c) + 0.7152 * Color.green(c) + 0.0722 * Color.blue(c)) / 255.0;
+            return t.getText().toString().trim().length() > 0 && Color.alpha(c) > 128 && lum < 0.75;
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) if (readable(g.getChildAt(i))) return true;
+        }
+        return false;
     }
 
     private void resizeTo(View v, final boolean liveWords) {
         int maxW = maxContentW();
-        // Words as you speak: the bubble takes the full width at once and only grows a line at a time, so the words
-        // never shift sideways as more come.
-        v.measure(View.MeasureSpec.makeMeasureSpec(maxW, liveWords ? View.MeasureSpec.EXACTLY : View.MeasureSpec.AT_MOST),
+        // Words as you speak: the width setTalk chose (it only grows while they speak). Anything else hugs its text.
+        v.measure(liveWords ? View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.min(maxW, talkW)), View.MeasureSpec.EXACTLY)
+                        : View.MeasureSpec.makeMeasureSpec(maxW, View.MeasureSpec.AT_MOST),
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         // The content is laid out at exactly the size it was measured at, so its lines wrap the same way while the
         // card grows (it used to re-wrap narrower mid-animation, so a question's last lines were cut off).
@@ -637,13 +705,17 @@ final class ChatPanel {
         // so words jumped sideways as the bubble grew: the glitch between the first and second word.)
         fixWindow(0, 0);
         sizeAnim = ValueAnimator.ofFloat(0f, 1f);
-        // Words as you speak: a quick ease-out with no overshoot, so the bubble grows smoothly word by word.
+        // Words as you speak: a soft spring that settles without a visible overshoot (Motion.grow).
         // New content: a soft spring with a touch of overshoot.
-        sizeAnim.setDuration(liveWords ? 180 : 420);
-        sizeAnim.setInterpolator(liveWords ? new PathInterpolator(.25f, .8f, .3f, 1f) : new PathInterpolator(.22f, 1.18f, .36f, 1f));
+        sizeAnim.setDuration(liveWords ? Motion.GROW_MS : 420);
+        sizeAnim.setInterpolator(liveWords ? new android.animation.TimeInterpolator() {
+            @Override public float getInterpolation(float x) { return Motion.grow(x); }
+        } : new PathInterpolator(.22f, 1.18f, .36f, 1f));
         sizeAnim.addListener(new android.animation.AnimatorListenerAdapter() {
+            boolean cut;
+            @Override public void onAnimationCancel(android.animation.Animator an) { cut = true; }   // a newer size took over
             @Override public void onAnimationEnd(android.animation.Animator an) {
-                if (Tests.on() && card != null && content != null) main.postDelayed(new Runnable() { @Override public void run() {
+                if (!cut && Tests.on() && card != null && content != null) main.postDelayed(new Runnable() { @Override public void run() {
                     if (card == null || content == null || root == null) return;
                     android.util.Log.i("PhoneAgent", "TEST bubble layout " + contentKey.split(":")[0] + ": card " + card.getWidth() + "x" + card.getHeight()
                             + ", content " + content.getWidth() + "x" + content.getHeight() + ", window " + root.getWidth() + "x" + root.getHeight()
@@ -671,6 +743,8 @@ final class ChatPanel {
     private int lastEdge = Integer.MIN_VALUE; private long lastEdgeAt, lastSteadyLog;
     private void checkSteady() {
         if (card == null || !card.isAttachedToWindow()) return;
+        // The tuck after a drag scales the card on purpose: its edge moves with the scale, not with a jump.
+        if (tuck < 1f || (tuckAnim != null && tuckAnim.isRunning())) { lastEdge = Integer.MIN_VALUE; return; }
         int[] at = new int[2];
         card.getLocationOnScreen(at);
         boolean rightSide = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
