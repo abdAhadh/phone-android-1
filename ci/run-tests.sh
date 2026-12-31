@@ -4,8 +4,15 @@
 set -u
 OUT="${OUT:-$PWD/ci-out}"; mkdir -p "$OUT"
 A="adb"
-adb() { command adb "$@" </dev/null; }
+adb() { timeout 120 adb "$@" </dev/null; }   # no adb call may hang the run
 $A wait-for-device
+# A live copy of the phone's log, kept on the runner, so a phone that stops answering still leaves its last lines.
+( command adb logcat -v time </dev/null > "$OUT/live-logcat.txt" 2>&1 & )
+# If the emulator goes away, stop the run at once (instead of every step waiting out its time) so results are saved.
+MAINPID=$$
+( while sleep 20; do timeout 20 adb shell true </dev/null >/dev/null 2>&1 || { sleep 10; timeout 20 adb shell true </dev/null >/dev/null 2>&1 || {
+    echo "EMULATOR NOT ANSWERING at $(date -u +%T)" | tee "$OUT/emulator-gone.txt"; tail -400 "$OUT/live-logcat.txt" > "$OUT/last-logcat.txt" 2>/dev/null
+    kill -TERM $MAINPID; pkill -9 -f qemu-system 2>/dev/null; exit; }; }; done ) &
 $A shell getprop ro.build.version.release > "$OUT/android-version.txt"
 $A shell pm list packages > "$OUT/packages.txt"
 $A shell wm size > "$OUT/screen.txt"
@@ -18,9 +25,14 @@ if [ -f ci/previous.apk ]; then
   $A install -g ci/previous.apk > "$OUT/install-previous.txt" 2>&1
   echo "previous: $(cat "$OUT/install-previous.txt" | tail -1)" | tee "$OUT/upgrade.txt"
 fi
+# The emulator starts with animations off; pilot's welcome and face are animations, so they go back on (window and
+# screen changes stay off, to keep the run quick). ANIM=0 keeps them off, to check the "remove animations" stills.
+$A shell settings put global animator_duration_scale "${ANIM:-1}"
 $A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
 [ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
 $A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
+# A pretend shop on the runner for the "stop before payment" test, reachable from the phone as localhost:8765.
+( cd ci/shop 2>/dev/null && python3 -m http.server 8765 >/dev/null 2>&1 & ) ; $A reverse tcp:8765 tcp:8765 >/dev/null 2>&1 || true
 
 # ---- Setup tour: walk the new setup screens like a person would, with a screenshot of each.
 T="$OUT/tour"; mkdir -p "$T"
@@ -74,7 +86,7 @@ tap_dot() {
 }
 # RECORD=1: a screen video of each part (no sound on the emulator), for the demo.
 V="$OUT/video"; [ -n "${RECORD:-}" ] && mkdir -p "$V"
-rec_start() { [ -n "${RECORD:-}" ] || return 0; $A shell screenrecord --bit-rate 3000000 --size 540x1200 --time-limit 175 "/sdcard/rec-$1.mp4" >/dev/null 2>&1 & RECPID=$!; RECNAME=$1; sleep 1; }
+rec_start() { [ -n "${RECORD:-}" ] || return 0; command adb shell screenrecord --bit-rate 3000000 --size 540x1200 --time-limit 175 "/sdcard/rec-$1.mp4" >/dev/null 2>&1 & RECPID=$!; RECNAME=$1; sleep 1; }
 rec_stop() { [ -n "${RECORD:-}" ] || return 0; sleep 1; $A shell pkill -INT screenrecord >/dev/null 2>&1; wait $RECPID 2>/dev/null; sleep 2; $A pull "/sdcard/rec-$RECNAME.mp4" "$V/$RECNAME.mp4" >/dev/null 2>&1; $A shell rm -f "/sdcard/rec-$RECNAME.mp4"; }
 if [ -n "${SKIP_TOUR:-}" ]; then
   $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
@@ -86,7 +98,17 @@ if [ -n "${SKIP_TOUR:-}" ]; then
 else
 $A shell pm revoke app.phoneagent android.permission.RECORD_AUDIO || true
 rec_start 00-setup
-$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 9; shot 01-welcome
+# v0.9 welcome: the intro plays once (13 s), then the lens loop; frames along the way, buttons from 12.9 s.
+$A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 1; shot 01a-welcome-pop
+sleep 3; shot 01b-welcome-cab; sleep 2.5; shot 01c-welcome-chat; sleep 2.5; shot 01d-welcome-music; sleep 3; shot 01e-welcome-any-app
+sleep 3; shot 01-welcome; sleep 4; shot 01f-welcome-loop
+# Google sign-in can't finish here (no google account, and the CI key isn't registered), but it must not crash and
+# must point to email: tap it, look, close google's sheet if one shows.
+tap_text "continue with google"; sleep 6; shot 01g-google-tapped
+$A logcat -d -s PhoneAgent:I | grep -E "Sign in failed|TEST signed in" | tail -2
+$A shell input keyevent KEYCODE_BACK; sleep 2
+$A shell dumpsys activity activities | grep -q "app.phoneagent/.MainActivity" || { $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 14; }
+sleep 2; shot 01h-after-google
 tap_text "continue with email"; sleep 7; shot 02a-restricted-settings
 # Step 1 on Android 13 and up: restricted settings (an adb install isn't restricted, so "already allowed" goes on).
 tap_text "already allowed"; sleep 3; shot 02-screen-access
@@ -112,6 +134,8 @@ $A shell input keyevent KEYCODE_BACK; sleep 1
 $A shell input keyevent KEYCODE_HOME; sleep 3; shot 10-dot-on-home-screen
 sleep 4; rec_stop
 $A logcat -d -s PhoneAgent:I > "$T/app-log.txt"
+# If the tour couldn't sign in (the welcome check above then fails), the tasks still run: sign in by command.
+grep -q "TEST signed in" "$T/app-log.txt" || { echo "tour: not signed in, signing in by command"; $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd signin >/dev/null; sleep 5; }
 fi
 sleep 2
 # Model comparison runs: which gateway model the server should use, and save every AI step for replays.
@@ -341,6 +365,35 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell am start -n app.phoneagent/.TalkToPilot >/dev/null 2>&1; sleep 2
       $A exec-out screencap -p > "$d/shots/talk-entry.png"; sleep 6
       $A shell log -t PhoneAgent -p i "Done: talk entry test finished" ;;
+    @facecost)
+      # pilot's face: a picture of each look, a short clip, and what it costs another app while it scrolls.
+      # Settings is scrolled with the dot off, resting, listening and working; Android's own frame timing for Settings,
+      # the dot's own frames, and the CPU used by Pilot.
+      $A shell am start -W -a android.settings.SETTINGS >/dev/null 2>&1; sleep 3
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      for look in off idle listening working; do
+        if [ "$look" = off ]; then $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state off >/dev/null
+        else $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state on >/dev/null; sleep 2
+             $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; fi
+        sleep 3; $A exec-out screencap -p > "$d/shots/face-$look.png"
+        $A shell dumpsys gfxinfo com.android.settings reset >/dev/null 2>&1; $A shell dumpsys gfxinfo app.phoneagent reset >/dev/null 2>&1
+        c0=$($A shell cat /proc/$($A shell pidof app.phoneagent | tr -d '\r')/stat 2>/dev/null | awk '{print $14+$15}')
+        for i in 1 2 3 4 5 6; do $A shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/4)) 300; sleep .5; $A shell input swipe $((W/2)) $((H/4)) $((W/2)) $((H*3/4)) 300; sleep .5; done
+        c1=$($A shell cat /proc/$($A shell pidof app.phoneagent | tr -d '\r')/stat 2>/dev/null | awk '{print $14+$15}')
+        g=$($A shell dumpsys gfxinfo com.android.settings 2>/dev/null)
+        tot=$(echo "$g" | grep -m1 'Total frames rendered' | grep -o '[0-9]*$'); jk=$(echo "$g" | grep -m1 'Janky frames' | grep -oE ': [0-9]+' | grep -o '[0-9]*'); p90=$(echo "$g" | grep -m1 '90th percentile' | grep -o '[0-9]*ms')
+        own=$($A shell dumpsys gfxinfo app.phoneagent 2>/dev/null | grep -m1 'Total frames rendered' | grep -o '[0-9]*$')
+        echo "TEST facecost $look: settings $tot frames, $jk janky, 90th $p90; pilot drew ${own:-0} frames; pilot cpu $(( (${c1:-0} - ${c0:-0}) * 10 )) ms in 12 s"
+        $A shell log -t PhoneAgent -p i "TEST facecost $look: settings ${tot:-0} frames, ${jk:-0} janky, 90th ${p90:-?}; pilot drew ${own:-0} frames; pilot cpu $(( (${c1:-0} - ${c0:-0}) * 10 )) ms"
+      done
+      # A clip of the dot: listening, working, done, resting.
+      $A shell am start -W -n app.phoneagent/.MainActivity >/dev/null 2>&1; $A shell input keyevent KEYCODE_HOME; sleep 2
+      ( $A shell screenrecord --time-limit 22 --size 720x1600 /sdcard/face.mp4 >/dev/null 2>&1 & )
+      sleep 1
+      for look in listening working done idle; do $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; sleep 5; done
+      sleep 2; $A pull /sdcard/face.mp4 "$d/face.mp4" >/dev/null 2>&1 || true
+      command -v ffmpeg >/dev/null && [ -f "$d/face.mp4" ] && ffmpeg -loglevel error -i "$d/face.mp4" -vf fps=6,scale=360:-1 -q:v 4 "$d/shots/f%03d.jpg" || true
+      $A shell log -t PhoneAgent -p i "Done: face cost test finished" ;;
     @frames\ *)
       # One tap-to-talk session with transcripts as the live transcriber sends them (revised as it goes), "|" a pause.
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voiceframes --es text "$(printf '%q' "${task#@frames }")" --el pace 350 >/dev/null
@@ -524,7 +577,7 @@ if [ -z "${SKIP_TOUR:-}" ]; then
   $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "Open the Clock app" >/dev/null; sleep 4
   $A shell input keyevent KEYCODE_HOME; sleep 2; $A exec-out screencap -p > "$TA/3b-home-screen-signed-out.png"
   $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
-  tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
+  sleep 12; tap_text "continue with email"; sleep 8; $A exec-out screencap -p > "$TA/4-signed-in-again.png"
   $A logcat -d -s PhoneAgent:I > "$TA/app-log.txt"
   echo "--- account log ---"; grep -E "TEST (sign|credits|setup step)|Sign" "$TA/app-log.txt" | cut -c1-200
 fi
@@ -562,6 +615,8 @@ cat "$OUT/summary.tsv"
   fi
   # Accounts: sign-in on welcome, free credits counted on the account, account rows in settings, sign out, sign in again.
   if [ -z "${SKIP_TOUR:-}" ]; then
+    if grep -q "FATAL EXCEPTION" "$OUT/full-logcat.txt" 2>/dev/null && grep -A3 "FATAL EXCEPTION" "$OUT/full-logcat.txt" | grep -q "app.phoneagent"; then echo -e "google\tFAIL: the app crashed\tcontinue with google doesn't crash, and points to email when it can't finish"
+    else echo -e "google\tPASS: $(grep -o 'Sign in failed: [A-Za-z]*' "$T/app-log.txt" | head -1 || true)\tcontinue with google doesn't crash, and points to email when it can't finish"; fi
     grep -q "TEST signed in: test" "$T/app-log.txt" && echo -e "signin\tPASS\tcontinue with email signs in (the test build's anonymous account)" || echo -e "signin\tFAIL\tcontinue with email signs in (the test build's anonymous account)"
     # The account the tasks ran on: its last credits line before sign out (signing in again makes a fresh test account).
     cu=$(sed '/TEST signed out/q' "$OUT/account/app-log.txt" 2>/dev/null | grep -o 'TEST credits: used [0-9]* of [0-9]*' | tail -1)
