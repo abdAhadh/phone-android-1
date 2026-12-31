@@ -217,95 +217,12 @@ private fun iconScale(dt: Float): Float = when {
 
 @Composable
 fun Welcome(next: () -> Unit) {
-    val ctx = LocalContext.current
-    val still = remember {
-        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
-    var t by remember { mutableFloatStateOf(if (still) 13.5f else 0f) }
-    LaunchedEffect(still) {
-        if (still) return@LaunchedEffect
-        val t0 = withFrameNanos { it }
-        AgentLog.add("TEST welcome: intro started")
-        var logged = false
-        while (true) {
-            withFrameNanos { now -> t = (now - t0) / 1e9f }
-            if (!logged && t > BUTTONS_AT) { logged = true; AgentLog.add("TEST welcome: buttons in") }
-        }
-    }
-    val plan = remember { LensPlan() }
-    val icons: Map<Cell, Painter> = ICONS.mapValues { rememberVectorPainter(ImageVector.vectorResource(it.value)) }
-    val act = ctx as? Activity
-
-    BoxWithConstraints(Modifier.fillMaxSize().background(Brand.Ground)) {
-        val w = maxWidth.value
-        val h = maxHeight.value
-        val ys = h / BOARD_H
-        val ox = (w - BOARD_W) / 2f          // the board centred on the screen
-        fun y(v: Float) = v * ys
-
-        // The band of cubes, under the words (spec: y 462 to 646, 184 tall, never changes size).
-        val bandTop = y(462f)
-        Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp)
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-            drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, y(200f) + 32f - bandTop))
-        }
-
-        // Pilot: pops in at the centre at 120 dp, then glides to its spot and shrinks to 64 dp.
-        val popIn = POP.at(prog(t, .25f, .55f))
-        val g = GLIDE_FACE.at(prog(t, 1.3f, .7f))
-        val size = lerp(120f, 64f, g)
-        val cx = lerp(w / 2f, 28f + 32f, g)
-        val cy = lerp(h / 2f, y(200f) + 32f, g)
-        val sc = if (t < .25f) .7f else if (t < .6f) lerp(.7f, 1.06f, popIn) else lerp(1.06f, 1f, prog(t, .6f, .2f))
-        // The picture is 2x the ball, the ball centred sideways with its middle at 0.56 of the height; its soft
-        // floor shadow is baked in. Once pilot has settled, the idle piece plays from the same resting pose.
-        val frame = size * 2f
-        val faceMod = Modifier.offset((cx - size).dp, (cy - size * 1.12f).dp).size(frame.dp)
-        val idle = welcomeIdle(ctx, still)
-        if (idle != null && t >= 2.05f) {
-            androidx.compose.ui.viewinterop.AndroidView({ c ->
-                android.widget.ImageView(c).apply {
-                    setImageDrawable(idle); idle.start(); AgentLog.add("TEST welcome: face plays")
-                }
-            }, faceMod)
-        } else {
-            Image(painterResource(R.drawable.pilot_face_big), null,
-                faceMod.graphicsLayer { scaleX = sc; scaleY = sc; alpha = prog(t, .25f, .25f); transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, .56f) })
-        }
-
-        // The words: line 1 stays; line 2 shows one request at a time, then the last line stays.
-        val name = MaterialTheme.typography.displaySmall.copy(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight(650))
-        // For screen readers the words read as one sentence; the buttons below stay reachable.
-        Box(Modifier.offset(x = 28.dp, y = y(296f).dp).width((w - 56f).dp)
-            .clearAndSetSemantics { contentDescription = "hey, i\u2019m pilot. just ask. i can do it in any app on your phone." }) {
-            Text("hey, i\u2019m pilot.", style = name, color = Brand.Ink,
-                modifier = Modifier.graphicsLayer { alpha = prog(t, 2.2f, .5f) })
-            val lines = listOf(Triple("book a cab home.", 3.95f, 5.65f), Triple("text mom i\u2019m on my way.", 5.89f, 7.88f),
-                Triple("play something calm.", 8.27f, 10.13f), Triple("just ask. i can do it in any app on your phone.", 10.46f, Float.MAX_VALUE))
-            for ((words, from, to) in lines) {
-                if (t < from || t > to + .3f) continue
-                val inF = OUT.at(prog(t, from, .4f))
-                val outF = if (to == Float.MAX_VALUE) 0f else OUT.at(prog(t, to, .3f))
-                Text(words, style = name, color = Brand.Ink2, modifier = Modifier.padding(top = 36.dp)
-                    .graphicsLayer { alpha = inF * (1 - outF); translationY = ((1 - inF) * 8f - outF * 6f) * density })
-            }
-        }
-
-        // Tagline, the two sign-in buttons and the terms (from 12.9 s; no scrim behind them).
-        val tag = OUT.at(prog(t, BUTTONS_AT + .55f, .6f))
-        Text("your phone, by voice.", style = MaterialTheme.typography.labelLarge, color = Brand.Ink2, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().offset(y = y(666f).dp).graphicsLayer { alpha = tag; translationY = (1 - tag) * 6f * density })
-        GrowButton(t, BUTTONS_AT, y(704f), w, white = true, text = "continue with google", mark = R.drawable.g_google) {
-            Account.signIn(act, Account.Method.Google, next)
-        }
-        GrowButton(t, BUTTONS_AT + .09f, y(768f), w, white = false, text = "continue with email", mark = R.drawable.g_mail) {
-            Account.signIn(act, Account.Method.Email, next)
-        }
-        val terms = OUT.at(prog(t, BUTTONS_AT + .75f, .6f))
-        Text("by continuing you agree to the terms and privacy policy", style = MaterialTheme.typography.bodySmall,
-            color = Brand.Ink3, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().offset(y = min(y(834f), h - 30f).dp)
-                .graphicsLayer { alpha = terms; translationY = (1 - terms) * 6f * density })
+    // bisect 4: a plain welcome
+    val act = LocalContext.current as? Activity
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(Brand.Ground).padding(28.dp), verticalArrangement = Arrangement.Bottom) {
+        Text("hey, i\u2019m pilot.")
+        Text("continue with google", Modifier.clickable { Account.signIn(act, Account.Method.Google, next) }.padding(16.dp))
+        Text("continue with email", Modifier.clickable { Account.signIn(act, Account.Method.Email, next) }.padding(16.dp))
     }
 }
 
