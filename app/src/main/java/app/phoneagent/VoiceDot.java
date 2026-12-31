@@ -1,10 +1,10 @@
 package app.phoneagent;
 
 import android.Manifest;
-import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -12,11 +12,12 @@ import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
+import android.view.Choreographer;
 import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
-import android.view.animation.DecelerateInterpolator;
 
 
 import org.json.JSONArray;
@@ -105,6 +106,7 @@ final class VoiceDot {
                 PixelFormat.TRANSLUCENT);
         dotLp.gravity = Gravity.TOP | Gravity.LEFT;
         DisplayMetrics dm = screen();
+        lastW = dm.widthPixels; lastH = dm.heightPixels;
         float fx = Prefs.dotX(svc), fy = Prefs.dotY(svc);
         dotLp.x = fx < 0.5f ? -dp(4) : dm.widthPixels - size + dp(4);
         dotLp.y = clampY((int) (fy * dm.heightPixels) - size / 2, dm);
@@ -118,6 +120,7 @@ final class VoiceDot {
         }
         shownLook = null; showLook();
         reportPosition();
+        updateGaze("shown");
         logVoice();
         maybeTutorial();
         if (useLive()) { LiveTranscriber.prewarm(svc, vocabulary()); RealtimeEars.prefetch(svc); keepWarm(); }
@@ -221,6 +224,63 @@ final class VoiceDot {
     /** Guide mode waits on the person: the dot shows the plane with a slow pulse, not the working spinner. */
     void setYourTurn(boolean on) { if (dot != null) dot.setYourTurn(on); }
 
+    // ------------------------------------------------------------------ where pilot glances (Gaze)
+
+    private Gaze.Zone zone;
+    private int lastW, lastH;
+
+    /** Where pilot may glance from where the dot is now. Worked out once it has settled, never during a drag. */
+    private void updateGaze(String why) {
+        if (dot == null) return;
+        Rect a = visibleArea();
+        int size = dp(76);
+        float cx = dotLp.x + size / 2f, cy = dotLp.y + size / 2f;
+        zone = Gaze.zone(cx, cy, a.left, a.top, a.right, a.bottom, zone);
+        int looks = Gaze.looks(zone);
+        dot.setLooks(looks);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST gaze " + why + ": dot at " + (int) cx + "," + (int) cy + " in "
+                + a.left + "," + a.top + "," + a.right + "," + a.bottom + " zone " + zone + " looks " + Gaze.names(looks));
+    }
+
+    /** The screen less the status and navigation bars and the camera cutout. */
+    private Rect visibleArea() {
+        DisplayMetrics dm = screen();
+        Rect r = new Rect(0, 0, dm.widthPixels, dm.heightPixels);
+        try {
+            android.view.WindowMetrics m = wm.getCurrentWindowMetrics();
+            android.graphics.Insets in = m.getWindowInsets().getInsetsIgnoringVisibility(
+                    android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+            Rect b = m.getBounds();
+            r.set(b.left + in.left, b.top + in.top, b.right - in.right, b.bottom - in.bottom);
+        } catch (Exception ignored) { }
+        return r;
+    }
+
+    /** The screen changed (rotation, fold, unfold, size): the dot keeps its side and height, and its glances follow. */
+    void onScreenChanged() {
+        if (dot == null || dragging || settleFrame != null) return;
+        DisplayMetrics dm = screen();
+        if (dm.widthPixels == lastW && dm.heightPixels == lastH) return;
+        lastW = dm.widthPixels; lastH = dm.heightPixels;
+        int size = dp(76);
+        float fx = Prefs.dotX(svc), fy = Prefs.dotY(svc);
+        dotLp.x = fx < 0.5f ? -dp(4) : dm.widthPixels - size + dp(4);
+        dotLp.y = clampY((int) (fy * dm.heightPixels) - size / 2, dm);
+        try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
+        reportPosition();
+        zone = null;
+        updateGaze("screen changed to " + dm.widthPixels + "x" + dm.heightPixels);
+    }
+
+    /** Test hook: a blink or a glance now, and where pilot may look from here. */
+    void testGlance(boolean glance) {
+        if (dot == null) return;
+        int size = dp(76);
+        android.util.Log.i("PhoneAgent", "TEST gaze now: dot at " + (dotLp.x + size / 2) + "," + (dotLp.y + size / 2) + " zone " + zone
+                + " looks " + (zone == null ? "?" : Gaze.names(Gaze.looks(zone))));
+        dot.testIdleMove(glance);
+    }
+
     /** Test hook: the face in one look, for the cost checks. */
     void testLook(String look) {
         if (dot == null) return;
@@ -233,8 +293,8 @@ final class VoiceDot {
     void onTaskDone() { if (dot != null) dot.playDone(); }
 
     void onTaskRunning(boolean running) {
-        // While tap to talk listens, the dot stays in listening and its ring shows the task working.
-        if (state == State.LISTENING) { if (dot != null) dot.setEarly(running); showLook(); return; }
+        // While tap to talk listens, the dot stays in listening (the bubble shows the task working).
+        if (state == State.LISTENING) { showLook(); return; }
         if (running) setState(State.WORKING);
         else if (state == State.WORKING || state == State.THINKING) setState(State.IDLE);
     }
@@ -280,6 +340,11 @@ final class VoiceDot {
         }
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                grabbedWhileSettling = settleFrame != null;
+                stopSettle();   // grabbed again while it was settling: it stays under the finger
+                if (velocity != null) velocity.recycle();
+                velocity = VelocityTracker.obtain();
+                velocity.addMovement(e);
                 downAt = SystemClock.uptimeMillis();
                 downX = e.getRawX();
                 downY = e.getRawY();
@@ -292,6 +357,7 @@ final class VoiceDot {
                 dot.setPressedLook(true);
                 return true;
             case MotionEvent.ACTION_MOVE: {
+                if (velocity != null) velocity.addMovement(e);
                 float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
                 if (!dragging && Math.hypot(dx, dy) > touchSlop * 1.5) {
                     // Dragging moves the dot and nothing else: listening and the task carry on.
@@ -321,9 +387,13 @@ final class VoiceDot {
                     boolean close = overClose(e.getRawX(), e.getRawY());
                     hideCloseTarget();
                     if (close) { closeDot(); return true; }
-                    snapToEdge();   // the bubble comes back once the dot has settled
+                    float vx = 0f;
+                    if (velocity != null) { velocity.addMovement(e); velocity.computeCurrentVelocity(1000); vx = velocity.getXVelocity(); }
+                    snapToEdge(vx);   // the bubble comes back once the dot has settled
                     return true;
                 }
+                // Caught while it was settling and let go without a drag: it finishes going to its side.
+                if (grabbedWhileSettling) { snapToEdge(0f); return true; }
                 if (lifted) { svc.dotDragging(false); return true; }   // held and let go in place
                 if (e.getActionMasked() == MotionEvent.ACTION_UP) onTap();
                 return true;
@@ -370,27 +440,43 @@ final class VoiceDot {
         return Math.max(dp(24), Math.min(dm.heightPixels - dp(76) - dp(24), y));
     }
 
-    private void snapToEdge() {
+    private VelocityTracker velocity;
+    private boolean grabbedWhileSettling;
+    private Choreographer.FrameCallback settleFrame;
+
+    /**
+     * Let go after a drag: the dot springs to the nearer side (a quick flick carries it to the side it was thrown
+     * toward), keeping the finger's speed, with no bounce at the wall. When it rests, the bubble comes back (Motion).
+     */
+    private void snapToEdge(float vx) {
         final DisplayMetrics dm = screen();
-        int size = dp(76);
-        boolean left = dotLp.x + size / 2 < dm.widthPixels / 2;
-        final int from = dotLp.x, to = left ? -dp(4) : dm.widthPixels - size + dp(4);
-        ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
-        a.setDuration(220);
-        a.setInterpolator(new DecelerateInterpolator());
-        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override public void onAnimationUpdate(ValueAnimator va) {
-                if (dot == null) return;
-                dotLp.x = (int) (from + (to - from) * (float) va.getAnimatedValue());
+        final int size = dp(76);
+        stopSettle();
+        boolean right = Motion.toRight(dotLp.x + size / 2f, vx, dm.widthPixels);
+        final boolean left = !right;
+        final int to = left ? -dp(4) : dm.widthPixels - size + dp(4);
+        final Motion.Spring sp = new Motion.Spring(dotLp.x, vx, to);
+        final long[] last = { System.nanoTime() };
+        Prefs.setDotPosition(svc, left ? 0f : 1f, (dotLp.y + size / 2f) / dm.heightPixels);
+        settleFrame = new Choreographer.FrameCallback() {
+            @Override public void doFrame(long now) {
+                if (dot == null) { settleFrame = null; return; }
+                float dt = Math.min(.05f, Math.max(.001f, (now - last[0]) / 1e9f));
+                last[0] = now;
+                sp.step(dt);
+                boolean done = sp.done();
+                dotLp.x = done ? to : Math.round(sp.x);
                 try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
                 reportPosition();
+                if (done) { settleFrame = null; updateGaze("settled"); svc.dotDragging(false); return; }
+                Choreographer.getInstance().postFrameCallback(this);
             }
-        });
-        a.addListener(new android.animation.AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(android.animation.Animator an) { reportPosition(); svc.dotDragging(false); }
-        });
-        a.start();
-        Prefs.setDotPosition(svc, left ? 0f : 1f, (dotLp.y + size / 2f) / dm.heightPixels);
+        };
+        Choreographer.getInstance().postFrameCallback(settleFrame);
+    }
+
+    private void stopSettle() {
+        if (settleFrame != null) { Choreographer.getInstance().removeFrameCallback(settleFrame); settleFrame = null; }
     }
 
     // ------------------------------------------------------------------ drag to close
@@ -555,8 +641,6 @@ final class VoiceDot {
                                 main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
                             }
                         }
-                        final float level = Math.min(1f, peak / 9000f);
-                        main.post(new Runnable() { @Override public void run() { if (dot != null && state == VoiceRules.State.LISTENING) dot.setLevel(level); } });
                         if (!checked && SystemClock.uptimeMillis() - began > 600) {
                             checked = true;
                             try {
@@ -733,7 +817,6 @@ final class VoiceDot {
                 early = svc.startEarly(now);
                 if (early != null) {
                     AgentLog.add("Voice: started early from \"" + now + "\"");
-                    if (dot != null) dot.setEarly(true);
                 }
             }
         }, n >= 5 ? 0 : 300);
@@ -975,7 +1058,6 @@ final class VoiceDot {
                         StringBuilder sb = new StringBuilder();
                         for (int k = 0; k <= n; k++) { if (k > 0) sb.append(' '); sb.append(words[k]); }
                         partial = sb.toString();
-                        dot.setLevel((n % 3) / 2f);
                         showBubble(spoken(), false);
                         if (n == words.length - 1) AgentLog.add("Voice: bubble shows \"" + spoken() + "\"");
                     } else {

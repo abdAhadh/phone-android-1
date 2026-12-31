@@ -33,10 +33,10 @@ Pause the music that is playing => Step [0-9]+: media && <=1:Step [0-9]+: (tap|t
 @stop Open Chrome and search for the best hiking trails near Bangalore => Done: Stopped
 @assist => Voice: listening
 @tile => Voice: listening
-@dragtalk => TEST hold only drags, listening carried on && TEST dot touched in state LISTENING && TEST bubble moves with the dot while dragging
+@dragtalk => TEST hold only drags, listening carried on && TEST dot touched in state LISTENING && TEST bubble tucks into the dot while dragging
 @selftap => the tap is under Pilot's dot && TEST self tap on the dot done && !dot tap in && !dot touched
 @lockassist Set a timer for one minute => Waiting for the phone to be unlocked && set_timer
-@drag => TEST bubble next to the dot at && TEST bubble settled after the drag && !TEST bubble hidden while dragging
+@drag => TEST bubble tucks into the dot while dragging && TEST bubble is inside the dot && TEST bubble back after the drag && TEST bubble shown again beside the dot && TEST bubble next to the dot at && TEST gaze settled
 @close => Voice dot hidden
 @openapp => TEST open_app Google Chrome -> Opened Chrome && TEST open_app Google Clock -> Opened Clock
 @memdump => TEST memory user.md: .*Priya

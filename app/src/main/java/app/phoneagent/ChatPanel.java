@@ -89,7 +89,7 @@ final class ChatPanel {
     // ------------------------------------------------------------------ state from outside
 
     void setSession(Session s) { session = s; refresh(); }
-    void setDot(Rect r) { if (r != null) dot = new Rect(r); if (root != null) place(); }
+    void setDot(Rect r) { if (r != null) dot = new Rect(r); if (root != null && !dragging) place(); }
     /** What the bubble says while listening before any words come ("Listening…", or a greeting or tip). */
     private String placeholder = "Listening…";
     void setPlaceholder(String p) { placeholder = Style.low(p == null ? "Listening…" : p); if (live != null && liveEmpty) { contentKey = ""; refresh(); } }
@@ -151,41 +151,71 @@ final class ChatPanel {
         refresh();
     }
 
-    /** Hidden for screenshots and while the agent taps (touches pass through). */
     /**
-     * While the dot is dragged the bubble isn't shown: it shrinks into the dot and fades as the drag starts, and once
-     * the dot settles it springs back beside it (Apple-like: quick out, a soft spring in).
+     * Dragging the dot (his ask after v0.9): the bubble isn't there while the dot moves. As the dot lifts, the bubble
+     * shrinks into the dot and fades, quickly and accelerating, anchored at the dot. While the dot moves there is only
+     * the dot, and the bubble's window stays where it is (nothing resizes or moves each frame). Once the dot has
+     * settled, the window moves once, unseen, to the dot's new place and side, and the bubble grows back out of the dot
+     * on a soft spring. Only scale and alpha move, so the text never reflows. A new grab while it comes back sends it
+     * back into the dot from where it is. Words that arrive meanwhile are in it when it returns.
      */
     private boolean dragging;
-    private Boolean dragRight;   // the side the bubble keeps while the dot is dragged
-    /**
-     * While the dot is dragged the bubble stays up and moves with it, on the side it started on; once the dot is let
-     * go, the bubble settles on the side with room (a quick cross-fade if that side changed).
-     */
+    private Boolean dragRight;   // kept so the bubble doesn't switch sides while it shrinks away
+    private float tuck = 1f;     // 1 = the bubble shown, 0 = inside the dot
+    private ValueAnimator tuckAnim;
     void setDragging(boolean d) {
         if (d == dragging) return;
         dragging = d;
-        DisplayMetrics dm = screen();
         if (d) {
-            dragRight = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
-            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble moves with the dot while dragging");
+            dragRight = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble tucks into the dot while dragging");
+            tuckTo(0f);
             return;
         }
-        final boolean was = dragRight == null || dragRight;
         dragRight = null;
-        boolean now = dot.isEmpty() || dot.centerX() > dm.widthPixels / 2;
-        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble settled after the drag");
-        if (card == null || now == was) { place(); return; }
-        card.animate().cancel();
-        card.animate().alpha(0f).setDuration(110).setInterpolator(new PathInterpolator(.4f, 0f, 1f, 1f))
-                .withEndAction(new Runnable() { @Override public void run() {
-                    if (card == null) return;
-                    place();
-                    boolean right = dot.isEmpty() || dot.centerX() > screen().widthPixels / 2;
-                    card.setTranslationX(right ? dp(12) : -dp(12));
-                    card.animate().alpha(1f).translationX(0f).setDuration(260).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
-                } }).start();
+        place();   // one move, while the bubble is inside the dot
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST bubble back after the drag");
+        tuckTo(1f);
     }
+
+    private void tuckTo(final float target) {
+        if (tuckAnim != null) tuckAnim.cancel();
+        final float from = tuck;
+        if (card == null) { tuck = target; return; }
+        if (from == target) { applyTuck(target); return; }
+        tuckAnim = ValueAnimator.ofFloat(0f, 1f);
+        final boolean out = target < from;
+        tuckAnim.setDuration(out ? Motion.TUCK_OUT_MS : Motion.TUCK_IN_MS);
+        tuckAnim.setInterpolator(new android.animation.TimeInterpolator() {
+            @Override public float getInterpolation(float f) { return out ? Motion.tuckOut(f) : Motion.tuckIn(f); }
+        });
+        tuckAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator va) { applyTuck(from + (target - from) * (float) va.getAnimatedValue()); }
+        });
+        tuckAnim.addListener(new android.animation.AnimatorListenerAdapter() {
+            boolean cancelled;
+            @Override public void onAnimationCancel(android.animation.Animator a) { cancelled = true; }
+            @Override public void onAnimationEnd(android.animation.Animator a) {
+                if (!cancelled && Tests.on()) android.util.Log.i("PhoneAgent", target == 0f ? "TEST bubble is inside the dot" : "TEST bubble shown again beside the dot");
+            }
+        });
+        tuckAnim.start();
+    }
+
+    /** The bubble at a point between inside the dot (0) and shown (1): scale and alpha, anchored where the dot is. */
+    private void applyTuck(float t) {
+        tuck = t;
+        if (card == null) return;
+        DisplayMetrics dm = screen();
+        boolean right = side(dm);
+        boolean low = !dot.isEmpty() && dot.centerY() > dm.heightPixels * 0.68;
+        card.setPivotX(right ? card.getWidth() + dp(10) : -dp(10));   // the dot's middle, just outside the card
+        card.setPivotY(low ? card.getHeight() - dp(22) : dp(22));
+        float sc = Motion.tuckScale(t);
+        card.setScaleX(sc); card.setScaleY(sc);
+        card.setAlpha(Motion.tuckAlpha(t));
+    }
+
     private boolean side(DisplayMetrics dm) { return dragRight != null ? dragRight : dot.isEmpty() || dot.centerX() > dm.widthPixels / 2; }
 
     void setHidden(boolean h) {
@@ -535,6 +565,7 @@ final class ChatPanel {
             if (card == null) return;
             boolean dotOnRight = side(screen());
             card.setPivotX(dotOnRight ? card.getWidth() : 0); card.setPivotY(card.getHeight() / 2f);
+            if (dragging || tuck < 1f) { applyTuck(tuck); return; }   // made while the dot is dragged: stays inside it
             card.setScaleX(.86f); card.setScaleY(.86f);
             card.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(280).setInterpolator(new PathInterpolator(.2f, .9f, .25f, 1f)).start();
         } });
