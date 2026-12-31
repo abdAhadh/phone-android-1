@@ -80,6 +80,8 @@ public class TestReceiver extends BroadcastReceiver {
             if (path != null) s.simulateVoiceFile(path);
         } else if ("engine".equals(cmd)) {
             // Only Gemini voice is left (v0.7); kept so older test scripts still run.
+        } else if ("facelook".equals(cmd)) {
+            s.testFaceLook(i.getStringExtra("text"));
         } else if ("dot".equals(cmd)) {
             Prefs.setVoiceDot(c, !"off".equals(i.getStringExtra("state")));
             s.refreshDot();

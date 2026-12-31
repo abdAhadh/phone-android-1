@@ -258,10 +258,21 @@ fun Welcome(next: () -> Unit) {
         val cx = lerp(w / 2f, 28f + 32f, g)
         val cy = lerp(h / 2f, y(200f) + 32f, g)
         val sc = if (t < .25f) .7f else if (t < .6f) lerp(.7f, 1.06f, popIn) else lerp(1.06f, 1f, prog(t, .6f, .2f))
-        Image(painterResource(R.drawable.pilot_face), null,
-            Modifier.offset((cx - size / 2).dp, (cy - size / 2).dp).size(size.dp)
-                .graphicsLayer { scaleX = sc; scaleY = sc; alpha = prog(t, .25f, .25f) }
-                .shadow((size / 16f).dp, androidx.compose.foundation.shape.CircleShape, ambientColor = Color(0x38282A5A), spotColor = Color(0x38282A5A)))
+        // The picture is 2x the ball, the ball centred sideways with its middle at 0.56 of the height; its soft
+        // floor shadow is baked in. Once pilot has settled, the idle piece plays from the same resting pose.
+        val frame = size * 2f
+        val faceMod = Modifier.offset((cx - size).dp, (cy - size * 1.12f).dp).size(frame.dp)
+        val idle = welcomeIdle(ctx, still)
+        if (idle != null && t >= 2.05f) {
+            androidx.compose.ui.viewinterop.AndroidView({ c ->
+                android.widget.ImageView(c).apply {
+                    setImageDrawable(idle); idle.start(); AgentLog.add("TEST welcome: face plays")
+                }
+            }, faceMod)
+        } else {
+            Image(painterResource(R.drawable.pilot_face_big), null,
+                faceMod.graphicsLayer { scaleX = sc; scaleY = sc; alpha = prog(t, .25f, .25f); transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, .56f) })
+        }
 
         // The words: line 1 stays; line 2 shows one request at a time, then the last line stays.
         val name = MaterialTheme.typography.displaySmall.copy(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight(650))
@@ -415,4 +426,20 @@ private fun DrawScope.drawCube(center: Offset, s: Float, a: Float, lifted: Boole
     else drawRoundRect(Color(0x0D141318).copy(alpha = .05f * a), tl + Offset(0f, 1f * d), sz, rad)
     drawRoundRect(Brush.verticalGradient(listOf(Color.White, Color(0xFFF3F2F5)), tl.y, tl.y + sz.height), tl, sz, rad, alpha = a)
     drawRoundRect(if (lifted) Color(0xFFE1E0E6) else Color(0xFFE6E5E9), tl, sz, rad, style = Stroke(1f * d), alpha = a)
+}
+
+/** pilot's idle piece for the welcome, decoded off the main thread; none when the phone's animations are off. */
+@Composable
+private fun welcomeIdle(ctx: android.content.Context, still: Boolean): android.graphics.drawable.AnimatedImageDrawable? {
+    val d = androidx.compose.runtime.produceState<android.graphics.drawable.AnimatedImageDrawable?>(null, still) {
+        if (still) return@produceState
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(ctx.resources, R.raw.pilot_welcome_idle))
+                    as? android.graphics.drawable.AnimatedImageDrawable
+            } catch (e: Exception) { null }
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(d.value) { onDispose { d.value?.stop() } }
+    return d.value
 }

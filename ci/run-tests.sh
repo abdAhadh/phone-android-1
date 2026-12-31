@@ -351,6 +351,35 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A shell am start -n app.phoneagent/.TalkToPilot >/dev/null 2>&1; sleep 2
       $A exec-out screencap -p > "$d/shots/talk-entry.png"; sleep 6
       $A shell log -t PhoneAgent -p i "Done: talk entry test finished" ;;
+    @facecost)
+      # pilot's face: a picture of each look, a short clip, and what it costs another app while it scrolls.
+      # Settings is scrolled with the dot off, resting, listening and working; Android's own frame timing for Settings,
+      # the dot's own frames, and the CPU used by Pilot.
+      $A shell am start -W -a android.settings.SETTINGS >/dev/null 2>&1; sleep 3
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      for look in off idle listening working; do
+        if [ "$look" = off ]; then $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state off >/dev/null
+        else $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dot --es state on >/dev/null; sleep 2
+             $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; fi
+        sleep 3; $A exec-out screencap -p > "$d/shots/face-$look.png"
+        $A shell dumpsys gfxinfo com.android.settings reset >/dev/null 2>&1; $A shell dumpsys gfxinfo app.phoneagent reset >/dev/null 2>&1
+        c0=$($A shell cat /proc/$($A shell pidof app.phoneagent | tr -d '\r')/stat 2>/dev/null | awk '{print $14+$15}')
+        for i in 1 2 3 4 5 6; do $A shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/4)) 300; sleep .5; $A shell input swipe $((W/2)) $((H/4)) $((W/2)) $((H*3/4)) 300; sleep .5; done
+        c1=$($A shell cat /proc/$($A shell pidof app.phoneagent | tr -d '\r')/stat 2>/dev/null | awk '{print $14+$15}')
+        g=$($A shell dumpsys gfxinfo com.android.settings 2>/dev/null)
+        tot=$(echo "$g" | grep -m1 'Total frames rendered' | grep -o '[0-9]*$'); jk=$(echo "$g" | grep -m1 'Janky frames' | grep -oE ': [0-9]+' | grep -o '[0-9]*'); p90=$(echo "$g" | grep -m1 '90th percentile' | grep -o '[0-9]*ms')
+        own=$($A shell dumpsys gfxinfo app.phoneagent 2>/dev/null | grep -m1 'Total frames rendered' | grep -o '[0-9]*$')
+        echo "TEST facecost $look: settings $tot frames, $jk janky, 90th $p90; pilot drew ${own:-0} frames; pilot cpu $(( (${c1:-0} - ${c0:-0}) * 10 )) ms in 12 s"
+        $A shell log -t PhoneAgent -p i "TEST facecost $look: settings ${tot:-0} frames, ${jk:-0} janky, 90th ${p90:-?}; pilot drew ${own:-0} frames; pilot cpu $(( (${c1:-0} - ${c0:-0}) * 10 )) ms"
+      done
+      # A clip of the dot: listening, working, done, resting.
+      $A shell am start -W -n app.phoneagent/.MainActivity >/dev/null 2>&1; $A shell input keyevent KEYCODE_HOME; sleep 2
+      ( $A shell screenrecord --time-limit 22 --size 720x1600 /sdcard/face.mp4 >/dev/null 2>&1 & )
+      sleep 1
+      for look in listening working done idle; do $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; sleep 5; done
+      sleep 2; $A pull /sdcard/face.mp4 "$d/face.mp4" >/dev/null 2>&1 || true
+      command -v ffmpeg >/dev/null && [ -f "$d/face.mp4" ] && ffmpeg -loglevel error -i "$d/face.mp4" -vf fps=6,scale=360:-1 -q:v 4 "$d/shots/f%03d.jpg" || true
+      $A shell log -t PhoneAgent -p i "Done: face cost test finished" ;;
     @frames\ *)
       # One tap-to-talk session with transcripts as the live transcriber sends them (revised as it goes), "|" a pause.
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voiceframes --es text "$(printf '%q' "${task#@frames }")" --el pace 350 >/dev/null

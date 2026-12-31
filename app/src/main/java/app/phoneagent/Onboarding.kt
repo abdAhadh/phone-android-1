@@ -302,7 +302,7 @@ private fun BoxScope.AppInfoPreview() {
         Spacer(Modifier.height(10.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-                Image(painterResource(R.drawable.pilot_face), null, Modifier.size(28.dp))
+                Image(painterResource(R.drawable.pilot_face), null, Modifier.size(28.dp).graphicsLayer { scaleX = 1.43f; scaleY = 1.43f })
             }
             Spacer(Modifier.height(6.dp))
             Text("Pilot", style = aText(13, 500), color = AndroidInk)

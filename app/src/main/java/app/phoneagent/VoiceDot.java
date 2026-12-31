@@ -221,6 +221,17 @@ final class VoiceDot {
     /** Guide mode waits on the person: the dot shows the plane with a slow pulse, not the working spinner. */
     void setYourTurn(boolean on) { if (dot != null) dot.setYourTurn(on); }
 
+    /** Test hook: the face in one look, for the cost checks. */
+    void testLook(String look) {
+        if (dot == null) return;
+        dot.setState("working".equals(look) ? State.WORKING : "listening".equals(look) ? State.LISTENING : State.IDLE);
+        if ("done".equals(look)) dot.playDone();
+        android.util.Log.i("PhoneAgent", "TEST face look " + look);
+    }
+
+    /** A task finished well: pilot's face plays its done piece once. */
+    void onTaskDone() { if (dot != null) dot.playDone(); }
+
     void onTaskRunning(boolean running) {
         // While tap to talk listens, the dot stays in listening and its ring shows the task working.
         if (state == State.LISTENING) { if (dot != null) dot.setEarly(running); showLook(); return; }

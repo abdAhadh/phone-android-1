@@ -551,6 +551,11 @@ public class AgentService extends AccessibilityService {
      * The person tapped the dot to stop. They see "Stopped" at once; the run is broken off behind it (the request in
      * flight is cancelled and no further action is taken).
      */
+    /** Test hook: shows the face in one look (idle, listening, working, done) without a task. */
+    void testFaceLook(final String look) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testLook(look); } });
+    }
+
     void stopByUser() {
         if (!isRunning()) return;
         userStopped = true;
@@ -570,9 +575,10 @@ public class AgentService extends AccessibilityService {
         AssistActivity.release();   // called up on the lock screen: done with it
         if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
         else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
+        final boolean well = ok && !stopped && !userStopped;
         main.post(new Runnable() {
             @Override public void run() {
-                if (voice != null) voice.onTaskRunning(false);
+                if (voice != null) { voice.onTaskRunning(false); if (well) voice.onTaskDone(); }
                 if (chat != null) { chat.setQuestion(null); chat.setStatus(null, false); }
             }
         });
