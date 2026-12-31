@@ -247,7 +247,7 @@ fun Welcome(next: () -> Unit) {
         val bandTop = y(462f)
         Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp)
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-            drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, y(200f) + 32f - bandTop))
+            // bisect: band off
         }
 
         // Pilot: pops in at the centre at 120 dp, then glides to its spot and shrinks to 64 dp.
