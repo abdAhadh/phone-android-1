@@ -6,6 +6,13 @@ OUT="${OUT:-$PWD/ci-out}"; mkdir -p "$OUT"
 A="adb"
 adb() { command adb "$@" </dev/null; }
 $A wait-for-device
+# A live copy of the phone's log, kept on the runner, so a phone that stops answering still leaves its last lines.
+( command adb logcat -v time </dev/null > "$OUT/live-logcat.txt" 2>&1 & )
+# If the emulator goes away, stop the run at once (instead of every step waiting out its time) so results are saved.
+MAINPID=$$
+( while sleep 15; do command adb get-state </dev/null >/dev/null 2>&1 || { sleep 15; command adb get-state </dev/null >/dev/null 2>&1 || {
+    echo "EMULATOR GONE at $(date -u +%T)" | tee "$OUT/emulator-gone.txt"; tail -300 "$OUT/live-logcat.txt" > "$OUT/last-logcat.txt" 2>/dev/null
+    kill -TERM $MAINPID; exit; }; }; done ) &
 $A shell getprop ro.build.version.release > "$OUT/android-version.txt"
 $A shell pm list packages > "$OUT/packages.txt"
 $A shell wm size > "$OUT/screen.txt"
@@ -24,6 +31,8 @@ $A shell settings put global animator_duration_scale "${ANIM:-1}"
 $A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
 [ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
 $A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
+# A pretend shop on the runner for the "stop before payment" test, reachable from the phone as localhost:8765.
+( cd ci/shop 2>/dev/null && python3 -m http.server 8765 >/dev/null 2>&1 & ) ; $A reverse tcp:8765 tcp:8765 >/dev/null 2>&1 || true
 
 # ---- Setup tour: walk the new setup screens like a person would, with a screenshot of each.
 T="$OUT/tour"; mkdir -p "$T"
