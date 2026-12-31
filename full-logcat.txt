@@ -1,0 +1,314 @@
+--------- beginning of system
+12-31 21:43:15.209   544  1021 D ActivityManager: freezer override set to true
+12-31 21:43:15.211   544  1021 D ActivityManager: freezer override set to false
+--------- beginning of main
+12-31 21:43:15.282  9893  9893 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:15.282  9893  9893 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:15.284   544  1021 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+12-31 21:43:15.285   544  1021 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 21:43:15.286  3254  3254 I PhoneAgent: Test command: note
+12-31 21:43:15.286  3254  3254 I PhoneAgent: TEST bubble text: i tuck away while you drag me.
+12-31 21:43:15.287  3254  3254 I PhoneAgent: TEST bubble next to the dot at 89,918
+12-31 21:43:15.287   544   563 I ActivityManager: Broadcast completed: result=0
+12-31 21:43:15.295   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+--------- beginning of kernel
+12-31 21:43:15.491     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:15.296  9893  9907 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:15.320  3254  3254 I PhoneAgent: TEST bubble shows note:i tuck away while you drag me.
+12-31 21:43:15.321   544   559 D CoreBackPreview: Window{f84913b u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@def25b1, mPriority=0, mIsAnimationCallback=false}
+12-31 21:43:15.762   544  1021 D ConnectivityService: requestNetwork for uid/pid:10130/3110 activeRequest: null callbackRequest: 146 [NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 21:43:15.772  3110  3110 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-31 21:43:15.773  3110  3339 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-31 21:43:15.773  3110  3339 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-31 21:43:15.776   544   839 D ConnectivityService: NetReassign [147 : null → 100] [c 0] [a 0] [i 1]
+12-31 21:43:15.777   544   832 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 21:43:15.777   544   832 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 21:43:15.777   544   832 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 21:43:15.778   544   832 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 21:43:15.827  5950  5950 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 21:43:15.827  5950  5950 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 21:43:15.855   544   544 W AccessibilityManagerService:  wait for adding window timeout: 59
+12-31 21:43:15.892  5950  5950 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 21:43:15.892  5950  5950 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 21:43:15.894  5950  5950 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 21:43:15.899  5950  7305 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-31 21:43:15.899  5950  7305 E constellation: acwp: Stored private key deleted
+12-31 21:43:15.899  5950  7305 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-31 21:43:15.899  5950  7305 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-31 21:43:15.899  5950  7305 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-31 21:43:15.899  5950  7305 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-31 21:43:15.899  5950  7305 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-31 21:43:15.899  5950  7305 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-31 21:43:15.899  5950  7305 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-31 21:43:15.899  5950  7305 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 21:43:15.899  5950  7305 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-31 21:43:15.899  5950  7305 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:43:15.899  5950  7305 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:43:15.899  5950  7305 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 21:43:15.899  5950  7305 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-31 21:43:15.900  3110  3396 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-31 21:43:15.907  3254  3254 I PhoneAgent: TEST bubble layout note: card 628x119, content 556x57, window 756x1236, max text width 663, dot [-10,819][189,1018], wanted 628x119, set 628, parent 756 fits
+12-31 21:43:15.921  3254  3254 I PhoneAgent: TEST bubble words readable (note)
+12-31 21:43:15.928  3110  3396 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-31 21:43:15.929  3110  3332 I WM-WorkerWrapper: Worker result RETRY for Work [ id=647e68a4-192a-4ece-a482-9ddcde37c027, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-31 21:43:16.532  9913  9913 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:16.532  9913  9913 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:16.546   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:16.546  9913  9914 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:16.744     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:17.247  9917  9917 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:17.248  9917  9917 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:17.259   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:17.259  9917  9918 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:17.457     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:17.368  9921  9921 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:17.369  9921  9921 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:17.583     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:17.388   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:17.389  9921  9922 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:18.027  5895  5895 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+12-31 21:43:18.041  9925  9925 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:18.041  9925  9925 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:18.054   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:18.251     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:18.054  9925  9926 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:18.131   544   559 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+12-31 21:43:18.133   544   559 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 21:43:18.133  3254  3254 I PhoneAgent: Test command: where
+12-31 21:43:18.134  3254  3254 I PhoneAgent: TEST dot at 89,918
+12-31 21:43:18.134   544   563 I ActivityManager: Broadcast completed: result=0
+12-31 21:43:18.756     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9932 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 21:43:18.580  3254  3254 I PhoneAgent: TEST dot touched in state IDLE
+12-31 21:43:18.580  1187  1187 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=89.0, y[0]=918.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=257993, downTime=257993, deviceId=-1, source=0x1002, displayId=0, eventId=-904736544 }
+12-31 21:43:18.589  3254  3370 D EGL_emulation: app_time_stats: avg=6184.26ms min=6184.26ms max=6184.26ms count=1
+12-31 21:43:18.734  3254  3254 I PhoneAgent: TEST bubble tucks into the dot while dragging
+12-31 21:43:18.735  3254  3254 I PhoneAgent: TEST dot at 125,903
+12-31 21:43:18.737   544  1011 D CoreBackPreview: Window{1eb5bf7 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1909182, mPriority=0, mIsAnimationCallback=false}
+12-31 21:43:18.911  3254  3370 D EGL_emulation: app_time_stats: avg=390.63ms min=12.75ms max=2985.17ms count=9
+12-31 21:43:18.912  3254  3254 I PhoneAgent: TEST bubble is inside the dot
+12-31 21:43:18.984   910   910 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 21:43:19.071  3254  3254 I PhoneAgent: TEST dot at 161,887
+12-31 21:43:19.270   544   544 W AccessibilityManagerService:  wait for adding window timeout: 60
+12-31 21:43:19.356  3254  3254 I PhoneAgent: TEST dot at 197,872
+12-31 21:43:19.394  9970  9970 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:19.394  9970  9970 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:19.569   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:19.569  9970  9974 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:19.767     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:19.681  9977  9977 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:19.681  9977  9977 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:19.701   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:19.701  9977  9978 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:19.894     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:20.412  9981  9981 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:20.412  9981  9981 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:20.621     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:20.423   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:20.424  3254  3254 I PhoneAgent: TEST dot at 215,864
+12-31 21:43:20.424  9981  9987 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:20.709 10005 10005 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:20.709 10005 10005 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:20.727   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:20.920     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:20.728 10005 10006 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:21.346 10009 10009 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:21.346 10009 10009 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:21.560     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:21.362   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:21.363 10009 10010 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:21.505  1187  1187 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=270.0, y[0]=840.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=260918, downTime=260918, deviceId=-1, source=0x1002, displayId=0, eventId=-409267075 }
+12-31 21:43:21.520  3254  3254 I PhoneAgent: TEST dot at 265,840
+12-31 21:43:21.523  3254  3370 D EGL_emulation: app_time_stats: avg=181.08ms min=4.72ms max=2005.06ms count=15
+12-31 21:43:21.523  3254  3254 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ac943b1
+12-31 21:43:21.523   544  1011 D CoreBackPreview: Window{1eb5bf7 u0 app.phoneagent}: Setting back callback null
+12-31 21:43:21.524   544   559 W InputManager-JNI: Input channel object '1eb5bf7 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 21:43:21.772  3254  3254 I PhoneAgent: TEST dot at 95,840
+12-31 21:43:21.919  3254  3254 I PhoneAgent: TEST gaze settled: dot at 89,840 in 0,128,1080,2337 zone middle-left looks right
+12-31 21:43:21.920  3254  3254 I PhoneAgent: TEST bubble next to the dot at 89,840
+12-31 21:43:21.921  3254  3254 I PhoneAgent: TEST bubble back after the drag
+12-31 21:43:21.971  3254  3370 D EGL_emulation: app_time_stats: avg=1526.37ms min=65.62ms max=2987.11ms count=2
+12-31 21:43:22.583  3254  3254 I PhoneAgent: TEST bubble shown again beside the dot
+12-31 21:43:22.981 10018 10018 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:22.981 10018 10018 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:23.193     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:22.995   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:22.995 10018 10019 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:23.057   544   640 D ActivityManager: freezing 3450 com.google.android.gms.unstable
+12-31 21:43:23.059   544   640 D ActivityManager: freezing 4659 com.google.android.apps.messaging
+12-31 21:43:23.060   544   640 D ActivityManager: freezing 1930 com.google.android.apps.youtube.music
+12-31 21:43:23.060   544   640 D ActivityManager: freezing 2496 com.google.android.contacts
+12-31 21:43:23.061   544   640 D ActivityManager: freezing 4183 com.google.android.gm
+12-31 21:43:23.061   544   640 D ActivityManager: freezing 4193 com.google.android.projection.gearhead:shared
+12-31 21:43:23.061   544   640 D ActivityManager: freezing 4684 com.google.android.marvin.talkback
+12-31 21:43:23.062   544   640 D ActivityManager: freezing 4482 com.google.android.googlequicksearchbox
+12-31 21:43:23.062   544   640 D ActivityManager: freezing 3155 com.google.android.tts
+12-31 21:43:23.062   544   640 D ActivityManager: freezing 2217 com.google.android.partnersetup
+12-31 21:43:23.062   544   640 D ActivityManager: freezing 8193 com.google.android.gms.ui
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 1286 com.android.bluetooth
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 1575 com.android.carrierconfig
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 2068 com.android.keychain
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 2062 com.android.printspooler
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 2603 com.android.localtransport
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 1432 com.android.cellbroadcastreceiver
+12-31 21:43:23.063   544   640 D ActivityManager: freezing 1951 com.google.android.googlesdksetup
+12-31 21:43:23.064   544   640 D ActivityManager: freezing 1910 com.android.carrierdefaultapp
+12-31 21:43:23.064   544   640 D ActivityManager: freezing 3681 com.google.android.webview:webview_service
+12-31 21:43:23.064   544   640 D ActivityManager: freezing 3831 com.google.android.onetimeinitializer
+12-31 21:43:23.064   544   640 D ActivityManager: freezing 3917 com.android.camera2
+12-31 21:43:23.064   544   640 D ActivityManager: freezing 3947 com.android.dynsystem
+12-31 21:43:23.065   544   640 D ActivityManager: freezing 2744 com.android.imsserviceentitlement
+12-31 21:43:23.065   544   640 D ActivityManager: freezing 3995 com.android.dynsystem:dynsystem
+12-31 21:43:23.065   544   640 D ActivityManager: freezing 2202 com.android.providers.calendar
+12-31 21:43:23.065   544   640 D ActivityManager: freezing 3406 com.android.externalstorage
+12-31 21:43:23.066   544   640 D ActivityManager: freezing 5505 com.google.android.webview
+12-31 21:43:23.066   544   640 D ActivityManager: freezing 4101 com.google.android.configupdater
+12-31 21:43:23.066   544   640 D ActivityManager: freezing 2932 com.google.android.apps.wallpaper
+12-31 21:43:23.066   544   640 D ActivityManager: freezing 2443 android.process.media
+12-31 21:43:23.066   544   640 D ActivityManager: freezing 2395 com.google.android.as.oss
+12-31 21:43:23.067   544   640 D ActivityManager: freezing 2266 com.google.process.gapps
+12-31 21:43:23.067   544   640 D ActivityManager: freezing 1937 com.google.android.youtube
+12-31 21:43:23.067   544   640 D ActivityManager: freezing 8125 com.android.emergency
+12-31 21:43:23.067   544   640 D ActivityManager: freezing 8201 com.google.android.healthconnect.controller
+12-31 21:43:23.067   544   640 D ActivityManager: freezing 8173 com.google.android.cellbroadcastreceiver
+12-31 21:43:23.068   544   640 D ActivityManager: freezing 8207 com.android.traceur
+12-31 21:43:23.068   544   640 D ActivityManager: freezing 1649 android.process.acore
+12-31 21:43:23.068   544   640 D ActivityManager: freezing 3908 com.google.android.rkpdapp
+12-31 21:43:23.068   544   640 D ActivityManager: freezing 1701 com.google.android.apps.wellbeing
+12-31 21:43:23.068   544   640 D ActivityManager: freezing 913 com.google.android.permissioncontroller
+12-31 21:43:23.069   544   640 D ActivityManager: freezing 3523 com.google.android.documentsui
+12-31 21:43:23.069   544   640 D ActivityManager: freezing 8004 com.android.settings
+12-31 21:43:23.149   544   640 D ActivityManager: freezing 5594 com.google.android.settings.intelligence
+12-31 21:43:23.583 10022 10022 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:23.584 10022 10022 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:23.592   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:23.592 10022 10023 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:23.790     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:23.756 10026 10026 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:23.756 10026 10026 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:23.770   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:23.770 10026 10027 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:23.968     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:24.524 10030 10030 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:24.524 10030 10030 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:24.735     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:24.539   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:24.539 10030 10031 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:25.250 10034 10034 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:25.250 10034 10034 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:25.262   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:25.459     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:25.265 10034 10035 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:25.289   544   575 D OomAdjuster: Not killing cached processes
+12-31 21:43:25.308  5950 10037 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-31 21:43:25.328  5950 10037 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-31 21:43:25.337  5950 10037 I GmsDebugLogger: [73] 1801
+12-31 21:43:25.339  5950 10037 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-31 21:43:25.339  5950 10037 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-31 21:43:25.343  5950 10037 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-31 21:43:25.343  5950 10037 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-31 21:43:25.344  5950 10036 W Vision  : Request for optional module download of ocr failed. Request again.
+12-31 21:43:25.344  5950 10036 W Vision  : Would have logged:
+12-31 21:43:25.344  5950 10036 W Vision  : # dsae@37884fe7
+12-31 21:43:25.344  5950 10036 I Vision  : Schedule retrying download ocr at 264758 with backoff 80 seconds
+12-31 21:43:25.390 10041 10041 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:25.390 10041 10041 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:25.402   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:25.402 10041 10045 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:25.601     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:26.043 10048 10048 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:26.043 10048 10048 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:26.058   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:26.255     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:26.058 10048 10049 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:26.310     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10050 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 21:43:26.130 10053 10053 I PhoneAgent: Done: drag test finished
+12-31 21:43:26.767 10057 10057 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:26.767 10057 10057 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:26.782   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:26.980     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:26.782 10057 10058 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:27.481 10061 10061 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:27.481 10061 10061 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:27.691     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:27.494   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:27.496 10061 10062 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:28.350     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10065 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 21:43:28.194 10066 10066 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:28.194 10066 10066 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:28.209   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:28.210 10066 10069 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:28.406     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:28.977   910   910 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 21:43:30.850   544   559 D OomAdjuster: Not killing cached processes
+12-31 21:43:30.929  5950  5950 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 21:43:31.904 10074 10074 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:43:31.904 10074 10074 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:43:31.916   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 21:43:31.917 10074 10075 I Gralloc4: mapper 4.x is not supported
+12-31 21:43:32.114     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 21:43:32.020  3254  3254 I PhoneAgent: TEST face blinks (may look right)
+12-31 21:43:32.020  3254  3254 I PhoneAgent: TEST face plays 6
+12-31 21:43:32.039  3254  3370 D EGL_emulation: app_time_stats: avg=1304.35ms min=31.60ms max=10115.66ms count=8
+12-31 21:43:35.340  3254  3370 D EGL_emulation: app_time_stats: avg=1018.83ms min=19.83ms max=12644.57ms count=13
+12-31 21:43:35.850     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10076 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 21:43:35.929     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10079 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 21:43:35.774   544  1020 D ActivityManager: freezer override set to true
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 1286 com.android.bluetooth for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 1575 com.android.carrierconfig for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 2068 com.android.keychain for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 2062 com.android.printspooler for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 2603 com.android.localtransport for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 1432 com.android.cellbroadcastreceiver for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 1951 com.google.android.googlesdksetup for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 1910 com.android.carrierdefaultapp for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 3681 com.google.android.webview:webview_service for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 3831 com.google.android.onetimeinitializer for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 3917 com.android.camera2 for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 3947 com.android.dynsystem for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 2744 com.android.imsserviceentitlement for 19
+12-31 21:43:35.775   544  1020 D ActivityManager: sync unfroze 3995 com.android.dynsystem:dynsystem for 19
+12-31 21:43:35.776   544  1020 D ActivityManager: sync unfroze 2202 com.android.providers.calendar for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 3406 com.android.externalstorage for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 2217 com.google.android.partnersetup for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 5505 com.google.android.webview for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 4101 com.google.android.configupdater for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 2932 com.google.android.apps.wallpaper for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 2443 android.process.media for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 2395 com.google.android.as.oss for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 2266 com.google.process.gapps for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 3155 com.google.android.tts for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 4482 com.google.android.googlequicksearchbox for 19
+12-31 21:43:35.777   544  1020 D ActivityManager: sync unfroze 4684 com.google.android.marvin.talkback for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 4193 com.google.android.projection.gearhead:shared for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 1937 com.google.android.youtube for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 4183 com.google.android.gm for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 8125 com.android.emergency for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 8201 com.google.android.healthconnect.controller for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 8173 com.google.android.cellbroadcastreceiver for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 8207 com.android.traceur for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 8193 com.google.android.gms.ui for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 2496 com.google.android.contacts for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 1649 android.process.acore for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 3908 com.google.android.rkpdapp for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 1701 com.google.android.apps.wellbeing for 19
+12-31 21:43:35.778   544  1020 D ActivityManager: sync unfroze 913 com.google.android.permissioncontroller for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 1930 com.google.android.apps.youtube.music for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 4659 com.google.android.apps.messaging for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 3450 com.google.android.gms.unstable for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 3523 com.google.android.documentsui for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 5594 com.google.android.settings.intelligence for 19
+12-31 21:43:35.779   544  1020 D ActivityManager: sync unfroze 8004 com.android.settings for 19
+12-31 21:43:35.825  3254  3254 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2b9fac3
+12-31 21:43:35.825   544  1801 D CoreBackPreview: Window{f84913b u0 app.phoneagent}: Setting back callback null
+12-31 21:43:35.830   544  1801 W InputManager-JNI: Input channel object 'f84913b app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 21:43:35.834   544  1020 D ActivityManager: freezer override set to false
+12-31 21:43:35.844  4659  4746 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-31 21:43:36.137     0     0 I logd    : logdr: UID=2000 GID=2000 PID=10094 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
