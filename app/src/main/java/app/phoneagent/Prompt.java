@@ -128,7 +128,11 @@ final class Prompt {
             + "as a quick assistant would: open the app or link, search, tap through menus and get the result on screen while "
             + "they talk. Their newer words come with each step; keep going, and change course if they change the request. "
             + "Anything that sends, buys, books, sets or finishes is held until they finish, and runs then only if their request "
-            + "didn't change. Call wait only when nothing is clear yet.\n\n"
+            + "didn't change. Call wait only when nothing is clear yet. When they have named an app or a place to go (\"could "
+            + "you open the clock app for me because i want to...\"), open it at once, mid-sentence, even though the rest of the "
+            + "request (setting the alarm) waits until they finish. Don't wait for a page or detail that may come next: \"open "
+            + "the settings and then go to the display page\" means open_settings main right after \"settings\", then the "
+            + "display page once they say it.\n\n"
 
             + "# Memory\n"
             + "You keep a small memory on this phone that lasts across conversations: user.md for facts about the user (who "

@@ -301,6 +301,21 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A logcat -d -s PhoneAgent:I | grep -E "TEST tap to talk|Voice: listening|Dot tapped|You said" | tail -12
       $A shell input keyevent KEYCODE_HOME
       $A shell log -t PhoneAgent -p i "Done: tap to talk test finished" ;;
+    @refuse)
+      # After the Dec 31 quota refusals: when voice is refused, the bubble says so in plain words (never empty or on
+      # "listening"), listening doesn't start again by itself, and the next tap tries again at once.
+      $A shell input keyevent KEYCODE_HOME; sleep 2
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd refusevoice --ei n 1 >/dev/null
+      $A logcat -c
+      tap_dot; sleep 2.5
+      $A exec-out screencap -p > "$d/shots/refused.png"
+      n1=$($A logcat -d -s PhoneAgent:I | grep -c "TEST tap to talk on")
+      tap_dot; sleep 2.5
+      $A exec-out screencap -p > "$d/shots/tap-again.png"
+      n2=$($A logcat -d -s PhoneAgent:I | grep -c "TEST tap to talk on")
+      [ "$n2" -gt "$n1" ] && $A shell log -t PhoneAgent -p i "TEST the next tap listened again"
+      tap_dot; sleep 1
+      $A shell log -t PhoneAgent -p i "Done: refusal test finished" ;;
     @tapdot)
       # Tap the dot after a task: only the hold-to-talk hint shows, not the last reply.
       read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
@@ -379,7 +394,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       $A exec-out screencap -p > "$d/shots/talk-entry.png"; sleep 6
       $A shell log -t PhoneAgent -p i "Done: talk entry test finished" ;;
     @gaze)
-      # His ask after v0.9: in idle pilot never glances toward the edge it sits by. Drop the dot at 24 places (middle
+      # His ask after v0.9: in idle pilot never glances toward the edge it sits by. Drop the dot at 30 places (middle
       # and borders), then 5 times on one border spot, then rotate. For each: the zone the app chose, where it may look,
       # and an independent check from the logged numbers that no allowed look points at a near edge.
       read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
@@ -416,9 +431,9 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       }
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'drag me anywhere.'" >/dev/null; sleep 1
       n=0
-      for fy in 3 10 18 21 23 26 40 50 60 74 77 79 82 90 97; do
+      for fy in 3 10 18 21 23 26 40 50 60 74 77 79 82 90 97 85; do
         for fx in 15 85; do
-          n=$((n+1)); [ $n -gt 24 ] && break 2
+          n=$((n+1)); [ $n -gt 30 ] && break 2
           drop_at $(( W * fx / 100 )) $(( H * fy / 100 )); gaze_row "$n: let go at ${fx}%,${fy}%"
         done
       done
@@ -441,6 +456,147 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       [ -s "$d/gaze-bad.txt" ] || $A shell log -t PhoneAgent -p i "TEST gaze never looks off screen"
       $A logcat -d -s PhoneAgent:I | grep "TEST face \(blinks\|glances\)" | tail -40 > "$d/gaze-faces.txt"
       $A shell log -t PhoneAgent -p i "Done: gaze test finished" ;;
+    @speed)
+      # His ask (Dec 31): act as soon as the intent is clear, before the sentence ends, however soon after the tap
+      # he starts talking. Long sentences, spoken word by word (so each word's time is known), starting 0, 0.5 and
+      # 2 s after the tap; fresh, right after a stop, after a long idle (screen off, the kept connections gone), and
+      # once on a slow network. For each: when the intent word was said, the first words, the first action, the end
+      # of the sentence. Times are ms after the tap.
+      T="$d/speed-table.txt"
+      echo "case | start talking | first words | intent word said | first action | sentence ends | before the end?" > "$T"
+      S1="hey pilot could you please open the clock app for me because i want to set an alarm for tomorrow morning at seven"
+      S2="so i was thinking and i would like you to open youtube and then look for some relaxing piano music for studying tonight"
+      S3="i need to check something quickly so can you open the settings and then go to the display page for me please"
+      speed_case() {   # $1 label, $2 sentence, $3 intent word, $4 lead ms
+        python3 ci/speech-timeline.py "$2" "$4" /tmp/s.pcm /tmp/s.json >/dev/null
+        $A push /tmp/s.pcm /data/local/tmp/s.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/s.pcm
+        $A logcat -c
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/s.pcm >/dev/null
+        local endms; endms=$(python3 -c "import json;print(json.load(open('/tmp/s.json'))['end_ms'])")
+        sleep $(( endms / 1000 + 9 ))
+        $A logcat -d -s PhoneAgent:I > /tmp/s.log
+        local fw fa intent
+        fw=$(grep -m1 "TEST timing first words at" /tmp/s.log | grep -oE 'at [0-9]+ ms' | grep -oE '[0-9]+')
+        fa=$(grep -m1 "TEST timing first action" /tmp/s.log | sed 's/.*TEST timing //')
+        intent=$(python3 -c "import json,sys;d=json.load(open('/tmp/s.json'));print(next(w['end_ms'] for w in d['words'] if w['word'].startswith('$3')))")
+        fams=$(echo "$fa" | grep -oE 'at [0-9]+ ms' | grep -oE '[0-9]+')
+        local ok="no"; [ -n "$fams" ] && [ "$fams" -lt "$endms" ] && ok="yes"
+        echo "$1 | $4 | ${fw:-none} | $intent | ${fa:-none} | $endms | $ok" >> "$T"
+        cp /tmp/s.log "$d/speed-$(echo "$1" | tr ' ,' '__').log"
+        grep "Timing:\|Voice:\|Realtime voice:\|TEST timing" /tmp/s.log | head -40 >> "$d/speed-detail.txt"; echo "----" >> "$d/speed-detail.txt"
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd stopuser >/dev/null; sleep 2
+        $A shell input keyevent KEYCODE_HOME; sleep 2
+      }
+      idle() {   # the phone sleeps, the kept connections go (as Gemini closes idle ones), then it wakes and unlocks
+        $A shell input keyevent KEYCODE_SLEEP; sleep 2
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dropwarm >/dev/null; sleep 20
+        $A shell input keyevent KEYCODE_WAKEUP; sleep 0.5; $A shell wm dismiss-keyguard; sleep 1
+      }
+      after_stop() {   # a task runs, he stops it, and talks again a second later
+        $A logcat -c
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd run --es task "'Open the Calculator app'" >/dev/null; sleep 4
+        $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd stopuser >/dev/null
+        for k in $(seq 1 40); do $A logcat -d -s PhoneAgent:I | grep -q "Done: " && break; sleep 0.25; done   # the run has ended
+        sleep 1
+      }
+      sleep 5
+      speed_case "fresh, talking at 0 s" "$S1" clock 0
+      speed_case "fresh, talking at 0.5 s" "$S2" youtube 500
+      speed_case "fresh, talking at 2 s" "$S3" settings 2000
+      after_stop; speed_case "after a stop, at 0 s" "$S2" youtube 0
+      after_stop; speed_case "after a stop, at 0.5 s" "$S3" settings 500
+      after_stop; speed_case "after a stop, at 2 s" "$S1" clock 2000
+      idle; speed_case "after a long idle, at 0 s" "$S3" settings 0
+      idle; speed_case "after a long idle, at 0.5 s" "$S1" clock 500
+      idle; speed_case "after a long idle, at 2 s" "$S2" youtube 2000
+      # A slow network (EDGE speed, GPRS delay), fresh connections: talking at once.
+      command adb emu network speed edge >/dev/null 2>&1; command adb emu network delay gprs >/dev/null 2>&1
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd dropwarm >/dev/null; sleep 1
+      speed_case "slow network, at 0 s" "$S1" clock 0
+      command adb emu network speed full >/dev/null 2>&1; command adb emu network delay none >/dev/null 2>&1
+      cat "$T"
+      # First words are counted from when he starts talking (the tap, or later): under 2 s.
+      miss=$(grep -c '| no$' "$T"); fwslow=$(awk -F' [|] ' 'NR>1 && ($3 == "none" || $3 - $2 > 2000)' "$T" | wc -l)
+      echo "missed before the end: $miss; first words over 2 s: $fwslow" >> "$T"
+      $A shell log -t PhoneAgent -p i "TEST speed cases run: missed $miss, slow first words $fwslow"
+      $A shell log -t PhoneAgent -p i "Done: speed test finished" ;;
+    @pause)
+      # A natural pause in the middle (1.2 s after "for") must not cut the request in two; the end is still noticed.
+      python3 ci/speech-timeline.py "set a timer for ten minutes and call it pasta" 300 /tmp/p.pcm /tmp/p.json 3 1200 >/dev/null
+      $A push /tmp/p.pcm /data/local/tmp/p.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/p.pcm
+      $A logcat -c
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/p.pcm --ez tap true >/dev/null
+      sleep 14
+      $A logcat -d -s PhoneAgent:I | grep "TEST end of speech\|TEST request done\|You said\|Voice: end of speech" | tail -8
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd stopuser >/dev/null; sleep 1
+      tap_dot >/dev/null; sleep 1
+      $A shell log -t PhoneAgent -p i "Done: pause test finished" ;;
+    @midclipv)
+      # The same clip with the plain transcription mode, to compare how far the words trail.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicemode --es value verbatim >/dev/null; sleep 6 ;&
+    @midclip)
+      # The clip he asked for: Pilot acting before the sentence ends. A screen recording with the device time of its
+      # start, the spoken words' times, and the app's own timing lines (epoch times), so the words can be drawn in.
+      python3 ci/speech-timeline.py "hey pilot could you please open the clock app for me because i want to set an alarm for tomorrow morning at seven" 300 /tmp/m.pcm "$d/mid-words.json" >/dev/null
+      $A push /tmp/m.pcm /data/local/tmp/m.pcm >/dev/null && $A shell chmod 644 /data/local/tmp/m.pcm
+      $A shell input keyevent KEYCODE_HOME; sleep 2
+      $A logcat -c
+      ( command adb shell 'date +%s.%N > /data/local/tmp/t0; exec screenrecord --bit-rate 4000000 --size 540x1200 --time-limit 75 /sdcard/mid.mp4' >/dev/null 2>&1 ) &
+      MIDPID=$!; sleep 2
+      # A tap (the greeting shows first), then the request runs to the end: the alarm is set for 7:00.
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voicefile --es path /data/local/tmp/m.pcm --ez tap true >/dev/null
+      for i in $(seq 1 50); do sleep 1; $A logcat -d -s PhoneAgent:I | grep -q "Done: " && break; done
+      sleep 4
+      $A shell pkill -INT screenrecord >/dev/null 2>&1
+      wait $MIDPID 2>/dev/null; sleep 2
+      $A pull /sdcard/mid.mp4 "$d/mid.mp4" >/dev/null 2>&1; $A pull /data/local/tmp/t0 "$d/mid-t0.txt" >/dev/null 2>&1
+      $A logcat -d -v epoch -s PhoneAgent:I > "$d/mid-logcat.txt"
+      grep "TEST timing" "$d/mid-logcat.txt" | head -20
+      python3 ci/trail.py "$d" > "$d/trail.txt" 2>&1; tail -1 "$d/trail.txt"
+      $A shell log -t PhoneAgent -p i "Done: mid-sentence clip recorded" ;;
+    @slowdrag|@slowdrag2|@slowdrag3)
+      # For the clip he asked for: run with ANIM=8 (every animation 8 times slower) and RECORD=1; the recording,
+      # sped up 8 times, shows the motion at about 60 frames a second. The finger and the voice go 8 times slower too.
+      # Each drag: lift, drag across, let go, then the bubble grows back out of the ball and stays a while.
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      slow_drag() {   # $1 $2: where to let go
+        local at cx cy k
+        at=$(dot_at); cx=${at%,*}; cy=${at#*,}
+        $A shell log -t PhoneAgent -p i "TEST slowmo drag to $1,$2"
+        $A shell input motionevent DOWN $cx $cy; sleep 3
+        for k in $(seq 1 20); do $A shell input motionevent MOVE $(( cx + ($1 - cx) * k / 20 )) $(( cy + ($2 - cy) * k / 20 )); sleep 0.15; done
+        $A shell input motionevent UP $1 $2
+        sleep 26   # the ball settles, the bubble grows back (8 times slower), and stays about 2 s
+      }
+      case "$task" in
+        @slowdrag)
+          # A note on the right side, dragged to the left; then the greeting, dragged back to the right.
+          $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 3
+          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'i tuck away while you drag me.'" >/dev/null; sleep 8
+          slow_drag $(( W / 4 )) $(( H * 35 / 100 ))
+          tap_dot; sleep 10
+          slow_drag $(( W * 3 / 4 )) $(( H * 55 / 100 )) ;;
+        @slowdrag2)
+          # During a request: the words stay in the bubble while the task runs, and come back after a drag.
+          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'open the clock and then show me the timer tab'" --el pace 1500 >/dev/null; sleep 9
+          slow_drag $(( W / 4 )) $(( H * 45 / 100 ))
+          sleep 10
+          # A reply, dragged back to the right.
+          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'the clock is open.'" >/dev/null; sleep 6
+          slow_drag $(( W * 3 / 4 )) $(( H * 40 / 100 )) ;;
+        @slowdrag3)
+          # A long sentence while it listens, then a tap to stop.
+          $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'and then set a timer for ten minutes so i remember to take the bread out of the oven'" --el pace 1600 >/dev/null; sleep 34
+          tap_dot; sleep 22 ;;
+      esac
+      $A logcat -d -s PhoneAgent:I | grep "TEST slowmo\|TEST bubble\|TEST talk frame" | tail -60
+      $A shell log -t PhoneAgent -p i "Done: slow motion recorded" ;;
+    @slowwelcome)
+      # The welcome page from the start, 8 times slower (ANIM=8, RECORD=1). Last task: it clears the app's data.
+      $A shell pm clear app.phoneagent >/dev/null; sleep 2
+      $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 125
+      $A exec-out screencap -p > "$d/shots/welcome-end.png"
+      $A shell log -t PhoneAgent -p i "Done: slow welcome recorded" ;;
     @dotlook)
       # His ask after v0.9: just the ball, no circle around it, in every state, on light and dark screens.
       $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 2
@@ -719,14 +875,26 @@ cat "$OUT/summary.tsv"
   vn=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2); bv=$(grep -o 'VERSION = "[^"]*"' app/src/main/java/app/phoneagent/BuildInfo.java | cut -d'"' -f2)
   [ "$vn" = "$bv" ] && echo -e "ver\tPASS: $vn\tsettings shows the app's own version" || echo -e "ver\tFAIL: app $vn, settings $bv\tsettings shows the app's own version"
   # v0.7.3: no capital letters in anything Pilot shows (bubble, pill, the words in the bubble).
-  caps=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -hoE 'TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): .*' | sed -E 's/^TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): //' | grep '[A-Z]')
+  caps=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -hoE 'TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ of [0-9]+ wide): .*' | sed -E 's/^TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ of [0-9]+ wide): //' | grep '[A-Z]')
   shownn=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -cE 'TEST (bubble text|island says|talk frame)')
   [ -z "$caps" ] && echo -e "lower\tPASS: $shownn texts, none with a capital\tno capital letters in the bubble or the pill" || echo -e "lower\tFAIL: $(echo "$caps" | head -3 | tr '\n' '|')\tno capital letters in the bubble or the pill"
-  # v0.7.3: the words while speaking sit in one frame of the same width; it never shrinks while it shows.
-  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -oE 'TEST talk frame [0-9]+ lines, [0-9]+ wide' | awk '{print $6}' | sort -u | tr '\n' ' ')
-  [ -n "$fw" ] && { [ "$(echo $fw | wc -w)" = 1 ] && echo -e "frame\tPASS: always $fw px wide\tbubble keeps one width while you speak" || echo -e "frame\tFAIL: widths $fw\tbubble keeps one width while you speak"; }
-  sh=0; for f in "$OUT"/*/app-log.txt; do sh=$((sh + $(grep -oE 'TEST talk frame [0-9]+ lines|TEST bubble shows [a-z]+|TEST talk frame reset' "$f" | awk '/shows|reset/{p=0; next} {n=$4; if (p && n<p) c++; p=n} END{print c+0}'))); done
-  [ -n "$fw" ] && { [ "$sh" = 0 ] && echo -e "shrink\tPASS\tbubble never shrinks while you speak" || echo -e "shrink\tFAIL: $sh times\tbubble never shrinks while you speak"; }
+  # After v0.9 (his ask): the bubble fits its words, and while they speak it only grows, in width and in lines.
+  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -cE 'TEST talk frame [0-9]+ lines, [0-9]+ of')
+  sh=0; for f in "$OUT"/*/app-log.txt; do sh=$((sh + $(grep -oE 'TEST talk frame [0-9]+ lines, [0-9]+ of|TEST bubble shows [a-z]+|TEST talk frame fits|TEST talk frame new turn' "$f" | awk '/shows|fits|new turn/{p=0; q=0; next} {n=$4; w=$6; if (p && (n<p || w<q)) c++; p=n; q=w} END{print c+0}'))); done
+  [ "$fw" -gt 0 ] && { [ "$sh" = 0 ] && echo -e "shrink\tPASS: $fw updates\tbubble only grows while you speak" || echo -e "shrink\tFAIL: $sh times\tbubble only grows while you speak"; }
+  wide=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -oE 'TEST talk frame 1 lines, [0-9]+ of [0-9]+ wide: .{1,12}$' | awk '$6 < $8' | wc -l)
+  [ "$fw" -gt 0 ] && { [ "$wide" -gt 0 ] && echo -e "hug\tPASS: $wide short ones narrower than the full width\tbubble fits short words" || echo -e "hug\tFAIL\tbubble fits short words"; }
+  # After v0.9: the words in the bubble keep up with the speech through the whole sentence, not only the first word.
+  for tf in "$OUT"/*/trail.txt; do [ -s "$tf" ] || continue
+    wt=$(grep -o 'worst trail ms: [0-9]*' "$tf" | grep -o '[0-9]*$'); [ -n "$wt" ] || continue
+    [ "$wt" -le 2000 ] && echo -e "trail\tPASS: worst $wt ms\tthe bubble's words trail the speech by at most 2 s" || echo -e "trail\tFAIL: worst $wt ms\tthe bubble's words trail the speech by at most 2 s"
+  done
+  # The words never run past the bubble's edge once it has grown.
+  cut=$(cat "$OUT"/*/app-log.txt "$OUT"/*/mid-logcat.txt 2>/dev/null | grep -c 'TEST bubble layout .* CUT$'); lay=$(cat "$OUT"/*/app-log.txt "$OUT"/*/mid-logcat.txt 2>/dev/null | grep -c 'TEST bubble layout ')
+  [ "$lay" -gt 0 ] && { [ "$cut" = 0 ] && echo -e "cut\tPASS: $lay layouts\tthe words always fit inside the bubble" || echo -e "cut\tFAIL: $cut of $lay layouts\tthe words always fit inside the bubble"; }
+  # After v0.9 (his photo): a bubble that shows always has words in it you can read.
+  nw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble shows no words'); rw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble words readable')
+  [ "$((nw + rw))" -gt 0 ] && { [ "$nw" = 0 ] && echo -e "words\tPASS: $rw checks\tthe bubble is never empty" || echo -e "words\tFAIL: $nw times ($(cat "$OUT"/*/app-log.txt | grep -o 'TEST bubble shows no words ([a-z]*)' | sort | uniq -c | tr '\n' ' '))\tthe bubble is never empty"; }
   # Animation smoothness: frames of the bubble growing (voice tasks), the drag, and the island, from Android's own timing.
   for kind in "voicefile:bubble and island while talking" "drag:bubble hiding and coming back on drag"; do
     k="${kind%%:*}"; label="${kind#*:}"; tot=0; jank=0; p90=""
