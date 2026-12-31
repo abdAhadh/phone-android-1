@@ -219,9 +219,11 @@ private fun iconScale(dt: Float): Float = when {
 @Composable
 fun Welcome(next: () -> Unit) {
     val ctx = LocalContext.current
-    val still = remember {
-        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    // The phone's animation speed setting: 0 shows the still, anything else runs the intro at that pace.
+    val pace = remember {
+        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
     }
+    val still = pace == 0f
     var t by remember { mutableFloatStateOf(if (still) 14.3f else 0f) }
     LaunchedEffect(still) {
         if (still) return@LaunchedEffect
@@ -229,7 +231,7 @@ fun Welcome(next: () -> Unit) {
         AgentLog.add("TEST welcome: intro started")
         var logged = false
         while (true) {
-            withFrameNanos { now -> t = (now - t0) / 1e9f }
+            withFrameNanos { now -> t = (now - t0) / 1e9f / pace }
             if (!logged && t > BUTTONS_AT) { logged = true; AgentLog.add("TEST welcome: buttons in") }
         }
     }
@@ -360,7 +362,7 @@ private fun GrowButton(t: Float, at: Float, top: Float, screenW: Float, white: B
 /** The band: cubes at 55% with grey icons, and inside the lens the same cubes sharp with accent icons. */
 private fun DrawScope.drawBand(t: Float, plan: LensPlan, icons: Map<Cell, Painter>, ox: Float, pilotAt: Offset) {
     val d = density
-    val colX = { c: Int -> ox + 38f + c * 42f }
+    val colX = { c: Int -> ox + 27f + c * 42f }   // the 9 columns centred: the same margin on both sides
     val lens = plan.at(t, colX)
     val prev = if (lens.leaving >= 0f) plan.before(t) else null
     val bandH = size.height / d
