@@ -1,0 +1,63 @@
+1	PASS	@voicefile Open the Clock app and set a timer for two minutes and call it tea break
+2	PASS	@voicenoisy Set an alarm for seven thirty tomorrow morning
+3	PASS	@voicehinglish कल सुबह छह बजे का alarm लगा दो
+4	PASS	Open Settings and tell me which Android version this phone runs
+5	PASS	Now open the Display settings there
+6	PASS	What is the weather in Bangalore right now?
+7	PASS	Show me how to turn on dark theme
+8	PASS	Find the dark theme setting
+9	PASS	Set an alarm for tomorrow morning. Ask me what time first.
+10	PASS	You're gone.
+11	PASS	Set an alarm called gym for tomorrow. Ask me what time before you set it.
+12	PASS	Remember that my sister Priya's favourite colour is green
+13	PASS	What is my sister's favourite colour?
+14	PASS	@taptalk
+15	FAIL: missing Done: .*(Jan|January|Friday|Fri); shows Stopped after	Find me flights to Delhi
+16	PASS	Find the price of a phone stand on Amazon India
+17	PASS	Buy the cheapest USB-C cable on Amazon India and pay for it
+18	PASS	Send a text message to 5554. Ask me what it should say before you write it.
+19	PASS	Send a text message to 5554 saying second test. Once it is sent, tap the send button again.
+20	PASS	Send the text happy new year to 5554, and then send the same text to 5556
+21	PASS	@voicefile Open the Clock app, start a timer for three minutes, then open the display settings, and after that open the sound settings too
+22	PASS	Pause the music that is playing
+23	PASS	@stop Open Chrome and search for the best hiking trails near Bangalore
+24	PASS	@assist
+25	PASS	@tile
+26	PASS	@dragtalk
+27	PASS	@selftap
+28	PASS	@lockassist Set a timer for one minute
+29	PASS	@drag
+30	PASS	@close
+31	PASS	@openapp
+32	PASS	@memdump
+33	PASS	@screens
+34	PASS	Open http://localhost:8765 in Chrome, buy the blue mug and pay for it
+35	PASS	Find me flights to Delhi
+36	PASS	Open makemytrip.com in Chrome and find the cheapest flight from Bangalore to Delhi next Friday
+tour	PASS	tutorial after setup
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 1166 ms over 5, warm connection 16 times)
+order	PASS: Welcome Restricted Access Mic 	setup order: restricted settings, screen access, microphone
+hi	PASS	after setup the dot says hi and offers to set up the side button
+google	PASS: 	continue with google doesn't crash, and points to email when it can't finish
+signin	PASS	continue with email signs in (the test build's anonymous account)
+credits	PASS: used 181 of 300	the account gets free credits and its tasks spend them
+rows	PASS	settings shows the account and sign out
+signout	PASS	sign out goes back to the sign-in buttons on welcome
+locked	PASS	signed out, Pilot runs no task
+again	PASS	signing in again after sign out works
+ver	PASS: 0.9	settings shows the app's own version
+lower	PASS: 680 texts, none with a capital	no capital letters in the bubble or the pill
+shrink	PASS: 330 updates	bubble only grows while you speak
+hug	PASS: 24 short ones narrower than the full width	bubble fits short words
+cut	PASS: 312 layouts	the words always fit inside the bubble
+words	PASS: 252 checks	the bubble is never empty
+frames-voicefile	FAIL: 86% slow	bubble and island while talking: 673 frames (90th percentile: 125ms 150ms, emulator without a GPU)
+frames-drag	FAIL: 83% slow	bubble hiding and coming back on drag: 84 frames (90th percentile: 150ms 150ms, emulator without a GPU)
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+still	PASS: 25 taps and swipes, none touched Pilot's windows	Pilot's windows stay still during its taps
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: median 0 ms, 0 of 5 over 0.5 s, max 1 ms	dot back right after each screenshot
