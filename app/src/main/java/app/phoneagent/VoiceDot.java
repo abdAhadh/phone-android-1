@@ -457,14 +457,16 @@ final class VoiceDot {
         final int to = left ? -dp(4) : dm.widthPixels - size + dp(4);
         final Motion.Spring sp = new Motion.Spring(dotLp.x, vx, to);
         final long[] last = { System.nanoTime() };
+        // The phone's animation speed setting applies here too (0: it lands at once).
+        final float pace = android.provider.Settings.Global.getFloat(svc.getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
         Prefs.setDotPosition(svc, left ? 0f : 1f, (dotLp.y + size / 2f) / dm.heightPixels);
         settleFrame = new Choreographer.FrameCallback() {
             @Override public void doFrame(long now) {
                 if (dot == null) { settleFrame = null; return; }
                 float dt = Math.min(.05f, Math.max(.001f, (now - last[0]) / 1e9f));
                 last[0] = now;
-                sp.step(dt);
-                boolean done = sp.done();
+                if (pace > 0f) sp.step(dt / pace);
+                boolean done = pace <= 0f || sp.done();
                 dotLp.x = done ? to : Math.round(sp.x);
                 try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
                 reportPosition();
