@@ -7,12 +7,16 @@ A="adb"
 adb() { timeout 120 adb "$@" </dev/null; }   # no adb call may hang the run
 $A wait-for-device
 # A live copy of the phone's log, kept on the runner, so a phone that stops answering still leaves its last lines.
-( command adb logcat -v time </dev/null > "$OUT/live-logcat.txt" 2>&1 & )
+command adb logcat -v time </dev/null > "$OUT/live-logcat.txt" 2>&1 &
+LOGPID=$!
 # If the emulator goes away, stop the run at once (instead of every step waiting out its time) so results are saved.
 MAINPID=$$
 ( while sleep 20; do timeout 20 adb shell true </dev/null >/dev/null 2>&1 || { sleep 10; timeout 20 adb shell true </dev/null >/dev/null 2>&1 || {
     echo "EMULATOR NOT ANSWERING at $(date -u +%T)" | tee "$OUT/emulator-gone.txt"; tail -400 "$OUT/live-logcat.txt" > "$OUT/last-logcat.txt" 2>/dev/null
-    kill -TERM $MAINPID; pkill -9 -f qemu-system 2>/dev/null; exit; }; }; done ) &
+    kill -TERM $MAINPID; pkill -9 -f qemu-system 2>/dev/null; exit; }; }; done ) </dev/null >/dev/null 2>&1 &
+WATCHPID=$!
+# Nothing started here may outlive the run: a process left holding the output keeps the CI step open until its time runs out.
+trap 'kill $LOGPID $WATCHPID 2>/dev/null; pkill -f "screenrecord" 2>/dev/null; pkill -f "http.server 8765" 2>/dev/null' EXIT
 $A shell getprop ro.build.version.release > "$OUT/android-version.txt"
 $A shell pm list packages > "$OUT/packages.txt"
 $A shell wm size > "$OUT/screen.txt"
@@ -32,7 +36,7 @@ $A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
 [ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
 $A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
 # A pretend shop on the runner for the "stop before payment" test, reachable from the phone as localhost:8765.
-( cd ci/shop 2>/dev/null && python3 -m http.server 8765 >/dev/null 2>&1 & ) ; $A reverse tcp:8765 tcp:8765 >/dev/null 2>&1 || true
+( cd ci/shop 2>/dev/null && exec python3 -m http.server 8765 </dev/null >/dev/null 2>&1 ) & $A reverse tcp:8765 tcp:8765 >/dev/null 2>&1 || true
 
 # ---- Setup tour: walk the new setup screens like a person would, with a screenshot of each.
 T="$OUT/tour"; mkdir -p "$T"
@@ -102,6 +106,8 @@ rec_start 00-setup
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 1; shot 01a-welcome-pop
 sleep 3; shot 01b-welcome-cab; sleep 2.5; shot 01c-welcome-chat; sleep 2.5; shot 01d-welcome-music; sleep 3; shot 01e-welcome-any-app
 sleep 3; shot 01-welcome; sleep 4; shot 01f-welcome-loop
+# What the welcome costs: Android's frame timing for pilot since it opened, and what's using the CPU now.
+$A shell dumpsys gfxinfo app.phoneagent > "$T/welcome-gfxinfo.txt" 2>&1; $A shell top -b -n 1 -m 12 > "$T/welcome-top.txt" 2>&1
 # Google sign-in can't finish here (no google account, and the CI key isn't registered), but it must not crash and
 # must point to email: tap it, look, close google's sheet if one shows.
 tap_text "continue with google"; sleep 6; shot 01g-google-tapped
@@ -388,7 +394,7 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       done
       # A clip of the dot: listening, working, done, resting.
       $A shell am start -W -n app.phoneagent/.MainActivity >/dev/null 2>&1; $A shell input keyevent KEYCODE_HOME; sleep 2
-      ( $A shell screenrecord --time-limit 22 --size 720x1600 /sdcard/face.mp4 >/dev/null 2>&1 & )
+      ( command adb shell screenrecord --time-limit 22 --size 720x1600 /sdcard/face.mp4 </dev/null >/dev/null 2>&1 ) &
       sleep 1
       for look in listening working done idle; do $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd facelook --es text $look >/dev/null; sleep 5; done
       sleep 2; $A pull /sdcard/face.mp4 "$d/face.mp4" >/dev/null 2>&1 || true
