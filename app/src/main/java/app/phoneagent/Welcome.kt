@@ -236,8 +236,7 @@ fun Welcome(next: () -> Unit) {
     val icons: Map<Cell, Painter> = ICONS.mapValues { rememberVectorPainter(ImageVector.vectorResource(it.value)) }
     val act = ctx as? Activity
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(Brand.Ground)
-        .clearAndSetSemantics { contentDescription = "hey, i\u2019m pilot. just ask. i can do it in any app on your phone." }) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Brand.Ground)) {
         val w = maxWidth.value
         val h = maxHeight.value
         val ys = h / BOARD_H
@@ -276,7 +275,9 @@ fun Welcome(next: () -> Unit) {
 
         // The words: line 1 stays; line 2 shows one request at a time, then the last line stays.
         val name = MaterialTheme.typography.displaySmall.copy(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight(650))
-        Box(Modifier.offset(x = 28.dp, y = y(296f).dp).width((w - 56f).dp)) {
+        // For screen readers the words read as one sentence; the buttons below stay reachable.
+        Box(Modifier.offset(x = 28.dp, y = y(296f).dp).width((w - 56f).dp)
+            .clearAndSetSemantics { contentDescription = "hey, i\u2019m pilot. just ask. i can do it in any app on your phone." }) {
             Text("hey, i\u2019m pilot.", style = name, color = Brand.Ink,
                 modifier = Modifier.graphicsLayer { alpha = prog(t, 2.2f, .5f) })
             val lines = listOf(Triple("book a cab home.", 3.95f, 5.65f), Triple("text mom i\u2019m on my way.", 5.89f, 7.88f),
