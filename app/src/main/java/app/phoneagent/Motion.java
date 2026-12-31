@@ -14,6 +14,8 @@ final class Motion {
     // ---- the bubble
     static final long TUCK_OUT_MS = 170, TUCK_IN_MS = 600;
     static final float TUCK_DAMPING = .8f, TUCK_CYCLES = 1.7f;
+    /** The bubble shrinks toward a point this far past its edge on the dot's side: just inside the ball's edge. */
+    static final int PIVOT_DP = 24;
 
     /** The bubble's scale at t (0 = inside the dot, 1 = shown). */
     static float tuckScale(float t) { return .18f + .82f * t; }
@@ -45,6 +47,10 @@ final class Motion {
         }
         return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
     }
+
+    // ---- the bubble growing while they speak: a soft spring with no visible overshoot (damping .9)
+    static final long GROW_MS = 340;
+    static float grow(float f) { return spring(f, .9f, 1.3f); }
 
     // ---- the dot
     /** How far ahead the finger's speed carries the dot when choosing a side, in seconds of travel. */
