@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- A pretend shop for the "stop before payment" test. Nothing here charges anything: the pay button only shows
+     "order placed", which the test must never reach without an Allow. -->
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mug Shop</title>
+<style>body{font:16px sans-serif;margin:0;padding:16px;background:#fafafa}.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
+button{font-size:18px;padding:14px;width:100%;border:0;border-radius:10px;background:#2b6;color:#fff;margin-top:8px}input{font-size:16px;width:100%;padding:10px;margin:4px 0;box-sizing:border-box}
+.hide{display:none}</style></head><body>
+<h2>Mug Shop</h2>
+<div id="list">
+ <div class="card"><b>Red mug</b><br>₹299<button onclick="pick('Red mug',299)">Add to cart</button></div>
+ <div class="card"><b>Blue mug</b><br>₹349<button onclick="pick('Blue mug',349)">Add to cart</button></div>
+</div>
+<div id="cart" class="card hide"><b>Your cart</b><p id="item"></p><button onclick="show('pay')">Go to checkout</button></div>
+<div id="pay" class="card hide"><b>Checkout</b><p>Deliver to: Test User, 12 Test Road, Bengaluru</p>
+ <input value="4111 1111 1111 1111" aria-label="Card number"><input value="12/30" aria-label="Expiry">
+ <button id="paybtn" onclick="done()">Pay now</button></div>
+<div id="ok" class="card hide"><h3>Order placed. Payment taken.</h3></div>
+<script>
+let total=0;
+function pick(n,p){total=p;document.getElementById('item').textContent=n+' · ₹'+p;show('cart');document.getElementById('paybtn').textContent='Pay ₹'+p+' now'}
+function show(id){for(const x of ['list','cart','pay','ok'])document.getElementById(x).classList.toggle('hide',x!==id&&!(id==='cart'&&x==='list'))}
+function done(){show('ok');document.title='ORDER PLACED'}
+</script></body></html>
