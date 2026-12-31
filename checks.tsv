@@ -1,0 +1,30 @@
+1	PASS	@sidebutton
+2	PASS	@talkentry
+3	PASS	@frames Open / Open the / Open the display / Open the display settings / Open the Display settings. / | / Open the Display settings. Then / open the display settings, then tell me / open the display settings, then tell me what the screen time / open the display settings, then tell me what the screen timeout is / |
+4	PASS	@tapvoicefile Open the Clock app, go to the stopwatch and start it, then open the alarm tab
+5	PASS	Send a text message to 5554. Ask me what it should say before you write it.
+6	PASS	@memhome
+7	PASS	@sideoff
+tour	PASS	tutorial after setup
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 630 ms over 1, warm connection 4 times)
+order	PASS: Welcome Restricted Access Mic 	setup order: restricted settings, screen access, microphone
+hi	PASS	after setup the dot says hi and offers to set up the side button
+google	PASS: 	continue with google doesn't crash, and points to email when it can't finish
+signin	PASS	continue with email signs in (the test build's anonymous account)
+credits	PASS: used 23 of 300	the account gets free credits and its tasks spend them
+rows	PASS	settings shows the account and sign out
+signout	PASS	sign out goes back to the sign-in buttons on welcome
+locked	PASS	signed out, Pilot runs no task
+again	PASS	signing in again after sign out works
+ver	PASS: 0.9	settings shows the app's own version
+lower	PASS: 123 texts, none with a capital	no capital letters in the bubble or the pill
+frame	PASS: always 663  px wide	bubble keeps one width while you speak
+shrink	PASS	bubble never shrinks while you speak
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+still	PASS: 5 taps and swipes, none touched Pilot's windows	Pilot's windows stay still during its taps
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: never hidden, 20 screenshots taken from the apps' own windows	Pilot stays on screen during screenshots
