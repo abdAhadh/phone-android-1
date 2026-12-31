@@ -53,6 +53,7 @@ public class Agent extends Thread {
     private volatile boolean speaking;
     private volatile String speech = "";
     private String speechSeen = "";
+    private volatile long speechChangedAt;
     private boolean wantMoreSpeech;
     private boolean finalTold = true;
 
@@ -95,6 +96,7 @@ public class Agent extends Thread {
     /** Early start: the words so far while the person still holds the dot. */
     void updateSpeech(String s) {
         if (!speaking || s == null) return;
+        if (!s.equals(speech)) speechChangedAt = System.currentTimeMillis();
         speech = s;
         synchronized (wake) { wake.notifyAll(); }
     }
@@ -350,15 +352,24 @@ public class Agent extends Thread {
             Pattern.CASE_INSENSITIVE);
     static boolean isQuestion(String m) { return m != null && words(m) >= 2 && QUESTION.matcher(m.trim()).find(); }
 
-    /** While the person still talks, waits for a few more words (or for them to let go) before the next AI call. */
+    /**
+     * While the person still talks and the AI asked for more words: waits for the next new words (SpeechRules), then
+     * the AI looks again. No fixed count: one more word can be the one that makes the request clear.
+     */
     private void awaitSpeech() throws StopException {
         if (!speaking) return;
-        long end = System.currentTimeMillis() + 20000;
+        long t0 = System.currentTimeMillis(), end = t0 + 20000, firstNew = 0;
         String from = speechSeen;
         while (speaking && System.currentTimeMillis() < end && inbox.isEmpty()) {
             checkStop();
-            if (words(speech) - words(from) >= 3) return;
-            synchronized (wake) { try { wake.wait(250); } catch (InterruptedException e) { checkStop(); } }
+            long now = System.currentTimeMillis();
+            boolean changed = !SpeechRules.same(from, speech);
+            if (changed && firstNew == 0) firstNew = now;
+            if (changed && SpeechRules.lookAgain(from, speech, now - speechChangedAt, now - firstNew)) {
+                AgentLog.add("Timing: new words after " + (now - t0) + " ms, the AI looks again");
+                return;
+            }
+            synchronized (wake) { try { wake.wait(50); } catch (InterruptedException e) { checkStop(); } }
         }
     }
 
@@ -402,6 +413,7 @@ public class Agent extends Thread {
         // "Open <app> ..." needs no AI: open it the moment the words are heard, while the AI reads the rest.
         String opened = speaking ? openNamedApp(speech) : null;
         openedEarly = opened;
+        if (opened != null) Timing.once("first action (open_app, while you were still talking)");
 
         String routeNote = speaking ? null : replayRoute(goal);
         long tc = System.currentTimeMillis();
@@ -501,6 +513,17 @@ public class Agent extends Thread {
                 }
             }
 
+            // While they talk: never open something on a half-heard name. The words so far must name it in full.
+            if (speaking && ("open_app".equals(name) || "open_settings".equals(name) || "open_url".equals(name))
+                    && !RealtimeEars.matches(name, input, speech)) {
+                AgentLog.add("Not opening yet: \"" + speech + "\" doesn't name it in full");
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST held an open on a half-heard name: " + name + " " + input);
+                brain.answer(t, "Not run: the user's words so far (\"" + speech + "\") don't name that in full yet. Call wait for more of their words.", null, true);
+                open = null;
+                wantMoreSpeech = true;
+                continue;
+            }
+
             // Early start: anything beyond opening an app or looking around waits until the person lets go.
             String heldNote = "";
             if (speaking && !SAFE_WHILE_SPEAKING.contains(name) && !Actions.earlyOk(name, input, screen)) {
@@ -542,6 +565,8 @@ public class Agent extends Thread {
 
             if (speaking && ("wait".equals(name) || "say".equals(name))) wantMoreSpeech = true;
             if (speaking && !"wait".equals(name) && Tests.on()) android.util.Log.i("PhoneAgent", "TEST step " + step + " ran while speaking: " + name);
+            if (!"wait".equals(name) && !"say".equals(name) && !"finish".equals(name) && !"read_memory".equals(name))
+                Timing.once("first action (" + name + (speaking ? ", while you were still talking" : "") + ")");
 
             if ("finish".equals(name)) {
                 String msg = input.optString("message", "Done.");
