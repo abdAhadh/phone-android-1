@@ -1,0 +1,237 @@
+--------- beginning of system
+12-31 21:44:50.199   547   547 W AccessibilityManagerService:  wait for adding window timeout: 59
+12-31 21:44:51.796   547  2537 W ProcessStats: Tracking association SourceState{349f896 com.google.android.googlequicksearchbox:search/10132 BTop #13729} whose proc state 2 is better than process ProcessState{1139789 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (590 skipped)
+--------- beginning of main
+12-31 21:44:52.237  8842  8842 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:44:52.238  8842  8842 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:44:56.680   547  2537 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+12-31 21:44:56.712   908   978 W Looper  : Slow dispatch took 41ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@d7ad4f8 m=0
+12-31 21:44:56.712   908   978 W Looper  : Slow delivery took 34ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@a006dd1 m=0
+12-31 21:44:56.712   908   978 W Looper  : Drained
+12-31 21:44:56.712   547  2538 W WindowManager: Failed looking up window session=Session{c9d0a2a 908:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: Error when converting version: messages.android_20230529_03_RC01_alldpi.x86_64.phone
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: java.lang.NumberFormatException: For input string: "messages"
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at java.lang.Long.parseLong(Long.java:751)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at java.lang.Long.parseLong(Long.java:876)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.c(PG:3)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.g(PG:3)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:267)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 21:44:56.761  1969  2517 E ApplicationPropertiesBu: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:44:56.764  1969  2517 E ApplicationPropertiesBu: Date 2021-12-05T00:00:00Z is out of expected range.
+12-31 21:44:56.764  1969  2517 E ApplicationPropertiesBu: Date 2022-02-14T00:00:00Z is out of expected range.
+12-31 21:44:56.765  1969  2517 E ApplicationPropertiesBu: Date 2022-02-21T00:00:00Z is out of expected range.
+12-31 21:44:56.765  1969  2517 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-31 21:44:56.765  1969  2517 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:44:56.765  1969  2517 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.dreamx].
+12-31 21:44:56.765  1969  2517 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-31 21:44:56.765  1969  2517 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-31 21:44:56.765  1969  2517 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 21:44:56.765  1969  2517 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 21:44:56.765  1969  2517 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:44:56.765  1969  2517 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.launcherx].
+12-31 21:44:56.888   908   978 W Looper  : Slow dispatch took 129ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@3d982e6 m=0
+12-31 21:44:57.021  5095  5124 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 21:44:57.288   547  7143 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 21:44:57.543   547   547 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-31 21:44:57.672  8861  8861 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:44:57.672  8861  8861 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:44:58.543   547   547 W AccessibilityManagerService:  wait for adding window timeout: 18
+12-31 21:44:58.621  2966  3044 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 21:44:58.677  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:58.677  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:58.677  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:58.677  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:58.678  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.569  6293  6348 W BpBinder: Large outgoing transaction of 323864 bytes, interface descriptor , code 4
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-31 21:44:59.574  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-31 21:44:59.575  1969  2524 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-31 21:44:59.581  6293  7002 W BpBinder: Large outgoing transaction of 323864 bytes, interface descriptor , code 4
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-31 21:44:59.586  1969  6046 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 21:44:59.611  1969  2523 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.p(PG:2)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.g.run(Unknown Source:4)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 21:44:59.638  1969  2517 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 21:44:59.640  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.640  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.640  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.640  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.663  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.668   547   622 W JobScheduler: Job didn't exist in JobStore: 9eade3b #u0a132/-17 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-31 21:44:59.668   547  3835 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 21:44:59.675  1969  2851 W A       : Root proto not found when parsing Uri agsa:/data?type=searchnow.TYPE_SEARCHNOW
+12-31 21:44:59.675  1969  2851 W A       : Root proto not found in extras.
+12-31 21:44:59.694  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.694  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.694  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.694  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.694  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.695  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.698  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.698  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.698  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.710   547  2538 W JobScheduler: Job didn't exist in JobStore: 14d579 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-31 21:44:59.717  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.718  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.718  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.718  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.718  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.719  1969  2851 W SearchServiceCore: Abort, client detached.
+12-31 21:44:59.723   547  2538 W JobScheduler: Job didn't exist in JobStore: 66ab0a5 #u0a132/-189 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-31 21:44:59.724   547   622 W JobScheduler: Job didn't exist in JobStore: 8159b96 #u0a132/-91 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-31 21:44:59.732   547   622 W JobScheduler: Job didn't exist in JobStore: fe2d2e1 #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-31 21:45:00.069   908   908 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-31 21:45:01.573  8884  8884 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:45:01.574  8884  8884 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:45:05.213  8897  8897 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:45:05.215  8897  8897 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:45:06.089  2966  2966 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7a5c589
+12-31 21:45:06.090   547  2539 W InputManager-JNI: Input channel object '18d1203 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 21:45:08.567  8911  8911 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:45:08.567  8911  8911 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:45:09.385   547  1806 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-31 21:45:09.386   547   891 W ProcessStats: Tracking association SourceState{bcf9d84 com.google.android.googlequicksearchbox:search/10132 BTop #13799} whose proc state 2 is better than process ProcessState{ef8f3db com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (306 skipped)
+12-31 21:45:09.525  1969  2851 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-31 21:45:09.892  2966  8034 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 21:45:09.931   547   547 W AccessibilityManagerService:  wait for adding window timeout: 54
+12-31 21:45:10.127   908   978 W Looper  : Slow dispatch took 35ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@a16edef m=0
+12-31 21:45:11.802  8930  8930 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:45:11.802  8930  8930 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:45:15.585  8937  8937 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 21:45:15.585  8937  8937 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 21:45:16.998  2966  2966 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@aa4d614
+12-31 21:45:17.001   547  2537 W InputManager-JNI: Input channel object 'e25a358 app.phoneagent (client)' was disposed without first being removed with the input manager!
