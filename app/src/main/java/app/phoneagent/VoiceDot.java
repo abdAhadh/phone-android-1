@@ -257,7 +257,7 @@ final class VoiceDot {
 
     // ------------------------------------------------------------------ touch
 
-    /** Held without moving: the dot lifts, ready to drag, and the bubble tucks away (holding never listens). */
+    /** Held without moving: the dot lifts, ready to drag, and the bubble moves with it (holding never listens). */
     private boolean lifted;
     private final Runnable liftForDrag = new Runnable() {
         @Override public void run() {

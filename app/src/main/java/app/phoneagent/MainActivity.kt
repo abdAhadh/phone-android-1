@@ -41,7 +41,9 @@ class MainActivity : ComponentActivity() {
                 }
                 var start by rememberSaveable {
                     mutableStateOf(if (!signedIn) Step.Welcome else if (askMic.value) Step.Mic else if (Prefs.setupDone(this)) Step.Access
-                        else runCatching { Step.valueOf(Prefs.setupStep(this)) }.getOrDefault(Step.Welcome))
+                        else Prefs.setupStep(this).let { saved ->
+                            // "Assistant" and "Try" were the last steps of an older Pilot: they now land on the mic step.
+                            runCatching { Step.valueOf(saved) }.getOrDefault(if (saved == "Assistant" || saved == "Try") Step.Mic else Step.Welcome) })
                 }
                 if (askMic.value) { askMic.value = false; start = Step.Mic; screen = "setup" }
                 BackHandler(enabled = screen == "settings") { screen = "home" }

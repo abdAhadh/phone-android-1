@@ -80,10 +80,9 @@ import kotlinx.coroutines.delay
  * Setup order (his ask): restricted settings first (on Android 13 and up the screen access switch is almost always
  * greyed out until they're allowed), then screen access, then the microphone. The side button is the last step,
  * done by Pilot itself after it says hi on the dot, so it isn't a screen here. Each step moves on by itself once
- * Android reports it's on (the redesign spec, section 5). Assistant and Try stay only so a step saved by an older
- * Pilot still opens.
+ * Android reports it's on (the redesign spec, section 5).
  */
-enum class Step { Welcome, Restricted, Access, Mic, Assistant, Try }
+enum class Step { Welcome, Restricted, Access, Mic }
 
 private val needsRestricted = Build.VERSION.SDK_INT >= 33
 private val TOTAL = if (needsRestricted) 3 else 2
@@ -92,13 +91,12 @@ private fun number(s: Step) = when (s) {
     Step.Restricted -> 1
     Step.Access -> if (needsRestricted) 2 else 1
     Step.Mic -> if (needsRestricted) 3 else 2
-    else -> TOTAL + 1
 }
 
 /** One setup step per screen. Each step checks itself when the person comes back from Android's settings. */
 @Composable
 fun Onboarding(start: Step, tick: Int, onDone: () -> Unit) {
-    var step by rememberSaveable { mutableStateOf(if (start == Step.Assistant || start == Step.Try) Step.Mic else start) }
+    var step by rememberSaveable { mutableStateOf(start) }
     // Saved, so the person lands back on this step even if Android restarted the app while they were in Settings.
     val ctx = LocalContext.current
     LaunchedEffect(step) { Prefs.setSetupStep(ctx, step.name); AgentLog.add("TEST setup step: ${step.name}") }
