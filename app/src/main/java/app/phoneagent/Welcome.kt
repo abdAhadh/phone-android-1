@@ -219,9 +219,11 @@ private fun iconScale(dt: Float): Float = when {
 @Composable
 fun Welcome(next: () -> Unit) {
     val ctx = LocalContext.current
-    val still = remember {
-        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    // The phone's animation speed setting: 0 shows the still, anything else runs the intro at that pace.
+    val pace = remember {
+        android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
     }
+    val still = pace == 0f
     var t by remember { mutableFloatStateOf(if (still) 14.3f else 0f) }
     LaunchedEffect(still) {
         if (still) return@LaunchedEffect
@@ -229,7 +231,7 @@ fun Welcome(next: () -> Unit) {
         AgentLog.add("TEST welcome: intro started")
         var logged = false
         while (true) {
-            withFrameNanos { now -> t = (now - t0) / 1e9f }
+            withFrameNanos { now -> t = (now - t0) / 1e9f / pace }
             if (!logged && t > BUTTONS_AT) { logged = true; AgentLog.add("TEST welcome: buttons in") }
         }
     }
