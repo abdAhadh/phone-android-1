@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Canvas
@@ -31,6 +33,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -219,7 +222,7 @@ fun Welcome(next: () -> Unit) {
     val still = remember {
         android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
-    var t by remember { mutableFloatStateOf(if (still) 13.5f else 0f) }
+    var t by remember { mutableFloatStateOf(if (still) 14.3f else 0f) }
     LaunchedEffect(still) {
         if (still) return@LaunchedEffect
         val t0 = withFrameNanos { it }
@@ -241,9 +244,20 @@ fun Welcome(next: () -> Unit) {
         val ox = (w - BOARD_W) / 2f          // the board centred on the screen
         fun y(v: Float) = v * ys
 
-        // The band of cubes, under the words (spec: y 462 to 646, 184 tall, never changes size).
-        val bandTop = y(462f)
-        Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp)) {
+        // The bottom block sits on the navigation bar, whatever the screen's height: terms, email, google, tagline.
+        val navB = androidx.compose.foundation.layout.WindowInsets.navigationBars
+            .asPaddingValues().calculateBottomPadding().value
+        val termsTop = h - navB - 16f - 18f
+        val emailTop = termsTop - 14f - 52f
+        val googleTop = emailTop - 12f - 52f
+        val tagTop = googleTop - 16f - 20f
+
+        // The band of cubes, under the words (spec: 184 tall, never changes size while it plays). On a short screen
+        // the whole band is drawn smaller, so it still fits between the words and the tagline.
+        val bandTop = maxOf(y(462f).coerceAtMost(tagTop - 12f - 184f), y(296f) + 118f)
+        val bandK = ((tagTop - 12f - bandTop) / 184f).coerceIn(.55f, 1f)
+        Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp).clipToBounds()
+            .graphicsLayer { scaleX = bandK; scaleY = bandK; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, 0f) }) {
             drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, y(200f) + 32f - bandTop))
         }
 
@@ -291,17 +305,17 @@ fun Welcome(next: () -> Unit) {
         // Tagline, the two sign-in buttons and the terms (from 12.9 s; no scrim behind them).
         val tag = OUT.at(prog(t, BUTTONS_AT + .55f, .6f))
         Text("your phone, by voice.", style = MaterialTheme.typography.labelLarge, color = Brand.Ink2, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().offset(y = y(666f).dp).graphicsLayer { alpha = tag; translationY = (1 - tag) * 6f * density })
-        GrowButton(t, BUTTONS_AT, y(704f), w, white = true, text = "continue with google", mark = R.drawable.g_google) {
+            modifier = Modifier.fillMaxWidth().offset(y = tagTop.dp).graphicsLayer { alpha = tag; translationY = (1 - tag) * 6f * density })
+        GrowButton(t, BUTTONS_AT, googleTop, w, white = true, text = "continue with google", mark = R.drawable.g_google) {
             Account.signIn(act, Account.Method.Google, next)
         }
-        GrowButton(t, BUTTONS_AT + .09f, y(768f), w, white = false, text = "continue with email", mark = R.drawable.g_mail) {
+        GrowButton(t, BUTTONS_AT + .09f, emailTop, w, white = false, text = "continue with email", mark = R.drawable.g_mail) {
             Account.signIn(act, Account.Method.Email, next)
         }
         val terms = OUT.at(prog(t, BUTTONS_AT + .75f, .6f))
         Text("by continuing you agree to the terms and privacy policy", style = MaterialTheme.typography.bodySmall,
             color = Brand.Ink3, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().offset(y = min(y(834f), h - 30f).dp)
+            modifier = Modifier.fillMaxWidth().offset(y = termsTop.dp)
                 .graphicsLayer { alpha = terms; translationY = (1 - terms) * 6f * density })
     }
 }
@@ -407,9 +421,11 @@ private fun DrawScope.drawBand(t: Float, plan: LensPlan, icons: Map<Cell, Painte
     }
 
     // 22 dp fades at the band's top and bottom (the band itself never changes size).
-    val fade = 22f * d
-    drawRect(Brush.verticalGradient(listOf(Brand.Ground, Brand.Ground.copy(alpha = 0f)), 0f, fade), Offset.Zero, Size(size.width, fade))
-    drawRect(Brush.verticalGradient(listOf(Brand.Ground.copy(alpha = 0f), Brand.Ground), size.height - fade, size.height),
+    val fade = 34f * d
+    val g = Brand.Ground
+    drawRect(Brush.verticalGradient(0f to g, .35f to g.copy(alpha = .8f), 1f to g.copy(alpha = 0f), startY = 0f, endY = fade),
+        Offset.Zero, Size(size.width, fade))
+    drawRect(Brush.verticalGradient(0f to g.copy(alpha = 0f), .65f to g.copy(alpha = .8f), 1f to g, startY = size.height - fade, endY = size.height),
         Offset(0f, size.height - fade), Size(size.width, fade))
 }
 
