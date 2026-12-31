@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Canvas
@@ -82,6 +81,7 @@ import kotlin.math.sqrt
  */
 
 private const val BOARD_W = 390f
+private const val BOARD_H = 844f
 private const val LOOP_AT = 14.4f
 private const val BUTTONS_AT = 12.9f
 private val ACCENT = Color(0xFF5E6AD2)
@@ -240,7 +240,9 @@ fun Welcome(next: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Brand.Ground)) {
         val w = maxWidth.value
         val h = maxHeight.value
+        val ys = h / BOARD_H
         val ox = (w - BOARD_W) / 2f          // the board centred on the screen
+        fun y(v: Float) = v * ys
 
         // The bottom block sits on the navigation bar, whatever the screen's height: terms, email, google, tagline.
         val navB = androidx.compose.foundation.layout.WindowInsets.navigationBars
@@ -250,22 +252,13 @@ fun Welcome(next: () -> Unit) {
         val googleTop = emailTop - 12f - 52f
         val tagTop = googleTop - 16f - 20f
 
-        // Top to bottom: pilot and the words as one block, the band, the tagline and buttons. The space left over is
-        // shared out so the band has the same room above and below it, and the top block sits a little high.
-        val statusT = androidx.compose.foundation.layout.WindowInsets.statusBars
-            .asPaddingValues().calculateTopPadding().value
-        val wordsH = 112f                         // "hey, i'm pilot." plus a two-line request
-        val blockH = 64f + 32f + wordsH           // the face, its gap, the words
-        val bandH = (tagTop - statusT - blockH - 3 * 24f).coerceIn(100f, 184f)
-        val bandK = bandH / 184f                  // a short screen draws the whole band smaller
-        val spare = (tagTop - statusT - blockH - bandH).coerceAtLeast(3 * 16f)
-        val faceTop = statusT + spare * .38f
-        val wordsTop = faceTop + 64f + 32f
-        val bandTop = wordsTop + wordsH + spare * .31f
-        val faceCY = faceTop + 32f
+        // The band of cubes, under the words (spec: 184 tall, never changes size while it plays). On a short screen
+        // the whole band is drawn smaller, so it still fits between the words and the tagline.
+        val bandTop = maxOf(y(462f).coerceAtMost(tagTop - 12f - 184f), y(296f) + 118f)
+        val bandK = ((tagTop - 12f - bandTop) / 184f).coerceIn(.55f, 1f)
         Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp).clipToBounds()
             .graphicsLayer { scaleX = bandK; scaleY = bandK; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(.5f, 0f) }) {
-            drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, faceCY - bandTop))
+            drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, y(200f) + 32f - bandTop))
         }
 
         // Pilot: pops in at the centre at 120 dp, then glides to its spot and shrinks to 64 dp.
@@ -273,7 +266,7 @@ fun Welcome(next: () -> Unit) {
         val g = GLIDE_FACE.at(prog(t, 1.3f, .7f))
         val size = lerp(120f, 64f, g)
         val cx = lerp(w / 2f, 28f + 32f, g)
-        val cy = lerp(h / 2f, faceCY, g)       // the glide lands straight on the face's place in the layout
+        val cy = lerp(h / 2f, y(200f) + 32f, g)
         val sc = if (t < .25f) .7f else if (t < .6f) lerp(.7f, 1.06f, popIn) else lerp(1.06f, 1f, prog(t, .6f, .2f))
         // The picture is 2x the ball, the ball centred sideways with its middle at 0.56 of the height; its soft
         // floor shadow is baked in. Once pilot has settled, the idle piece plays from the same resting pose.
@@ -294,7 +287,7 @@ fun Welcome(next: () -> Unit) {
         // The words: line 1 stays; line 2 shows one request at a time, then the last line stays.
         val name = MaterialTheme.typography.displaySmall.copy(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight(650))
         // For screen readers the words read as one sentence; the buttons below stay reachable.
-        Box(Modifier.offset(x = 28.dp, y = wordsTop.dp).width((w - 56f).dp)
+        Box(Modifier.offset(x = 28.dp, y = y(296f).dp).width((w - 56f).dp)
             .clearAndSetSemantics { contentDescription = "hey, i\u2019m pilot. just ask. i can do it in any app on your phone." }) {
             Text("hey, i\u2019m pilot.", style = name, color = Brand.Ink,
                 modifier = Modifier.graphicsLayer { alpha = prog(t, 2.2f, .5f) })
@@ -311,7 +304,7 @@ fun Welcome(next: () -> Unit) {
 
         // Tagline, the two sign-in buttons and the terms (from 12.9 s; no scrim behind them).
         val tag = OUT.at(prog(t, BUTTONS_AT + .55f, .6f))
-        Text("use your phone by just talking.", style = MaterialTheme.typography.labelLarge, color = Brand.Ink2, textAlign = TextAlign.Center,
+        Text("your phone, by voice.", style = MaterialTheme.typography.labelLarge, color = Brand.Ink2, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().offset(y = tagTop.dp).graphicsLayer { alpha = tag; translationY = (1 - tag) * 6f * density })
         GrowButton(t, BUTTONS_AT, googleTop, w, white = true, text = "continue with google", mark = R.drawable.g_google) {
             Account.signIn(act, Account.Method.Google, next)
