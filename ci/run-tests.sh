@@ -441,6 +441,33 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       [ -s "$d/gaze-bad.txt" ] || $A shell log -t PhoneAgent -p i "TEST gaze never looks off screen"
       $A logcat -d -s PhoneAgent:I | grep "TEST face \(blinks\|glances\)" | tail -40 > "$d/gaze-faces.txt"
       $A shell log -t PhoneAgent -p i "Done: gaze test finished" ;;
+    @slowmo)
+      # For the clip he asked for: run with ANIM=8 (every animation 8 times slower) and RECORD=1; the recording,
+      # sped up 8 times, shows the motion at about 56 frames a second. The finger and the voice go 8 times slower too.
+      $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 3
+      read -r W H < <($A shell wm size | sed 's/.*: //; s/x/ /')
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd note --es text "'i tuck away while you drag me.'" >/dev/null; sleep 6
+      at=$(dot_at); cx=${at%,*}; cy=${at#*,}; tx=$(( W / 4 )); ty=$(( H * 35 / 100 ))
+      $A shell log -t PhoneAgent -p i "TEST slowmo drag"
+      $A shell input motionevent DOWN $cx $cy; sleep 3
+      for k in $(seq 1 24); do $A shell input motionevent MOVE $(( cx + (tx - cx) * k / 24 )) $(( cy + (ty - cy) * k / 24 )); sleep 0.15; done
+      $A shell input motionevent UP $tx $ty; sleep 12
+      $A shell log -t PhoneAgent -p i "TEST slowmo tap"
+      tap_dot; sleep 10
+      $A shell log -t PhoneAgent -p i "TEST slowmo short"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'open the clock'" --el pace 2000 >/dev/null; sleep 22
+      $A shell log -t PhoneAgent -p i "TEST slowmo long"
+      $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd voice --es text "'and then set a timer for ten minutes so i remember to take the bread out of the oven'" --el pace 1600 >/dev/null; sleep 34
+      $A shell log -t PhoneAgent -p i "TEST slowmo stop"
+      tap_dot; sleep 16
+      $A logcat -d -s PhoneAgent:I | grep "TEST slowmo\|TEST bubble\|TEST talk frame" | tail -60
+      $A shell log -t PhoneAgent -p i "Done: slow motion recorded" ;;
+    @slowwelcome)
+      # The welcome page from the start, 8 times slower (ANIM=8, RECORD=1). Last task: it clears the app's data.
+      $A shell pm clear app.phoneagent >/dev/null; sleep 2
+      $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 140
+      $A exec-out screencap -p > "$d/shots/welcome-end.png"
+      echo "Done: slow welcome recorded" ;;
     @dotlook)
       # His ask after v0.9: just the ball, no circle around it, in every state, on light and dark screens.
       $A shell am start -a android.settings.SETTINGS >/dev/null; sleep 2
@@ -719,14 +746,18 @@ cat "$OUT/summary.tsv"
   vn=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2); bv=$(grep -o 'VERSION = "[^"]*"' app/src/main/java/app/phoneagent/BuildInfo.java | cut -d'"' -f2)
   [ "$vn" = "$bv" ] && echo -e "ver\tPASS: $vn\tsettings shows the app's own version" || echo -e "ver\tFAIL: app $vn, settings $bv\tsettings shows the app's own version"
   # v0.7.3: no capital letters in anything Pilot shows (bubble, pill, the words in the bubble).
-  caps=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -hoE 'TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): .*' | sed -E 's/^TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ wide): //' | grep '[A-Z]')
+  caps=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -hoE 'TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ of [0-9]+ wide): .*' | sed -E 's/^TEST (bubble text|island says|talk frame [0-9]+ lines, [0-9]+ of [0-9]+ wide): //' | grep '[A-Z]')
   shownn=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -cE 'TEST (bubble text|island says|talk frame)')
   [ -z "$caps" ] && echo -e "lower\tPASS: $shownn texts, none with a capital\tno capital letters in the bubble or the pill" || echo -e "lower\tFAIL: $(echo "$caps" | head -3 | tr '\n' '|')\tno capital letters in the bubble or the pill"
-  # v0.7.3: the words while speaking sit in one frame of the same width; it never shrinks while it shows.
-  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -oE 'TEST talk frame [0-9]+ lines, [0-9]+ wide' | awk '{print $6}' | sort -u | tr '\n' ' ')
-  [ -n "$fw" ] && { [ "$(echo $fw | wc -w)" = 1 ] && echo -e "frame\tPASS: always $fw px wide\tbubble keeps one width while you speak" || echo -e "frame\tFAIL: widths $fw\tbubble keeps one width while you speak"; }
-  sh=0; for f in "$OUT"/*/app-log.txt; do sh=$((sh + $(grep -oE 'TEST talk frame [0-9]+ lines|TEST bubble shows [a-z]+|TEST talk frame reset' "$f" | awk '/shows|reset/{p=0; next} {n=$4; if (p && n<p) c++; p=n} END{print c+0}'))); done
-  [ -n "$fw" ] && { [ "$sh" = 0 ] && echo -e "shrink\tPASS\tbubble never shrinks while you speak" || echo -e "shrink\tFAIL: $sh times\tbubble never shrinks while you speak"; }
+  # After v0.9 (his ask): the bubble fits its words, and while they speak it only grows, in width and in lines.
+  fw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -cE 'TEST talk frame [0-9]+ lines, [0-9]+ of')
+  sh=0; for f in "$OUT"/*/app-log.txt; do sh=$((sh + $(grep -oE 'TEST talk frame [0-9]+ lines, [0-9]+ of|TEST bubble shows [a-z]+|TEST talk frame fits' "$f" | awk '/shows|fits/{p=0; q=0; next} {n=$4; w=$6; if (p && (n<p || w<q)) c++; p=n; q=w} END{print c+0}'))); done
+  [ "$fw" -gt 0 ] && { [ "$sh" = 0 ] && echo -e "shrink\tPASS: $fw updates\tbubble only grows while you speak" || echo -e "shrink\tFAIL: $sh times\tbubble only grows while you speak"; }
+  wide=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -oE 'TEST talk frame 1 lines, [0-9]+ of [0-9]+ wide: .{1,12}$' | awk '$6 < $8' | wc -l)
+  [ "$fw" -gt 0 ] && { [ "$wide" -gt 0 ] && echo -e "hug\tPASS: $wide short ones narrower than the full width\tbubble fits short words" || echo -e "hug\tFAIL\tbubble fits short words"; }
+  # After v0.9 (his photo): a bubble that shows always has words in it you can read.
+  nw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble shows no words'); rw=$(cat "$OUT"/*/app-log.txt 2>/dev/null | grep -c 'TEST bubble words readable')
+  [ "$((nw + rw))" -gt 0 ] && { [ "$nw" = 0 ] && echo -e "words\tPASS: $rw checks\tthe bubble is never empty" || echo -e "words\tFAIL: $nw times ($(cat "$OUT"/*/app-log.txt | grep -o 'TEST bubble shows no words ([a-z]*)' | sort | uniq -c | tr '\n' ' '))\tthe bubble is never empty"; }
   # Animation smoothness: frames of the bubble growing (voice tasks), the drag, and the island, from Android's own timing.
   for kind in "voicefile:bubble and island while talking" "drag:bubble hiding and coming back on drag"; do
     k="${kind%%:*}"; label="${kind#*:}"; tot=0; jank=0; p90=""
