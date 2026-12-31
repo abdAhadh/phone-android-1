@@ -4,15 +4,15 @@
 set -u
 OUT="${OUT:-$PWD/ci-out}"; mkdir -p "$OUT"
 A="adb"
-adb() { timeout 300 adb "$@" </dev/null; }   # no adb call may hang the run
+adb() { timeout 120 adb "$@" </dev/null; }   # no adb call may hang the run
 $A wait-for-device
 # A live copy of the phone's log, kept on the runner, so a phone that stops answering still leaves its last lines.
 ( command adb logcat -v time </dev/null > "$OUT/live-logcat.txt" 2>&1 & )
 # If the emulator goes away, stop the run at once (instead of every step waiting out its time) so results are saved.
 MAINPID=$$
-( while sleep 15; do timeout 10 adb get-state </dev/null >/dev/null 2>&1 || { sleep 15; timeout 10 adb get-state </dev/null >/dev/null 2>&1 || {
-    echo "EMULATOR GONE at $(date -u +%T)" | tee "$OUT/emulator-gone.txt"; tail -300 "$OUT/live-logcat.txt" > "$OUT/last-logcat.txt" 2>/dev/null
-    kill -TERM $MAINPID; exit; }; }; done ) &
+( while sleep 20; do timeout 20 adb shell true </dev/null >/dev/null 2>&1 || { sleep 10; timeout 20 adb shell true </dev/null >/dev/null 2>&1 || {
+    echo "EMULATOR NOT ANSWERING at $(date -u +%T)" | tee "$OUT/emulator-gone.txt"; tail -400 "$OUT/live-logcat.txt" > "$OUT/last-logcat.txt" 2>/dev/null
+    kill -TERM $MAINPID; pkill -9 -f qemu-system 2>/dev/null; exit; }; }; done ) &
 $A shell getprop ro.build.version.release > "$OUT/android-version.txt"
 $A shell pm list packages > "$OUT/packages.txt"
 $A shell wm size > "$OUT/screen.txt"
