@@ -115,7 +115,8 @@ $A shell wm size 1080x1920; sleep 18; shot 01s-welcome-short-screen; $A shell wm
 tap_text "continue with google"; sleep 6; shot 01g-google-tapped
 $A logcat -d -s PhoneAgent:I | grep -E "Sign in failed|TEST signed in" | tail -2
 $A shell input keyevent KEYCODE_BACK; sleep 2
-$A shell dumpsys activity activities | grep -q "app.phoneagent/.MainActivity" || { $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 14; }
+# Back on pilot's welcome either way: if google showed nothing, BACK left the app, so open it again.
+$A shell dumpsys window | grep -m1 mCurrentFocus | grep -q "app.phoneagent" || { $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3; }
 # If the welcome started over (google's sheet closing can recreate it), wait for its buttons to come in again.
 [ "${ANIM:-1}" != 0 ] && sleep 15
 sleep 2; shot 01h-after-google
