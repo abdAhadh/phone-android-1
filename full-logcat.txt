@@ -1,0 +1,848 @@
+--------- beginning of system
+12-31 16:56:28.322   545   966 W ActivityTaskManager: callingPackage for (uid=2000, pid=7043) has no WPC
+12-31 16:56:28.325   545   966 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.phoneagent/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-31 16:56:28.325   908   973 V WindowManagerShell: Transition requested: android.os.BinderProxy@ceba3b2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=170742 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9e11f03} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b9f4e80 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:28.326   545  2050 W WindowManager: Failed looking up window session=Session{a164c5e 908:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 16:56:28.326   908   973 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.phoneagent/app.phoneagent.MainActivity}
+12-31 16:56:28.327   545  1340 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+--------- beginning of main
+12-31 16:56:28.332   908   990 V SnapshotDrawerUtils: Drawing snapshot surface sizeMismatch=true
+12-31 16:56:28.351   425   425 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-31 16:56:28.466  6914  6939 D EGL_emulation: app_time_stats: avg=727.09ms min=5.32ms max=6202.61ms count=9
+12-31 16:56:28.524   545   562 V WindowManager: Sent Transition #22 createdAt=12-31 16:56:28.322 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=170742 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b6c5a2 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:28.524   545   562 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 16:56:28.524   545   562 V WindowManager:     info={id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x38d7731 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{7eaec7e Task{2f07f59 #11 type=standard A=10153:com.google.android.deskclock}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0xb216600 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:28.526   908   973 V WindowManagerShell: onTransitionReady android.os.BinderProxy@ceba3b2: {id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9bff70a} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xcca85f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fbd6b7b} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0xaead2ac sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:28.526   908   973 V WindowManagerShell: Playing animation for (#22)android.os.BinderProxy@ceba3b2@0
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c683e82
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5fa6993
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@27bedd0
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@19d1c9
+12-31 16:56:28.526   908   973 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@35fc0ce
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@9d80bef
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e7a16fc
+12-31 16:56:28.526   908   973 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9bff70a} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xcca85f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fbd6b7b} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0xaead2ac sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:28.526   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9716d37, appThread = android.app.IApplicationThread$Stub$Proxy@41c72a4, debugName = LauncherToDream }}
+12-31 16:56:28.526   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }}
+12-31 16:56:28.526   908   973 V WindowManagerShell:  Delegate animation for #22 to null
+12-31 16:56:28.526   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:28.526   908   973 V WindowManagerShell: start default transition animation, info = {id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9bff70a} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xcca85f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fbd6b7b} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0xaead2ac sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:28.527   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@dee79d6 animAttr=0x9 type=OPEN isEntrance=false
+12-31 16:56:28.527   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@562cb44 animAttr=0x8 type=OPEN isEntrance=true
+12-31 16:56:28.546   908   973 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:28.574   908   973 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#22)android.os.BinderProxy@ceba3b2@0
+12-31 16:56:28.577   545   562 V WindowManager: Finish Transition #22: created at 12-31 16:56:28.322 collect-started=0.017ms request-sent=2.15ms started=2.895ms ready=5.822ms sent=198.756ms finished=253.709ms
+12-31 16:56:28.582  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:28.582  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:28.586   908   993 D EGL_emulation: app_time_stats: avg=12662.21ms min=14.42ms max=25310.00ms count=2
+12-31 16:56:28.593   908   973 V WindowManagerShell: Track 0 became idle
+12-31 16:56:28.593   908   973 V WindowManagerShell: All active transition animations finished
+12-31 16:56:28.593   545   629 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10153; state: ENABLED
+12-31 16:56:28.595   545   566 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10153; state: ENABLED
+12-31 16:56:28.612   545   966 I ImeTracker: app.phoneagent:18c48b28: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 16:56:28.612   545   966 I ImeTracker: app.phoneagent:18c48b28: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 16:56:28.617  3936  3971 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 16:56:28.617  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@e965c6d
+12-31 16:56:28.617  3936  3936 V A11yInputMethod: CALL: doFinishInput
+12-31 16:56:28.617  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-31 16:56:28.617  3936  3936 V A11yInputMethod: CALL: onFinishInput
+12-31 16:56:28.623  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-31 16:56:28.623  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.phoneagent fieldId=0 fieldName=null extras=null}, false)
+12-31 16:56:28.623  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-31 16:56:28.631  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-31 16:56:28.714  6914  6914 I AlarmClock: Fold: Stopped watching com.android.deskclock.DeskClock for fold changes
+12-31 16:56:28.715  6914  6914 V AppLifecycleTracker: App transition to background
+12-31 16:56:28.731  6914  6942 V ClearcutMetricSnapshotT: Sending Primes trace: # gbl@ff5a892c
+12-31 16:56:28.734  6914  6942 V ClearcutMetricSnapshotT: KjcKHGNvbS5nb29nbGUuYW5kcm9pZC5kZXNrY2xvY2sSDzcuNCAoNTA0MzE3OTYwKRgBIM68lO8BggFSCZ/mwAxCQnCnGAIyRQiIrgsYvgIgvwIonQNIjQpQjQpYAWIUCglEZXNrQ2xvY2sQpwMYywQg8wRwAHhgoAGNCqgB2AmwAQG4AdAKwAHYCcgBAboBCgiUzbUCEOCc8wLyAQIYAg==
+12-31 16:56:28.760  6914  6927 V ClearcutMetricXmitter: Transmission is done.
+12-31 16:56:28.832  3936  6581 I PhoneAgent: TEST credits: used 2 of 300
+12-31 16:56:28.845   908   993 D EGL_emulation: app_time_stats: avg=25283.34ms min=25283.34ms max=25283.34ms count=1
+12-31 16:56:30.399   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:56:30.453   545  2061 D OomAdjuster: Not killing cached processes
+12-31 16:56:31.326   545  3135 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 16:56:32.968   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: abqx: zvm: Precondition check failed.
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at yyi.r(PG:5)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at yyi.b(PG:2)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at abqp.d(PG:4)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agsb.c(PG:63)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agsb.i(PG:4)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agsb.c(PG:92)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agsb.j(PG:38)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agsb.d(PG:3)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at smg.run(PG:2)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at snu.run(PG:5)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at abpb.e(PG:5)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at zhp.f(PG:1)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at zhp.e(PG:1)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at zgl.run(PG:19)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at aosb.run(PG:3)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at yxr.run(PG:11)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: Caused by: efc
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	at zgl.run(PG:13)
+12-31 16:56:35.319  1920  2615 W YouTubeMusic: 	... 5 more
+12-31 16:56:35.379   545   637 D ActivityManager: freezing 4805 com.google.android.apps.messaging
+12-31 16:56:35.379   545   637 D ActivityManager: freezing 1888 android.process.acore
+12-31 16:56:35.402  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fe6efe1
+12-31 16:56:35.403   545  2050 D CoreBackPreview: Window{69c4d21 u0 app.phoneagent}: Setting back callback null
+12-31 16:56:35.404   545  2050 W InputManager-JNI: Input channel object '69c4d21 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:35.973   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:56:36.399  7052  7052 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 16:56:36.399  7052  7052 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 16:56:36.399   545   838 D ConnectivityService: releasing NetworkRequest [ REQUEST id=143, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-31 16:56:36.400   545   838 I ConnectivityService: Update capabilities for net 100 : -FOREGROUND
+12-31 16:56:36.402   356   379 I netd    : networkSetPermissionForNetwork(100, 1) <2.20ms>
+12-31 16:56:36.419   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 16:56:36.419  7052  7053 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-31 16:56:36.688     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 16:56:36.666  7057  7057 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 16:56:36.670  7057  7057 I AndroidRuntime: Using default boot image
+12-31 16:56:36.671  7057  7057 I AndroidRuntime: Leaving lock profiling enabled
+12-31 16:56:36.672  7057  7057 I app_process: Core platform API reporting enabled, enforcing=false
+12-31 16:56:36.673  7057  7057 I app_process: Using CollectorTypeCC GC.
+12-31 16:56:36.729  7057  7057 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 16:56:36.737  7057  7057 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-31 16:56:36.737  7057  7057 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-31 16:56:36.741  7057  7057 W app_process: Unexpected CPU variant for x86: x86_64.
+12-31 16:56:36.741  7057  7057 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 16:56:36.742  7057  7057 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-31 16:56:36.743  7057  7057 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-31 16:56:36.753  7057  7057 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 16:56:36.753  7057  7057 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 16:56:36.753  7057  7057 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 16:56:36.754  7057  7057 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 16:56:36.756  7057  7057 D UiAutomationConnection: Created on user UserHandle{0}
+12-31 16:56:36.756  7057  7057 I UiAutomation: Initialized for user 0 on display 0
+12-31 16:56:36.756  7057  7057 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-31 16:56:36.757   545  2050 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-31 16:56:36.757   545  2050 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-31 16:56:36.753  7057  7057 W main    : type=1400 audit(0.0:67): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:36.759   545  2050 D OomAdjuster: Not killing cached processes
+12-31 16:56:36.761   545  2050 W InputManager-JNI: Input channel object 'a7237ec app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:36.762  3936  3936 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@9a80f5a that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:36.762  3936  3936 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@9a80f5a that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:81)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-31 16:56:36.762  3936  3936 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-31 16:56:36.762  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4a694fe
+12-31 16:56:36.753  7057  7057 W main    : type=1400 audit(0.0:68): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:36.764   545  2061 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-31 16:56:36.764   545  2061 I WindowManager: setOnBackInvokedCallback(): No window state for package:app.phoneagent
+12-31 16:56:36.764   545  2050 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:36.765   545  1340 W WindowManager: Cannot find window which accessibility connection is added to
+12-31 16:56:36.765   545  2050 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 16:56:36.768  7057  7073 V UiAutomation: Init UiAutomation@2b40ce3[id=12, displayId=0, flags=0]
+12-31 16:56:36.768   545  2050 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:36.753  7057  7057 W main    : type=1400 audit(0.0:69): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:36.782   545  1340 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-31 16:56:36.803   545  1340 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-31 16:56:37.769  7057  7057 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-31 16:56:37.771   545  1340 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:37.772   545  1340 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-31 16:56:37.773  7057  7057 D AndroidRuntime: Shutting down VM
+12-31 16:56:37.775   545   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:37.778  3936  3936 I PhoneAgent: Accessibility access is on.
+12-31 16:56:37.779   545  1340 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-31 16:56:37.781  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@42df3ab
+12-31 16:56:37.781  3936  3936 V A11yInputMethod: CALL: onStartInput
+12-31 16:56:37.792  3936  3936 I PhoneAgent: TEST dot at 990,1776
+12-31 16:56:37.793  3936  3936 I PhoneAgent: Voice dot on. Microphone allowed.
+12-31 16:56:37.794   545  1340 D CoreBackPreview: Window{24a5856 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fea0dc4, mPriority=0, mIsAnimationCallback=false}
+12-31 16:56:37.842  3936  3936 I PhoneAgent: TEST face pieces ready
+12-31 16:56:38.282   545   637 D ActivityManager: freezing 1614 com.android.carrierconfig
+12-31 16:56:38.282   545   637 D ActivityManager: freezing 1232 com.android.bluetooth
+12-31 16:56:38.283   545   637 D ActivityManager: freezing 1447 com.android.cellbroadcastreceiver
+12-31 16:56:38.283   545   637 D ActivityManager: freezing 1827 com.android.printspooler
+12-31 16:56:38.283   545   637 D ActivityManager: freezing 2244 com.android.keychain
+12-31 16:56:38.283   545   637 D ActivityManager: freezing 2639 com.android.localtransport
+12-31 16:56:38.283   545   637 D ActivityManager: freezing 1926 com.google.android.googlesdksetup
+12-31 16:56:38.284   545   637 D ActivityManager: freezing 3290 com.android.carrierdefaultapp
+12-31 16:56:38.284   545   637 D ActivityManager: freezing 3590 com.google.android.onetimeinitializer
+12-31 16:56:38.284   545   637 D ActivityManager: freezing 3503 com.google.android.webview:webview_service
+12-31 16:56:38.284   545   637 D ActivityManager: freezing 1933 com.android.imsserviceentitlement
+12-31 16:56:38.284   545   637 D ActivityManager: freezing 3808 com.android.camera2
+12-31 16:56:38.285   545   637 D ActivityManager: freezing 3937 com.android.dynsystem
+12-31 16:56:38.285   545   637 D ActivityManager: freezing 3991 com.android.dynsystem:dynsystem
+12-31 16:56:38.285   545   637 D ActivityManager: freezing 2565 com.android.externalstorage
+12-31 16:56:38.285   545   637 D ActivityManager: freezing 2146 com.android.providers.calendar
+12-31 16:56:38.285   545   637 D ActivityManager: freezing 3917 com.google.android.rkpdapp
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 4800 com.android.emergency
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 3434 com.android.traceur
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 1385 com.google.android.cellbroadcastreceiver
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 4825 com.google.android.healthconnect.controller
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 5126 com.google.android.webview
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 4158 com.google.android.configupdater
+12-31 16:56:38.286   545   637 D ActivityManager: freezing 2481 com.google.android.partnersetup
+12-31 16:56:38.287   545   637 D ActivityManager: freezing 2899 com.google.android.tts
+12-31 16:56:38.287   545   637 D ActivityManager: freezing 4701 com.google.android.googlequicksearchbox
+12-31 16:56:38.287   545   637 D ActivityManager: freezing 4829 com.google.android.marvin.talkback
+12-31 16:56:38.287   545   637 D ActivityManager: freezing 4215 com.google.android.projection.gearhead:shared
+12-31 16:56:38.287   545   637 D ActivityManager: freezing 5286 com.google.android.gm
+12-31 16:56:38.288   545   637 D ActivityManager: freezing 1991 com.google.android.youtube
+12-31 16:56:38.288   545   637 D ActivityManager: freezing 1920 com.google.android.apps.youtube.music
+12-31 16:56:38.288   545   637 D ActivityManager: freezing 2009 com.google.process.gapps
+12-31 16:56:38.289   545   637 D ActivityManager: freezing 2170 android.process.media
+12-31 16:56:38.289   545   637 D ActivityManager: freezing 2810 com.google.android.apps.wallpaper
+12-31 16:56:38.289   545   637 D ActivityManager: freezing 2347 com.google.android.contacts
+12-31 16:56:38.289   545   637 D ActivityManager: freezing 2389 com.google.android.as.oss
+12-31 16:56:38.289   545   637 D ActivityManager: freezing 909 com.google.android.permissioncontroller
+12-31 16:56:38.290   545   637 D ActivityManager: freezing 5167 com.google.android.settings.intelligence
+12-31 16:56:38.290   545   637 D ActivityManager: freezing 2449 com.google.android.documentsui
+12-31 16:56:38.290   545   637 D ActivityManager: freezing 5609 com.google.android.gms.ui
+12-31 16:56:38.290   545   637 D ActivityManager: freezing 5438 com.google.android.gms
+12-31 16:56:38.291   545   637 D ActivityManager: freezing 1136 com.android.settings
+12-31 16:56:38.647  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=810.0, y[0]=2263.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206351, downTime=206351, deviceId=-1, source=0x1002, displayId=0, eventId=-840603776 }
+12-31 16:56:38.648  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=810.0, y[0]=2263.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=206351, downTime=206351, deviceId=-1, source=0x1002, displayId=0, eventId=-616174777 }
+12-31 16:56:38.657  3936  3936 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-31 16:56:38.657  3936  3936 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-31 16:56:38.683  3936  4014 D EGL_emulation: app_time_stats: avg=3392.09ms min=115.32ms max=9670.67ms count=3
+12-31 16:56:40.400   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:56:40.419   908   993 D EGL_emulation: app_time_stats: avg=5893.37ms min=38.72ms max=11748.02ms count=2
+12-31 16:56:40.460   545   637 D ActivityManager: freezing 3232 com.google.android.gms.unstable
+12-31 16:56:41.719  7090  7090 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 16:56:41.719  7090  7090 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 16:56:42.002     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 16:56:41.735   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 16:56:41.735  7090  7091 I Gralloc4: mapper 4.x is not supported
+12-31 16:56:41.951  7092  7092 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 16:56:41.955  7092  7092 I AndroidRuntime: Using default boot image
+12-31 16:56:41.955  7092  7092 I AndroidRuntime: Leaving lock profiling enabled
+12-31 16:56:41.957  7092  7092 I app_process: Core platform API reporting enabled, enforcing=false
+12-31 16:56:41.957  7092  7092 I app_process: Using CollectorTypeCC GC.
+12-31 16:56:42.015  7092  7092 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 16:56:42.023  7092  7092 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-31 16:56:42.023  7092  7092 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-31 16:56:42.027  7092  7092 W app_process: Unexpected CPU variant for x86: x86_64.
+12-31 16:56:42.027  7092  7092 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 16:56:42.029  7092  7092 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-31 16:56:42.029  7092  7092 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-31 16:56:42.040  7092  7092 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 16:56:42.040  7092  7092 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 16:56:42.040  7092  7092 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 16:56:42.041  7092  7092 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 16:56:42.043  7092  7092 D UiAutomationConnection: Created on user UserHandle{0}
+12-31 16:56:42.043  7092  7092 I UiAutomation: Initialized for user 0 on display 0
+12-31 16:56:42.043  7092  7092 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-31 16:56:42.044   545  2061 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-31 16:56:42.044   545  2061 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-31 16:56:42.037  7092  7092 W main    : type=1400 audit(0.0:70): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:42.046   545  2061 D OomAdjuster: Not killing cached processes
+12-31 16:56:42.048   545  2061 W InputManager-JNI: Input channel object '24a5856 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:42.049   545  2061 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:42.050  7092  7108 V UiAutomation: Init UiAutomation@fe110f0[id=14, displayId=0, flags=0]
+12-31 16:56:42.037  7092  7092 W main    : type=1400 audit(0.0:71): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:42.058  3936  3936 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@925881c that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:42.058  3936  3936 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@925881c that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:81)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-31 16:56:42.058  3936  3936 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-31 16:56:42.059  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f51220
+12-31 16:56:42.059   545  2050 W WindowManager: Cannot find window which accessibility connection is added to
+12-31 16:56:42.059   545  2061 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-31 16:56:42.059   545  2061 I WindowManager: setOnBackInvokedCallback(): No window state for package:app.phoneagent
+12-31 16:56:42.037  7092  7092 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:42.060   545   966 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 16:56:42.061   545   966 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:42.532  3936  6445 I PhoneAgent: Voice: closed by Gemini (1008 The operation was aborted.)
+12-31 16:56:42.532  3936  6445 I PhoneAgent: Voice: warm connection closed (Voice stopped: The operation was aborted.)
+12-31 16:56:43.068  7092  7092 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-31 16:56:43.070   545  2050 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:43.070   545  2050 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-31 16:56:43.071  7092  7092 D AndroidRuntime: Shutting down VM
+12-31 16:56:43.073   545   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:43.075  3936  3936 I PhoneAgent: Accessibility access is on.
+12-31 16:56:43.076  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@442e6c0
+12-31 16:56:43.076  3936  3936 V A11yInputMethod: CALL: onStartInput
+12-31 16:56:43.080  3936  3936 I PhoneAgent: TEST dot at 990,1776
+12-31 16:56:43.081  3936  3936 I PhoneAgent: Voice dot on. Microphone allowed.
+12-31 16:56:43.082   356  7116 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10192 0}
+12-31 16:56:43.083   356  7117 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 16:56:43.083   356  7118 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 16:56:43.083   356  7117 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x75a3c728ddd0
+12-31 16:56:43.083   356  7117 I resolv  : doQuery: rcode=0, ancount=8, return value=275
+12-31 16:56:43.083   356  7118 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x75a3a7291c10
+12-31 16:56:43.083   356  7118 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-31 16:56:43.085   545  2061 D CoreBackPreview: Window{32da8d5 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e49f278, mPriority=0, mIsAnimationCallback=false}
+12-31 16:56:43.087  3936  6445 D TrafficStats: tagSocket(91) with statsTag=0xffffffff, statsUid=-1
+12-31 16:56:43.126  3936  3936 I PhoneAgent: TEST face pieces ready
+12-31 16:56:43.640  3936  6445 I PhoneAgent: Voice: connected in 559 ms
+12-31 16:56:43.640  3936  6445 I PhoneAgent: Voice: warm connection ready
+12-31 16:56:43.756  5365  5365 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START pkg=com.google.android.gms }
+12-31 16:56:44.003  7126  7126 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 16:56:44.006  7126  7126 I AndroidRuntime: Using default boot image
+12-31 16:56:44.007  7126  7126 I AndroidRuntime: Leaving lock profiling enabled
+12-31 16:56:44.008  7126  7126 I app_process: Core platform API reporting enabled, enforcing=false
+12-31 16:56:44.008  7126  7126 I app_process: Using CollectorTypeCC GC.
+12-31 16:56:44.063  7126  7126 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 16:56:44.070  7126  7126 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-31 16:56:44.070  7126  7126 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-31 16:56:44.075  7126  7126 W app_process: Unexpected CPU variant for x86: x86_64.
+12-31 16:56:44.075  7126  7126 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 16:56:44.076  7126  7126 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-31 16:56:44.077  7126  7126 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-31 16:56:44.087  7126  7126 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 16:56:44.087  7126  7126 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 16:56:44.087  7126  7126 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 16:56:44.088  7126  7126 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 16:56:44.090  7126  7126 D UiAutomationConnection: Created on user UserHandle{0}
+12-31 16:56:44.090  7126  7126 I UiAutomation: Initialized for user 0 on display 0
+12-31 16:56:44.090  7126  7126 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-31 16:56:44.091   545  2050 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-31 16:56:44.091   545  2050 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-31 16:56:44.085  7126  7126 W main    : type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:44.094   545  2050 W InputManager-JNI: Input channel object '32da8d5 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:44.095  3936  3936 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@234f1f2 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:44.095  3936  3936 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@234f1f2 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:81)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-31 16:56:44.095  3936  3936 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-31 16:56:44.095  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9c5a531
+12-31 16:56:44.096   545  2050 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:44.097   545  1340 W WindowManager: Cannot find window which accessibility connection is added to
+12-31 16:56:44.097  7126  7142 V UiAutomation: Init UiAutomation@7c8e02b[id=16, displayId=0, flags=0]
+12-31 16:56:44.097   545  2012 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 16:56:44.098   545   966 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-31 16:56:44.098   545   966 I WindowManager: setOnBackInvokedCallback(): No window state for package:app.phoneagent
+12-31 16:56:44.085  7126  7126 W main    : type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:44.099   545  2061 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:44.085  7126  7126 W main    : type=1400 audit(0.0:75): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:56:44.777   545   637 D ActivityManager: freezing 1749 com.google.process.gservices
+12-31 16:56:45.101  7126  7126 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-31 16:56:45.103   545  2061 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:45.103   545  2061 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-31 16:56:45.104  7126  7126 D AndroidRuntime: Shutting down VM
+12-31 16:56:45.106   545   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:56:45.108  3936  3936 I PhoneAgent: Accessibility access is on.
+12-31 16:56:45.109  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@8ab1cfa
+12-31 16:56:45.109  3936  3936 V A11yInputMethod: CALL: onStartInput
+12-31 16:56:45.114  3936  3936 I PhoneAgent: TEST dot at 990,1776
+12-31 16:56:45.114  3936  3936 I PhoneAgent: Voice dot on. Microphone allowed.
+12-31 16:56:45.119   545  2061 D CoreBackPreview: Window{55478f2 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b962f9, mPriority=0, mIsAnimationCallback=false}
+12-31 16:56:45.149  3936  3936 I PhoneAgent: TEST face pieces ready
+12-31 16:56:45.980  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=208.0, y[0]=906.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=213684, downTime=213684, deviceId=-1, source=0x1002, displayId=0, eventId=-819751105 }
+12-31 16:56:45.982  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=208.0, y[0]=906.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=213684, downTime=213684, deviceId=-1, source=0x1002, displayId=0, eventId=-17291335 }
+12-31 16:56:45.983  3936  3936 I PhoneAgent: TEST signed out
+12-31 16:56:45.983  3936  3936 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-31 16:56:45.983  3936  3936 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-31 16:56:45.983  3936  3936 I CredManProvService: In CredentialProviderFrameworkImpl onClearCredential
+12-31 16:56:45.984   545  2050 I CredManSysService: starting clearCredentialState with callingPackage: app.phoneagent
+12-31 16:56:45.985   545  2050 I GetRequestSession: Provider session created and being added for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService}
+12-31 16:56:45.985   545  2050 I GetRequestSession: Provider session created and being added for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService}
+12-31 16:56:45.985   545  2050 I GetRequestSession: Provider session created and being added for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.RemoteService}
+12-31 16:56:45.989   545  2050 V SplashScreenExceptionList: SplashScreen checking exception for package app.phoneagent (target sdk:34) -> false
+12-31 16:56:45.990   908   973 V WindowManagerShell: Transition requested: android.os.BinderProxy@296674f TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=213692 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@39e3edc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{baffbe5 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:45.990   545  2050 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=app.phoneagent/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-31 16:56:45.991   908   991 D SplashScreenView: Build android.window.SplashScreenView{8697161 V.E...... ......ID 0,0-0,0}
+12-31 16:56:45.991   908   991 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-31 16:56:45.991   908   991 D SplashScreenView: Branding: view: android.view.View{7770486 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-31 16:56:45.995   545  2050 W WindowManager: Failed looking up window session=Session{a164c5e 908:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 16:56:46.004   545  1340 D CoreBackPreview: Window{b3fab33 u0 Splash Screen app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4a8a6ee, mPriority=0, mIsAnimationCallback=false}
+12-31 16:56:46.011  3936  4014 D EGL_emulation: app_time_stats: avg=3656.37ms min=16.18ms max=7296.56ms count=2
+12-31 16:56:46.020   425   425 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-31 16:56:46.041   545   545 D ActivityManager: sync unfroze 5438 com.google.android.gms for 6
+12-31 16:56:46.042  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@33c5152
+12-31 16:56:46.059   545  2012 W InputManager-JNI: Input channel object '55478f2 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:46.066   545  1340 W WindowManager: Failed looking up window session=Session{b54d5e 3936:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-31 16:56:46.066   545  1340 I WindowManager: setOnBackInvokedCallback(): No window state for package:app.phoneagent
+12-31 16:56:46.085  3936  3936 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-31 16:56:46.109   545   562 V WindowManager: Sent Transition #23 createdAt=12-31 16:56:45.987 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=213692 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{43d5550 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:46.109   545   562 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 16:56:46.109   545   562 V WindowManager:     info={id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c51e84 u0 app.phoneagent/.MainActivity)/@0x4967a02 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{161cf66 u0 app.phoneagent/.MainActivity)/@0x5479f4d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:46.115   908   973 V WindowManagerShell: onTransitionReady android.os.BinderProxy@296674f: {id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c51e84 u0 app.phoneagent/.MainActivity)/@0xeffc26a sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{161cf66 u0 app.phoneagent/.MainActivity)/@0x81e435b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:46.117   908   973 V WindowManagerShell: Playing animation for (#23)android.os.BinderProxy@296674f@0
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c683e82
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5fa6993
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@27bedd0
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@19d1c9
+12-31 16:56:46.117   908   973 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@35fc0ce
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@9d80bef
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e7a16fc
+12-31 16:56:46.117   908   973 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c51e84 u0 app.phoneagent/.MainActivity)/@0xeffc26a sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{161cf66 u0 app.phoneagent/.MainActivity)/@0x81e435b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:46.117   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9716d37, appThread = android.app.IApplicationThread$Stub$Proxy@41c72a4, debugName = LauncherToDream }}
+12-31 16:56:46.117   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }}
+12-31 16:56:46.117   908   973 V WindowManagerShell:  Delegate animation for #23 to null
+12-31 16:56:46.117   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:46.117   908   973 V WindowManagerShell: start default transition animation, info = {id=23 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{c51e84 u0 app.phoneagent/.MainActivity)/@0xeffc26a sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{161cf66 u0 app.phoneagent/.MainActivity)/@0x81e435b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:46.118   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@1f3ba37 animAttr=0x5 type=OPEN isEntrance=false
+12-31 16:56:46.139   545  2061 D CoreBackPreview: Window{fed9faa u0 app.phoneagent/app.phoneagent.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9fbe349, mPriority=0, mIsAnimationCallback=false}
+12-31 16:56:46.163   545   545 I ProviderClearSession: Remote provider responded with a valid response: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService}
+12-31 16:56:46.163   545   545 I GetRequestSession: Provider changed with status: COMPLETE, and source: REMOTE_PROVIDER
+12-31 16:56:46.163   545   545 I GetRequestSession: Provider has completion status
+12-31 16:56:46.170   908   993 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: [BaseCredentialProviderService]  [CONTEXT service_id=68 ]
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: cfv: Unsupported API.
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at nnr.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at nph.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at nph.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at chk.onClearCredentialState(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.service.credentials.CredentialProviderService$1$$ExternalSyntheticLambda2.accept(Unknown Source:8)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:310)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.os.Looper.loop(Looper.java:294)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-31 16:56:46.181  5438  5438 W Auth.Api.Credentials: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-31 16:56:46.187   545   545 I ProviderClearSession: Remote provider responded with a valid response: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService}
+12-31 16:56:46.187   545   545 I GetRequestSession: Provider changed with status: COMPLETE, and source: REMOTE_PROVIDER
+12-31 16:56:46.187   545   545 I GetRequestSession: Provider has completion status
+12-31 16:56:46.206   545   545 I GetRequestSession: Provider changed with status: CANCELED, and source: REMOTE_PROVIDER
+12-31 16:56:46.206   545   545 I GetRequestSession: Provider terminating status
+12-31 16:56:46.206   545   545 I RequestSession: finishing session with propagateCancellation false
+12-31 16:56:46.211  3936  3963 I CredManProvService: Clear result returned from framework: 
+12-31 16:56:46.327   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ab46e10 animAttr=0x4 type=OPEN isEntrance=true
+12-31 16:56:46.363   908   993 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-31 16:56:46.383   908   973 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:46.383   908   973 W Looper  : Slow dispatch took 269ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@739b92f m=0
+12-31 16:56:46.384   908   973 W Looper  : Slow delivery took 241ms wmshell.main h=android.os.Handler c=null m=1
+12-31 16:56:46.409   908   973 W Looper  : Drained
+12-31 16:56:46.413   908   973 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#23)android.os.BinderProxy@296674f@0
+12-31 16:56:46.416   908   973 V WindowManagerShell: Track 0 became idle
+12-31 16:56:46.416   908   973 V WindowManagerShell: All active transition animations finished
+12-31 16:56:46.418   545   562 V WindowManager: Finish Transition #23: created at 12-31 16:56:45.987 collect-started=0.016ms request-sent=2.62ms started=3.646ms ready=54.578ms sent=121.4ms finished=428.646ms
+12-31 16:56:46.443   545   562 I ActivityTaskManager: Displayed app.phoneagent/.MainActivity for user 0: +457ms
+12-31 16:56:46.452  3936  3936 I PhoneAgent: TEST setup step: Welcome
+12-31 16:56:46.481   908   990 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@aeac29d
+12-31 16:56:46.482   545  2050 W InputManager-JNI: Input channel object 'b3fab33 Splash Screen app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 16:56:46.483   545  2061 D CoreBackPreview: Window{b3fab33 u0 Splash Screen app.phoneagent EXITING}: Setting back callback null
+12-31 16:56:46.514   545   545 W AccessibilityManagerService:  wait for adding window timeout: 77
+12-31 16:56:46.559   545  2061 I ImeTracker: app.phoneagent:bbfb6269: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 16:56:46.559   545  2061 I ImeTracker: app.phoneagent:bbfb6269: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 16:56:46.562  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-31 16:56:46.562  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-31 16:56:46.562  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.phoneagent fieldId=0 fieldName=null extras=null}, false)
+12-31 16:56:46.562  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-31 16:56:46.563  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-31 16:56:46.592  3936  3936 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e965bc7
+12-31 16:56:46.593   545  2061 D CoreBackPreview: Window{152f9f u0 app.phoneagent/app.phoneagent.MainActivity}: Setting back callback null
+12-31 16:56:46.596   545  2061 W InputManager-JNI: Input channel object '152f9f app.phoneagent/app.phoneagent.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 16:56:46.597  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@5a8fe29
+12-31 16:56:46.597  3936  3936 V A11yInputMethod: CALL: doFinishInput
+12-31 16:56:46.597  3936  3936 V A11yInputMethod: CALL: onFinishInput
+12-31 16:56:49.491   545  3135 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 16:56:50.399   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:56:50.996   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:56:51.163   545   545 D OomAdjuster: Not killing cached processes
+12-31 16:56:52.066  7168  7168 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 16:56:52.066  7168  7168 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 16:56:52.075   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 16:56:52.076  7168  7169 I Gralloc4: mapper 4.x is not supported
+12-31 16:56:52.346     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 16:56:52.279   545  2050 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 pkg=the cmp=app.phoneagent/.TestReceiver (has extras) }
+12-31 16:56:52.280   545  2050 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 pkg=the cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 16:56:52.282  3936  3936 I PhoneAgent: Test command: run
+12-31 16:56:52.282  3936  3936 I PhoneAgent: TEST task refused: not signed in
+12-31 16:56:52.286   908   953 D KeyguardService: setOccluded(false)
+12-31 16:56:52.286   545  2061 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.phoneagent/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-31 16:56:52.286   908   953 D KeyguardViewMediator: setOccluded(false)
+12-31 16:56:52.286   908   908 D KeyguardViewMediator: handleSetOccluded(false)
+12-31 16:56:52.286   545   562 I ActivityManager: Broadcast completed: result=0
+12-31 16:56:52.287   908   973 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.phoneagent/app.phoneagent.MainActivity}
+12-31 16:56:52.323  3936  4014 D EGL_emulation: app_time_stats: avg=2941.21ms min=90.14ms max=5792.28ms count=2
+12-31 16:56:54.001   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:56:56.005   545  2050 D ActivityManager: sync unfroze 1749 com.google.process.gservices for 7
+12-31 16:56:56.313   545   562 D AutofillManagerService: Close system dialogs
+12-31 16:56:56.313   908   908 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-31 16:56:56.318   908   973 V WindowManagerShell: Transition requested: android.os.BinderProxy@5933de6 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=224021 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2719f27} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{808d5d4 com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:56.319   545   563 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 16:56:56.319   545   618 D OomAdjuster: Not killing cached processes
+12-31 16:56:56.319  1178  1178 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10400100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
+12-31 16:56:56.320   545   618 W ProcessStats: Tracking association SourceState{ffbf04b com.google.android.googlequicksearchbox:search/10130 BTop #10300} whose proc state 2 is better than process ProcessState{5458b06 com.google.android.googlequicksearchbox:interactor/10130 pkg=com.google.android.googlequicksearchbox} proc state 4 (24 skipped)
+12-31 16:56:56.321  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:56.321  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:56.324   545  1813 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-31 16:56:56.325  1178  2432 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=25, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@4cefcd0
+12-31 16:56:56.326   908   973 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-31 16:56:56.328  1767  2218 I AiAiEcho: Predicting[0]: 
+12-31 16:56:56.328  1767  2218 I AiAiEcho: EchoTargets: 
+12-31 16:56:56.328  1767  2218 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 16:56:56.328  1767  2218 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-31 16:56:56.329  1767  2218 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-31 16:56:56.330   908   908 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-31 16:56:56.330   545   562 D AutofillManagerService: Close system dialogs
+12-31 16:56:56.330   908   908 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-31 16:56:56.369   425   425 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-31 16:56:56.413   545   562 V WindowManager: Sent Transition #25 createdAt=12-31 16:56:56.315 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } baseActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} origActivity=null realActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} numActivities=1 lastActiveTime=224021 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fef54bc Task{fa1694e #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1a04c0d com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:56.413   545   562 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 16:56:56.413   545   562 V WindowManager:     info={id=25 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ebd906a Task{832db0e #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xc818411 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} m=TO_BACK f=NONE leash=Surface(name=Task=9)/@0x38d7731 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bbbee7a token=android.os.Binder@3b0baa5})/@0xf09ee15 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:56.415  1984  2763 I A       : Using proto config with mendel
+12-31 16:56:56.415  1984  2763 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-31 16:56:56.419   908   973 V WindowManagerShell: onTransitionReady android.os.BinderProxy@5933de6: {id=25 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a3d2a79} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2e1d37d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@19223be} m=TO_BACK f=NONE leash=Surface(name=Task=9)/@0x8455272 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bbbee7a token=android.os.Binder@3b0baa5})/@0xacf06c3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:56.419   908   973 V WindowManagerShell: Playing animation for (#25)android.os.BinderProxy@5933de6@0
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c683e82
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5fa6993
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@27bedd0
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@19d1c9
+12-31 16:56:56.419   908   973 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@35fc0ce
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@9d80bef
+12-31 16:56:56.419   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e7a16fc
+12-31 16:56:56.419   908   973 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=25 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a3d2a79} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x2e1d37d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@19223be} m=TO_BACK f=NONE leash=Surface(name=Task=9)/@0x8455272 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{bbbee7a token=android.os.Binder@3b0baa5})/@0xacf06c3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:56.419   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9716d37, appThread = android.app.IApplicationThread$Stub$Proxy@41c72a4, debugName = LauncherToDream }}
+12-31 16:56:56.419   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }}
+12-31 16:56:56.419   908   973 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }}
+12-31 16:56:56.419   908   973 V WindowManagerShell:  Delegate animation for #25 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }
+12-31 16:56:56.426   908   973 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@e7a16fc
+12-31 16:56:56.440   908   993 D EGL_emulation: app_time_stats: avg=16020.88ms min=16020.88ms max=16020.88ms count=1
+12-31 16:56:56.444  1984  2763 I A       : Using proto config with mendel
+12-31 16:56:56.470   908   973 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#25)android.os.BinderProxy@5933de6@0
+12-31 16:56:56.472   545   562 V WindowManager: Finish Transition #25: created at 12-31 16:56:56.315 collect-started=0.021ms request-sent=2.652ms started=5.449ms ready=5.433ms sent=97.328ms finished=156.262ms
+12-31 16:56:56.474   908   973 V WindowManagerShell: Track 0 became idle
+12-31 16:56:56.474   908   973 V WindowManagerShell: All active transition animations finished
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil:  query= size=15
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ford dealer misdiagnoses powerboost part,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=ford dealer misdiagnoses powerboost part searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: f5e7aa9c-ada3-4dc1-baad-75e2d1d874f8
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAFIAfAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAADAAECBAUGB//EAEIQAAEDAgQCBwQDDgcAAAAAAAECAxEABAUSITFBUQYTImFxgZEUMpPRkqHBFSMzQ1JTVGJyc7HC4fAkJSZCg7Lx/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECBAMF/8QAKhEAAgECBAQHAAMAAAAAAAAAAAECAxEEElFSMUFCkQUTFCFhoeEiksH/2gAMAwEAAhEDEQA/APM3HkvulaSopOkq3rXax3EQqU3BBO8JTznlzrnrT8H51q2Fnc3istqwt1XJIoSb4CbS92aZxW9etvZ3HyWSACnKkTG2sTwqwjErtTiXTcLzpQGwr9UGQPXWs122uLRZbuWVtrHBQojaqTTXEuLTV0a6MRvDH+KeEGRCyI3+Zp03dwCSLh0KKchOczl5eHdVFs0dJpDLYun+rydapKdZCTGaTrPPzo6b24LZbLyoJzHmSOZ3qkiYNTToPKqsSWAo6a1MLNCTUposK5Mud9QK6Y1GiwXHJqJpzUFHSnYBlUM0e4YftwkvsuN5xKc6CJ8Kqk60rCucZZJKkpSNyqK9xwnCWrPoxh71gHMrf3666s5VOCDpPGOXjXk2OYMjAsSNk0+p4BIXnUkA612GFdNrtOHNWiGmnAlsoWhSoERsEgazzqkrxcSW7SUjo+kpTjGAqXcw4beEIdygr1kAlQ3GnLQ67THI4FjGH2mHKtr63W9KlaIbEdoRJObtRpAgcdddFc9JLn2J9lZyKeKSGwfc01EDYa8ftoGG4nh7LFqi5s1OOMxLiSAdFqVoZ7wPKh3SSYR4tr34dzV9vwFp0NjDg6kCS4iTKjkOkkaA9YI4gJozWL4OhtxtGGqyue8IEHRW0qMHUDmIJnWKyzfYau3W2i0UDKi32RCQRAHvbgwc25jbXSgjhUnQ0b523euiu1a6tspAiAmSNzAJjwmhJ8KCjgP74UVEmmhB0idzUyKGDFSK6oQxFDJqRVUCQaAHmolUHaaaaiVQQdNOdAjSxzFmr8xb26WW1LLq+yASs76jcQB371iKVrV2/ubd0JFtaBjUqX2yqSeA5JHAanmTWcpWtAgVwsdKMSfxG2t/ZkKgLC3AZIETOnCB5UROAL/PN/TT86r9Fz/k1z3PD+FaNxe29j2HCC5xAGYg8o+013tSjGOaN21fjYxVKtXNLLK1na1r8l8g0YC5wdT9JPzoyMBc/LB8x86lhd+L5xSAyEEe6pJ3PI9/hXR2OGOXVmm4bUiC4puDwypCiSeAifSkqlB9H2VBYiS9qi/r+mE3gToPvT5ijowR6eP1d3fW+xgz7i8hUyNUg9qQCQCNp4KH18qQw0hhDhcazLSpaAntSEiTqNNhTzUdv2XkxG9dv0xEYLcSISv+4oqMFuiNGnT4Iq82lJg5Uwe7wqwlLegyJ4cKalR2/ZLp4nlNdv0zfuHefo9x5NGm+4d5+j3PwVVsJQ1H4NHpTltr82j0qs9DaR5eL3rsYpwO8/R7n4KqicFux+JfH/Ea2ShvghPpTBCeVGahtZShi9y7GKcGufzT3wjUFYPcfkOfDNdCEJ5fXTlI7/U082H2s5uON5Sj2OXVgz/Jf0DVN3DX0rIia7IpHNX0jVV/KsNlwZjlIlWpjMqu1GjQru0U0ZcRisVhUpVLNPQ8+6LKnB7z96Psqw1cNYV0kNzcWpumX1FxAICt1ZpEgiRqnbnqNDQMFxGwcFwyhr2RtzLAEHUcdIrYZXbBOUXaFJmcq0HT5eVZZUZVYwcOStxWpqlUVOc82t+D0Xwy09c2K8WQnBbG5t8PSEx1wgpjc6knhz38q18PtLhy2D7Ly0an3dEpAiZMyOGgB4VjoLREJuWQniAlWvnE1Yaygdm4a1/WI+ym8NXbu19oKOIowu27N/DNsWl+0gK68gZSvRxQgCAT5SAeNSSw6A+x7UsJbWUlEkIVAKue3ZNZrbigQRcIkbHrYooWoknrEGd/vydfr7z60vTVdp39ZQ3o0G8NuSpQXkbO4zLGuoFJu1eVbouAnsKJA8hv9R9DVdLz8gh1Wmoh8GNZ586m05ct/gy4mAQMqv6959al0ai5FLFUX1ruWnrZ1lKitI7IBMKBjQH+YetO7butIK15QArLIO+8HwOU60LrLtaSlQfWkkSMpPL5D0HKnK7haMq0PlIygAtnYAgcOEn1peXPQfqKO9dyFSSKYApHaQseKTS6xA3MeNPy56MrzqW5dwlMe6odc3+Wn1puuRoUuAEbEKpZJaBni+ZImfCs+6XlSz+wf+6q0HrkvEFxxJjYCAO/QVlXxgMfu/5lVv8ADk1Nnj+MfyjBfP8Ah5tizKLfEnm2lFSQdFERm766LDOjDGJsWCrTE2mXnkpDqHnkKUFGdQkQQJAAkknNsIg8kX1XLilqAB2iutssEwpGF2N67ijlvdPglvtBICwRG40AJImeEyK8qC9j2YpqKTLbfQ64IaLeK2x61SUpBCplSkpCTAMKBVqOHfRrfohiqnEgXTOUjMSM85ZOwKRroZE6f7ooLvRywsVh+16QNJdQgvNq7AJAAKVDtzB258QCK5xl5xHuLWj9lUVdykrnVo6PYolBUX0yM3ZnjCSlMmO0cw7u87UzOE4v7ebNam0rSJUsupKRqRuDqZSRA10OlYLeIXgTlTd3ATlyQHVRlO4327qOxil8y4pxu8fStacqlBwyQTJB8yT50Z5aiyLQv3oxDDn+ovWy07lCsqoOhnlUE3r07j0o9pijDzL6sVUp55Z3LKVqWnKoQFH3TJBnu41c/wBOOOqyuONNyYHbUSIHdprPP0qlVnqJ04bSkL56RtvyqacReH9CatJRgikKQHyglSgl0qUSASjKSCkbdsmO8CdKMzZYJDbntxUIUS24sJgRoSYHhG86jSqVaoupkOhSfSionF7kbLWPBZqacbux+Ne+KadNrh7OLW7SrhL1soKKiViJ7QTJSdAYSdwQFaxE1tY7YJbxBSMGwpu8ssqcrimVAzxEpUNO/wD9qvU1V1HN4LDvjBGN93rofjnviGkcfuOK3D4maoYq20zfONsEZBGiV5glUAqSFcQDInjFDw9hFzdBteaMpMJOpgeB/gar1VbUh+HYV9CNE487xJPilJ+yqb+LOOuFahJ76WMWrVuG3GUlAWSMsyIAGo358z41mTSliqr4sdPA4eDvGCOUttleNWm96VKsqNpYQdKImlSqgCI4UUbUqVIAqaIj3qVKmAUbVLjSpUxDingRSpUAI0M09KgRBxxbpK3VqWs7qUZJoZNKlSGf/9k=,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=rockstar games gta vi,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=rockstar games gta vi searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestio
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=michigan education tax credit,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=michigan education tax credit searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 4ebc4045-707f-4f79-b7d8-a992948521c9
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=peak design edc phone accessories,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=peak design edc phone accessories searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 2f2afed2-36c4-4d64-8893-5c0adcef4a6a
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=dunkin banana bread donut,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=dunkin banana bread donut searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1410e092-c90c-49c1-bdd8-6c490c3c2ae2
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=fantasy football kickers week 17,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=fantasy football kickers week 17 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a39fa18b-68c2-4167-9bbd-a437d8cb75a0
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt crossword answers,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=nyt crossword answers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a6aa8fb2-d18f-4806-8426-7397124f3638
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=adenoviruses,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=adenoviruses searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 4244eef7-b6b1-4707-8318-54e59f801663
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mongolian buddhist leader,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=mongolian buddhist leader searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 587bc094-cc6a-4e05-924e-09cd662755f6
+12-31 16:56:56.510  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=iphone malware,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=iphone malware searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 55bb3c2f-f529-44a6-b158-2e28c3fe8c5a
+12-31 16:56:56.511  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=jamie dimon ai job advice,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=jamie dimon ai job advice searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 71c03553-58af-4f69-9ae1-297f95eea742
+12-31 16:56:56.511  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=rockets vs warriors where to watch,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=rockets vs warriors where to watch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 130869d7-a60f-47bb-a8b5-2ae7bd6519b4
+12-31 16:56:56.511  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt connections hints,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=nyt connections hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 8ea0c9ac-1e61-4605-8b14-8f0a76ccecef
+12-31 16:56:56.511  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=project zomboid valve steam cut,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=project zomboid valve steam cut searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 9bc3b415-43a5-4656-89ed-b7b1af9805f8
+12-31 16:56:56.511  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=oreo,group_id=web69520,response_id=86a7b5b9-6822-48f2-b68f-711dbf118945,support_query_builder=false,} searchAction=oreo searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e54b2388-fd6e-48d1-a302-07972afa4df9
+12-31 16:56:56.602  6914  6914 V AppLifecycleTracker: App foreground state unchanged: inForeground ? false
+12-31 16:56:56.602   545  2061 I ImeTracker: com.google.android.apps.nexuslauncher:c254353b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 16:56:56.602   545  2061 I ImeTracker: com.google.android.apps.nexuslauncher:c254353b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 16:56:56.609  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-31 16:56:56.613  3936  3962 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 16:56:56.617  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-31 16:56:56.617  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-31 16:56:56.618  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-31 16:56:56.618  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-31 16:56:56.623  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@7a0c399
+12-31 16:56:56.623  3936  3936 V A11yInputMethod: CALL: onStartInput
+12-31 16:56:56.644   545   637 D ActivityManager: freezing 1649 com.google.android.apps.wellbeing
+12-31 16:56:56.793   908   993 D EGL_emulation: app_time_stats: avg=27948.05ms min=27948.05ms max=27948.05ms count=1
+12-31 16:56:56.847   545   545 W AccessibilityManagerService:  wait for adding window timeout: 49
+12-31 16:56:57.003   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:56:58.384  7185  7185 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 16:56:58.384  7185  7185 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 16:56:58.668     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 16:56:58.398   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 16:56:58.403  7185  7186 I Gralloc4: mapper 4.x is not supported
+12-31 16:56:59.080   545  2314 W ActivityTaskManager: callingPackage for (uid=2000, pid=7189) has no WPC
+12-31 16:56:59.085   545  2314 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.phoneagent/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-31 16:56:59.086   908   973 V WindowManagerShell: Transition requested: android.os.BinderProxy@b48bdca TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=224020 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c088b3b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4b17258 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:59.092   908   990 V SnapshotDrawerUtils: Drawing snapshot surface sizeMismatch=true
+12-31 16:56:59.094   545  2314 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+12-31 16:56:59.096   908   973 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{app.phoneagent/app.phoneagent.MainActivity}
+12-31 16:56:59.100   545   562 V WindowManager: Sent Transition #26 createdAt=12-31 16:56:59.082 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.phoneagent/.MainActivity } baseActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} topActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} origActivity=null realActivity=ComponentInfo{app.phoneagent/app.phoneagent.MainActivity} numActivities=1 lastActiveTime=224020 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{43d5550 app.phoneagent.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:56:59.100   545   562 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 16:56:59.100   545   562 V WindowManager:     info={id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a11556d Task{2ba92a7 #9 type=standard A=10192:app.phoneagent}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x38d7731 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{ebd906a Task{832db0e #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc818411 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:59.100   425   425 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-31 16:56:59.100   908   973 V WindowManagerShell: onTransitionReady android.os.BinderProxy@b48bdca: {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c333c22} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xd6aa017 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@26f26b3} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbf75c04 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:59.100   908   973 V WindowManagerShell: Playing animation for (#26)android.os.BinderProxy@b48bdca@0
+12-31 16:56:59.100   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@c683e82
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5fa6993
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@27bedd0
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@19d1c9
+12-31 16:56:59.101   908   973 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@35fc0ce
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@9d80bef
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e7a16fc
+12-31 16:56:59.101   908   973 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c333c22} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xd6aa017 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@26f26b3} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbf75c04 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:59.101   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9716d37, appThread = android.app.IApplicationThread$Stub$Proxy@41c72a4, debugName = LauncherToDream }}
+12-31 16:56:59.101   908   973 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9e2f80d, appThread = android.app.IApplicationThread$Stub$Proxy@445c3c2, debugName = QuickstepLaunchHome }}
+12-31 16:56:59.101   908   973 V WindowManagerShell:  Delegate animation for #26 to null
+12-31 16:56:59.101   908   973 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:59.101   908   973 V WindowManagerShell: start default transition animation, info = {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c333c22} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xd6aa017 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@26f26b3} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbf75c04 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 16:56:59.102   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@400a3e9 animAttr=0x13 type=OPEN isEntrance=false
+12-31 16:56:59.102   908   973 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@c9c279c animAttr=0x12 type=OPEN isEntrance=true
+12-31 16:56:59.102   908   973 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@fe4c185
+12-31 16:56:59.123   908   973 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#26)android.os.BinderProxy@b48bdca@0
+12-31 16:56:59.129   545   562 V WindowManager: Finish Transition #26: created at 12-31 16:56:59.082 collect-started=0.017ms request-sent=2.791ms started=10.359ms ready=13.148ms sent=17.591ms finished=46.616ms
+12-31 16:56:59.134   908   973 V WindowManagerShell: Track 0 became idle
+12-31 16:56:59.134   908   973 V WindowManagerShell: All active transition animations finished
+12-31 16:56:59.151  1178  2252 D EGL_emulation: app_time_stats: avg=441.89ms min=36.61ms max=2297.00ms count=6
+12-31 16:56:59.165   908   993 D EGL_emulation: app_time_stats: avg=1356.27ms min=19.82ms max=2692.72ms count=2
+12-31 16:56:59.278  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.278  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.278  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.279  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.279  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.279  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.280  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.280  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.280  1178  1197 W System  : A resource failed to call release. 
+12-31 16:56:59.337  1984  3366 I PBSessionCacheImpl: Deleted sessionId[8727522994255015] from persistence.
+12-31 16:56:59.341  1984  2763 W SearchServiceCore: Abort, client detached.
+12-31 16:56:59.345  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:59.346  1107  1418 D BtGatt.ScanManager: uid 10125 isForeground true scanMode -1
+12-31 16:56:59.349   545  2061 I ImeTracker: app.phoneagent:ab8d4a67: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 16:56:59.349   545  2061 I ImeTracker: app.phoneagent:ab8d4a67: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 16:56:59.350  3936  7163 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 16:56:59.350  1178  2432 D OneSearchSuggestProvider: Shut down the binder channel
+12-31 16:56:59.350  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@1b3a8c5
+12-31 16:56:59.351  3936  3936 V A11yInputMethod: CALL: doFinishInput
+12-31 16:56:59.351  3936  3936 V A11yInputMethod: CALL: onFinishInput
+12-31 16:56:59.353  1178  1520 I IPCThreadState: oneway function results for code 2 on binder at 0x769e6b8aa040 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-31 16:56:59.353  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-31 16:56:59.354  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-31 16:56:59.354  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.phoneagent fieldId=0 fieldName=null extras=null}, false)
+12-31 16:56:59.354  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-31 16:56:59.354  1636  1636 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-31 16:56:59.359  1178  1222 I ImeTracker: com.google.android.apps.nexuslauncher:327f0896: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-31 16:56:59.359  1178  1222 I ImeTracker: com.google.android.apps.nexuslauncher:327f0896: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-31 16:56:59.375   908   993 D EGL_emulation: app_time_stats: avg=2581.66ms min=2581.66ms max=2581.66ms count=1
+12-31 16:57:00.020  1767  2218 I AiAiEcho: Predicting[0]: 
+12-31 16:57:00.020  1767  2218 I AiAiEcho: EchoTargets: 
+12-31 16:57:00.020  1767  2218 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 16:57:00.020  1767  2218 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-31 16:57:00.021  1767  2218 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-31 16:57:00.036   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:57:00.036   908   908 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-31 16:57:00.399   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:57:01.216   545   637 D ActivityManager: freezing 5438 com.google.android.gms
+12-31 16:57:02.085   545  3135 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 16:57:03.008   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:57:05.389  2800  3791 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.389  2800  2800 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.390  2800  2800 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.390   545   574 D OomAdjuster: Not killing cached processes
+12-31 16:57:05.391  2800  2800 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-31 16:57:05.391  2800  2800 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.391  2800  2800 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.392  2800  2800 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.392  2800  2800 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@13855a4 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.393  2800  2800 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@13855a4 added [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.394  2800  2800 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4999 [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:05.394  2800  2800 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4999 millis [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:06.604   545   637 D ActivityManager: freezing 6914 com.google.android.deskclock
+12-31 16:57:09.346  1984  2763 I WorkerManager: dispose()
+12-31 16:57:09.346  1984  2763 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-31 16:57:10.399   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:57:10.399  2800  3791 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@13855a4 [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.400  2800  2800 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-31 16:57:10.401  2800  3791 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.404  2800  3791 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-31 16:57:10.404  2800  3791 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 16:57:10.405  2800  3791 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 16:57:10.408  2800  7196 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-31 16:57:10.408  2800  7196 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-31 16:57:10.417  2800  7196 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 16:57:10.417  2800  7196 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 16:57:10.418  2800  3791 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.418  2800  3791 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.418  2800  3791 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.419  2800  3791 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 16:57:10.419   908   993 D EGL_emulation: app_time_stats: avg=3743.90ms min=27.33ms max=10379.85ms count=3
+12-31 16:57:10.420  2800  3791 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 16:57:10.428  2800  7196 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 16:57:10.428  2800  7196 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 16:57:10.430  2800  3791 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:10.432  1135  1162 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 16:57:10.433  1135  1162 D SmsNumberUtils: destAddr is not formatted.
+12-31 16:57:10.433  1135  1162 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 16:57:10.452  2800  3791 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-31 16:57:10.955  2800  2800 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-31 16:57:14.187  7200  7200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 16:57:14.191  7200  7200 I AndroidRuntime: Using default boot image
+12-31 16:57:14.191  7200  7200 I AndroidRuntime: Leaving lock profiling enabled
+12-31 16:57:14.193  7200  7200 I app_process: Core platform API reporting enabled, enforcing=false
+12-31 16:57:14.193  7200  7200 I app_process: Using CollectorTypeCC GC.
+12-31 16:57:14.248  7200  7200 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 16:57:14.255  7200  7200 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-31 16:57:14.255  7200  7200 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-31 16:57:14.260  7200  7200 W app_process: Unexpected CPU variant for x86: x86_64.
+12-31 16:57:14.260  7200  7200 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 16:57:14.261  7200  7200 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-31 16:57:14.262  7200  7200 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-31 16:57:14.272  7200  7200 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 16:57:14.272  7200  7200 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 16:57:14.272  7200  7200 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 16:57:14.273  7200  7200 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 16:57:14.275  7200  7200 D UiAutomationConnection: Created on user UserHandle{0}
+12-31 16:57:14.275  7200  7200 I UiAutomation: Initialized for user 0 on display 0
+12-31 16:57:14.275  7200  7200 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-31 16:57:14.276   545   618 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-31 16:57:14.276   545   618 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-31 16:57:14.269  7200  7200 W main    : type=1400 audit(0.0:76): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:57:14.278   545   618 D OomAdjuster: Not killing cached processes
+12-31 16:57:14.278  3936  3936 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@e92ab1c that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:57:14.278  3936  3936 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@e92ab1c that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:81)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-31 16:57:14.278  3936  3936 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-31 16:57:14.279   545   618 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:57:14.281  7200  7216 V UiAutomation: Init UiAutomation@6d6f879[id=18, displayId=0, flags=0]
+12-31 16:57:14.281   545   618 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:57:14.269  7200  7200 W main    : type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:57:14.269  7200  7200 W main    : type=1400 audit(0.0:78): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-31 16:57:15.026   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:57:15.283  7200  7200 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@179e0; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 2337 - 1080, 2378); boundsInWindow: Rect(0, 2337 - 1080, 2378); packageName: app.phoneagent; className: android.widget.TextView; text: by continuing you agree to the terms and privacy policy; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-31 16:57:15.284  7200  7200 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-31 16:57:15.286   545   618 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:57:15.286   545   618 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-31 16:57:15.287  7200  7200 D AndroidRuntime: Shutting down VM
+12-31 16:57:15.288   545   545 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-31 16:57:15.291  3936  3936 I PhoneAgent: Accessibility access is on.
+12-31 16:57:15.292  3936  3936 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@853727
+12-31 16:57:15.292  3936  3936 V A11yInputMethod: CALL: onStartInput
+12-31 16:57:16.163  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=577.0, y[0]=2258.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=243867, downTime=243867, deviceId=-1, source=0x1002, displayId=0, eventId=-1072390597 }
+12-31 16:57:16.165  1178  1178 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=577.0, y[0]=2258.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=243867, downTime=243867, deviceId=-1, source=0x1002, displayId=0, eventId=-670941893 }
+12-31 16:57:16.166  3936  7229 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-31 16:57:16.621  3936  7229 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-31 16:57:16.709  3936  7229 D FirebaseAuth: Notifying id token listeners about user ( lLOa75A5dVOlaIuMeLh5qWB8Mjr2 ).
+12-31 16:57:16.709  3936  7229 D FirebaseAuth: Notifying auth state listeners about user ( lLOa75A5dVOlaIuMeLh5qWB8Mjr2 ).
+12-31 16:57:16.709  3936  3936 I PhoneAgent: TEST sign in: anonymous account for the test build
+12-31 16:57:16.709  3936  3936 I PhoneAgent: TEST signed in: test
+12-31 16:57:16.733  3936  3936 I PhoneAgent: TEST dot at 990,1776
+12-31 16:57:16.735  3936  3936 I PhoneAgent: Voice dot on. Microphone allowed.
+12-31 16:57:16.766   545   618 D CoreBackPreview: Window{345e7e8 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a077ee7, mPriority=0, mIsAnimationCallback=false}
+12-31 16:57:16.851  3936  3936 I PhoneAgent: TEST face pieces ready
+12-31 16:57:16.862  3936  3936 I PhoneAgent: TEST setup step: Access
+12-31 16:57:17.185  3936  3936 I PhoneAgent: TEST setup step: Mic
+12-31 16:57:17.212  3936  4014 D EGL_emulation: app_time_stats: avg=2553.45ms min=23.66ms max=16881.83ms count=7
+12-31 16:57:17.812  3936  6582 I PhoneAgent: TEST credits: used 0 of 300
+12-31 16:57:18.266  5365  5704 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+12-31 16:57:18.266  5365  5704 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+12-31 16:57:20.399   908   908 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 16:57:21.035   908   908 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 16:57:23.007     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-31 16:57:23.069   545  2012 D ConnectivityService: requestNetwork for uid/pid:10131/2800 activeRequest: null callbackRequest: 144 [NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 16:57:23.071   545   831 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 16:57:23.071   545   831 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 16:57:23.071   545   831 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 16:57:23.071   545   838 D ConnectivityService: NetReassign [145 : null → 101] [c 0] [a 1] [i 0]
+12-31 16:57:23.071   545   831 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-31 16:57:23.071  2800  2800 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-31 16:57:23.072  2800  3000 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-31 16:57:23.072  2800  2947 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-31 16:57:23.075   545  2061 D ActivityManager: sync unfroze 5438 com.google.android.gms for 6
+12-31 16:57:23.075   545  2061 D OomAdjuster: Not killing cached processes
+12-31 16:57:23.078  5438  5725 W FastPairSliceProvider: Runnable[AutoUnpinRunnable] was delayed for 30:03.307 [CONTEXT service_id=49 ]
+12-31 16:57:23.078  5438  5725 I FastPair: ServiceBindHelper: auto unpin triggered, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-31 16:57:23.078  5438  5725 I FastPair: ServiceBindHelper.onSliceUnpinned, unpin slice, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-31 16:57:23.078  5438  5438 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 16:57:23.078  5438  5438 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 16:57:23.086  5438  5438 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 16:57:23.086  5438  5438 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 16:57:23.087  5438  5438 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-31 16:57:23.088  5438  5521 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-31 16:57:23.088  5438  5521 E constellation: acwp: Stored private key deleted
+12-31 16:57:23.088  5438  5521 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-31 16:57:23.088  5438  5521 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-31 16:57:23.088  5438  5521 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-31 16:57:23.088  5438  5521 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-31 16:57:23.088  5438  5521 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-31 16:57:23.088  5438  5521 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-31 16:57:23.088  5438  5521 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-31 16:57:23.088  5438  5521 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 16:57:23.088  5438  5521 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-31 16:57:23.088  5438  5521 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 16:57:23.088  5438  5521 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 16:57:23.088  5438  5521 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 16:57:23.088  5438  5521 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-31 16:57:23.088  2800  3000 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-31 16:57:23.089  2800  2947 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-31 16:57:23.090  2800  2931 I WM-WorkerWrapper: Worker result RETRY for Work [ id=1d50e951-ad40-4cc9-8823-a1ba265e7303, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-31 16:57:24.236  7237  7237 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 16:57:24.236  7237  7237 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 16:57:24.252   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 16:57:24.252  7237  7238 I Gralloc4: mapper 4.x is not supported
+12-31 16:57:24.522     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 16:57:24.689     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7239 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
