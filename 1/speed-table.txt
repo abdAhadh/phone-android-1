@@ -1,0 +1,12 @@
+case | start talking | first words | intent word said | first action | sentence ends | before the end?
+fresh, talking at 0 s | 0 | 782 | 3460 | first action (open_app, while you were still talking) at 6820 ms | 10505 | yes
+fresh, talking at 0.5 s | 500 | 1327 | 5839 | first action (open_app by realtime voice, while you were still talking) at 7745 ms | 11479 | yes
+fresh, talking at 2 s | 2000 | 2918 | 7543 | first action (open_settings, while you were still talking) at 12515 ms | 12062 | no
+after a stop, at 0 s | 0 | 859 | 5339 | first action (open_app, while you were still talking) at 9782 ms | 10979 | yes
+after a stop, at 0.5 s | 500 | 1303 | 6043 | first action (open_settings by realtime voice, while you were still talking) at 8307 ms | 10562 | yes
+after a stop, at 2 s | 2000 | 3085 | 5460 | first action (open_app, while you were still talking) at 11985 ms | 12505 | yes
+after a long idle, at 0 s | 0 | 748 | 5543 | first action (open_settings, while you were still talking) at 9621 ms | 10062 | yes
+after a long idle, at 0.5 s | 500 | 1191 | 3960 | first action (open_app by realtime voice, while you were still talking) at 4707 ms | 11005 | yes
+after a long idle, at 2 s | 2000 | 2628 | 7339 | first action (open_app, while you were still talking) at 8275 ms | 12979 | yes
+slow network, at 0 s | 0 | 1764 | 3460 | first action (open_app by realtime voice, while you were still talking) at 9674 ms | 10505 | yes
+missed before the end: 1; first words over 2 s: 0
