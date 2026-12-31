@@ -70,9 +70,12 @@ final class VoiceDot {
     private long stickySince, stickyLastSpeech;
     private static final long STICKY_IDLE_MS = 120000;   // nobody spoke for 2 minutes: stop listening
     private static final String GREETING = "Hey, how can I help you?";
-    private volatile long lastLoudAt;
+    private volatile long lastLoudAt, wordsChangedAt;
+    private volatile String lastSeg = "";
     private int noiseFloor = 600;   // the room's loudness (mic thread only)
     private volatile boolean heardSpeech;
+    private volatile int lastPeak;
+    private volatile boolean endPosted;
     // Drag to the close target to hide the dot.
     private CloseTarget closeTarget;
     private boolean tempShown;
@@ -87,11 +90,7 @@ final class VoiceDot {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, svc.getResources().getDisplayMetrics());
     }
 
-    private DisplayMetrics screen() {
-        DisplayMetrics dm = new DisplayMetrics();
-        wm.getDefaultDisplay().getRealMetrics(dm);
-        return dm;
-    }
+    private DisplayMetrics screen() { return Screen.real(svc, wm); }
 
     // ------------------------------------------------------------------ show / hide
 
@@ -121,26 +120,64 @@ final class VoiceDot {
         shownLook = null; showLook();
         reportPosition();
         updateGaze("shown");
+        watchDisplay(true);
         logVoice();
         maybeTutorial();
-        if (useLive()) { LiveTranscriber.prewarm(svc, vocabulary()); RealtimeEars.prefetch(svc); keepWarm(); }
+        if (useLive()) { warmUp("dot shown"); keepWarm(); }
+        LiveTranscriber.warmLost = new Runnable() { @Override public void run() { if (dot != null && inWarmWindow()) warmUp("warm connection was closed"); } };
+        watchScreen(true);
     }
 
     /**
-     * Keeps a voice connection open and ready while the dot is on screen and was used in the last 20 minutes, so the
-     * first words show as soon as they're said (connecting took about a second). A connection older than 4 minutes is replaced.
+     * Keeps the voice connections (the transcriber and realtime voice) open and ready, so a tap never waits for one
+     * (Dec 31 traces: 6 to 7 s to the first words after a stop or an idle phone). They are kept while the screen is on
+     * and the dot was used, or the screen came on, in the last 20 minutes; each is replaced before it is 4 minutes
+     * old. An open connection costs nothing while no audio is sent; each new one is one token from Pilot's server.
      */
-    private long lastUsedAt = SystemClock.uptimeMillis();
+    private long lastUsedAt = SystemClock.elapsedRealtime(), screenOnAt = SystemClock.elapsedRealtime();
+    private boolean inWarmWindow() {
+        long now = SystemClock.elapsedRealtime();   // counts while the phone sleeps (uptimeMillis doesn't)
+        return now - Math.max(lastUsedAt, screenOnAt) < 20 * 60 * 1000L && screenOn();
+    }
+    private boolean screenOn() {
+        android.os.PowerManager pm = (android.os.PowerManager) svc.getSystemService(android.content.Context.POWER_SERVICE);
+        return pm == null || pm.isInteractive();
+    }
+    static int warmUps;   // for the cost report: connections opened ahead of time since the app started
+    private void warmUp(String why) {
+        if (dot == null || !useLive()) return;
+        warmUps++;
+        AgentLog.add("Voice: keeping the connections ready (" + why + ")");
+        LiveTranscriber.prewarm(svc, vocabulary());
+        RealtimeEars.prefetch(svc);
+        RealtimeEars.prewarm(svc);
+    }
     private final Runnable warmTick = new Runnable() {
         @Override public void run() {
             main.removeCallbacks(this);
-            if (dot == null || !useLive()) return;
-            if (SystemClock.uptimeMillis() - lastUsedAt > 20 * 60 * 1000L) return;
-            LiveTranscriber.prewarm(svc, vocabulary());
+            if (dot == null || !useLive() || !inWarmWindow()) return;
+            LiveTranscriber.prewarm(svc, vocabulary());   // no-ops while the warm ones are fresh
+            RealtimeEars.prewarm(svc);
             main.postDelayed(this, 60 * 1000L);
         }
     };
     private void keepWarm() { main.removeCallbacks(warmTick); main.postDelayed(warmTick, 60 * 1000L); }
+
+    /** The screen coming on (or the phone unlocked) gets the connections ready before the first tap. */
+    private android.content.BroadcastReceiver screenWatch;
+    private void watchScreen(boolean on) {
+        if (screenWatch != null) { try { svc.unregisterReceiver(screenWatch); } catch (Exception ignored) { } screenWatch = null; }
+        if (!on) return;
+        screenWatch = new android.content.BroadcastReceiver() {
+            @Override public void onReceive(android.content.Context c, android.content.Intent i) {
+                screenOnAt = SystemClock.elapsedRealtime();
+                if (dot != null && useLive()) { warmUp(android.content.Intent.ACTION_USER_PRESENT.equals(i.getAction()) ? "unlocked" : "screen on"); keepWarm(); }
+            }
+        };
+        android.content.IntentFilter f = new android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_ON);
+        f.addAction(android.content.Intent.ACTION_USER_PRESENT);
+        try { svc.registerReceiver(screenWatch, f); } catch (Exception e) { screenWatch = null; }
+    }
 
     /** Gemini's live transcription through Pilot's server (the only voice engine). */
     private boolean useLive() { return Server.configured(svc); }
@@ -161,6 +198,9 @@ final class VoiceDot {
         cancelListening();
         hideBubble();
         hideCloseTarget();
+        watchDisplay(false);
+        watchScreen(false);
+        LiveTranscriber.warmLost = null;
         if (dot != null) { try { wm.removeView(dot); } catch (Exception ignored) { } dot = null; }
         svc.dotGone();
     }
@@ -251,10 +291,34 @@ final class VoiceDot {
             android.graphics.Insets in = m.getWindowInsets().getInsetsIgnoringVisibility(
                     android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
             Rect b = m.getBounds();
-            r.set(b.left + in.left, b.top + in.top, b.right - in.right, b.bottom - in.bottom);
+            // The service's window metrics can stay portrait after a turn (see Screen): then the whole screen is used.
+            if ((b.width() > b.height()) == (dm.widthPixels > dm.heightPixels)) r.set(b.left + in.left, b.top + in.top, b.right - in.right, b.bottom - in.bottom);
         } catch (Exception ignored) { }
         return r;
     }
+
+    /** Rotation, fold and unfold come as display changes (the service's own configuration call didn't come on the emulator). */
+    private android.hardware.display.DisplayManager.DisplayListener displayWatch;
+    private void watchDisplay(boolean on) {
+        android.hardware.display.DisplayManager dmgr = (android.hardware.display.DisplayManager) svc.getSystemService(android.content.Context.DISPLAY_SERVICE);
+        if (dmgr == null) return;
+        if (displayWatch != null) { dmgr.unregisterDisplayListener(displayWatch); displayWatch = null; }
+        if (!on) return;
+        displayWatch = new android.hardware.display.DisplayManager.DisplayListener() {
+            @Override public void onDisplayAdded(int id) { }
+            @Override public void onDisplayRemoved(int id) { }
+            @Override public void onDisplayChanged(int id) {
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST display changed " + id);
+                // The turn takes a moment to reach the windows: look a few times.
+                main.removeCallbacks(screenChanged);
+                main.postDelayed(screenChanged, 300);
+                main.postDelayed(screenChanged, 1200);
+                main.postDelayed(screenChanged, 2500);
+            }
+        };
+        dmgr.registerDisplayListener(displayWatch, main);
+    }
+    private final Runnable screenChanged = new Runnable() { @Override public void run() { Screen.refresh(svc, wm); onScreenChanged(); } };
 
     /** The screen changed (rotation, fold, unfold, size): the dot keeps its side and height, and its glances follow. */
     void onScreenChanged() {
@@ -457,14 +521,16 @@ final class VoiceDot {
         final int to = left ? -dp(4) : dm.widthPixels - size + dp(4);
         final Motion.Spring sp = new Motion.Spring(dotLp.x, vx, to);
         final long[] last = { System.nanoTime() };
+        // The phone's animation speed setting applies here too (0: it lands at once).
+        final float pace = android.provider.Settings.Global.getFloat(svc.getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f);
         Prefs.setDotPosition(svc, left ? 0f : 1f, (dotLp.y + size / 2f) / dm.heightPixels);
         settleFrame = new Choreographer.FrameCallback() {
             @Override public void doFrame(long now) {
                 if (dot == null) { settleFrame = null; return; }
                 float dt = Math.min(.05f, Math.max(.001f, (now - last[0]) / 1e9f));
                 last[0] = now;
-                sp.step(dt);
-                boolean done = sp.done();
+                if (pace > 0f) sp.step(dt / pace);
+                boolean done = pace <= 0f || sp.done();
                 dotLp.x = done ? to : Math.round(sp.x);
                 try { wm.updateViewLayout(dot, dotLp); } catch (Exception ignored) { }
                 reportPosition();
@@ -519,6 +585,7 @@ final class VoiceDot {
     }
 
     private void startListening(Mode m) {
+        Timing.tap("listening starts (" + m + ")");
         earlyAllowed = Prefs.earlyStart(svc);   // a request starts mid-sentence whenever no task is running
         early = null;
         // A request is about to come: open the connection to Pilot's server now, so the first AI step doesn't wait for it.
@@ -566,7 +633,7 @@ final class VoiceDot {
         live = newLive(session);
         live.start();
         startMic(session);
-        lastUsedAt = SystemClock.uptimeMillis();
+        lastUsedAt = SystemClock.elapsedRealtime();
         keepWarm();
     }
 
@@ -578,6 +645,10 @@ final class VoiceDot {
                 if (!holding) return;
                 String seg = segment(shown);
                 if (seg.isEmpty()) return;
+                if (!seg.equals(lastSeg)) { lastSeg = seg; wordsChangedAt = SystemClock.uptimeMillis(); endPosted = false; }
+                Timing.once("first words");
+                // The first AI step comes soon: the connection to Pilot's server is opened again if it may have gone stale.
+                if (SystemClock.uptimeMillis() - lastWarm > 60000) { lastWarm = SystemClock.uptimeMillis(); Server.warm(svc); }
                 showLook();
                 showBubble(seg, false);
                 spokenSoFar(seg);
@@ -607,6 +678,7 @@ final class VoiceDot {
                     if (ar.getState() != android.media.AudioRecord.STATE_INITIALIZED) throw new Exception("microphone not ready");
                     ar.startRecording();
                     byte[] buf = new byte[1600];   // 50 ms pieces: the first sound goes out sooner
+                    boolean firstBuffer = true;
                     long began = SystemClock.uptimeMillis();
                     boolean checked = false;
                     while (micOn && session == listenSession) {
@@ -614,33 +686,8 @@ final class VoiceDot {
                         if (n <= 0) { if (n < 0) throw new Exception("microphone error " + n); continue; }
                         LiveTranscriber l = live;
                         if (l != null) l.feed(buf, n);
-                        int peak = 0;
-                        for (int i = 0; i + 1 < n; i += 2) {
-                            int v = Math.abs((short) ((buf[i] & 0xff) | (buf[i + 1] << 8)));
-                            if (v > peak) peak = v;
-                        }
-                        if (peak > micPeak) micPeak = peak;
-                        // Speech is loud compared with the room: the room's level is tracked, so a noisy room still ends a take.
-                        // Only quiet pieces teach the room's level, so speech itself never raises the bar.
-                        int bar = Math.max(1800, noiseFloor * 3);
-                        if (peak > bar) { lastLoudAt = SystemClock.uptimeMillis(); heardSpeech = true; }
-                        else noiseFloor = Math.max(200, noiseFloor + (peak - noiseFloor) / 10);
-                        if (mode == Mode.TAP && session == listenSession) {
-                            long now = SystemClock.uptimeMillis();
-                            if (heardSpeech) stickyLastSpeech = now;
-                            if (heardSpeech && now - lastLoudAt > (soundsUnfinished(segment(partial)) ? 2400 : 1100)) {
-                                // A pause after speech: that request goes, and the same listening session carries straight on.
-                                heardSpeech = false;
-                                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) segmentDone(); } });
-                            } else if (now - stickyLastSpeech > STICKY_IDLE_MS) {
-                                main.post(new Runnable() { @Override public void run() { if (session == listenSession) { stopSticky(); flash("I stopped listening. Tap me to talk again.", 3000); } } });
-                            }
-                        } else if (mode == Mode.SIDE && session == listenSession) {
-                            long now = SystemClock.uptimeMillis();
-                            if ((heardSpeech && now - lastLoudAt > 1300) || now - began > 20000 || (!heardSpeech && now - began > (askingSide ? 12000 : 6000))) {
-                                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
-                            }
-                        }
+                        if (firstBuffer) { firstBuffer = false; Timing.mark("mic first sound"); }
+                        heard(buf, n, session, began);
                         if (!checked && SystemClock.uptimeMillis() - began > 600) {
                             checked = true;
                             try {
@@ -672,8 +719,49 @@ final class VoiceDot {
         }.start();
     }
 
+    /**
+     * One piece of audio (the microphone's, or a test file's): the loudness, and whether the request is over
+     * (SpeechRules: quiet after speech, or words that stopped changing). Any thread.
+     */
+    private void heard(byte[] buf, int n, final int session, long began) {
+        int peak = 0;
+        for (int i = 0; i + 1 < n; i += 2) {
+            int v = Math.abs((short) ((buf[i] & 0xff) | (buf[i + 1] << 8)));
+            if (v > peak) peak = v;
+        }
+        if (peak > micPeak) micPeak = peak;
+        // Speech is loud compared with the room; the room's level is tracked (SpeechRules.noiseFloor).
+        int bar = Math.max(1800, noiseFloor * 3);
+        if (peak > bar) { lastLoudAt = SystemClock.uptimeMillis(); heardSpeech = true; lastPeak = peak; }
+        noiseFloor = SpeechRules.noiseFloor(noiseFloor, peak, bar);
+        if (mode == Mode.TAP && session == listenSession) {
+            long now = SystemClock.uptimeMillis();
+            String seg = segment(partial);
+            if (heardSpeech || !seg.isEmpty() && now - wordsChangedAt < 1000) stickyLastSpeech = now;
+            final String why = SpeechRules.ended(seg, soundsUnfinished(seg), heardSpeech, now - lastLoudAt, now - wordsChangedAt);
+            if (why != null && !endPosted) {
+                endPosted = true;
+                // The request is over: it goes, and the same listening session carries straight on.
+                heardSpeech = false;
+                AgentLog.add("Voice: end of speech (" + why + "; last peak " + lastPeak + ", bar " + bar + ", room " + noiseFloor + ")");
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST end of speech: " + why);
+                Timing.mark("end of speech");
+                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) segmentDone(); } });
+            } else if (now - stickyLastSpeech > STICKY_IDLE_MS) {
+                main.post(new Runnable() { @Override public void run() { if (session == listenSession) { stopSticky(); flash("I stopped listening. Tap me to talk again.", 3000); } } });
+            }
+        } else if (mode == Mode.SIDE && session == listenSession) {
+            long now = SystemClock.uptimeMillis();
+            String seg = segment(partial);
+            boolean over = SpeechRules.ended(seg, soundsUnfinished(seg), heardSpeech, now - lastLoudAt, now - wordsChangedAt) != null;
+            if (over || now - began > 20000 || (!heardSpeech && seg.isEmpty() && now - began > (askingSide ? 12000 : 6000))) {
+                main.post(new Runnable() { @Override public void run() { if (session == listenSession && holding) release(); } });
+            }
+        }
+    }
+
     private void liveDone(String text, String error) {
-        if (useLive()) main.postDelayed(new Runnable() { @Override public void run() { if (dot != null) LiveTranscriber.prewarm(svc, vocabulary()); } }, 400);
+        if (useLive()) main.postDelayed(new Runnable() { @Override public void run() { warmUp("after a request"); } }, 400);
         if (delivered) return;
         text = text == null ? null : segment(text);
         delivered = true;
@@ -805,29 +893,31 @@ final class VoiceDot {
         if (!words.equals(lastWords)) { lastWords = words; lastWordsAt = SystemClock.uptimeMillis(); }
         final String snap = words;
         final int session = listenSession;
-        final int n = snap.trim().isEmpty() ? 0 : snap.trim().split("\\s+").length;
-        if (n < 3) return;
-        // Start on the first few words: at once from 5 words, or after a short 300 ms lull from 3.
-        // (It used to wait for a 650 ms pause, which steady speech rarely has, so it almost never started early.)
-        main.postDelayed(new Runnable() {
-            @Override public void run() {
-                if (session != listenSession || !holding || early != null || svc.isRunning()) return;
-                if (n < 5 && !snap.equals(lastWords)) return;
-                String now = lastWords == null ? snap : lastWords;
-                early = svc.startEarly(now);
-                if (early != null) {
-                    AgentLog.add("Voice: started early from \"" + now + "\"");
-                }
-            }
-        }, n >= 5 ? 0 : 300);
+        if (!SpeechRules.startNow(snap)) return;
+        // The run starts on the first two words (his ask, Dec 31: act as soon as the intent is clear, before the
+        // sentence ends). The AI looks at the words at once and again on each new word; nothing waits for a pause.
+        if (session != listenSession || !holding || early != null || svc.isRunning()) return;
+        early = svc.startEarly(snap);
+        if (early != null) {
+            AgentLog.add("Voice: started early from \"" + snap + "\"");
+            Timing.mark("task start");
+        }
     }
 
     private boolean simulatedAudio;
 
     /** Test hook: streams a 16 kHz mono PCM file through the live transcriber as if it were spoken, then lets go. */
-    void simulateFile(final String path) {
+    void simulateFile(final String path) { simulateFile(path, false); }
+
+    /**
+     * tapMode: as tap to talk, with no letting go: the request ends by the end-of-speech rule (the file is followed
+     * by silence), and listening carries on until a second tap.
+     */
+    void simulateFile(final String path, final boolean tapMode) {
         if (dot == null || (svc.isRunning() && !svc.waitingOnUser()) || !useLive()) { AgentLog.add("Voice: file test needs the dot and Gemini voice"); return; }
         if (live != null) { live.cancel(); live = null; micOn = false; }   // tap to talk was listening: the file takes its place
+        Timing.tap("listening starts (test file" + (tapMode ? ", tap to talk" : "") + ")");
+        if (tapMode) { mode = Mode.TAP; stickySince = stickyLastSpeech = SystemClock.uptimeMillis(); heardSpeech = false; endPosted = false; lastSeg = ""; wordsChangedAt = SystemClock.uptimeMillis(); }
         simulatedAudio = true;
         holding = true;
         earlyAllowed = Prefs.earlyStart(svc);   // same as a real hold, so the test covers starting early
@@ -847,12 +937,25 @@ final class VoiceDot {
                     byte[] buf = new byte[3200];
                     int n;
                     in.skip(44);   // WAV header (harmless for raw PCM: 1.4 ms)
+                    long began = SystemClock.uptimeMillis();
                     while ((n = in.read(buf)) > 0 && session == listenSession) {
                         LiveTranscriber l = live;
                         if (l != null) l.feed(buf, n);
+                        if (tapMode) heard(buf, n, session, began);
                         Thread.sleep(100);
                     }
                     in.close();
+                    if (tapMode) {
+                        // Silence after the words, as a room would give: the end-of-speech rule decides when the request goes.
+                        byte[] quiet = new byte[3200];
+                        for (int k = 0; k < 80 && session == listenSession && mode == Mode.TAP; k++) {
+                            LiveTranscriber l = live;
+                            if (l != null) l.feed(quiet, quiet.length);
+                            heard(quiet, quiet.length, session, began);
+                            Thread.sleep(100);
+                        }
+                        return;
+                    }
                     Thread.sleep(1200);   // a person lets go a moment after the last word
                 } catch (Exception e) {
                     AgentLog.add("Voice: test file problem: " + e);
@@ -1032,6 +1135,8 @@ final class VoiceDot {
         holding = false;
         micOn = false;
         if (live != null) { live.cancel(); live = null; }
+        // A tap right after a stop must not find a cold connection (Dec 31, run B): ready new ones now.
+        if (useLive()) main.postDelayed(new Runnable() { @Override public void run() { warmUp("after a stop"); } }, 400);
         listenSession++;
         mode = Mode.NONE;
         if (state == State.LISTENING || state == State.THINKING) setState(svc.isRunning() ? State.WORKING : State.IDLE);
