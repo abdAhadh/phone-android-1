@@ -1,0 +1,90 @@
+--------- beginning of kernel
+12-31 23:04:14.443     0     0 W logd    : Skipping entries from slow reader, pid 3473, fd 15, from LogBuffer::Prune()
+12-31 23:04:14.448     0     0 W logd    : Skipping entries from slow reader, pid 475, fd 14, from LogBuffer::Prune()
+--------- beginning of main
+12-31 23:04:14.314   914  1000 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-31 23:04:14.478 10110 10110 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:14.479 10110 10110 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:14.812 10119 10119 W cessService0:16: Unexpected CPU variant for x86: x86_64.
+12-31 23:04:14.812 10119 10119 W cessService0:16: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:04:14.816 10119 10119 E cessService0:16: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:04:14.906 10119 10119 W SystemServiceRegistry: No service published for: uimode
+12-31 23:04:14.907 10119 10119 W SystemServiceRegistry: No service published for: virtualdevice
+--------- beginning of system
+12-31 23:04:14.935   549   549 W AccessibilityManagerService:  wait for adding window timeout: 290
+12-31 23:04:14.978   549   549 W AccessibilityManagerService:  wait for adding window timeout: 291
+12-31 23:04:14.981 10119 10119 W ThreadPoolForeg: type=1400 audit(0.0:175): avc:  denied  { setattr } for  name="AD" dev="dm-40" ino=344500 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:14.985 10119 10119 W ThreadPoolForeg: type=1400 audit(0.0:176): avc:  denied  { setattr } for  name="AE" dev="dm-40" ino=344501 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:14.985 10119 10119 W ThreadPoolForeg: type=1400 audit(0.0:177): avc:  denied  { setattr } for  name="AF" dev="dm-40" ino=344502 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:14.985 10119 10119 W ThreadPoolForeg: type=1400 audit(0.0:178): avc:  denied  { setattr } for  name="AG" dev="dm-40" ino=344503 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:14.985 10119 10119 W ThreadPoolForeg: type=1400 audit(0.0:179): avc:  denied  { setattr } for  name="AL" dev="dm-40" ino=344504 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:15.190     0     0 W audit   : audit_lost=14 audit_rate_limit=5 audit_backlog_limit=64
+12-31 23:04:15.242     0     0 E audit   : rate limit exceeded
+12-31 23:04:15.256   549  2589 E IPCThreadState: Binder transaction failure: 859715/29189/-3
+12-31 23:04:15.256  8680  8680 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=10119)
+12-31 23:04:15.256   549  2589 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:16
+12-31 23:04:15.256   549  2589 W ActivityManager: android.os.DeadObjectException
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-31 23:04:15.256   549  2589 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-31 23:04:15.257   153   153 W lowmemorykiller: Failed to open /proc/10119/oom_score_adj; errno=2: process 10119 might have been killed
+12-31 23:04:16.408 10145 10145 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:16.408 10145 10145 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:17.188 10151 10151 W cessService0:17: Unexpected CPU variant for x86: x86_64.
+12-31 23:04:17.188 10151 10151 W cessService0:17: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:04:17.190 10151 10151 E cessService0:17: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:04:17.195   549  3747 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 23:04:17.270 10151 10151 W SystemServiceRegistry: No service published for: uimode
+12-31 23:04:17.272 10151 10151 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 23:04:17.305 10151 10151 W ThreadPoolForeg: type=1400 audit(0.0:402): avc:  denied  { setattr } for  name="client_model.pb" dev="dm-40" ino=344730 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:17.309 10151 10151 W ThreadPoolForeg: type=1400 audit(0.0:403): avc:  denied  { setattr } for  name="visual_model.tflite" dev="dm-40" ino=344731 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:17.362  8680  8680 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=10151)
+12-31 23:04:17.563     0     0 W binder_debug: 4 callbacks suppressed
+12-31 23:04:17.309 10151 10151 W ThreadPoolForeg: type=1400 audit(0.0:404): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=344732 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:17.325 10151 10151 W ThreadPoolForeg: type=1400 audit(0.0:405): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=344734 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:17.869   549   549 W InputManager-JNI: Input channel object '75c69e4 Toast (client)' was disposed without first being removed with the input manager!
+12-31 23:04:17.958 10174 10174 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:17.959 10174 10174 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:18.266  3933  3933 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@843166a
+12-31 23:04:18.267   549  2589 W InputManager-JNI: Input channel object '1d287b6 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 23:04:18.638 10181 10181 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:18.638 10181 10181 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:19.279 10185 10185 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:19.279 10185 10185 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:19.473 10187 10187 W cessService0:18: Unexpected CPU variant for x86: x86_64.
+12-31 23:04:19.473 10187 10187 W cessService0:18: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:04:19.475 10187 10187 E cessService0:18: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:04:19.506 10187 10187 W SystemServiceRegistry: No service published for: uimode
+12-31 23:04:19.507 10187 10187 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 23:04:19.540  8680  8680 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=10187)
+12-31 23:04:19.525 10187 10187 W ThreadPoolForeg: type=1400 audit(0.0:406): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=344737 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:19.529 10187 10187 W ThreadPoolForeg: type=1400 audit(0.0:407): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=344738 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:19.529 10187 10187 W ThreadPoolForeg: type=1400 audit(0.0:408): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=344739 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:19.529 10187 10187 W ThreadPoolForeg: type=1400 audit(0.0:409): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=344741 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:19.934 10211 10211 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:19.934 10211 10211 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:20.571 10215 10215 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:20.571 10215 10215 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:21.212 10219 10219 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:21.212 10219 10219 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:21.760 10221 10221 W cessService0:19: Unexpected CPU variant for x86: x86_64.
+12-31 23:04:21.760 10221 10221 W cessService0:19: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:04:21.762 10221 10221 E cessService0:19: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:04:21.802 10221 10221 W SystemServiceRegistry: No service published for: uimode
+12-31 23:04:21.822 10221 10221 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 23:04:21.829 10221 10221 W ThreadPoolForeg: type=1400 audit(0.0:410): avc:  denied  { setattr } for  name="LICENSE.txt" dev="dm-40" ino=344744 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:21.833 10221 10221 W ThreadPoolForeg: type=1400 audit(0.0:411): avc:  denied  { setattr } for  name=46696C746572696E672052756C6573 dev="dm-40" ino=344745 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:21.833 10221 10221 W ThreadPoolForeg: type=1400 audit(0.0:412): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=344746 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:21.855  8680  8680 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=10221)
+12-31 23:04:21.833 10221 10221 W ThreadPoolForeg: type=1400 audit(0.0:413): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=344748 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 23:04:21.893 10245 10245 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:21.893 10245 10245 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:04:22.527 10249 10249 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:04:22.528 10249 10249 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
