@@ -18,6 +18,9 @@ if [ -f ci/previous.apk ]; then
   $A install -g ci/previous.apk > "$OUT/install-previous.txt" 2>&1
   echo "previous: $(cat "$OUT/install-previous.txt" | tail -1)" | tee "$OUT/upgrade.txt"
 fi
+# The emulator starts with animations off; pilot's welcome and face are animations, so they go back on (window and
+# screen changes stay off, to keep the run quick). ANIM=0 keeps them off, to check the "remove animations" stills.
+$A shell settings put global animator_duration_scale "${ANIM:-1}"
 $A install -r -g "${APK:-ci/PhoneAgent.apk}" 2>&1 | tee "$OUT/install.txt"
 [ -f ci/previous.apk ] && { grep -q Success "$OUT/install.txt" && echo "update over the published version: PASS" || echo "update over the published version: FAIL"; } | tee -a "$OUT/upgrade.txt"
 $A shell appops set app.phoneagent SYSTEM_ALERT_WINDOW allow || true
@@ -122,6 +125,8 @@ $A shell input keyevent KEYCODE_BACK; sleep 1
 $A shell input keyevent KEYCODE_HOME; sleep 3; shot 10-dot-on-home-screen
 sleep 4; rec_stop
 $A logcat -d -s PhoneAgent:I > "$T/app-log.txt"
+# If the tour couldn't sign in (the welcome check above then fails), the tasks still run: sign in by command.
+grep -q "TEST signed in" "$T/app-log.txt" || { echo "tour: not signed in, signing in by command"; $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd signin >/dev/null; sleep 5; }
 fi
 sleep 2
 # Model comparison runs: which gateway model the server should use, and save every AI step for replays.

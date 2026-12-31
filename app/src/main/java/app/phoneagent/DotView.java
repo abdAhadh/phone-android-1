@@ -71,8 +71,7 @@ final class DotView extends View {
 
     /** Decodes the pieces off the main thread; until they're ready the still shows. */
     private void decodePieces(Context c) {
-        final int done = c.getResources().getIdentifier("pilot_done", "raw", c.getPackageName());
-        final int[] ids = { R.raw.pilot_idle, R.raw.pilot_listen_in, R.raw.pilot_listen, R.raw.pilot_listen_out, R.raw.pilot_working, done };
+        final int[] ids = { R.raw.pilot_idle, R.raw.pilot_listen_in, R.raw.pilot_listen, R.raw.pilot_listen_out, R.raw.pilot_working, R.raw.pilot_done };
         final HandlerThread t = new HandlerThread("pilot-face");
         t.start();
         new Handler(t.getLooper()).post(new Runnable() {
