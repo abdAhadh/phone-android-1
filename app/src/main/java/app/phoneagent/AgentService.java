@@ -160,8 +160,8 @@ public class AgentService extends AccessibilityService {
     /** Test hook: the same as a quick tap on the dot. */
     void testTapDot() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.tapForTest(); } }); }
 
-    void simulateVoiceFile(final String path) {
-        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    void simulateVoiceFile(final String path, final boolean tap) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path, tap); } });
     }
 
     /** Test hook: a tap-to-talk session fed with revised transcripts, frames split by " / ". */
@@ -548,7 +548,7 @@ public class AgentService extends AccessibilityService {
     }
 
     /**
-     * The person tapped the dot to stop. They see "Stopped" at once; the run is broken off behind it (the request in
+     * The person tapped the dot to stop. They see "stopped. tap me again if you need me." at once; the run is broken off behind it (the request in
      * flight is cancelled and no further action is taken).
      */
     /** Test hook: shows the face in one look (idle, listening, working, done) without a task. */
@@ -566,11 +566,15 @@ public class AgentService extends AccessibilityService {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testLook(look); } });
     }
 
+    /** What the bubble says when a task was stopped (his words, after v0.9). */
+    static final String STOPPED = "stopped. tap me again if you need me.";
+
     void stopByUser() {
         if (!isRunning()) return;
         userStopped = true;
         stopTask("you tapped the dot.");
-        session().add(Session.Msg.AGENT, "Stopped.", null);
+        session().add(Session.Msg.AGENT, STOPPED, null);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST stop message: " + STOPPED);
         main.post(new Runnable() {
             @Override public void run() {
                 if (guide != null) guide.clear();
@@ -584,7 +588,7 @@ public class AgentService extends AccessibilityService {
         final String message = plain(raw);
         AssistActivity.release();   // called up on the lock screen: done with it
         if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
-        else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
+        else if (!userStopped) session().add(Session.Msg.AGENT, STOPPED, null);
         final boolean well = ok && !stopped && !userStopped;
         main.post(new Runnable() {
             @Override public void run() {

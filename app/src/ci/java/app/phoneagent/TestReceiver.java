@@ -77,7 +77,10 @@ public class TestReceiver extends BroadcastReceiver {
             s.testTapDot();
         } else if ("voicefile".equals(cmd)) {
             String path = i.getStringExtra("path");
-            if (path != null) s.simulateVoiceFile(path);
+            if (path != null) s.simulateVoiceFile(path, i.getBooleanExtra("tap", false));
+        } else if ("dropwarm".equals(cmd)) {
+            // As after a long idle: the connections kept ready are gone (Gemini closes idle ones).
+            LiveTranscriber.testDropWarm(); RealtimeEars.testDropWarm();
         } else if ("engine".equals(cmd)) {
             // Only Gemini voice is left (v0.7); kept so older test scripts still run.
         } else if ("facelook".equals(cmd)) {
