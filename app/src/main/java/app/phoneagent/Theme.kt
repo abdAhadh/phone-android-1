@@ -33,7 +33,6 @@ object Brand {
     val Ink4 = Color(0xFFBCBBBF)        // chevrons, disabled
     val Accent = Color(0xFF5E6AD2)      // listening, working, switches, done
     val AccentSoft = Color(0x295E6AD2)
-    val Good = Color(0xFF4CB782)
     val Bad = Color(0xFFEB5757)
     val BadSoft = Color(0x1FEB5757)
     val Off = Color(0xFFE4E3E7)         // switch off track

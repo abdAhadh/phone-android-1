@@ -1,9 +1,0 @@
-# v0.7.3 asks, checked one by one.
-# Pilot sets up the side button itself after it says hi (on the emulator: Pilot as the digital assistant).
-@sidebutton => TEST side button offer shown && TEST side button answer 1 && TEST side button setup ended: true && TEST talk to pilot entry 1
-# "talk to pilot", what the side button opens on a Samsung, starts the dot listening.
-@talkentry => Side button: Pilot called up && Voice: listening
-# Words while speaking: one frame, and the next request starts on a whole word after the transcript is revised.
-@frames Open / Open the / Open the display / Open the display settings / Open the Display settings. / | / Open the Display settings. Then / open the display settings, then tell me / open the display settings, then tell me what the screen time / open the display settings, then tell me what the screen timeout is / | => TEST request done, still listening: then tell me what the screen timeout is && !still listening: [a-z]{1,2} 
-# A normal task with a reply: no capital letters in the bubble or the pill (checked across the run).
-Open the display settings and tell me what the screen timeout is => Done:

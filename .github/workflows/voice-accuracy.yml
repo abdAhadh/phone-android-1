@@ -1,0 +1,32 @@
+name: voice-accuracy
+on:
+  push:
+    branches: ['voice-*']
+    paths: ["ci/voice-accuracy/**", ".github/workflows/voice-accuracy.yml"]
+  workflow_dispatch:
+concurrency:
+  group: voice-accuracy
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  accuracy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make test clips
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q edge-tts
+          python3 ci/voice-accuracy/make-audio.py /tmp/clips
+      - name: Transcribe through Phone Agent's server
+        run: |
+          mkdir -p out
+          node ci/voice-accuracy/run.mjs /tmp/clips 2>&1 | tee out/accuracy.txt
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p out && cd out && echo '{ "git": { "deploymentEnabled": false } }' > vercel.json && git init -q && git checkout -q -b voice-results
+          git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Voice accuracy, run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-results
