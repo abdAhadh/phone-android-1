@@ -1,0 +1,1004 @@
+--------- beginning of main
+12-31 23:02:51.214   545  1131 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+--------- beginning of system
+12-31 23:02:51.215   545  1131 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 23:02:51.216  3942  3942 I PhoneAgent: Test command: voicefile
+12-31 23:02:51.216  3942  3942 I PhoneAgent: Timing: listening starts (test file, tap to talk) at 0 ms
+12-31 23:02:51.216  3942  3942 I PhoneAgent: TEST timing listening starts (test file, tap to talk) at 0 ms
+12-31 23:02:51.216   545   617 I ActivityManager: Broadcast completed: result=0
+12-31 23:02:51.218  3942  3942 I PhoneAgent: Voice: listening to a test file (Gemini live transcription)
+12-31 23:02:51.218  3942  3942 I PhoneAgent: Timing: warm voice connection used at 2 ms after the tap
+12-31 23:02:51.218  3942  3942 I PhoneAgent: TEST timing warm voice connection used at 2 ms
+12-31 23:02:51.218  3942  3942 I PhoneAgent: Voice: using the warm connection (opened 21 s ago)
+12-31 23:02:51.218  3942  3942 I PhoneAgent: Timing: warm realtime voice used at 2 ms after the tap
+12-31 23:02:51.218  3942  3942 I PhoneAgent: TEST timing warm realtime voice used at 2 ms
+12-31 23:02:51.222  3942  4016 D EGL_emulation: app_time_stats: avg=15932.39ms min=15932.39ms max=15932.39ms count=1
+12-31 23:02:51.223  3942  3942 I PhoneAgent: TEST bubble next to the dot at 990,1776
+12-31 23:02:51.232  3942  3942 I PhoneAgent: TEST talk frame new turn
+12-31 23:02:51.232  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 443 of 663 wide: hey, how can i help you?
+12-31 23:02:51.233  3942  3942 I PhoneAgent: TEST bubble shows live
+12-31 23:02:51.243   545  2022 D CoreBackPreview: Window{4dbc43a u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad27ce1, mPriority=0, mIsAnimationCallback=false}
+12-31 23:02:51.428  3942  3942 I PhoneAgent: TEST bubble layout live: card 515x119, content 443x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 515x119, set 515, parent 756 fits
+12-31 23:02:51.747   545   545 W AccessibilityManagerService:  wait for adding window timeout: 69
+12-31 23:02:51.833  3942  3942 I PhoneAgent: TEST bubble words readable (live)
+12-31 23:02:52.230  8913  8913 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:02:52.230  8913  8913 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:02:52.244   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:02:52.245  8913  8914 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-31 23:02:52.430     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:02:52.379  3942  5136 I PhoneAgent: Timing: first words from the transcriber at 1163 ms after the tap
+12-31 23:02:52.380  3942  5136 I PhoneAgent: TEST timing first words from the transcriber at 1163 ms
+12-31 23:02:52.380  3942  5136 I PhoneAgent: Voice: first words after 1161 ms
+12-31 23:02:52.380  3942  3942 I PhoneAgent: Timing: first words at 1164 ms after the tap
+12-31 23:02:52.380  3942  3942 I PhoneAgent: TEST timing first words at 1164 ms
+12-31 23:02:52.380  3942  3942 I PhoneAgent: TEST talk frame new turn
+12-31 23:02:52.382  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at
+12-31 23:02:52.382  3942  3942 I PhoneAgent: TEST bubble shows live
+12-31 23:02:52.389  3942  4016 D EGL_emulation: app_time_stats: avg=561.01ms min=23.36ms max=1098.66ms count=2
+12-31 23:02:52.506  3942  3942 I PhoneAgent: TEST bubble layout live: card 177x119, content 105x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 177x119, set 177, parent 756 fits
+12-31 23:02:52.886  8917  8917 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:02:52.886  8917  8917 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:02:52.900   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:02:53.088     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:02:52.901  8917  8918 I Gralloc4: mapper 4.x is not supported
+12-31 23:02:52.908  3942  3942 I PhoneAgent: Early start from: At a
+12-31 23:02:52.909  3942  3942 I PhoneAgent: Voice: started early from "At a"
+12-31 23:02:52.909  3942  8919 I PhoneAgent: Task: At a  (gemini-3.5-flash-lite, started while you speak)
+12-31 23:02:52.909  3942  3942 I PhoneAgent: Timing: task start at 1693 ms after the tap
+12-31 23:02:52.909  3942  3942 I PhoneAgent: TEST timing task start at 1693 ms
+12-31 23:02:52.909  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at a
+12-31 23:02:52.910  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at a
+12-31 23:02:52.910  3942  8919 I PhoneAgent: Using Pilot's server.
+12-31 23:02:52.910  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at a
+12-31 23:02:52.926  3942  3942 I PhoneAgent: TEST island shown at the top, below the camera at y=139
+12-31 23:02:52.926  3942  3942 I PhoneAgent: TEST island says: starting…
+12-31 23:02:52.927  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at a
+12-31 23:02:52.947   545  1131 D CoreBackPreview: Window{bb2a8c7 u0 app.phoneagent}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@972a092, mPriority=0, mIsAnimationCallback=false}
+12-31 23:02:53.086  3942  3942 I PhoneAgent: TEST bubble layout live: card 177x119, content 105x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 177x119, set 177, parent 756 fits
+12-31 23:02:53.194  3942  8919 I PhoneAgent: Timing: first screen read in 126 ms
+12-31 23:02:53.200  3942  8919 I PhoneAgent: TEST request carries 0 screenshot(s)
+12-31 23:02:53.201  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 105 of 663 wide: at a
+12-31 23:02:53.329  3942  3942 I PhoneAgent: TEST bubble layout live: card 177x119, content 105x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 177x119, set 177, parent 756 fits
+12-31 23:02:53.439  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 210 of 663 wide: set a timer
+12-31 23:02:53.495   545   545 W AccessibilityManagerService:  wait for adding window timeout: 70
+12-31 23:02:53.534  3942  4016 D EGL_emulation: app_time_stats: avg=284.07ms min=21.65ms max=526.34ms count=4
+12-31 23:02:53.640  3942  3942 I PhoneAgent: TEST bubble layout live: card 282x119, content 210x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 282x119, set 282, parent 756 fits
+12-31 23:02:53.641  3942  3942 I PhoneAgent: TEST island says: i'm looking at your screen…
+12-31 23:02:53.702   545  2022 D OomAdjuster: Not killing cached processes
+12-31 23:02:53.726  5405  5405 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+12-31 23:02:53.812   958   958 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 23:02:53.826  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 315 of 663 wide: set a timer for
+12-31 23:02:53.846  1959  6387 W YouTube : Could not register for notifications with InnerTube: 
+12-31 23:02:53.846  1959  6387 W YouTube : aali: xud: Precondition check failed.
+12-31 23:02:53.846  1959  6387 W YouTube : 	at zyd.apply(PG:41)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at xbn.u(PG:15)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at xbn.d(PG:11)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aald.d(PG:18)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.g(PG:493)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aedu.run(PG:138)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at phd.run(PG:18)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at qig.run(PG:64)
+12-31 23:02:53.846  1959  6387 W YouTube : Caused by: xud: Precondition check failed.
+12-31 23:02:53.846  1959  6387 W YouTube : 	at aaka.e(PG:24)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at xig.e(PG:41)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at xig.d(PG:2)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at uup.run(PG:347)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at alga.run(PG:50)
+12-31 23:02:53.846  1959  6387 W YouTube : 	at qgg.run(PG:604)
+12-31 23:02:53.846  1959  6387 W YouTube : 	... 2 more
+12-31 23:02:53.846  1959  6387 W YouTube : Caused by: xes
+12-31 23:02:53.846  1959  6387 W YouTube : 	at uup.run(PG:271)
+12-31 23:02:53.846  1959  6387 W YouTube : 	... 6 more
+12-31 23:02:53.934   545  3544 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 23:02:54.035  3942  3942 I PhoneAgent: TEST bubble layout live: card 387x119, content 315x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 387x119, set 387, parent 756 fits
+12-31 23:02:54.147  3942  4016 D EGL_emulation: app_time_stats: avg=57.59ms min=6.54ms max=179.59ms count=16
+12-31 23:02:54.309  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 315 of 663 wide: set a timer for
+12-31 23:02:54.441  3942  3942 I PhoneAgent: TEST bubble layout live: card 387x119, content 315x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 387x119, set 387, parent 756 fits
+12-31 23:02:54.462  3942  8919 I PhoneAgent: Timing: request of 27 KB took 1262 ms
+12-31 23:02:54.462  3942  8919 I PhoneAgent: Timing: AI answered in 1262 ms
+12-31 23:02:54.463  3942  8919 I PhoneAgent: Step 1: wait {"seconds":2,"status":"Listening for your request"}
+12-31 23:02:54.463  3942  8919 I PhoneAgent:   -> Waiting for more of the user's words.
+12-31 23:02:54.463  3942  8919 I PhoneAgent: Timing: settled in 0 ms, screen read in 0 ms
+12-31 23:02:54.463  3942  3942 I PhoneAgent: TEST island says: listening for your request
+12-31 23:02:54.465  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 315 of 663 wide: set a timer for
+12-31 23:02:54.550  3942  4016 D EGL_emulation: app_time_stats: avg=184.46ms min=10.12ms max=415.67ms count=5
+12-31 23:02:54.599  3942  3942 I PhoneAgent: TEST bubble layout live: card 387x119, content 315x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 387x119, set 387, parent 756 fits
+12-31 23:02:54.819  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 315 of 663 wide: set a timer for
+12-31 23:02:54.971  3942  3942 I PhoneAgent: TEST bubble layout live: card 387x119, content 315x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 387x119, set 387, parent 756 fits
+12-31 23:02:55.177  3942  4016 D EGL_emulation: app_time_stats: avg=44.19ms min=4.90ms max=112.31ms count=18
+12-31 23:02:55.279  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 315 of 663 wide: set a timer for 10
+12-31 23:02:55.377  8924  8924 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:02:55.378  8924  8924 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:02:55.392   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:02:55.393  8924  8925 I Gralloc4: mapper 4.x is not supported
+12-31 23:02:55.577     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:02:55.405  3942  3942 I PhoneAgent: TEST bubble layout live: card 387x119, content 315x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 387x119, set 387, parent 756 fits
+12-31 23:02:55.432  3942  8919 I PhoneAgent: Timing: new words after 968 ms, the AI looks again
+12-31 23:02:55.432  3942  8919 I PhoneAgent: TEST request carries 0 screenshot(s)
+12-31 23:02:55.794  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 525 of 663 wide: set a timer for 10 minutes.
+12-31 23:02:55.826  3942  4016 D EGL_emulation: app_time_stats: avg=424.44ms min=313.07ms max=520.02ms count=3
+12-31 23:02:55.961  3942  3942 I PhoneAgent: TEST bubble layout live: card 597x119, content 525x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 597x119, set 597, parent 756 fits
+12-31 23:02:56.203  3942  4016 D EGL_emulation: app_time_stats: avg=48.39ms min=5.21ms max=120.75ms count=19
+12-31 23:02:56.264  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 630 of 663 wide: set a timer for 10 minutes and
+12-31 23:02:56.462  3942  3942 I PhoneAgent: TEST bubble layout live: card 702x119, content 630x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 702x119, set 702, parent 756 fits
+12-31 23:02:56.735  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 630 of 663 wide: set a timer for 10 minutes and call
+12-31 23:02:56.844  3942  8919 I PhoneAgent: Timing: request of 28 KB took 1412 ms
+12-31 23:02:56.844  3942  8919 I PhoneAgent: Timing: AI answered in 1412 ms
+12-31 23:02:56.845  3942  8919 I PhoneAgent: Step 2: wait {"seconds":2,"status":"Listening for timer length"}
+12-31 23:02:56.845  3942  8919 I PhoneAgent:   -> Waiting for more of the user's words.
+12-31 23:02:56.845  3942  8919 I PhoneAgent: Timing: settled in 0 ms, screen read in 0 ms
+12-31 23:02:56.854  3942  3942 I PhoneAgent: TEST island says: listening for timer length
+12-31 23:02:56.857  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 630 of 663 wide: set a timer for 10 minutes and call
+12-31 23:02:56.949  3942  3942 I PhoneAgent: TEST bubble layout live: card 702x119, content 630x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 702x119, set 702, parent 756 fits
+12-31 23:02:56.962  3942  4016 D EGL_emulation: app_time_stats: avg=215.57ms min=17.53ms max=499.63ms count=5
+12-31 23:02:57.038  3942  3942 I PhoneAgent: TEST bubble layout live: card 702x119, content 630x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 702x119, set 702, parent 756 fits
+12-31 23:02:57.233  3942  4016 D EGL_emulation: app_time_stats: avg=44.98ms min=6.85ms max=162.06ms count=17
+12-31 23:02:57.238  3942  3942 I PhoneAgent: TEST talk frame 1 lines, 663 of 663 wide: set a timer for 10 minutes and call it
+12-31 23:02:57.388  3942  3942 I PhoneAgent: TEST bubble layout live: card 735x119, content 663x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 735x119, set 735, parent 756 fits
+12-31 23:02:57.398  3942  8919 I PhoneAgent: Timing: new words after 551 ms, the AI looks again
+12-31 23:02:57.398  3942  8919 I PhoneAgent: TEST request carries 0 screenshot(s)
+12-31 23:02:57.603  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 663 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:57.680  8930  8930 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:02:57.681  8930  8930 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:02:57.768  3942  3942 I PhoneAgent: TEST bubble layout live: card 735x174, content 663x112, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 735x174, set 735, parent 756 fits
+12-31 23:02:57.970     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:02:57.790   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:02:57.792  8930  8931 I Gralloc4: mapper 4.x is not supported
+12-31 23:02:58.207  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 663 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:58.253  3942  4016 D EGL_emulation: app_time_stats: avg=49.67ms min=5.01ms max=171.77ms count=16
+12-31 23:02:58.277  3942  4016 D EGL_emulation: app_time_stats: avg=256.00ms min=22.24ms max=558.16ms count=5
+12-31 23:02:58.350  3942  3942 I PhoneAgent: TEST bubble layout live: card 735x174, content 663x112, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 735x174, set 735, parent 756 fits
+12-31 23:02:58.728  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 663 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:58.748   545   691 D ActivityManager: freezing 1601 com.android.carrierconfig
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 2137 com.android.keychain
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 2034 com.android.printspooler
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 2723 com.android.localtransport
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 1470 com.android.cellbroadcastreceiver
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 1290 com.android.bluetooth
+12-31 23:02:58.749   545   691 D ActivityManager: freezing 2717 com.android.externalstorage
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 1896 com.google.android.googlesdksetup
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 2090 com.android.carrierdefaultapp
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 3592 com.android.traceur
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 3426 com.google.android.webview:webview_service
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 3677 com.google.android.onetimeinitializer
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 1428 com.google.android.cellbroadcastreceiver
+12-31 23:02:58.750   545   691 D ActivityManager: freezing 3078 com.android.imsserviceentitlement
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 3829 com.android.camera2
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 3847 com.android.dynsystem
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 3877 com.android.dynsystem:dynsystem
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 2169 com.android.providers.calendar
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 4596 com.android.emergency
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 4621 com.google.android.healthconnect.controller
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 5158 com.google.android.webview
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 4029 com.google.android.configupdater
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 3341 com.google.android.apps.wallpaper
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 2150 com.google.android.as.oss
+12-31 23:02:58.751   545   691 D ActivityManager: freezing 2202 android.process.media
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 2467 com.google.android.partnersetup
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 7122 com.android.providers.partnerbookmarks
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 3700 com.google.android.rkpdapp
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 2889 com.google.android.tts
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 1892 com.google.android.apps.youtube.music
+12-31 23:02:58.753   545   691 D ActivityManager: freezing 1840 com.google.process.gservices
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 4501 com.google.android.googlequicksearchbox
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 4624 com.google.android.marvin.talkback
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 3999 com.google.android.gm
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 2837 com.google.android.dialer
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 4598 com.google.android.apps.messaging
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 1657 android.process.acore
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 2441 com.google.android.contacts
+12-31 23:02:58.755   545   691 D ActivityManager: freezing 2294 com.google.process.gapps
+12-31 23:02:58.757   545   691 D ActivityManager: freezing 959 com.google.android.permissioncontroller
+12-31 23:02:58.757   545   691 D ActivityManager: freezing 4077 com.google.android.projection.gearhead:shared
+12-31 23:02:58.757   545   691 D ActivityManager: freezing 3190 com.google.android.gms.unstable
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 3269 com.google.android.documentsui
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 1194 com.android.settings
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 8353 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 6950 com.android.chrome:privileged_process0
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 1959 com.google.android.youtube
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 7072 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2
+12-31 23:02:58.758   545   691 D ActivityManager: freezing 7039 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-31 23:02:58.759   545   691 D ActivityManager: freezing 8252 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9
+12-31 23:02:58.759   545   691 D ActivityManager: freezing 8458 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15
+12-31 23:02:58.759   545   691 D ActivityManager: freezing 6822 com.android.chrome
+12-31 23:02:58.759   545   691 D ActivityManager: freezing 5226 com.google.android.settings.intelligence
+12-31 23:02:58.866  3942  3942 I PhoneAgent: TEST bubble layout live: card 735x174, content 663x112, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 735x174, set 735, parent 756 fits
+12-31 23:02:58.870  3942  8919 I PhoneAgent: Timing: request of 28 KB took 1470 ms
+12-31 23:02:58.870  3942  8919 I PhoneAgent: Timing: AI answered in 1472 ms
+12-31 23:02:58.979  3942  8909 I PhoneAgent: Voice: end of speech (quiet after speech; last peak 19283, bar 1800, room 200)
+12-31 23:02:58.979  3942  8909 I PhoneAgent: TEST end of speech: quiet after speech
+12-31 23:02:58.979  3942  8909 I PhoneAgent: Timing: end of speech at 7763 ms after the tap
+12-31 23:02:58.979  3942  8909 I PhoneAgent: TEST timing end of speech at 7763 ms
+12-31 23:02:58.994  3942  3942 I PhoneAgent: TEST request done, still listening: Set a timer for 10 minutes and call it Pasta.
+12-31 23:02:58.994  3942  3942 I PhoneAgent: You said: Set a timer for 10 minutes and call it Pasta.
+12-31 23:02:58.995  3942  8919 I PhoneAgent: TEST request carries 0 screenshot(s)
+12-31 23:02:59.048  3942  4016 D EGL_emulation: app_time_stats: avg=698.76ms min=25.18ms max=7241.24ms count=11
+12-31 23:02:59.056  3942  3942 I PhoneAgent: TEST bubble keeps your words while the island shows the step
+12-31 23:02:59.056  3942  3942 I PhoneAgent: TEST talk frame fits the handed-over words
+12-31 23:02:59.058  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 648 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:59.058  3942  3942 I PhoneAgent: TEST bubble shows the final words: set a timer for 10 minutes and call it pasta.
+12-31 23:02:59.059  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 648 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:59.059  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 648 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:02:59.282  3942  3942 I PhoneAgent: TEST bubble layout live: card 720x174, content 648x112, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 720x174, set 720, parent 756 fits
+12-31 23:02:59.294  3942  4016 D EGL_emulation: app_time_stats: avg=45.70ms min=5.56ms max=162.77ms count=16
+12-31 23:02:59.688  3942  3942 I PhoneAgent: TEST bubble words readable (live)
+12-31 23:03:00.003  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:00.003  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:00.003  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:00.003  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-31 23:03:00.005  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-31 23:03:00.005   958   958 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-31 23:03:00.336  3942  8919 I PhoneAgent: Timing: request of 29 KB took 1341 ms
+12-31 23:03:00.336  3942  8919 I PhoneAgent: Timing: AI answered in 1341 ms
+12-31 23:03:00.336  3942  8919 I PhoneAgent: Timing: first action (set_timer) at 9120 ms after the tap
+12-31 23:03:00.336  3942  8919 I PhoneAgent: TEST timing first action (set_timer) at 9120 ms
+12-31 23:03:00.337  3942  8919 I PhoneAgent: Step 4: set_timer {"seconds":600,"label":"Pasta","then_finish":true,"final_message":"Your 10-minute Pasta timer is set.","status":"Setting Pasta timer"}
+12-31 23:03:00.347  3942  3942 I PhoneAgent: TEST island says: setting pasta timer
+12-31 23:03:00.348  3942  3942 I PhoneAgent: TEST talk frame 2 lines, 648 of 663 wide: set a timer for 10 minutes and call it pasta.
+12-31 23:03:00.353  3942  4016 D EGL_emulation: app_time_stats: avg=57.62ms min=8.56ms max=149.92ms count=15
+12-31 23:03:00.353   545  2022 V SplashScreenExceptionList: SplashScreen checking exception for package com.google.android.deskclock (target sdk:33) -> false
+12-31 23:03:00.355   958  1004 V WindowManagerShell: Transition requested: android.os.BinderProxy@335b633 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.SET_TIMER flg=0x10800000 cmp=com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls } baseActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} topActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} origActivity=null realActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} numActivities=1 lastActiveTime=424794 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9d44df0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6c47f69 com.android.deskclock.HandleSetApiCalls} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 23:03:00.355   545  2022 I ActivityTaskManager: START u0 {act=android.intent.action.SET_TIMER flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-31 23:03:00.357   545   620 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10153; state: DISABLED
+12-31 23:03:00.357   545   620 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10153; state: DISABLED
+12-31 23:03:00.357   545   620 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10153; state: DISABLED
+12-31 23:03:00.357   545   620 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10153; state: ENABLED
+12-31 23:03:00.367   545   630 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10153; state: ENABLED
+12-31 23:03:00.381   358   358 D Zygote  : Forked child process 8933
+12-31 23:03:00.381   545   630 I ActivityManager: Start proc 8933:com.google.android.deskclock/u0a153 for next-top-activity {com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls}
+12-31 23:03:00.404   424   424 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-31 23:03:00.416  8933  8933 I droid.deskclock: Using CollectorTypeCC GC.
+12-31 23:03:00.416  8933  8933 W droid.deskclock: Unexpected CPU variant for x86: x86_64.
+12-31 23:03:00.416  8933  8933 W droid.deskclock: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:03:00.421  8933  8933 E droid.deskclock: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:03:00.436   545   683 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10153; state: ENABLED
+12-31 23:03:00.442   545   683 D ActivityManager: sync unfroze 1959 com.google.android.youtube for 6
+12-31 23:03:00.443   545   683 D OomAdjuster: Not killing cached processes
+12-31 23:03:00.452   545  2022 D ConnectivityService: requestNetwork for uid/pid:10138/1959 activeRequest: null callbackRequest: 175 [NetworkRequest [ REQUEST id=176, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 23:03:00.461   545   890 D ConnectivityService: NetReassign [176 : null → 100] [c 0] [a 0] [i 9]
+12-31 23:03:00.464  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10153; state: ENABLED
+12-31 23:03:00.464  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10153; state: DISABLED
+12-31 23:03:00.468   545   629 W ProcessStats: Tracking association SourceState{a00c5d2 com.google.android.googlequicksearchbox:search/10132 BTop #14636} whose proc state 2 is better than process ProcessState{1f9c0e0 com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (38 skipped)
+12-31 23:03:00.468  1839  1839 I GsaVoiceInteractionSrv: Handling ACTION_STOP_HOTWORD
+12-31 23:03:00.469  1839  2374 E HwDetectorWithState: a: 3
+12-31 23:03:00.469   545  1131 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10153; state: ENABLED
+12-31 23:03:00.471  3942  5085 I PhoneAgent: Realtime voice: ignored open_app {"app_name":"Phone"} (not in your words: "Set a timer for 10 minutes and call it Pasta.")
+12-31 23:03:00.472  3942  5085 I PhoneAgent: TEST realtime ignored open_app {"app_name":"Phone"}
+12-31 23:03:00.475   545   883 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=176, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.475   545   883 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=176, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.475   545   883 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=176, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.475   545   883 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=176, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.478   545  2022 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10150; state: ENABLED
+12-31 23:03:00.484  8933  8933 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/app/PrebuiltDeskClockGoogle/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.deskclock
+12-31 23:03:00.484  8933  8933 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-31 23:03:00.484  8933  8933 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-31 23:03:00.509  3942  4016 D EGL_emulation: app_time_stats: avg=557.98ms min=103.47ms max=1257.82ms count=4
+12-31 23:03:00.521  8933  8933 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 23:03:00.521  8933  8933 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/product/app/PrebuiltDeskClockGoogle/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.deskclock:/product/lib64:/system/product/lib64
+12-31 23:03:00.521  8933  8933 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 23:03:00.532  1239  2309 D EGL_emulation: app_time_stats: avg=5789.99ms min=87.02ms max=22861.31ms count=4
+12-31 23:03:00.542  3942  3942 I PhoneAgent: TEST bubble layout live: card 720x174, content 648x112, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 720x174, set 720, parent 756 fits
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment: Currently set values for:
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.deskclock: false
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment: com.google.android.deskclock is not listed in per-application setting
+12-31 23:03:00.624  8933  8933 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-31 23:03:00.626   545  2239 D ConnectivityService: requestNetwork for uid/pid:10138/1959 activeRequest: null callbackRequest: 177 [NetworkRequest [ REQUEST id=178, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 23:03:00.632   545   890 D ConnectivityService: NetReassign [178 : null → 100] [c 0] [a 1] [i 0]
+12-31 23:03:00.632   545   883 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=178, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.632   545   883 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=178, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.632   545   883 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=178, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.632   545   883 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=178, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-31 23:03:00.645  5405  5923 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-31 23:03:00.645  5405  5923 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.646  5405  5923 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.646  5405  5923 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-31 23:03:00.656  5405  5923 I FontLog : Pulling font file for id = 12, cache size = 6 [CONTEXT service_id=132 ]
+12-31 23:03:00.672  5405  5923 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-31 23:03:00.672  5405  5923 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.672  5405  5923 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.673  5405  5923 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-31 23:03:00.679  5405  5923 I FontLog : Pulling font file for id = 13, cache size = 7 [CONTEXT service_id=132 ]
+12-31 23:03:00.683  5405  5923 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-31 23:03:00.683  5405  5923 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.685  5405  5923 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-31 23:03:00.685  5405  5923 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-31 23:03:00.686  5405  5923 I FontLog : Pulling font file for id = 14, cache size = 7 [CONTEXT service_id=132 ]
+12-31 23:03:00.745  5405  8951 I SQLiteConnectionPool: The connection pool for /data/user/0/com.google.android.gms/databases/metadata.db has been closed but there are still 1 connections in use.  They will be closed as they are released back to the pool.
+12-31 23:03:00.746  5405  7818 W FontLog : Error updating last accessed time for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false}. [CONTEXT service_id=132 ]
+12-31 23:03:00.746  5405  7818 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1096)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:787)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:392)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:896)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:67)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:2089)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:2066)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at anyn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 23:03:00.746  5405  7818 W FontLog : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:03:00.750   545  2276 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10153; state: DISABLED
+12-31 23:03:00.753  8933  8933 D PrimesApiImpl: Primes instant initialization
+12-31 23:03:00.760   545  2022 W ActivityTaskManager: takeTaskSnapshot: taskId=17 not found or not visible
+12-31 23:03:00.763  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10153; state: ENABLED
+12-31 23:03:00.764   545  2022 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10153. pid: 8933
+12-31 23:03:00.765  8933  8955 W droid.deskclock: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-31 23:03:00.765  8933  8955 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-31 23:03:00.765  8933  8955 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-31 23:03:00.768  8933  8957 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-31 23:03:00.777  8933  8957 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-31 23:03:00.781   545  1131 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10153; state: DISABLED
+12-31 23:03:00.784  8933  8957 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-31 23:03:00.825  8933  8933 E droid.deskclock: Invalid resource ID 0x00000000.
+12-31 23:03:00.829  8933  8933 D CrashMetricServiceImpl: onActivityCreated
+12-31 23:03:00.835  8933  8933 I AlarmClock: HandleSetApiCalls: onCreate: Intent { act=android.intent.action.SET_TIMER flg=0x10800000 cmp=com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls (has extras) }
+12-31 23:03:00.836  8933  8953 D PhenotypeContext: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-31 23:03:00.837  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10153; state: ENABLED
+12-31 23:03:00.861   545  2022 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10153; state: ENABLED
+12-31 23:03:00.861   545  2022 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10153; state: ENABLED
+12-31 23:03:00.864  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10153; state: ENABLED
+12-31 23:03:00.864  8933  8933 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10153; state: DISABLED
+12-31 23:03:00.864   545  2022 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10153; state: DISABLED
+12-31 23:03:00.864   545  2022 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10153; state: ENABLED
+12-31 23:03:00.874  8933  8933 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 23:03:00.874  8933  8933 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-31 23:03:00.875  8933  8933 D AlarmClock: Events: [Timer] [Create] [Intent]
+12-31 23:03:00.876   545  2276 W ShortcutService: reportShortcutUsed: package com.google.android.deskclock doesn't have shortcut Timer_Create
+12-31 23:03:00.876  8933  8933 D AlarmClock: Events: [Timer] [Start] [Intent]
+12-31 23:03:00.900  1839  1839 I GsaVoiceInteractionSrv: Handling ACTION_START_HOTWORD
+12-31 23:03:00.901  1839  2341 I GsaVoiceInteractionSrv: disregardVoiceMatch: false
+12-31 23:03:00.901  1839  2341 I GsaVoiceInteractionSrv: Cannot start hotword, hotword has been explicitly disabled.
+12-31 23:03:00.903   545   617 V WindowManager: Sent Transition #57 createdAt=12-31 23:03:00.343 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.SET_TIMER flg=0x10800000 cmp=com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls } baseActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} topActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} origActivity=null realActivity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls} numActivities=1 lastActiveTime=424794 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{47678ab Task{cf5e9bf #17 type=standard I=com.google.android.deskclock/com.android.deskclock.HandleSetApiCalls}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e77ab08 com.android.deskclock.HandleSetApiCalls} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 23:03:00.903   545   617 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 23:03:00.903   545   617 V WindowManager:     info={id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{2f83f88 Task{e85265a #1 type=home}}} m=CHANGE f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xad42588 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 23:03:00.906   958  1004 V WindowManagerShell: onTransitionReady android.os.BinderProxy@335b633: {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3c8591c} m=CHANGE f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4b26dee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 23:03:00.907   545  1844 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-31 23:03:00.908  1239  2812 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-31 23:03:00.908   958  1004 V WindowManagerShell: Playing animation for (#57)android.os.BinderProxy@335b633@0
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@652c377
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@dd5abe4
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@4b1d84d
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@82ebf02
+12-31 23:03:00.912   958  1004 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@7a62013
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@133a250
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@850ac49
+12-31 23:03:00.912   958  1004 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3c8591c} m=CHANGE f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4b26dee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@8485b02, appThread = android.app.IApplicationThread$Stub$Proxy@8158c13, debugName = LauncherToDream }}
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b8c9e50, appThread = android.app.IApplicationThread$Stub$Proxy@4fbf849, debugName = QuickstepLaunchHome }}
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  Delegate animation for #57 to null
+12-31 23:03:00.912   958  1004 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@84dc94e
+12-31 23:03:00.912   958  1004 V WindowManagerShell: start default transition animation, info = {id=57 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3c8591c} m=CHANGE f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4b26dee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-31 23:03:00.913   958  1004 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#57)android.os.BinderProxy@335b633@0
+12-31 23:03:00.949   545   617 V WindowManager: Finish Transition #57: created at 12-31 23:03:00.343 collect-started=0.056ms request-sent=11.224ms started=38.477ms ready=553.818ms sent=559.495ms finished=605.31ms
+12-31 23:03:00.952   958  1004 V WindowManagerShell: Track 0 became idle
+12-31 23:03:00.953   958  1004 V WindowManagerShell: All active transition animations finished
+12-31 23:03:00.953   958  1004 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@84dc94e
+12-31 23:03:00.953   958  1004 V WindowManagerShell: Track 0 became idle
+12-31 23:03:00.953   958  1004 V WindowManagerShell: All active transition animations finished
+12-31 23:03:00.955   958  1004 W Looper  : Slow dispatch took 49ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@25b7afa m=0
+12-31 23:03:00.955   958  1004 W Looper  : Slow delivery took 40ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExecutorUtils$$ExternalSyntheticLambda0@7c7b8ab m=0
+12-31 23:03:00.955   958  2433 D KeyguardService: setOccluded(false)
+12-31 23:03:00.955   958  2433 D KeyguardViewMediator: setOccluded(false)
+12-31 23:03:00.956   958  2433 D KeyguardService: setOccluded(false)
+12-31 23:03:00.956   958  2433 D KeyguardViewMediator: setOccluded(false)
+12-31 23:03:00.958   958   958 D KeyguardViewMediator: handleSetOccluded(false)
+12-31 23:03:00.966  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:00.966  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:00.966  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:00.966  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-31 23:03:00.966  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-31 23:03:00.972   545  2239 I ImeTracker: com.google.android.apps.nexuslauncher:42bcf8bc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-31 23:03:00.972   545  2239 I ImeTracker: com.google.android.apps.nexuslauncher:42bcf8bc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 23:03:00.975  1715  1715 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-31 23:03:00.975   545   691 D ActivityManager: freezing 1739 com.google.android.apps.wellbeing
+12-31 23:03:00.975  1715  1715 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-31 23:03:00.975  1715  1715 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-31 23:03:00.975  1715  1715 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-31 23:03:00.979  1715  1715 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-31 23:03:00.984   545  2017 I ContentCaptureManagerService: Data share request accepted by Content Capture service
+12-31 23:03:01.015  1796  3478 I AiAiEcho: EchoDataShareHandler starts to process file, locusId=clock_update
+12-31 23:03:01.016   958  1004 W Looper  : Drained
+12-31 23:03:01.026  3942  3942 I PhoneAgent: TEST bubble words readable (live)
+12-31 23:03:01.053  3942  3942 V A11yInputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@f2fbd97
+12-31 23:03:01.053  3942  3942 V A11yInputMethod: CALL: doFinishInput
+12-31 23:03:01.053  3942  3942 V A11yInputMethod: CALL: onFinishInput
+12-31 23:03:01.064  3942  8919 I PhoneAgent:   -> OK, a timer for 600 seconds was started in the Clock app.
+12-31 23:03:01.092   545   545 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-31 23:03:01.115  1796  2116 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-31 23:03:01.115  1796  2116 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-31 23:03:01.119  3942  8919 I PhoneAgent: Done: Your 10-minute Pasta timer is set.
+12-31 23:03:01.119  3942  8919 I PhoneAgent: Gemini: 4 requests, 24504 tokens in (21018 cached), 151 out (gemini-3.5-flash-lite)
+12-31 23:03:01.121  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:01.121  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:01.121  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:01.121  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:01.121Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:01.132  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:01.132  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:01.132  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:01.132  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:01.132Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:01.133  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:01.137  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:01.142  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=null, iconDescription=null, contentDescription=null
+12-31 23:03:01.145  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:01.179  8933  8933 D SharedPreferencesImpl: Time required to fsync /data/user_de/0/com.google.android.deskclock/shared_prefs/com.google.android.deskclock_preferences.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-31 23:03:01.179  8933  8933 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 23:03:01.179  8933  8933 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-31 23:03:01.180  8933  8953 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.deskclock/shared_prefs/primes.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp: log start: StatsRecord:
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   elapsed: 75364
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   current: 1798738030924
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   Primes version: 501554766
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   version name #: -353411429
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   customName: null
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp: 
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp: end: StatsRecord:
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   elapsed: 425272
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   current: 1798738380833
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   Primes version: 501554766
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   version name #: -353411429
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp:   customName: null
+12-31 23:03:01.180  8933  8953 V BatteryMetricServiceImp: 
+12-31 23:03:01.180  8933  8953 D BatteryCapture: null diff
+12-31 23:03:01.181  8933  8933 D MainContentCaptureSession: Destroying session (ctx=com.android.deskclock.HandleSetApiCalls@4c27e51, id=-1759160212) with 0 event(s) for pkg:com.google.android.deskclock [state=0 (UNKNOWN), disabled=false]
+12-31 23:03:01.184   545  2017 D ContentCapturePerUserService: finishSession(): no session with id-1759160212
+12-31 23:03:01.188  3942  3942 I PhoneAgent: TEST bubble text: your 10-minute pasta timer is set.
+12-31 23:03:01.188  3942  3942 I PhoneAgent: TEST bubble shows Pilot's answer during the task
+12-31 23:03:01.188  3942  3942 I PhoneAgent: TEST bubble shows msg:Your 10-minute Pasta timer is set.
+12-31 23:03:01.188  3942  3942 I PhoneAgent: TEST island says: done
+12-31 23:03:01.189  3942  3942 I PhoneAgent: TEST island done with a green dot
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil:  query= size=15
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mystery virus,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=mystery virus searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0d58a482-6d41-4afa-a4e0-e5b471ec425c
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=spurs vs hornets prediction,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=spurs vs hornets prediction searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 2602d5c3-64e3-42dd-aa61-9c21e28d46e7
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=gardner municipal airport plane crash,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=gardner municipal airport plane crash searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a22f6086-7933-4367-91d4-dbb3fc3e4c73
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=upcoming movies 2027,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=upcoming movies 2027 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 47bf4e8b-05ea-4f57-9960-fe6c4d5e239d
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=peak design edc phone accessories,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=peak design edc phone accessories searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 62bc8165-f2ff-4822-a944-28f029ac2e1e
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=football pro bowl,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=football pro bowl searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 31e321ed-5f95-4f77-9741-e3865ec76ebc
+12-31 23:03:01.199  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=tesla self driving car,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=tesla self driving car searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: faccb142-8805-41b4-ad0d-9afadacde8e9
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=flu outbreak,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=flu outbreak searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0844dfd9-9298-4b43-800b-559908f643f3
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=steve roberson surfing jaws,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=steve roberson surfing jaws searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 3254c447-852d-4f3d-a014-cbef158e4374
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=gucci owner kering,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=gucci owner kering searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d90411ef-124a-4a68-8b6c-934f2f7ff99f
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pokemon valentines box pre order,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=pokemon valentines box pre order searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 342c28ed-c255-4c04-8659-2b2c5c942f3c
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=neonatal withdrawal,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=neonatal withdrawal searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e92dff6e-84dd-4617-ad18-4e58c506a26f
+12-31 23:03:01.200  1239  1239 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=honda legend,group_id=web313870,response_id=5dc1e28d-ed5f-4ed1-9e34-9e189bfe9ebd,support_query_builder=false,} searchAction=honda legend searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 80930d92-461f-4798-97a9-d28eb9614165
+12-31 23:03:01.231  8933  8965 V AlarmClock: AppSearchController: Put 1 document in the timers namespace
+12-31 23:03:01.360  3942  4016 D EGL_emulation: app_time_stats: avg=85.66ms min=6.58ms max=163.18ms count=10
+12-31 23:03:01.415  8972  8972 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:01.416  8972  8972 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:01.454  3942  4016 D EGL_emulation: app_time_stats: avg=232.21ms min=41.21ms max=1574.59ms count=10
+12-31 23:03:01.508   545  2239 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-31 23:03:01.526  3942  3942 I PhoneAgent: TEST bubble layout msg: card 675x119, content 603x57, window 756x1236, max text width 663, dot [891,1677][1090,1876], wanted 675x119, set 675, parent 756 fits
+12-31 23:03:01.717     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:01.536  3942  4016 D EGL_emulation: app_time_stats: avg=513.21ms min=68.61ms max=957.81ms count=2
+12-31 23:03:01.542   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:01.542  8972  8973 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:01.627   958  1571 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 23:03:01.789  3942  3942 I PhoneAgent: TEST bubble words readable (msg)
+12-31 23:03:01.797  1959  6387 W YouTube : Could not register for notifications with InnerTube: 
+12-31 23:03:01.797  1959  6387 W YouTube : aali: xud: Precondition check failed.
+12-31 23:03:01.797  1959  6387 W YouTube : 	at zyd.apply(PG:41)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at xbn.u(PG:15)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at xbn.d(PG:11)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aald.d(PG:18)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.g(PG:493)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aedu.run(PG:138)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at phd.run(PG:18)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at qig.run(PG:64)
+12-31 23:03:01.797  1959  6387 W YouTube : Caused by: xud: Precondition check failed.
+12-31 23:03:01.797  1959  6387 W YouTube : 	at aaka.e(PG:24)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at xig.e(PG:41)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at xig.d(PG:2)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at uup.run(PG:347)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at alga.run(PG:50)
+12-31 23:03:01.797  1959  6387 W YouTube : 	at qgg.run(PG:604)
+12-31 23:03:01.797  1959  6387 W YouTube : 	... 2 more
+12-31 23:03:01.797  1959  6387 W YouTube : Caused by: xes
+12-31 23:03:01.797  1959  6387 W YouTube : 	at uup.run(PG:271)
+12-31 23:03:01.797  1959  6387 W YouTube : 	... 6 more
+12-31 23:03:02.032   958  1042 D EGL_emulation: app_time_stats: avg=74650.19ms min=74650.19ms max=74650.19ms count=1
+12-31 23:03:02.035  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:02.035  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:02.035  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:02.035  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:02.035Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:02.035  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:02.035  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:02.035  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:02.036  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:02.035Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:02.042  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:02.043  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:02.045  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:02.501  1159  1459 D BtGatt.ScanManager: uid 10126 isForeground true scanMode -1
+12-31 23:03:02.501  1159  1459 D BtGatt.ScanManager: uid 10126 isForeground true scanMode -1
+12-31 23:03:02.522  3942  3942 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@be834cf
+12-31 23:03:02.522   545  2276 D CoreBackPreview: Window{bb2a8c7 u0 app.phoneagent}: Setting back callback null
+12-31 23:03:02.523   545  2276 W InputManager-JNI: Input channel object 'bb2a8c7 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 23:03:02.524  3942  4016 D EGL_emulation: app_time_stats: avg=113.44ms min=20.08ms max=214.34ms count=9
+12-31 23:03:02.638  1239  2309 D EGL_emulation: app_time_stats: avg=494.44ms min=22.26ms max=1439.47ms count=4
+12-31 23:03:02.690  1239  3383 I OpenGLRenderer: Davey! duration=1459ms; Flags=0, FrameTimelineVsyncId=58239, IntendedVsync=425591475939, Vsync=425591475939, InputEventId=0, HandleInputStart=425594784340, AnimationStart=425594785201, PerformTraversalsStart=425594785341, DrawStart=425597638727, FrameDeadline=425641475937, FrameInterval=425594779933, FrameStartTime=16666666, SyncQueued=425602175809, SyncStart=425638946639, IssueDrawCommandsStart=425640513766, SwapBuffers=426971522632, FrameCompleted=427088146480, DequeueBufferDuration=5147, QueueBufferDuration=290253, GpuCompleted=427088146480, SwapBuffersCompleted=427078589551, DisplayPresentTime=-1, CommandSubmissionCompleted=426971522632, 
+12-31 23:03:02.888  3942  5085 I PhoneAgent: Realtime voice: ignored open_app {"app_name":"Phone"} (not in your words: "Set a timer for 10 minutes and call it Pasta.")
+12-31 23:03:02.888  3942  5085 I PhoneAgent: TEST realtime ignored open_app {"app_name":"Phone"}
+12-31 23:03:02.925  5547  5547 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-31 23:03:02.983  8977  8977 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:02.984  8977  8977 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:02.999   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:02.999  8977  8978 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:03.188     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:03.036  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:03.036  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:03.036  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:03.036  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:03.036Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:03.038  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:03.038  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:03.038  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:03.038  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:03.037Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:03.038  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:03.040  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:03.042  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:03.617  8981  8981 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:03.617  8981  8981 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:03.815     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:03.627   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:03.627  8981  8982 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:03.811   958   958 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 23:03:04.037  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:04.037  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:04.037  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:04.037  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:04.037Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:04.038  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:04.038  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:04.038  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:04.038  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:04.037Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:04.038  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:04.039  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:04.040  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:04.065  1239  2309 D EGL_emulation: app_time_stats: avg=474.28ms min=48.50ms max=997.89ms count=3
+12-31 23:03:04.253  8985  8985 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:04.253  8985  8985 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:04.454     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:04.265   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:04.266  8985  8986 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:04.682     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-31 23:03:04.849  8989  8989 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:04.849  8989  8989 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:05.050     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:04.861   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:04.862  8989  8990 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:05.038  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:05.038  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:05.038  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:05.038  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:05.038Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:05.039  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:05.039  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:05.039  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:05.039  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:05.039Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:05.040  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:05.040  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:05.042  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:05.138  3942  5085 I PhoneAgent: Realtime voice: ignored open_app {"app_name":"Phone"} (not in your words: "Set a timer for 10 minutes and call it Pasta.")
+12-31 23:03:05.138  3942  5085 I PhoneAgent: TEST realtime ignored open_app {"app_name":"Phone"}
+12-31 23:03:05.444     0     0 I logd    : logdr: UID=2000 GID=2000 PID=8991 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:05.274   357   401 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-31 23:03:05.278   357   401 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-31 23:03:05.278   545  2239 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+12-31 23:03:05.279   545  2239 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 23:03:05.280  3942  3942 I PhoneAgent: Test command: stopuser
+12-31 23:03:05.280   545   617 I ActivityManager: Broadcast completed: result=0
+12-31 23:03:05.502  9001  9001 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:05.502  9001  9001 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:05.517   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:05.518  9001  9002 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:05.704     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:06.038  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:06.038  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:06.038  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:06.039  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:06.038Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:06.039  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:06.039  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:06.039  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:06.039  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:06.039Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:06.039  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:06.040  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:06.041  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:06.062  1239  2309 D EGL_emulation: app_time_stats: avg=998.11ms min=996.81ms max=999.41ms count=2
+12-31 23:03:06.144  9005  9005 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:06.144  9005  9005 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:06.150   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:06.151  9005  9006 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:06.341     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:06.309   545  2239 I ActivityManager: Broadcasting: Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }
+12-31 23:03:06.310   545   629 D OomAdjuster: Not killing cached processes
+12-31 23:03:06.311   545  2239 I ActivityManager: Enqueued broadcast Intent { act=app.phoneagent.TEST flg=0x400000 cmp=app.phoneagent/.TestReceiver (has extras) }: 0
+12-31 23:03:06.311  3942  3942 I PhoneAgent: Test command: where
+12-31 23:03:06.311  3942  3942 I PhoneAgent: TEST dot at 990,1776
+12-31 23:03:06.311   545   617 I ActivityManager: Broadcast completed: result=0
+12-31 23:03:06.921     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9015 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:06.759  9014  9014 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:06.759  9014  9014 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:06.958     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9023 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:06.961     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:06.774   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:06.774  9014  9025 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:06.815  1239  1239 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=990.0, y[0]=1776.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=431252, downTime=431252, deviceId=-1, source=0x1002, displayId=0, eventId=-652355317 }
+12-31 23:03:06.815  3942  3942 I PhoneAgent: TEST dot touched in state LISTENING
+12-31 23:03:06.815  1239  1239 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=990.0, y[0]=1776.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=431252, downTime=431252, deviceId=-1, source=0x1002, displayId=0, eventId=-828619867 }
+12-31 23:03:06.816  3942  3942 I PhoneAgent: TEST dot tap in LISTENING/TAP: STOP_TAP_TALK
+12-31 23:03:06.816  3942  3942 I PhoneAgent: Voice: you tapped the dot, so I stopped listening
+12-31 23:03:06.816  3942  3942 I PhoneAgent: TEST tap to talk off
+12-31 23:03:06.818  3942  3942 I PhoneAgent: Realtime voice: tokens 991 in, 14 out
+12-31 23:03:06.822  3942  4016 D EGL_emulation: app_time_stats: avg=4297.51ms min=4297.51ms max=4297.51ms count=1
+12-31 23:03:06.839  3942  5085 I PhoneAgent: Realtime voice: ignored open_app {"app_name":"Phone"} (not in your words: "Set a timer for 10 minutes and call it Pasta.")
+12-31 23:03:06.839  3942  5085 I PhoneAgent: TEST realtime ignored open_app {"app_name":"Phone"}
+12-31 23:03:06.840  3942  5085 I PhoneAgent: Realtime voice: odd message (Attempt to invoke interface method 'boolean okhttp3.WebSocket.b(java.lang.String)' on a null object reference)
+12-31 23:03:07.040  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:07.040  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:07.040  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:07.041  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:07.040Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:07.041  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:07.041  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:07.041  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:07.041  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:07.041Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:07.042  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:07.042  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:07.044  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:07.098  1239  2309 D EGL_emulation: app_time_stats: avg=1035.70ms min=1035.70ms max=1035.70ms count=1
+12-31 23:03:07.219  3942  3942 I PhoneAgent: Voice: keeping the connections ready (after a stop)
+12-31 23:03:07.221   357  9036 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-31 23:03:07.221   357  9037 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-31 23:03:07.222   357  9038 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-31 23:03:07.222   357  9040 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 23:03:07.222   357  9040 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x78d09e1506f0
+12-31 23:03:07.222   357  9040 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-31 23:03:07.222   357  9041 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 23:03:07.222   357  9041 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x78cfde157770
+12-31 23:03:07.222   357  9041 I resolv  : doQuery: rcode=0, ancount=0, return value=125
+12-31 23:03:07.225   357  9039 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 23:03:07.225   357  9039 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x78cf7e157a10
+12-31 23:03:07.225   357  9039 I resolv  : doQuery: rcode=0, ancount=8, return value=275
+12-31 23:03:07.227   357  9042 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 23:03:07.227   357  9043 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 23:03:07.227   357  9043 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x78cf7e157a10
+12-31 23:03:07.227   357  9043 I resolv  : doQuery: rcode=0, ancount=8, return value=275
+12-31 23:03:07.228  3942  5085 D TrafficStats: tagSocket(105) with statsTag=0xffffffff, statsUid=-1
+12-31 23:03:07.228   357  9044 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 23:03:07.228   357  9044 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x78d09e1506f0
+12-31 23:03:07.228   357  9044 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-31 23:03:07.234  3942  5136 D TrafficStats: tagSocket(82) with statsTag=0xffffffff, statsUid=-1
+12-31 23:03:07.316   357  9042 I resolv  : res_nsend: used send_dg 76 terrno: 0
+12-31 23:03:07.316   357  9042 I resolv  : doQuery: rcode=0, ancount=2, return value=76
+12-31 23:03:07.318  3942  9034 D TrafficStats: tagSocket(140) with statsTag=0xffffffff, statsUid=-1
+12-31 23:03:07.510  3942  5085 I PhoneAgent: Realtime voice: warm connection ready
+12-31 23:03:07.536  3942  5136 I PhoneAgent: Voice: connected in 317 ms
+12-31 23:03:07.536  3942  5136 I PhoneAgent: Voice: warm connection ready
+12-31 23:03:07.593  9047  9047 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:07.593  9047  9047 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:07.603   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:07.604  9047  9048 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:07.793     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:07.833     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9049 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:07.755  8933  8960 D DeferrableExecutor: DeferrableExecutor unblocked after max task delay
+12-31 23:03:07.761  8933  8953 V ClearcutMetricSnapshotT: Sending Primes unknown: # gbl@8235b86f
+12-31 23:03:07.762  8933  8953 V ClearcutMetricSnapshotT: KjcKHGNvbS5nb29nbGUuYW5kcm9pZC5kZXNrY2xvY2sSDzcuNCAoNTA0MzE3OTYwKRgBIM68lO8BugEKCJjkswIQ4JzzAvIBAhgCggIOEgoIBggECAUIAwgRGAE=
+12-31 23:03:07.964     0     0 W binder_debug: 8 callbacks suppressed
+12-31 23:03:07.964     0     0 I binder  : 8955:8933 dead process or thread
+12-31 23:03:07.965     0     0 I binder  : 8933:8955 transaction call to 1840:0 failed 832518/29202/0, size 536-16 line 3830
+12-31 23:03:07.774  8933  8955 E IPCThreadState: Binder transaction failure: 832518/29202/0
+12-31 23:03:07.774  8933  8955 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 536)
+12-31 23:03:07.774  8933  8955 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@1db776d
+12-31 23:03:07.777   545  2276 E IPCThreadState: Binder transaction failure: 832523/29202/0
+12-31 23:03:07.777   545  2276 I ActivityManager: Process com.google.process.gservices (pid 1840) early provider death
+12-31 23:03:07.777   545  2276 I ActivityManager: Process com.google.process.gservices (pid 1840) has died: cch+75 CEM 
+12-31 23:03:07.967     0     0 I binder  : 2276:545 dead process or thread
+12-31 23:03:07.968     0     0 I binder  : 545:2276 transaction call to 1840:0 failed 832523/29202/0, size 0-0 line 3830
+12-31 23:03:07.779   545  2239 W ActivityManager: ProcessRecord{db7377d 0:com.google.process.gservices/u0a126} is attached to a previous process 1840
+12-31 23:03:07.779   545  2239 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10126; state: DISABLED
+12-31 23:03:07.783   545  2239 V ActivityManager: Got obituary of 1840:com.google.process.gservices
+12-31 23:03:07.783   545   630 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10126; state: ENABLED
+12-31 23:03:07.783   358   358 I Zygote  : Process 1840 exited due to signal 9 (Killed)
+12-31 23:03:07.788   545   631 I libprocessgroup: Successfully killed process cgroup uid 10126 pid 1840 in 10ms
+12-31 23:03:07.788   358   358 D Zygote  : Forked child process 9052
+12-31 23:03:07.788   545   630 I ActivityManager: Start proc 9052:com.google.process.gservices/u0a126 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+12-31 23:03:07.819  9052  9052 I ocess.gservices: Using CollectorTypeCC GC.
+12-31 23:03:07.820  9052  9052 W ocess.gservices: Unexpected CPU variant for x86: x86_64.
+12-31 23:03:07.820  9052  9052 W ocess.gservices: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 23:03:07.821  9052  9052 E ocess.gservices: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:03:07.825   545  2239 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10126; state: DISABLED
+12-31 23:03:07.825   545  2239 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10126; state: DISABLED
+12-31 23:03:07.846  9052  9052 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10126; state: ENABLED
+12-31 23:03:07.846  9052  9052 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10126; state: ENABLED
+12-31 23:03:07.847   545  2239 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10126; state: ENABLED
+12-31 23:03:07.850  9052  9052 D nativeloader: Configuring clns-shared-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=34, uses_libraries=ALL, library_path=/system_ext/priv-app/GoogleServicesFramework/lib/x86_64:/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk!/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gsf:/system_ext/priv-app/GoogleServicesFramework:/system/lib64:/system_ext/lib64
+12-31 23:03:07.852  9052  9052 D nativeloader: Configuring clns-shared-7 for other apk /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/GoogleServicesFramework/lib/x86_64:/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk!/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gsf:/system_ext/priv-app/GoogleServicesFramework:/system/lib64:/system_ext/lib64
+12-31 23:03:07.855  9052  9052 V GraphicsEnvironment: Currently set values for:
+12-31 23:03:07.855  9052  9052 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-31 23:03:07.855  9052  9052 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-31 23:03:07.856  9052  9052 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.gsf: false
+12-31 23:03:07.856  9052  9052 V GraphicsEnvironment: com.google.android.gsf is not listed in per-application setting
+12-31 23:03:07.856  9052  9052 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-31 23:03:07.858  9052  9052 I GservicesProvider: Gservices pushing to system: true; secure/global: true
+12-31 23:03:07.860   545  2017 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10126; state: ENABLED
+12-31 23:03:07.861  5547  5547 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.gservices.START pkg=com.google.android.gms }
+12-31 23:03:07.861  5547  5547 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.gservices.START pkg=com.google.android.gms }
+12-31 23:03:07.870   545  2239 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10126. pid: 9052
+12-31 23:03:07.875  8933  8945 V ClearcutMetricXmitter: Transmission is done.
+12-31 23:03:08.041  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:08.041  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:08.041  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:08.041  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:08.041Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:08.042  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:08.042  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:08.042  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:08.042  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:08.042Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:08.042  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:08.043  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:08.044  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:08.237  9072  9072 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:08.237  9072  9072 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:08.437     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:08.250   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:08.251  9072  9073 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:08.663  9074  9074 I PhoneAgent: Done: pause test finished
+12-31 23:03:09.042  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:09.042  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:09.042  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:09.043  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:09.042Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:09.043  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:09.043  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:09.043  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:09.043  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:09.043Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:09.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:09.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:09.046  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:09.066  1239  2309 D EGL_emulation: app_time_stats: avg=984.04ms min=965.11ms max=1002.97ms count=2
+12-31 23:03:10.042  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:10.042Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:10.043  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:10.043  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:10.043Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:10.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:10.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:10.045  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:10.600   545   691 D ActivityManager: freezing 1959 com.google.android.youtube
+12-31 23:03:10.872     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9078 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:11.043  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:11.043  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:11.043  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:11.043  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:11.043Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:11.044  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:11.044  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:11.044  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:11.044  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:11.044Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:11.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:11.044  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:11.045  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:11.060  1239  2309 D EGL_emulation: app_time_stats: avg=997.03ms min=995.54ms max=998.52ms count=2
+12-31 23:03:11.567   958   958 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 23:03:11.697   545   691 D ActivityManager: freezing 8933 com.google.android.deskclock
+12-31 23:03:11.844  9083  9083 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 23:03:11.844  9083  9083 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 23:03:12.042     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-31 23:03:11.852   155   155 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-31 23:03:11.852  9083  9084 I Gralloc4: mapper 4.x is not supported
+12-31 23:03:12.045  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:12.046  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:12.046  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:12.046  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:12.045Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:12.047  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:12.047  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:12.047  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:12.047  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:12.047Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:12.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:12.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:12.050  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:12.062  1239  2309 D EGL_emulation: app_time_stats: avg=1001.92ms min=1001.92ms max=1001.92ms count=1
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:13.045Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:13.046  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:13.046Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:13.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:13.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:13.048  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:13.774   545   628 D OomAdjuster: Not killing cached processes
+12-31 23:03:13.809   958   958 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-31 23:03:14.046  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:14.046  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:14.046  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:14.046  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:14.046Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:14.047  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:14.047  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:14.047  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:14.047  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:14.047Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:14.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:14.047  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:14.049  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:14.060  1239  2309 D EGL_emulation: app_time_stats: avg=999.19ms min=997.72ms max=1000.67ms count=2
+12-31 23:03:14.572   958   958 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-31 23:03:15.046  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:15.046  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:15.046  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:15.047  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:15.046Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:15.047  1796  2091 I AiAiEcho: Predicting[0]: 
+12-31 23:03:15.047  1796  2091 I AiAiEcho: EchoTargets: 
+12-31 23:03:15.047  1796  2091 I AiAiEcho: Filtered by AiAi flag check: 
+12-31 23:03:15.047  1796  2091 I AiAiEcho: Ranked targets strategy: SORT, count: 1, ranking metadata: { cardId: timer-0-1798738980836, card type: 21, update time: 2026-12-31T17:33:01.023Z, expiration time: 2026-12-31T17:33:15.047Z, ranking metadata: RankingMetaData(urgency=0.0, priority=0.0, recency=0.0, rankScore=0.0, importantTimePoints=# mzi@50979528) }
+12-31 23:03:15.048  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 1 (types=[21])
+12-31 23:03:15.048  1796  2091 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 1 (types=[21])
+12-31 23:03:15.049  1239  1239 I BcSmartspaceCard: setFormattedContentDescription: text=Pasta, iconDescription=, contentDescription=Pasta
+12-31 23:03:15.061  1239  2309 D EGL_emulation: app_time_stats: avg=1000.18ms min=1000.18ms max=1000.18ms count=1
+12-31 23:03:15.631     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9085 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:15.645     0     0 I logd    : logdr: UID=2000 GID=2000 PID=9088 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-31 23:03:15.467   545  2239 D ActivityManager: freezer override set to true
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 1601 com.android.carrierconfig for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 2137 com.android.keychain for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 2034 com.android.printspooler for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 2723 com.android.localtransport for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 1470 com.android.cellbroadcastreceiver for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 1290 com.android.bluetooth for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 2717 com.android.externalstorage for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 1896 com.google.android.googlesdksetup for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 2090 com.android.carrierdefaultapp for 19
+12-31 23:03:15.468   545  2239 D ActivityManager: sync unfroze 3592 com.android.traceur for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3426 com.google.android.webview:webview_service for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3677 com.google.android.onetimeinitializer for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 1428 com.google.android.cellbroadcastreceiver for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3078 com.android.imsserviceentitlement for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3829 com.android.camera2 for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3847 com.android.dynsystem for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 3877 com.android.dynsystem:dynsystem for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 2169 com.android.providers.calendar for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 4596 com.android.emergency for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 4621 com.google.android.healthconnect.controller for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 5158 com.google.android.webview for 19
+12-31 23:03:15.469   545  2239 D ActivityManager: sync unfroze 4029 com.google.android.configupdater for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 3341 com.google.android.apps.wallpaper for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 2150 com.google.android.as.oss for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 2202 android.process.media for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 2467 com.google.android.partnersetup for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 7122 com.android.providers.partnerbookmarks for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 3700 com.google.android.rkpdapp for 19
+12-31 23:03:15.470   545  2239 D ActivityManager: sync unfroze 2889 com.google.android.tts for 19
+12-31 23:03:15.473   545  2239 D ActivityManager: sync unfroze 1892 com.google.android.apps.youtube.music for 19
+12-31 23:03:15.473   545  2239 D ActivityManager: sync unfroze 4501 com.google.android.googlequicksearchbox for 19
+12-31 23:03:15.473   545  2239 D ActivityManager: sync unfroze 4624 com.google.android.marvin.talkback for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 3999 com.google.android.gm for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 2837 com.google.android.dialer for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 4598 com.google.android.apps.messaging for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 1657 android.process.acore for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 2441 com.google.android.contacts for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 2294 com.google.process.gapps for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 959 com.google.android.permissioncontroller for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 4077 com.google.android.projection.gearhead:shared for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 3190 com.google.android.gms.unstable for 19
+12-31 23:03:15.474   545  2239 D ActivityManager: sync unfroze 3269 com.google.android.documentsui for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 5226 com.google.android.settings.intelligence for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 1739 com.google.android.apps.wellbeing for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 8933 com.google.android.deskclock for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 1194 com.android.settings for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 8353 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 6950 com.android.chrome:privileged_process0 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 1959 com.google.android.youtube for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 7072 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 7039 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 8252 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 8458 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15 for 19
+12-31 23:03:15.475   545  2239 D ActivityManager: sync unfroze 6822 com.android.chrome for 19
+12-31 23:03:15.477   545  2239 D ActivityManager: freezer override set to false
+12-31 23:03:15.490  4598  4702 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-31 23:03:15.491   545  2276 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10150; state: ENABLED
+12-31 23:03:15.503  6822  6882 I cr_BindingManager: onTrimMemory: level=40, size=0
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: abqx: zvm: Precondition check failed.
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at yyi.r(PG:5)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at yyi.b(PG:2)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at abqp.d(PG:4)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agsb.c(PG:63)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agsb.i(PG:4)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agsb.c(PG:92)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agsb.j(PG:38)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agsb.d(PG:3)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at smg.run(PG:2)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at snu.run(PG:5)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at abpb.e(PG:5)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at zhp.f(PG:1)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at zhp.e(PG:1)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at zgl.run(PG:19)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at aosb.run(PG:3)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at yxr.run(PG:11)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: Caused by: efc
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	at zgl.run(PG:13)
+12-31 23:03:15.520  1892  2626 W YouTubeMusic: 	... 5 more
+12-31 23:03:15.527  1959  6387 W YouTube : Could not register for notifications with InnerTube: 
+12-31 23:03:15.527  1959  6387 W YouTube : aali: xud: Precondition check failed.
+12-31 23:03:15.527  1959  6387 W YouTube : 	at zyd.apply(PG:41)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at xbn.u(PG:15)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at xbn.d(PG:11)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aald.d(PG:18)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.g(PG:493)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.j(PG:335)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.i(PG:26)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aepi.g(PG:735)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aedu.run(PG:138)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at phd.run(PG:18)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at qig.run(PG:64)
+12-31 23:03:15.527  1959  6387 W YouTube : Caused by: xud: Precondition check failed.
+12-31 23:03:15.527  1959  6387 W YouTube : 	at aaka.e(PG:24)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at xig.e(PG:41)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at xig.d(PG:2)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at uup.run(PG:347)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at azjk.run(PG:27)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at qgx.run(PG:7)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at alga.run(PG:50)
+12-31 23:03:15.527  1959  6387 W YouTube : 	at qgg.run(PG:604)
+12-31 23:03:15.527  1959  6387 W YouTube : 	... 2 more
+12-31 23:03:15.527  1959  6387 W YouTube : Caused by: xes
+12-31 23:03:15.527  1959  6387 W YouTube : 	at uup.run(PG:271)
+12-31 23:03:15.527  1959  6387 W YouTube : 	... 6 more
