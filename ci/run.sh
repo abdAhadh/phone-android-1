@@ -4,6 +4,8 @@ set -u
 MODE=suite; [ -f ci/run.env ] && . ci/run.env
 echo "mode: $MODE"
 case "$MODE" in
+  build)
+    echo "build only: no phone tests" ;;
   speed)
     # Same emulator, same tasks: published, this build, this build, published (ABBA), so a warming or slowing
     # emulator favours neither. The published version is the one on the download page.
