@@ -1,0 +1,204 @@
+--------- beginning of main
+12-31 19:20:51.998  8505  8505 W ThreadPoolForeg: type=1400 audit(0.0:74): avc:  denied  { setattr } for  name="ssl_error_assistant.pb" dev="dm-40" ino=321160 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:51.998  8505  8505 W ThreadPoolForeg: type=1400 audit(0.0:75): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321161 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:51.998  8505  8505 W ThreadPoolForeg: type=1400 audit(0.0:76): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321163 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:52.023  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8505)
+12-31 19:20:52.029   548  1006 E IPCThreadState: Binder transaction failure: 801685/29189/-3
+--------- beginning of system
+12-31 19:20:52.029   548  1006 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:15
+12-31 19:20:52.029   548  1006 W ActivityManager: android.os.DeadObjectException
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-31 19:20:52.029   548  1006 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-31 19:20:52.029   153   153 W lowmemorykiller: Failed to open /proc/8505/oom_score_adj; errno=2: process 8505 might have been killed
+12-31 19:20:54.420   548   548 W AccessibilityManagerService:  wait for adding window timeout: 65
+12-31 19:20:55.643  8548  8548 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:20:55.644  8548  8548 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:20:56.246  8550  8550 W cessService0:16: Unexpected CPU variant for x86: x86_64.
+12-31 19:20:56.246  8550  8550 W cessService0:16: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:20:56.252  8550  8550 E cessService0:16: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:20:56.303  8550  8550 W SystemServiceRegistry: No service published for: uimode
+12-31 19:20:56.306  8550  8550 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:20:56.330  8550  8550 W ThreadPoolForeg: type=1400 audit(0.0:77): avc:  denied  { setattr } for  name="download_file_types.pb" dev="dm-40" ino=321169 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:56.338  8550  8550 W ThreadPoolForeg: type=1400 audit(0.0:78): avc:  denied  { setattr } for  name="download_file_types.pb" dev="dm-40" ino=321169 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:56.338  8550  8550 W ThreadPoolForeg: type=1400 audit(0.0:79): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321170 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:56.368  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8550)
+12-31 19:20:56.338  8550  8550 W ThreadPoolForeg: type=1400 audit(0.0:80): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321172 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:20:58.375   548   570 W ProcessStats: Tracking association SourceState{703125d com.google.android.gms/10128 BTop #13808} whose proc state 2 is better than process ProcessState{131b37a com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (395 skipped)
+12-31 19:20:59.403  3476  8574 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 19:21:00.042   913   913 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-31 19:21:00.451   548   630 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+12-31 19:21:00.464   548  2048 W WindowManager: Failed looking up window session=Session{277fb2c 913:u0a10167} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-31 19:21:00.476   548  2118 W UriGrantsManagerService: No permission grants found for com.google.android.deskclock
+12-31 19:21:00.555   913   952 W Looper  : Slow dispatch took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@715c5b0 m=0
+12-31 19:21:00.674  5094  5130 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 19:21:00.814   548  7092 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 19:21:00.933  8578  8578 W cessService0:17: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:00.933  8578  8578 W cessService0:17: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:00.936  8578  8578 E cessService0:17: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:00.950   548   579 W ActivityManager: Slow operation: 52ms so far, now at startProcess: returned from zygote!
+12-31 19:21:00.950   548   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: done updating battery stats
+12-31 19:21:00.950   548   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: building log message
+12-31 19:21:00.950   548   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: starting to update pids map
+12-31 19:21:00.950   548   579 W ActivityManager: Slow operation: 53ms so far, now at startProcess: done updating pids map
+12-31 19:21:00.994  8578  8578 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:00.999  8578  8578 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:01.018  8578  8578 W ThreadPoolForeg: type=1400 audit(0.0:81): avc:  denied  { setattr } for  name="crl-set" dev="dm-40" ino=321175 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.034  8578  8578 W ThreadPoolForeg: type=1400 audit(0.0:82): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321176 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.062   548   548 W AccessibilityManagerService:  wait for adding window timeout: 18
+12-31 19:21:01.034  8578  8578 W ThreadPoolForeg: type=1400 audit(0.0:83): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=321177 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.034  8578  8578 W ThreadPoolForeg: type=1400 audit(0.0:84): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321179 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.090  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8578)
+12-31 19:21:01.258  8598  8598 W cessService0:18: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:01.258  8598  8598 W cessService0:18: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:01.260   548   558 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-31 19:21:01.266  8598  8598 E cessService0:18: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:01.313  8598  8598 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:01.315  8598  8598 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:01.326  8598  8598 W ThreadPoolForeg: type=1400 audit(0.0:85): avc:  denied  { setattr } for  name="mtc_config.pb" dev="dm-40" ino=320729 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+--------- beginning of kernel
+12-31 19:21:01.547     0     0 W audit   : audit_lost=2 audit_rate_limit=5 audit_backlog_limit=64
+12-31 19:21:01.568     0     0 E audit   : rate limit exceeded
+12-31 19:21:01.330  8598  8598 W ThreadPoolForeg: type=1400 audit(0.0:86): avc:  denied  { setattr } for  name="ct_config.pb" dev="dm-40" ino=321183 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.330  8598  8598 W ThreadPoolForeg: type=1400 audit(0.0:87): avc:  denied  { setattr } for  name="kp_pinslist.pb" dev="dm-40" ino=321184 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:01.407  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8598)
+12-31 19:21:01.556  5094  5161 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[DeskClock]#16) as ready
+12-31 19:21:01.556  5094  5161 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[DeskClock]#17) as ready
+12-31 19:21:01.630  1937  2669 W SearchServiceCore: Abort, client detached.
+12-31 19:21:01.975  3114  3130 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 19:21:02.019  8622  8622 W cessService0:19: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:02.019  8622  8622 W cessService0:19: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:02.022  8622  8622 E cessService0:19: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:02.125  8622  8622 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:02.128  8622  8622 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:02.150  8622  8622 W ThreadPoolForeg: type=1400 audit(0.0:91): avc:  denied  { setattr } for  name="safety_tips.pb" dev="dm-40" ino=321191 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:02.174  8622  8622 W ThreadPoolForeg: type=1400 audit(0.0:92): avc:  denied  { setattr } for  name="safety_tips.pb" dev="dm-40" ino=321191 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:02.190  8622  8622 W ThreadPoolForeg: type=1400 audit(0.0:93): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321192 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:02.190  8622  8622 W ThreadPoolForeg: type=1400 audit(0.0:94): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=321194 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:02.256  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8622)
+12-31 19:21:02.580  8645  8645 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:02.580  8645  8645 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:03.146  8649  8649 W cessService0:20: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:03.146  8649  8649 W cessService0:20: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:03.151  8649  8649 E cessService0:20: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:03.202  8649  8649 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:03.206  8649  8649 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:03.258  8649  8649 W ThreadPoolForeg: type=1400 audit(0.0:95): avc:  denied  { setattr } for  name=5072656C6F61642044617461 dev="dm-40" ino=321197 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:03.270  8649  8649 W ThreadPoolForeg: type=1400 audit(0.0:96): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=321198 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:03.270  8649  8649 W ThreadPoolForeg: type=1400 audit(0.0:97): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=352305 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:03.303  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8649)
+12-31 19:21:03.454   548  3820 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 19:21:04.381  8672  8672 W cessService0:21: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:04.381  8672  8672 W cessService0:21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:04.384  8672  8672 E cessService0:21: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:04.431  8672  8672 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:04.434  8672  8672 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:04.446  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:98): avc:  denied  { setattr } for  name="AD" dev="dm-40" ino=352307 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.450  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:99): avc:  denied  { setattr } for  name="AE" dev="dm-40" ino=352309 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:100): avc:  denied  { setattr } for  name="AF" dev="dm-40" ino=352310 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.670     0     0 W audit   : audit_lost=5 audit_rate_limit=5 audit_backlog_limit=64
+12-31 19:21:04.680     0     0 E audit   : rate limit exceeded
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:101): avc:  denied  { setattr } for  name="AG" dev="dm-40" ino=352311 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:102): avc:  denied  { setattr } for  name="AL" dev="dm-40" ino=352312 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:103): avc:  denied  { setattr } for  name="AM" dev="dm-40" ino=352313 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:104): avc:  denied  { setattr } for  name="AO" dev="dm-40" ino=352314 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.454  8672  8672 W ThreadPoolForeg: type=1400 audit(0.0:105): avc:  denied  { setattr } for  name="AR" dev="dm-40" ino=352315 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:04.658  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8672)
+12-31 19:21:06.133  8704  8704 W cessService0:22: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:06.133  8704  8704 W cessService0:22: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:06.135  8704  8704 E cessService0:22: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:06.164  8704  8704 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:06.172  8704  8704 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:06.182  8704  8704 W ThreadPoolForeg: type=1400 audit(0.0:325): avc:  denied  { setattr } for  name="client_model.pb" dev="dm-40" ino=352540 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:06.186  8704  8704 W ThreadPoolForeg: type=1400 audit(0.0:326): avc:  denied  { setattr } for  name="visual_model.tflite" dev="dm-40" ino=352541 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:06.199  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8704)
+12-31 19:21:06.412     0     0 W binder_debug: 5 callbacks suppressed
+12-31 19:21:06.186  8704  8704 W ThreadPoolForeg: type=1400 audit(0.0:327): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=352542 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:06.186  8704  8704 W ThreadPoolForeg: type=1400 audit(0.0:328): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=352544 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:06.557  8727  8727 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:06.558  8727  8727 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:07.859  8730  8730 W cessService0:23: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:07.859  8730  8730 W cessService0:23: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:07.861  8730  8730 E cessService0:23: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:07.908  8730  8730 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:07.911  8730  8730 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:07.930  8730  8730 W ThreadPoolForeg: type=1400 audit(0.0:329): avc:  denied  { setattr } for  name="optimization-hints.pb" dev="dm-40" ino=352547 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:07.930  8730  8730 W ThreadPoolForeg: type=1400 audit(0.0:330): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=352548 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:07.956  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8730)
+12-31 19:21:07.938  8730  8730 W ThreadPoolForeg: type=1400 audit(0.0:331): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=352550 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:09.731  8753  8753 W cessService0:24: Unexpected CPU variant for x86: x86_64.
+12-31 19:21:09.731  8753  8753 W cessService0:24: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 19:21:09.732  8753  8753 E cessService0:24: Not starting debugger since process cannot load the jdwp agent.
+12-31 19:21:09.775  8753  8753 W SystemServiceRegistry: No service published for: uimode
+12-31 19:21:09.777  8753  8753 W SystemServiceRegistry: No service published for: virtualdevice
+12-31 19:21:09.790  8753  8753 W ThreadPoolForeg: type=1400 audit(0.0:332): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=352553 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:09.798  8753  8753 W ThreadPoolForeg: type=1400 audit(0.0:333): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=352554 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:09.798  8753  8753 W ThreadPoolForeg: type=1400 audit(0.0:334): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=352555 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:09.814  8753  8753 W ThreadPoolForeg: type=1400 audit(0.0:335): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=352557 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-31 19:21:09.832  5687  5687 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=8753)
+12-31 19:21:10.016  8776  8776 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:10.016  8776  8776 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:11.270  3114  3114 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fe7c35f
+12-31 19:21:11.301   548  1788 W InputManager-JNI: Input channel object 'e93e0f5 app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 19:21:11.600  1937  2669 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-31 19:21:13.270   548  2484 W ProcessStats: Tracking association SourceState{d9f314 com.google.android.googlequicksearchbox:search/10132 BTop #13898} whose proc state 2 is better than process ProcessState{d8b20e3 com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (85 skipped)
+12-31 19:21:13.275   548  1835 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at dagger.a.e.b(PG:1)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-31 19:21:13.457  1937  2584 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-31 19:21:13.550  8794  8794 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:13.550  8794  8794 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:13.574   548   570 W system_server: Long monitor contention with owner android.anim (571) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 103ms
+12-31 19:21:13.828   548   548 W AccessibilityManagerService:  wait for adding window timeout: 60
+12-31 19:21:13.878  3114  3167 E AccessibilityService: bindInput must be paired with unbindInput.
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed App frame:UNKNOWN: 76, 46876, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed SF frame:UNKNOWN: 76, 46876, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missing HWUI jank callback for vsyncId: 46876, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed App frame:UNKNOWN: 76, 46890, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed SF frame:UNKNOWN: 76, 46890, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missing HWUI jank callback for vsyncId: 46890, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missing SF jank callback for vsyncId: 46899, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed App frame:UNKNOWN: 74, 46907, 367914200, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed SF frame:UNKNOWN: 74, 46907, 367914200, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:14.377  1188  1188 W FrameTracker: Missed SF frame:UNKNOWN: 66, 46916, 341783777, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-31 19:21:17.462  8810  8810 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:17.462  8810  8810 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:21.261  8814  8814 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-31 19:21:21.261  8814  8814 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-31 19:21:23.289  3114  3114 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@352a9f6
+12-31 19:21:23.290   548  1788 W InputManager-JNI: Input channel object 'e3342cd app.phoneagent (client)' was disposed without first being removed with the input manager!
+12-31 19:21:23.518   548  1788 W ProcessStats: Tracking association SourceState{703125d com.google.android.gms/10128 BTop #13933} whose proc state 2 is better than process ProcessState{131b37a com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (98 skipped)
