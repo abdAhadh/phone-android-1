@@ -283,9 +283,9 @@ final class Actions {
         if ("open_app".equals(name)) {
             return svc.openApp(in.getString("app_name"));
         }
-        if ("wait".equals(name) && agent.speaking() && svc.waitForChange(400, agent) == false) {
-            return "Waiting for more of the user's words.";
-        }
+        // While they talk, wait returns at once: the agent itself waits for their next words and looks again then
+        // (Dec 31 speed test: waiting here for the screen cost 4 s while the app's name had already been said).
+        if ("wait".equals(name) && agent.speaking()) return "Waiting for more of the user's words.";
         if ("wait".equals(name)) {
             // Waits only as long as it takes for the screen to change, up to the asked time (at most 6 s).
             double sec = Math.max(0.5, Math.min(6, in.optDouble("seconds", 2)));
