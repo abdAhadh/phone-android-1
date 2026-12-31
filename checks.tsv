@@ -1,0 +1,24 @@
+1	FAIL: missing TEST face pieces ready	@dotlook
+2	PASS	@drag
+3	PASS	@dragtalk
+25	FAIL: missing TEST gaze screen changed	@gaze
+tour	FAIL: no tutorial after setup	tutorial after setup
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+google	PASS: 	continue with google doesn't crash, and points to email when it can't finish
+signin	FAIL	continue with email signs in (the test build's anonymous account)
+credits	FAIL: no credits line	the account gets free credits and its tasks spend them
+rows	FAIL	settings shows the account and sign out
+signout	FAIL	sign out goes back to the sign-in buttons on welcome
+locked	FAIL	signed out, Pilot runs no task
+again	FAIL	signing in again after sign out works
+ver	PASS: 0.9	settings shows the app's own version
+lower	PASS: 167 texts, none with a capital	no capital letters in the bubble or the pill
+frame	PASS: always 663  px wide	bubble keeps one width while you speak
+shrink	PASS	bubble never shrinks while you speak
+frames-drag	FAIL: 94% slow	bubble hiding and coming back on drag: 318 frames (90th percentile: 150ms 200ms, emulator without a GPU)
+grow	FAIL: 2 times	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: never hidden, 1 screenshots taken from the apps' own windows	Pilot stays on screen during screenshots
