@@ -86,7 +86,7 @@ tap_dot() {
 }
 # RECORD=1: a screen video of each part (no sound on the emulator), for the demo.
 V="$OUT/video"; [ -n "${RECORD:-}" ] && mkdir -p "$V"
-rec_start() { [ -n "${RECORD:-}" ] || return 0; $A shell screenrecord --bit-rate 3000000 --size 540x1200 --time-limit 175 "/sdcard/rec-$1.mp4" >/dev/null 2>&1 & RECPID=$!; RECNAME=$1; sleep 1; }
+rec_start() { [ -n "${RECORD:-}" ] || return 0; command adb shell screenrecord --bit-rate 3000000 --size 540x1200 --time-limit 175 "/sdcard/rec-$1.mp4" >/dev/null 2>&1 & RECPID=$!; RECNAME=$1; sleep 1; }
 rec_stop() { [ -n "${RECORD:-}" ] || return 0; sleep 1; $A shell pkill -INT screenrecord >/dev/null 2>&1; wait $RECPID 2>/dev/null; sleep 2; $A pull "/sdcard/rec-$RECNAME.mp4" "$V/$RECNAME.mp4" >/dev/null 2>&1; $A shell rm -f "/sdcard/rec-$RECNAME.mp4"; }
 if [ -n "${SKIP_TOUR:-}" ]; then
   $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
@@ -102,6 +102,8 @@ rec_start 00-setup
 $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 1; shot 01a-welcome-pop
 sleep 3; shot 01b-welcome-cab; sleep 2.5; shot 01c-welcome-chat; sleep 2.5; shot 01d-welcome-music; sleep 3; shot 01e-welcome-any-app
 sleep 3; shot 01-welcome; sleep 4; shot 01f-welcome-loop
+# What the welcome costs: Android's frame timing for pilot since it opened, and what's using the CPU now.
+$A shell dumpsys gfxinfo app.phoneagent > "$T/welcome-gfxinfo.txt" 2>&1; $A shell top -b -n 1 -m 12 > "$T/welcome-top.txt" 2>&1
 # Google sign-in can't finish here (no google account, and the CI key isn't registered), but it must not crash and
 # must point to email: tap it, look, close google's sheet if one shows.
 tap_text "continue with google"; sleep 6; shot 01g-google-tapped

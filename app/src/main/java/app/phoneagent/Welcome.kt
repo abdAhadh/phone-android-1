@@ -35,11 +35,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -245,8 +243,7 @@ fun Welcome(next: () -> Unit) {
 
         // The band of cubes, under the words (spec: y 462 to 646, 184 tall, never changes size).
         val bandTop = y(462f)
-        Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp)
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+        Canvas(Modifier.fillMaxWidth().height(184.dp).offset(y = bandTop.dp)) {
             drawBand(t, plan, icons, ox, pilotAt = Offset(28f + 32f, y(200f) + 32f - bandTop))
         }
 
@@ -373,7 +370,9 @@ private fun DrawScope.drawBand(t: Float, plan: LensPlan, icons: Map<Cell, Painte
             val c = Cube(col, row)
             val cy = plan.cubeY(c, t)
             if (cy < -30f || cy > bandH + 30f) continue
-            val a = built(c)
+            // Inside the lens only the few cubes it covers are drawn again.
+            if (sharp && hypot(colX(col) - lens.x, cy - lens.y) > 30f + 24f) continue
+            val a = built(c) * (if (sharp) 1f else .55f)
             if (a <= 0f) continue
             val s = cubeScale(c)
             val center = Offset(colX(col) * d, cy * d)
@@ -388,10 +387,7 @@ private fun DrawScope.drawBand(t: Float, plan: LensPlan, icons: Map<Cell, Painte
     }
 
     // Outside the lens: the band at 55%.
-    drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height),
-        androidx.compose.ui.graphics.Paint().apply { alpha = .55f })
     drawCubes(sharp = false)
-    drawContext.canvas.restore()
 
     // The lens: inside it the cubes are sharp, icons accent; glass rim and tint on top.
     if (lens.grow > 0f) {
@@ -412,8 +408,9 @@ private fun DrawScope.drawBand(t: Float, plan: LensPlan, icons: Map<Cell, Painte
 
     // 22 dp fades at the band's top and bottom (the band itself never changes size).
     val fade = 22f * d
-    drawRect(Brush.verticalGradient(0f to Color.Transparent, (fade / size.height) to Color.Black,
-        (1f - fade / size.height) to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+    drawRect(Brush.verticalGradient(listOf(Brand.Ground, Brand.Ground.copy(alpha = 0f)), 0f, fade), Offset.Zero, Size(size.width, fade))
+    drawRect(Brush.verticalGradient(listOf(Brand.Ground.copy(alpha = 0f), Brand.Ground), size.height - fade, size.height),
+        Offset(0f, size.height - fade), Size(size.width, fade))
 }
 
 /** A cube: 30 dp, radius 8, white to #f3f2f5, a 1 dp #e6e5e9 ring and a faint shadow; lifted under the lens. */
