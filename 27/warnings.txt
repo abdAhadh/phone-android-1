@@ -1,0 +1,383 @@
+--------- beginning of main
+01-02 03:41:00.238 13813 13813 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:00.243 13813 13813 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+01-02 03:41:00.380   915   964 W Looper  : Slow dispatch took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@a0a515d m=0
+01-02 03:41:00.537  1832  2256 E HwDetectorWithState: a: 3
+01-02 03:41:00.904   550  7219 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 03:41:00.964   550   550 W AccessibilityManagerService:  wait for adding window timeout: 188
+01-02 03:41:00.986   550  2602 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.youtube and userId: 0
+01-02 03:41:01.144  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = bres_d
+01-02 03:41:01.144  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:01.144  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:01.334  2054  2369 W android.youtube: Long monitor contention with owner BG Thread #4 (2353) at akrv vdu.D()(PG:23) waiters=0 in akrv vdu.B() for 191ms
+01-02 03:41:01.335  2054  2368 W android.youtube: Long monitor contention with owner BG Thread #4 (2353) at akrv vdu.D()(PG:23) waiters=1 in aeiy vdu.c() for 168ms
+01-02 03:41:01.342   550  1016 W system_server: Long monitor contention with owner binder:550_7 (1005) at android.window.TaskSnapshot com.android.server.wm.ActivityTaskManagerService.takeTaskSnapshot(int, boolean)(ActivityTaskManagerService.java:3820) waiters=0 in int com.android.server.wm.WindowManagerService.relayoutWindow(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, int, int, android.window.ClientWindowFrames, android.util.MergedConfiguration, android.view.SurfaceControl, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.os.Bundle) for 132ms
+01-02 03:41:01.391   915   964 W Looper  : Slow dispatch took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@f6fc23d m=0
+01-02 03:41:01.443   915   964 W Looper  : Slow dispatch took 46ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@19b4539 m=0
+01-02 03:41:01.458   915   964 W Looper  : Slow delivery took 39ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@14a077e m=0
+01-02 03:41:01.458   915   964 W Looper  : Drained
+01-02 03:41:01.816  2054  2054 W YouTube : Forcefully created overlay:jsf@8a9126f helper:Lazy@474db7c view:null status: ....... {...}
+01-02 03:41:01.819  2054  2054 W YouTube : Forcefully created overlay:klm@a07292d helper:Lazy@9666e62 view:null status: ....... {✓..}
+01-02 03:41:02.015   550  1016 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+01-02 03:41:02.026  2054  2054 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-02 03:41:02.026  2054  2054 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 03:41:02.108  2054  2054 W WWTimeBarController: isScrubbing: no active timebar
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806ce.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f140b31.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806cc.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f140af3.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806d0.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f140c3f.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806ca.
+01-02 03:41:02.148   550   580 E system_server: No package ID 7f found for resource ID 0x7f140422.
+01-02 03:41:02.163  2054  2054 W OpenGLRenderer: Unknown dataspace 0
+01-02 03:41:02.197   916 13854 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 03:41:02.199   916 13854 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-02 03:41:02.238   916 13854 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-02 03:41:02.240  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = c
+01-02 03:41:02.240  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:02.240  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:02.245  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = GetVisitorId_rid
+01-02 03:41:02.245  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:02.245  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = cver
+01-02 03:41:02.245  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:02.245  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = yt_li
+01-02 03:41:02.245  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:02.245  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:02.250  2054  2054 W YouTube : ECatcher disabled: level: WARNING, category: logging, message: Csi-on-Gel: Unrecognize LatencyActionInfo for key = brnr_r
+01-02 03:41:02.250  2054  2054 W YouTube : java.lang.Exception
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acbi.d(PG:63)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acbj.f(PG:10)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acbc.g(PG:3)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acbs.a(PG:240)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acpi.bb(PG:23)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at acbr.a(PG:96)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at xmu.run(PG:256)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:02.250  2054  2054 W YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:02.340   426  1238 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10139 pid=0
+01-02 03:41:02.340   426  1238 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10139 pid=0
+01-02 03:41:02.340   426  1238 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10139 pid=0
+01-02 03:41:02.374  2054 13822 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 03:41:02.519   550   572 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f3a6e52 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.InternalMainActivity t30}
+01-02 03:41:02.519   550   572 W ActivityTaskManager: Activity pause timeout for ActivityRecord{f3a6e52 u0 com.google.android.youtube/com.google.android.apps.youtube.app.watchwhile.InternalMainActivity t30}
+01-02 03:41:02.721  5512  5546 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-02 03:41:02.726  5512  5546 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-02 03:41:02.847   915   964 W Looper  : Slow dispatch took 39ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@99970d7 m=0
+01-02 03:41:02.854   550   550 W AccessibilityManagerService:  wait for adding window timeout: 189
+01-02 03:41:02.884   915   980 W Looper  : Slow delivery took 70ms wmshell.anim h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda1@400bdc4 m=0
+01-02 03:41:02.904   550   550 W AccessibilityManagerService:  wait for adding window timeout: 189
+01-02 03:41:03.004  2054  2054 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+01-02 03:41:03.009   550  1960 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10139 pid=0
+01-02 03:41:03.015   550  1960 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10139 pid=0
+01-02 03:41:03.016   550  1960 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10139 pid=0
+01-02 03:41:03.032  2054  2054 W YT.MDX.acet: CastAppId for type 0 not found. Defaulting to mainCastAppId.
+01-02 03:41:03.062   915   988 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@59b4f15
+01-02 03:41:03.067   550   629 W InputManager-JNI: Input channel object 'cbf0a4a Splash Screen com.google.android.youtube (client)' was disposed without first being removed with the input manager!
+01-02 03:41:03.212   550   550 W Looper  : Slow dispatch took 105ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@84cc92b> m=0
+01-02 03:41:03.228  2952 11288 E AccessibilityService: bindInput must be paired with unbindInput.
+01-02 03:41:03.244  2054  2353 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.dm': No such file or directory
+01-02 03:41:03.244  2054  2353 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.dm': No such file or directory
+01-02 03:41:03.452  2054  2054 E wwi     : No overlay to dismiss.
+01-02 03:41:03.457  2054  2054 E YouTube : Null interactionLoggingScreen found when removeInteractionLoggingScreen.
+01-02 03:41:03.504  2054  2054 E YouTube : Failed to cancel unlocking activity orientation to allow WindowManager sensor-driven rotation
+01-02 03:41:03.504  2054  2054 E YouTube : java.util.concurrent.CancellationException: Task was cancelled.
+01-02 03:41:03.504  2054  2054 E YouTube : 	at alkf.n(PG:33)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at alkf.get(PG:3)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at a.Z(PG:2)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at altn.aB(PG:10)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at ally.run(PG:93)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at xbn.r(PG:7)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at sm.execute(PG:46)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at alkf.f(PG:1)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at alkf.i(PG:95)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at alkf.cancel(PG:52)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at hux.r(PG:14)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at hux.t(PG:54)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at hux.s(PG:5)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at hux.q(PG:14)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at hux.pV(PG:38)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at bmc.a(PG:43)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at dpw.c(PG:17)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at bmt.b(PG:121)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at htm.a(PG:17)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at xld.a(PG:43)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at xlc.a(PG:3)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at xlg.a(PG:3)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at xld.a(PG:43)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at niz.a(PG:261)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at azxv.vM(PG:9)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at baon.run(PG:124)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at azjk.run(PG:27)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at bauk.run(PG:11)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at baum.run(PG:34)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:03.504  2054  2054 E YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:03.509 13893 13893 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:03.509 13893 13893 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:03.510  2054  2353 W YT.MDX.BaseBackgroundSc: Client LivingRoomNotificationRequestManager attempted to notify configuration change when it hasn't been registered.
+01-02 03:41:03.510  2054  2353 W YT.MDX.BaseBackgroundSc: Client LivingRoomNotificationRevokeManager attempted to notify configuration change when it hasn't been registered.
+01-02 03:41:03.602  2054  2054 W View    : requestLayout() improperly called by android.widget.FrameLayout{978647d V.E...... ......ID 0,126-1080,2209 #7f0b0cbc app:id/pane_fragment_container} during layout: running second layout pass
+01-02 03:41:03.613  2054  2054 E YouTube : Failed to cancel unlocking activity orientation to allow WindowManager sensor-driven rotation
+01-02 03:41:03.613  2054  2054 E YouTube : java.util.concurrent.CancellationException: Task was cancelled.
+01-02 03:41:03.613  2054  2054 E YouTube : 	at alkf.n(PG:33)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at alkf.get(PG:3)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at a.Z(PG:2)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at altn.aB(PG:10)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at ally.run(PG:93)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at xbn.r(PG:7)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at sm.execute(PG:46)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at alkf.f(PG:1)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at alkf.i(PG:95)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at alkf.cancel(PG:52)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at hux.r(PG:14)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at hux.t(PG:54)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at hux.s(PG:5)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at hnv.a(PG:24)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at bavm.vM(PG:9)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at baeb.f(PG:40)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at badz.run(PG:18)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at azjk.run(PG:27)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at bauk.run(PG:11)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at baum.run(PG:34)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at android.os.Looper.loop(Looper.java:294)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 03:41:03.613  2054  2054 E YouTube : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 03:41:03.839   550   550 W AccessibilityManagerService:  wait for adding window timeout: 189
+01-02 03:41:03.893  5512  5512 W CastMediaRouteProvider: Not a Cast compatible category: MDX_MEDIA_ROUTE_CONTROL_CATEGORY_cl
+01-02 03:41:03.893  5512  5512 W CastMediaRouteProvider: Not a Cast compatible category: android.media.intent.category.LIVE_AUDIO
+01-02 03:41:03.895  5512 12676 W DatabaseProcessor: processLocalDevices: failed to get the network info with non-null networkId.
+01-02 03:41:03.897  5512 12676 W GuestModeDeviceProber: setFilterCriteria
+01-02 03:41:03.898  5512 12676 W DatabaseProcessor: processLocalDevices: failed to get the network info with non-null networkId.
+01-02 03:41:03.955   550   839 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-02 03:41:03.960   550   839 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-02 03:41:04.159 13913 13913 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:04.161 13913 13913 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806ce.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f140b31.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806cc.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f140af3.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806d0.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f140c3f.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f0806ca.
+01-02 03:41:04.184   550   580 E system_server: No package ID 7f found for resource ID 0x7f140422.
+01-02 03:41:04.303   916 13854 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-02 03:41:04.306   916 13854 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-02 03:41:04.308   916 13854 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-02 03:41:04.416   550  3694 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:41:04.814  5512  5546 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-02 03:41:04.832  5512  5546 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-02 03:41:04.917  2054 13847 W YouTube : Could not register for notifications with InnerTube: 
+01-02 03:41:04.917  2054 13847 W YouTube : aali: xud: Precondition check failed.
+01-02 03:41:04.917  2054 13847 W YouTube : 	at zyd.apply(PG:41)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at xbn.u(PG:15)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at xbn.d(PG:11)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aald.d(PG:18)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aepi.g(PG:493)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aepi.j(PG:335)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aepi.e(PG:15)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aeay.run(PG:460)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at phd.run(PG:18)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at qig.run(PG:64)
+01-02 03:41:04.917  2054 13847 W YouTube : Caused by: xud: Precondition check failed.
+01-02 03:41:04.917  2054 13847 W YouTube : 	at aaka.e(PG:24)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at xig.e(PG:41)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at xig.d(PG:2)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at uup.run(PG:347)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at qgx.run(PG:7)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at alga.run(PG:50)
+01-02 03:41:04.917  2054 13847 W YouTube : 	at qgg.run(PG:604)
+01-02 03:41:04.917  2054 13847 W YouTube : 	... 2 more
+01-02 03:41:04.917  2054 13847 W YouTube : Caused by: xes
+01-02 03:41:04.917  2054 13847 W YouTube : 	at uup.run(PG:271)
+01-02 03:41:04.917  2054 13847 W YouTube : 	... 6 more
+01-02 03:41:05.003 13929 13929 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:05.003 13929 13929 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:05.297 13933 13933 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:05.297 13933 13933 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:05.596 13937 13937 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:05.596 13937 13937 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:05.878 13942 13942 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:05.878 13942 13942 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:06.160 13946 13946 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:06.160 13946 13946 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:06.439 13950 13950 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:06.440 13950 13950 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:06.725  2054 13847 W YouTube : Could not register for notifications with InnerTube: 
+01-02 03:41:06.725  2054 13847 W YouTube : aali: xud: Precondition check failed.
+01-02 03:41:06.725  2054 13847 W YouTube : 	at zyd.apply(PG:41)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at xbn.u(PG:15)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at xbn.d(PG:11)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aald.d(PG:18)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aepi.g(PG:493)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aepi.j(PG:335)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aepi.e(PG:15)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aeay.run(PG:460)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at phd.run(PG:18)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at qig.run(PG:64)
+01-02 03:41:06.725  2054 13847 W YouTube : Caused by: xud: Precondition check failed.
+01-02 03:41:06.725  2054 13847 W YouTube : 	at aaka.e(PG:24)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at xig.e(PG:41)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at xig.d(PG:2)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at uup.run(PG:347)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at qgx.run(PG:7)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at alga.run(PG:50)
+01-02 03:41:06.725  2054 13847 W YouTube : 	at qgg.run(PG:604)
+01-02 03:41:06.725  2054 13847 W YouTube : 	... 2 more
+01-02 03:41:06.725  2054 13847 W YouTube : Caused by: xes
+01-02 03:41:06.725  2054 13847 W YouTube : 	at uup.run(PG:271)
+01-02 03:41:06.725  2054 13847 W YouTube : 	... 6 more
+01-02 03:41:06.735 13954 13954 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:06.736 13954 13954 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:06.896  5512 13909 W AdaptiveDiscoveryWorker: Exiting Adaptive Discovery. Current NetworkInfo is NULL.
+01-02 03:41:07.026 13958 13958 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:07.026 13958 13958 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:07.310 13962 13962 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:07.310 13962 13962 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:07.599 13966 13966 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:07.599 13966 13966 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:07.905 13970 13970 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:07.905 13970 13970 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:08.199 13974 13974 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:08.199 13974 13974 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:10.041  2054 13847 W YouTube : Could not register for notifications with InnerTube: 
+01-02 03:41:10.041  2054 13847 W YouTube : aali: xud: Precondition check failed.
+01-02 03:41:10.041  2054 13847 W YouTube : 	at zyd.apply(PG:41)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at xbn.u(PG:15)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at xbn.d(PG:11)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aald.d(PG:18)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aepi.g(PG:493)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aepi.j(PG:335)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aepi.e(PG:15)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aeay.run(PG:460)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at phd.run(PG:18)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at qig.run(PG:64)
+01-02 03:41:10.041  2054 13847 W YouTube : Caused by: xud: Precondition check failed.
+01-02 03:41:10.041  2054 13847 W YouTube : 	at aaka.e(PG:24)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at xig.e(PG:41)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at xig.d(PG:2)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at uup.run(PG:347)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at azjk.run(PG:27)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at qgx.run(PG:7)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at alga.run(PG:50)
+01-02 03:41:10.041  2054 13847 W YouTube : 	at qgg.run(PG:604)
+01-02 03:41:10.041  2054 13847 W YouTube : 	... 2 more
+01-02 03:41:10.041  2054 13847 W YouTube : Caused by: xes
+01-02 03:41:10.041  2054 13847 W YouTube : 	at uup.run(PG:271)
+01-02 03:41:10.041  2054 13847 W YouTube : 	... 6 more
+01-02 03:41:11.486 13983 13983 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 03:41:11.486 13983 13983 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 03:41:12.120  2054  2357 W GoogleApiManager: pno could not execute call because it requires feature (get_storage_info_api, 1).
