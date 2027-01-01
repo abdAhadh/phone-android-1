@@ -561,12 +561,19 @@ PY
       $A shell settings put secure accessibility_button_mode 0
       is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
 
-      note "== 4. the settings way: pilot's own page, as the notice could open it"
+      note "== 4. the settings way, through the same call pilot's 'fix it' button makes"
       stepaside home
-      $A shell am start -a android.settings.ACCESSIBILITY_DETAILS_SETTINGS --es android.intent.extra.COMPONENT_NAME $CN 2>&1 | tail -2 | tee -a "$R"
-      sleep 4; $A exec-out screencap -p > "$d/shots/payback-4-page.png"
-      note "  the page:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      tcmd() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd "$1" --es value "${2:-}" --es text "${3:-}" >/dev/null; sleep 0.6; }
+      tcmd openshortcut; $A logcat -d -s PhoneAgent:I | grep "TEST android.settings" | tail -2 | sed 's/.*TEST /    /' | tee -a "$R"
+      tcmd openaccess; sleep 4; $A exec-out screencap -p > "$d/shots/payback-4-page.png"
+      texts > "$d/payback-4-page.txt"; note "  where 'fix it' lands:"; sed 's/^/    /' "$d/payback-4-page.txt" | head -45 | tee -a "$R"
+      $A logcat -d | grep -E "Permission Denial.*ACCESSIBILITY" | tail -2 | sed 's/^/    /' | tee -a "$R"
       taps=0
+      if ! grep -qi "text='use pilot'" "$d/payback-4-page.txt"; then
+        note "  not pilot's own page: tapping pilot in the list"; tap_text "pilot" | tee -a "$R"; taps=$((taps+1)); sleep 3
+        $A exec-out screencap -p > "$d/shots/payback-4-pilot-page.png"
+        note "  pilot's page:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      fi
       tap_text "use pilot" | tee -a "$R"; taps=$((taps+1)); sleep 2
       $A exec-out screencap -p > "$d/shots/payback-4-after-switch.png"
       if ! is_on; then
@@ -574,20 +581,28 @@ PY
         tap_text "allow" | tee -a "$R"; taps=$((taps+1)); sleep 2
       fi
       stoggle=no; wait_on 15 && stoggle=yes
-      note "  pilot on through its settings page = $stoggle, taps on that page = $taps (plus one on the notice, and back)"
+      note "  pilot on through settings = $stoggle, taps in settings = $taps (today one on the notice and one on 'fix it' come before, and back after)"
       $A exec-out screencap -p > "$d/shots/payback-4-on.png"
-      # What Android asks when the person sets the shortcut on this page (the one-time setup).
+      # What Android asks when the person sets the shortcut on pilot's page (the one-time setup).
       $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1
       sleep 2; tap_text "pilot shortcut" | tee -a "$R"; sleep 3
       $A exec-out screencap -p > "$d/shots/payback-4-shortcut-row.png"
-      note "  after tapping 'pilot shortcut':"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
-      tap_text "hold volume keys" | tee -a "$R"; sleep 2
+      note "  after tapping 'pilot shortcut': target = $(sget accessibility_shortcut_target_service) | button = $(sget accessibility_button_targets)"; texts | sed 's/^/    /' | head -45 | tee -a "$R"
+      tap_text "volume keys" | tee -a "$R"; sleep 2
       $A exec-out screencap -p > "$d/shots/payback-4-shortcut-choice.png"
-      note "  after choosing volume keys:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      note "  after choosing volume keys:"; texts | sed 's/^/    /' | head -45 | tee -a "$R"
       tap_text "save" | tee -a "$R"; sleep 2
-      note "  after save: shortcut target = $(sget accessibility_shortcut_target_service) | dialog_shown = $(sget accessibility_shortcut_dialog_shown)"
+      note "  after save: shortcut target = $(sget accessibility_shortcut_target_service) | button = $(sget accessibility_button_targets) | dialog_shown = $(sget accessibility_shortcut_dialog_shown)"
       $A exec-out screencap -p > "$d/shots/payback-4-shortcut-saved.png"
       note "  the page now:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
+      note "  app reads: $(appreads)"
+      $A shell input keyevent KEYCODE_HOME; sleep 1
+      note "== 5. a page an app may open to set its shortcut?"
+      tcmd openshortcut android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS shortcutpkg; sleep 3
+      $A logcat -d -s PhoneAgent:I | grep "TEST android.settings" | tail -2 | sed 's/.*TEST /    /' | tee -a "$R"
+      $A logcat -d | grep -E "Permission Denial.*ACCESSIBILITY_SHORTCUT" | tail -1 | sed 's/^/    /' | tee -a "$R"
+      $A exec-out screencap -p > "$d/shots/payback-5-shortcut-intent.png"
+      note "  on screen:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
       $A shell input keyevent KEYCODE_HOME; sleep 1
 
       payset none

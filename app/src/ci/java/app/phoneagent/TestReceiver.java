@@ -27,6 +27,27 @@ public class TestReceiver extends BroadcastReceiver {
             return;
         }
         if ("payapp".equals(cmd)) { PaymentApps.testPackage = i.getStringExtra("text"); return; }
+        if ("openaccess".equals(cmd)) {
+            // The same call the "fix it" button makes: Pilot's own switch, or the accessibility list.
+            Setup.INSTANCE.openAccessibility(c);
+            android.util.Log.i("PhoneAgent", "TEST openaccess called");
+            return;
+        }
+        if ("openshortcut".equals(cmd)) {
+            // Is there a page an app may open that sets its own accessibility shortcut? (Not in the public SDK; tried as-is.)
+            String cn = new android.content.ComponentName(c, AgentService.class).flattenToString();
+            for (String act : new String[] {"android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS", "android.settings.ACCESSIBILITY_DETAILS_SETTINGS"}) {
+                String out;
+                try {
+                    Intent in = new Intent(act).putExtra(Intent.EXTRA_COMPONENT_NAME, cn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    if ("shortcutpkg".equals(i.getStringExtra("text"))) in.setData(android.net.Uri.parse("package:" + c.getPackageName()));
+                    out = String.valueOf(in.resolveActivity(c.getPackageManager()));
+                    if (act.equals(i.getStringExtra("value"))) { c.startActivity(in); out += " started"; }
+                } catch (Throwable t) { out = "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage(); }
+                android.util.Log.i("PhoneAgent", "TEST " + act + " -> " + out);
+            }
+            return;
+        }
         if ("shortcut".equals(cmd)) {
             // What an app may read about its own accessibility shortcut (so the notice can name the right press).
             StringBuilder sb = new StringBuilder();
