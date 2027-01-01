@@ -160,8 +160,8 @@ public class AgentService extends AccessibilityService {
     /** Test hook: the same as a quick tap on the dot. */
     void testTapDot() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.tapForTest(); } }); }
 
-    void simulateVoiceFile(final String path) {
-        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    void simulateVoiceFile(final String path, final boolean tap) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path, tap); } });
     }
 
     /** Test hook: a tap-to-talk session fed with revised transcripts, frames split by " / ". */
@@ -327,7 +327,14 @@ public class AgentService extends AccessibilityService {
     }
 
     void chatLive(final String words) {
-        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setLive(words); } });
+        Runnable r = new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setLive(words); } };
+        // Already on the main thread (the words come from the voice listener there): show them now rather than queue
+        // them behind the next frames (Jan 1 trace: each queued hop waited up to 0.5 s behind drawing on the test phone).
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) r.run(); else main.post(r);
+    }
+    /** The final words of a spoken request, shown in place of the last live words. */
+    void chatHandedOver(final String words) {
+        main.post(new Runnable() { @Override public void run() { if (chat != null) chat.handedOver(words); } });
     }
 
     /** A short hint in the chat, cleared after ms. */
@@ -336,8 +343,7 @@ public class AgentService extends AccessibilityService {
             @Override public void run() {
                 ensureChat();
                 if (chat == null) return;
-                chat.note(text);
-                main.postDelayed(new Runnable() { @Override public void run() { if (chat != null) chat.clearNote(); } }, ms);
+                chat.note(text, ms);   // the bubble keeps its time (it pauses while the dot is dragged)
             }
         });
     }
@@ -548,7 +554,7 @@ public class AgentService extends AccessibilityService {
     }
 
     /**
-     * The person tapped the dot to stop. They see "Stopped" at once; the run is broken off behind it (the request in
+     * The person tapped the dot to stop. They see "stopped. tap me again if you need me." at once; the run is broken off behind it (the request in
      * flight is cancelled and no further action is taken).
      */
     /** Test hook: shows the face in one look (idle, listening, working, done) without a task. */
@@ -566,11 +572,15 @@ public class AgentService extends AccessibilityService {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testLook(look); } });
     }
 
+    /** What the bubble says when a task was stopped (his words, after v0.9). */
+    static final String STOPPED = "stopped. tap me again if you need me.";
+
     void stopByUser() {
         if (!isRunning()) return;
         userStopped = true;
         stopTask("you tapped the dot.");
-        session().add(Session.Msg.AGENT, "Stopped.", null);
+        session().add(Session.Msg.AGENT, STOPPED, null);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST stop message: " + STOPPED);
         main.post(new Runnable() {
             @Override public void run() {
                 if (guide != null) guide.clear();
@@ -584,7 +594,7 @@ public class AgentService extends AccessibilityService {
         final String message = plain(raw);
         AssistActivity.release();   // called up on the lock screen: done with it
         if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
-        else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
+        else if (!userStopped) session().add(Session.Msg.AGENT, STOPPED, null);
         final boolean well = ok && !stopped && !userStopped;
         main.post(new Runnable() {
             @Override public void run() {
