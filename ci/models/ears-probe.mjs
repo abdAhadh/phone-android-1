@@ -4,6 +4,8 @@ import crypto from "node:crypto";
 import { BASE, register } from "./judge.mjs";
 const H = await register();
 const h = await fetch(BASE + "/api/v1/health"); console.log("health", h.status, (await h.text()).slice(0, 300));
+// Today's app still needs these two voice routes after they moved into one function: status codes only, no body.
+for (const r of ["token", "realtime"]) { const x = await fetch(BASE + "/api/v1/voice/" + r, { method: "POST", headers: H, body: "{}" }); console.log("voice " + r + " status", x.status); }
 const g = await fetch(BASE + "/api/v1/voice/live", { headers: { authorization: H.authorization } }); console.log("plain GET", g.status, (await g.text()).slice(0, 300));
 await new Promise((res) => {
   const req = https.request(BASE + "/api/v1/voice/live", { headers: { authorization: H.authorization, connection: "Upgrade", upgrade: "websocket",
