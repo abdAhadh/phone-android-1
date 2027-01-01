@@ -1,0 +1,129 @@
+android 14 sdk 34
+navigation: [ ] com.android.internal.systemui.navbar.gestural_wide_back [ ] com.android.internal.systemui.navbar.threebutton [ ] com.android.internal.systemui.navbar.twobutton [ ] com.android.internal.systemui.navbar.gestural_extra_wide_back [ ] com.android.internal.systemui.navbar.transparent [x] com.android.internal.systemui.navbar.gestural [ ] com.android.internal.systemui.navbar.gestural_narrow_back 
+== 0. before anything is set
+  accessibility_shortcut_target_service = 
+  accessibility_button_targets = null
+  accessibility_button_mode = 1
+  accessibility_shortcut_dialog_shown = null
+  enabled_accessibility_services = app.phoneagent/app.phoneagent.AgentService
+  app reads: accessibility_shortcut_target_service= | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+== 1. pilot set as the volume-keys shortcut
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  shortcut target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  app reads (pilot off): accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  held both volume keys 3.6 s at home: pilot on = yes, ms from the start of the press to pilot's own 'on' line = 1425
+  on screen after the press:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+  4 s later, still at home, payment app in the background: pilot on = yes
+  pilot's notice after coming back: 2 notification(s)
+  the same press again while pilot is on: turned_off
+== 2. the shortcut pressed while the payment app is still in front
+  pilot turned itself off for the payment app
+  pilot seen on = no, and 5 s later pilot = off (off is right: the payment app is still showing)
+    01-02 03:39:35.746  2894  2894 I PhoneAgent: Accessibility access is on.
+    01-02 03:39:42.169  2894  2894 I PhoneAgent: Turning Pilot off so the payment app can take your payment (event TYPE_WINDOW_CONTENT_CHANGED)
+    01-02 03:39:44.563  2894  2894 I PhoneAgent: Accessibility access is on.
+    01-02 03:39:44.566  2894  2894 I PhoneAgent: Turning Pilot off so the payment app can take your payment (on screen when turned on)
+== 3. pilot set on the accessibility button (floating)
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=app.phoneagent/app.phoneagent.AgentService | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  button target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  on the home screen with pilot off:
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='pilot has 1 notification' checked=false
+UI hierchary dumped to: /sdcard/uiw.xml
+  floating button found at: 1016 1771 | pilot | 
+  tapped the floating accessibility button: pilot on = yes
+== 4. the settings way: pilot's own page, as the notice could open it
+  pilot turned itself off for the payment app
+	at android.os.Binder.execTransactInternal(Binder.java:1344)
+	at android.os.Binder.execTransact(Binder.java:1275)
+  the page:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+tap 'use pilot': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after the switch:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+tap 'allow': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  pilot on through its settings page = no, taps on that page = 2 (plus one on the notice, and back)
+tap 'pilot shortcut': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after tapping 'pilot shortcut':
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+tap 'hold volume keys': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after choosing volume keys:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+tap 'save': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after save: shortcut target = null | dialog_shown = 1
+  the page now:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
