@@ -34,7 +34,7 @@ jobs:
           if [ -n "${RELAY_MODELS:-}" ]; then for g in ${RELAY_MODELS//,/ }; do for v in ${VARIANTS:-vad}; do VARIANT=$v RELAY_MODEL=$g node ci/models/relay-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; done; fi
           if [ -n "${GPT_MODELS:-}" ]; then for g in ${GPT_MODELS//,/ }; do GPT_MODEL=$g node ci/models/gptlive-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; fi
           node ci/models/ears-probe.mjs | tee results/ears-probe.txt || true
-          if [ -n "${EARS_SILENCES:-}" ]; then for s in ${EARS_SILENCES//,/ }; do L=""; [ "$s" = default ] && { s=""; L=1; }; EARS_LONG=$L EARS_SILENCE_MS=$s node ci/models/ears-live.mjs >> results/ears-live.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; fi
+          if [ -n "${EARS_SILENCES:-}" ]; then for s in ${EARS_SILENCES//,/ }; do L=""; [ "$s" = default ] && { s=""; L=1; }; EARS_LONG=$L EARS_SILENCE_MS=$s node ci/models/ears-live.mjs >> results/ears-live.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; ONLY='^en-(clock|alarm645|whatsapp)$' EARS_MODALITY=text node ci/models/ears-live.mjs >> results/ears-live.jsonl 2> >(tee -a results/errors.txt >&2) || true; fi
           cp ci/models/audio/manifest.json results/
           python ci/models/summary.py results/ears.jsonl | tee results/summary.txt || true
       - name: Save results

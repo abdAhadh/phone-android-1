@@ -23,7 +23,7 @@ function session(pcm, opts = {}) {
     ws.binaryType = "arraybuffer";
     ws.onopen = () => {
       out.openMs = Date.now() - c0;
-      ws.send(JSON.stringify({ type: "start", apps: APPS.join(", "), open_app: "Home screen", silence_ms: SIL || undefined,
+      ws.send(JSON.stringify({ type: "start", apps: APPS.join(", "), open_app: "Home screen", silence_ms: SIL || undefined, modality: process.env.EARS_MODALITY || undefined,
         notes: opts.notes || [] }));
       // the phone starts sending sound at once (it buffers from the tap); the server queues it until the gateway is ready
       audioStart = Date.now();
@@ -50,11 +50,13 @@ function session(pcm, opts = {}) {
 }
 
 const want = (w) => (w.app || w.page || (w.has && w.has[0]) || (w.hour !== undefined ? w.hour + ":" + w.minute : "") || (w.seconds ? w.seconds + "s" : "") || w.action || "");
+const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 for (const clip of clips) {
+  if (only && !only.test(clip.id)) continue;
   const pcm = Buffer.concat([fs.readFileSync(dir + clip.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 1.5)]);
   const r = await session(pcm);
   const req = r.calls.find((c) => c.name === "request");
-  console.log(JSON.stringify({ kind: "ears-live", silence_ms: SIL || "default", clip: clip.id, lang: clip.lang, noisy: clip.noisy, want: want(clip.want),
+  console.log(JSON.stringify({ kind: "ears-live", silence_ms: SIL || "default", modality: process.env.EARS_MODALITY || "audio", clip: clip.id, lang: clip.lang, noisy: clip.noisy, want: want(clip.want),
     key_ms: clip.key_ms, end_ms: clip.end_ms, open_ms: r.openMs, ready_ms: r.readyMs,
     request_after_end_ms: req ? req.at - clip.end_ms : null, goal: req ? req.args.goal : null, calls: r.calls, repeats: r.calls.filter((c) => c.name === "request").length - 1,
     partial_words: r.heard.filter((h) => !h.final).length, heard: r.heard.map((h) => h.at + (h.final ? "F" : "p") + ":" + h.text).slice(0, 12),
