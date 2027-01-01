@@ -88,7 +88,7 @@ if (process.env.EARS_REPLAY) {
   const rdir = new URL("./replay/", import.meta.url).pathname;
   const pcmAll = fs.readFileSync(rdir + "a.pcm");
   const rows = fs.readFileSync(rdir + "a.txt", "utf8").trim().split("\n").map((l) => l.split(" ").map(Number));
-  for (const [name, fill] of [["replay-1", false], ["replay-2", false], ["replay-filled", true]]) {
+  for (const [name, fill] of [["replay-1-serverfill", false], ["replay-2-serverfill", false], ["replay-filled", true]]) {
     const r = await new Promise((resolve) => {
       const out = { msgs: [], calls: [], errors: [] };
       const ws = new WebSocket(WS, { headers: { authorization: H.authorization } });
