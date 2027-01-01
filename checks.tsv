@@ -1,0 +1,25 @@
+1	FAIL: missing TEST ears request	@tapvoicefile Set an alarm for 6:45 AM
+2	FAIL: missing TEST ears request	@tapvoicefile Set an alarm for 7 AM, no wait, make it 8 AM
+3	PASS	@midclip
+4	FAIL: missing TEST ears request.*[Cc]alculator	@background
+5	PASS	@softfollow
+6	PASS	Send the text happy new year to 5554
+7	PASS	@earsoff
+8	PASS	@tapvoicefile Open the clock app
+9	PASS	@earson
+10	FAIL: missing TEST ears request.*[Cc]alendar	@earslong
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 1188 ms over 8, warm connection 8 times)
+ver	PASS: 0.11.0	settings shows the app's own version
+lower	PASS: 286 texts, none with a capital	no capital letters in the bubble or the pill
+shrink	PASS: 187 updates	bubble only grows while you speak
+hug	PASS: 70 short ones narrower than the full width	bubble fits short words
+trail	PASS: worst 1712 ms	the bubble's words trail the speech by at most 2 s
+cut	PASS: 201 layouts	the words always fit inside the bubble
+words	PASS: 45 checks	the bubble is never empty
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: never hidden, 19 screenshots taken from the apps' own windows	Pilot stays on screen during screenshots
