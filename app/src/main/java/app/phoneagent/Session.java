@@ -68,6 +68,11 @@ final class Session {
 
     synchronized List<Msg> snapshot() { return new ArrayList<Msg>(msgs); }
 
+    /** The last n action lines (requests, steps and their results), oldest first. */
+    synchronized List<String> recentActions(int n) {
+        return new ArrayList<String>(actions.subList(Math.max(0, actions.size() - n), actions.size()));
+    }
+
     synchronized void action(String line) {
         actions.add(line);
         while (actions.size() > 60) actions.remove(0);
