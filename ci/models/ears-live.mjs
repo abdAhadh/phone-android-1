@@ -8,7 +8,7 @@ import { BASE, register, APPS } from "./judge.mjs";
 const dir = new URL("./audio/", import.meta.url).pathname;
 const { clips } = JSON.parse(fs.readFileSync(dir + "manifest.json", "utf8"));
 const H = await register();
-const WS = BASE.replace(/^http/, "ws") + "/api/v1/voice/live" + (process.env.EARS_MODEL ? "?model=" + encodeURIComponent(process.env.EARS_MODEL) : "");
+const WS = BASE.replace(/^http/, "ws") + "/api/v1/voice/live?debug=1" + (process.env.EARS_MODEL ? "&model=" + encodeURIComponent(process.env.EARS_MODEL) : "");
 const SIL = process.env.EARS_SILENCE_MS || "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -23,7 +23,7 @@ function session(pcm, opts = {}) {
     ws.binaryType = "arraybuffer";
     ws.onopen = () => {
       out.openMs = Date.now() - c0;
-      ws.send(JSON.stringify({ type: "start", apps: APPS.join(", "), open_app: "Home screen", silence_ms: SIL || undefined, modality: process.env.EARS_MODALITY || undefined,
+      ws.send(JSON.stringify({ type: "start", apps: opts.apps || APPS.join(", "), open_app: opts.openApp || "Home screen", silence_ms: SIL || undefined, modality: process.env.EARS_MODALITY || undefined,
         notes: opts.notes || [] }));
       // the phone starts sending sound at once (it buffers from the tap); the server queues it until the gateway is ready
       audioStart = Date.now();
@@ -31,8 +31,11 @@ function session(pcm, opts = {}) {
       const iv = setInterval(() => {
         if (done) return clearInterval(iv);
         if (o >= pcm.length) { clearInterval(iv); out.audioEndMs = Date.now() - audioStart; if (!opts.holdMs) setTimeout(() => finish("done"), 6000); return; }
-        ws.send(pcm.subarray(o, o + 3200)); o += 3200;
-      }, 100);
+        const n = opts.burst ? 3200 * opts.burst : 3200;
+        if (opts.burst && (Date.now() - audioStart) < (o / 32) - 50) return;   // bursts: send a second at once, then wait
+        ws.send(pcm.subarray(o, o + n)); o += n;
+      }, opts.burst ? 50 : 100);
+      if (opts.noteAtMs) setTimeout(() => ws.send(JSON.stringify({ type: "note", text: "The hands: opened the clock app (open_app)" })), opts.noteAtMs);
       if (opts.holdMs) setTimeout(() => finish("held"), opts.holdMs);
     };
     ws.onerror = (e) => out.errors.push("ws error " + (e && (e.message || e.type)));
@@ -40,7 +43,7 @@ function session(pcm, opts = {}) {
     ws.onmessage = (e) => {
       let m; try { m = JSON.parse(String(e.data)); } catch (_) { return; }
       const at = audioStart ? Date.now() - audioStart : null;
-      out.msgs.push(at + ":" + m.type + (m.name ? "/" + m.name : "") + (m.why ? "/" + m.why : ""));
+      out.msgs.push(at + ":" + m.type + (m.name ? "/" + m.name : "") + (m.why ? "/" + m.why : "") + (m.event ? "/" + m.event + (m.event === "custom" || m.event === "error" ? " " + String(m.body).slice(0, 160) : "") : ""));
       if (m.type === "ready") out.readyMs = at;
       if (m.type === "heard") out.heard.push({ at, text: m.text, final: m.final });
       if (m.type === "call") { out.calls.push({ at, name: m.name, args: m.args }); ws.send(JSON.stringify({ type: "result", id: m.id, output: "ok" })); }
@@ -62,6 +65,23 @@ for (const clip of clips) {
     partial_words: r.heard.filter((h) => !h.final).length, heard: r.heard.map((h) => h.at + (h.final ? "F" : "p") + ":" + h.text).slice(0, 12),
     errors: r.errors.slice(0, 5), end: r.end, msgs: r.msgs.slice(0, 30) }));
   await sleep(500);
+}
+// As pilot's app does it (v0.11 step 4: the gateway closed 1008 there): the emulator's app list, a package name as
+// the app on screen, 2.3 s of quiet before the words; then bursts; then a note in the middle.
+if (process.env.EARS_APP) {
+  const appList = "Calendar, Camera, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Maps, Messages, Phone, Photos, Play Store, Settings, YouTube, YouTube Music, pilot";
+  const clip = clips.find((c) => c.id === "en-clock");
+  const lead = Buffer.alloc(16000 * 2 * 2.3);
+  const pcm = Buffer.concat([lead, fs.readFileSync(dir + clip.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 6)]);
+  for (const [name, opts] of [["app-like", { apps: appList, openApp: "com.google.android.apps.nexuslauncher" }],
+      ["app-burst", { apps: appList, openApp: "com.google.android.apps.nexuslauncher", burst: 10 }],
+      ["app-note-quiet", { apps: appList, openApp: "Home screen", noteAtMs: 1200 }],
+      ["app-note-speech", { apps: appList, openApp: "Home screen", noteAtMs: 3300 }],
+      ["probe-plain", {}]]) {
+    const r = await session(pcm, opts);
+    console.log(JSON.stringify({ kind: "ears-app", name, calls: r.calls, errors: r.errors, end: r.end, closeCode: r.closeCode, msgs: r.msgs.filter((m) => !/heard|speech/.test(m)).slice(0, 30) }));
+    await sleep(500);
+  }
 }
 // A note, then a follow-up that only makes sense with it
 {
