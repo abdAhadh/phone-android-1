@@ -1,0 +1,193 @@
+--------- beginning of main
+01-01 23:54:27.922 11108 11108 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:27.922 11108 11108 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+01-01 23:54:28.333   548   548 W AccessibilityManagerService:  wait for adding window timeout: 306
+01-01 23:54:28.361   548   548 W AccessibilityManagerService:  wait for adding window timeout: 307
+01-01 23:54:30.870   548   568 W ProcessStats: Tracking association SourceState{f83f6cb com.android.chrome/10150 BTop #16766} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (43 skipped)
+01-01 23:54:30.884  8791  8791 W System.err: java.lang.Exception: Stack trace
+01-01 23:54:30.884  8791  8791 W System.err: 	at java.lang.Thread.dumpStack(Thread.java:1615)
+01-01 23:54:30.884  8791  8791 W System.err: 	at pi.recreate(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:33)
+01-01 23:54:30.884  8791  8791 W System.err: 	at vH.h0(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+01-01 23:54:30.884  8791  8791 W System.err: 	at org.chromium.chrome.browser.app.ChromeActivity.h0(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:18)
+01-01 23:54:30.884  8791  8791 W System.err: 	at uR0.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:87)
+01-01 23:54:30.884  8791  8791 W System.err: 	at uR0.d(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:32)
+01-01 23:54:30.884  8791  8791 W System.err: 	at uR0.v(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:4)
+01-01 23:54:30.884  8791  8791 W System.err: 	at org.chromium.base.ApplicationStatus.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:239)
+01-01 23:54:30.884  8791  8791 W System.err: 	at Yg.onActivityCreated(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:2)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Application.dispatchActivityCreated(Application.java:368)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Activity.dispatchActivityCreated(Activity.java:1420)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Activity.onCreate(Activity.java:1720)
+01-01 23:54:30.884  8791  8791 W System.err: 	at org.chromium.chrome.browser.document.ChromeLauncherActivity.onCreate(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Activity.performCreate(Activity.java:8595)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Activity.performCreate(Activity.java:8573)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.os.Looper.loop(Looper.java:294)
+01-01 23:54:30.884  8791  8791 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 23:54:30.884  8791  8791 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 23:54:30.884  8791  8791 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 23:54:30.884  8791  8791 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 23:54:30.916  8791  8886 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 23:54:30.932  8791  8791 W cr_ContextualSearch: Warning, the 0 state was aborted.
+01-01 23:54:30.942  8791  8791 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@9d10845
+01-01 23:54:30.953   548  2309 W InputManager-JNI: Input channel object 'e91baba com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity (client)' was disposed without first being removed with the input manager!
+01-01 23:54:30.972  1787  2209 E HwDetectorWithState: a: 3
+01-01 23:54:31.419   548   568 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{ca292bc u0 com.android.chrome/com.google.android.apps.chrome.IntentDispatcher t19 f}}
+01-01 23:54:31.419   548   568 W ActivityTaskManager: Activity pause timeout for ActivityRecord{ca292bc u0 com.android.chrome/com.google.android.apps.chrome.IntentDispatcher t19 f}}
+01-01 23:54:31.547  8791  8885 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 23:54:31.745  8791  8885 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 23:54:31.804 11131 11131 W cessService0:20: Unexpected CPU variant for x86: x86_64.
+01-01 23:54:31.804 11131 11131 W cessService0:20: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:54:31.806   548   578 W ActivityManager: Slow operation: 86ms so far, now at startProcess: returned from zygote!
+01-01 23:54:31.806   548   578 W ActivityManager: Slow operation: 86ms so far, now at startProcess: done updating battery stats
+01-01 23:54:31.807   548   578 W ActivityManager: Slow operation: 87ms so far, now at startProcess: building log message
+01-01 23:54:31.807   548   578 W ActivityManager: Slow operation: 87ms so far, now at startProcess: starting to update pids map
+01-01 23:54:31.807   548   578 W ActivityManager: Slow operation: 87ms so far, now at startProcess: done updating pids map
+01-01 23:54:31.808 11131 11131 E cessService0:20: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:54:31.886 11131 11131 W SystemServiceRegistry: No service published for: uimode
+01-01 23:54:31.887  8791  8822 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 23:54:31.896 11131 11131 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:54:32.214 11150 11150 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:32.221 11150 11150 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:32.309   548   548 W AccessibilityManagerService:  wait for adding window timeout: 308
+01-01 23:54:32.793  8791  8853 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[ChromeTabbedActivity]#5) as ready
+01-01 23:54:32.794  8791  8853 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[ChromeTabbedActivity]#6) as ready
+01-01 23:54:33.013  8791  8791 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+01-01 23:54:33.477  8791  8791 E cr_CompositorSurfaceMgr: surfaceDestroyed format : 0
+01-01 23:54:33.515  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:33.515  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:33.515  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:33.515  3864  3881 E AccessibilityService: bindInput must be paired with unbindInput.
+01-01 23:54:34.085   548  3713 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 23:54:34.858  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:34.858  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:35.833 11173 11173 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:35.833 11173 11173 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:36.957 11180 11180 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:36.957 11180 11180 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:37.427  5694  5709 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+01-01 23:54:38.919 11188 11188 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:38.919 11188 11188 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:40.470  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:40.526 11194 11194 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:40.536 11194 11194 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:40.960   548  1804 W ProcessStats: Tracking association SourceState{34cd28a com.google.android.gms.persistent/10128 BTop #16907} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (299 skipped)
+01-01 23:54:41.733   364   364 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+01-01 23:54:41.734   364   364 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+01-01 23:54:42.081 11214 11214 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:42.094 11214 11214 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:42.760  8791  8895 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+01-01 23:54:42.917 11223 11223 W cessService0:21: Unexpected CPU variant for x86: x86_64.
+01-01 23:54:42.917 11223 11223 W cessService0:21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:54:42.926 11223 11223 E cessService0:21: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:54:42.935   548   578 W ActivityManager: Slow operation: 56ms so far, now at startProcess: returned from zygote!
+01-01 23:54:42.935   548   578 W ActivityManager: Slow operation: 56ms so far, now at startProcess: done updating battery stats
+01-01 23:54:42.935   548   578 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+01-01 23:54:42.935   548   578 W ActivityManager: Slow operation: 57ms so far, now at startProcess: starting to update pids map
+01-01 23:54:42.935   548   578 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating pids map
+01-01 23:54:43.079 11223 11223 W SystemServiceRegistry: No service published for: uimode
+01-01 23:54:43.083 11223 11223 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:54:43.449 11250 11250 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:43.449 11250 11250 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:44.443 11256 11256 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:44.445 11256 11256 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:45.368 11260 11260 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:45.386 11260 11260 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:45.870 11266 11266 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:45.871 11266 11266 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:47.096 11277 11277 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:47.096 11277 11277 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:47.475   548  2299 E IPCThreadState: Binder transaction failure: 922342/29189/-3
+01-01 23:54:47.826   364   364 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+01-01 23:54:48.501 11283 11283 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:48.501 11283 11283 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:49.103  8791  8886 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 23:54:49.230 11292 11292 W cessService0:22: Unexpected CPU variant for x86: x86_64.
+01-01 23:54:49.230 11292 11292 W cessService0:22: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:54:49.241 11292 11292 E cessService0:22: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:54:49.272   548   578 W ActivityManager: Slow operation: 96ms so far, now at startProcess: returned from zygote!
+01-01 23:54:49.272   548   578 W ActivityManager: Slow operation: 96ms so far, now at startProcess: done updating battery stats
+01-01 23:54:49.272   548   578 W ActivityManager: Slow operation: 96ms so far, now at startProcess: building log message
+01-01 23:54:49.272   548   578 W ActivityManager: Slow operation: 96ms so far, now at startProcess: starting to update pids map
+01-01 23:54:49.272   548   578 W ActivityManager: Slow operation: 96ms so far, now at startProcess: done updating pids map
+01-01 23:54:49.428  5262  5289 W TimedProcessReaper: Memory state is: 125
+01-01 23:54:49.441 11292 11292 W SystemServiceRegistry: No service published for: uimode
+01-01 23:54:49.444 11292 11292 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:54:49.563  8791  8791 W .android.chrome: Long monitor contention with owner queued-work-looper (8830) at void android.app.QueuedWork.processPendingWork()(QueuedWork.java:273) waiters=0 in void android.app.QueuedWork.processPendingWork() for 167ms
+01-01 23:54:49.581  1759  2663 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:50.573 11320 11320 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:50.574 11320 11320 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:50.887  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:50.887  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:54:51.458 11334 11334 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:51.459 11334 11334 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:51.521   548  2843 W ProcessStats: Tracking association SourceState{34cd28a com.google.android.gms.persistent/10128 BTop #16998} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (265 skipped)
+01-01 23:54:52.136   548  3713 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 23:54:52.602 11338 11338 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:52.611 11338 11338 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:55.999  5694  5709 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+01-01 23:54:56.707 11351 11351 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:54:56.707 11351 11351 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:54:58.530  8791  8895 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+01-01 23:55:00.057   912   912 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 23:55:01.027 11364 11364 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:01.027 11364 11364 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:55:02.024   548  2318 W ProcessStats: Tracking association SourceState{f83f6cb com.android.chrome/10150 BTop #17131} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (177 skipped)
+01-01 23:55:03.971 11373 11373 W cessService0:23: Unexpected CPU variant for x86: x86_64.
+01-01 23:55:03.971 11373 11373 W cessService0:23: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:55:03.989 11373 11373 E cessService0:23: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:55:04.004   548   578 W ActivityManager: Slow operation: 61ms so far, now at startProcess: returned from zygote!
+01-01 23:55:04.004   548   578 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating battery stats
+01-01 23:55:04.005   548   578 W ActivityManager: Slow operation: 62ms so far, now at startProcess: building log message
+01-01 23:55:04.005   548   578 W ActivityManager: Slow operation: 63ms so far, now at startProcess: starting to update pids map
+01-01 23:55:04.005   548   578 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating pids map
+01-01 23:55:04.071 11373 11373 W SystemServiceRegistry: No service published for: uimode
+01-01 23:55:04.075 11373 11373 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:55:05.374 11402 11402 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:05.391 11402 11402 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:55:07.989  8791  8885 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+01-01 23:55:08.092 11418 11418 W cessService0:24: Unexpected CPU variant for x86: x86_64.
+01-01 23:55:08.092 11418 11418 W cessService0:24: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:55:08.140 11418 11418 E cessService0:24: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:55:08.159   548   578 W ActivityManager: Slow operation: 111ms so far, now at startProcess: returned from zygote!
+01-01 23:55:08.159   548   578 W ActivityManager: Slow operation: 111ms so far, now at startProcess: done updating battery stats
+01-01 23:55:08.169   548   578 W ActivityManager: Slow operation: 120ms so far, now at startProcess: building log message
+01-01 23:55:08.169   548   578 W ActivityManager: Slow operation: 120ms so far, now at startProcess: starting to update pids map
+01-01 23:55:08.169   548   578 W ActivityManager: Slow operation: 120ms so far, now at startProcess: done updating pids map
+01-01 23:55:08.236   912   954 W Looper  : Slow dispatch took 66ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@576562 m=0
+01-01 23:55:08.277 11418 11418 W SystemServiceRegistry: No service published for: uimode
+01-01 23:55:08.278 11418 11418 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:55:08.336  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:55:09.752  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:55:09.752  1759  2698 W ContentCaptureEvent: Text is not a SpannableString.
+01-01 23:55:10.175 11449 11449 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:10.175 11449 11449 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:55:11.068   548  3713 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 23:55:11.284  5694  6132 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+01-01 23:55:12.035   548  2843 W ProcessStats: Tracking association SourceState{f83f6cb com.android.chrome/10150 BTop #17266} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (60 skipped)
+01-01 23:55:14.027 11460 11460 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:14.027 11460 11460 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of kernel
+01-01 23:55:15.124     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-01 23:55:16.794  8791  8895 W cr_media: Requires MODIFY_AUDIO_SETTINGS and RECORD_AUDIO. No audio device will be available for recording
+01-01 23:55:16.931 11470 11470 W cessService0:25: Unexpected CPU variant for x86: x86_64.
+01-01 23:55:16.931 11470 11470 W cessService0:25: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 23:55:16.934 11470 11470 E cessService0:25: Not starting debugger since process cannot load the jdwp agent.
+01-01 23:55:17.018 11470 11470 W SystemServiceRegistry: No service published for: uimode
+01-01 23:55:17.022 11470 11470 W SystemServiceRegistry: No service published for: virtualdevice
+01-01 23:55:19.090 11503 11503 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:19.090 11503 11503 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 23:55:20.522  3864  3864 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@aab7c3c
+01-01 23:55:20.522   548  2843 W InputManager-JNI: Input channel object '83d20db app.phoneagent (client)' was disposed without first being removed with the input manager!
+01-01 23:55:20.524   548  2318 W WindowManager: Failed looking up window session=Session{5969d09 3864:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+01-01 23:55:22.414   548  2843 W ProcessStats: Tracking association SourceState{f83f6cb com.android.chrome/10150 BTop #17342} whose proc state 2 is better than process ProcessState{3887c7f com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (34 skipped)
+01-01 23:55:23.339 11511 11511 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 23:55:23.340 11511 11511 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
