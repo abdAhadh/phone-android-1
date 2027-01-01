@@ -20,12 +20,46 @@ public class TestReceiver extends BroadcastReceiver {
         String cmd = i.getStringExtra("cmd");
         AgentService s = AgentService.get();
         AgentLog.add("Test command: " + cmd);
+        MainWatch.start();   // logs a busy main thread from the first test command on
         if ("confirm".equals(cmd)) {
             String a = i.getStringExtra("answer");
             Tests.autoConfirm = a;   // "ask": tests stay on, but the person (or a spoken answer) answers
             return;
         }
         if ("payapp".equals(cmd)) { PaymentApps.testPackage = i.getStringExtra("text"); return; }
+        if ("openaccess".equals(cmd)) {
+            // The same call the "fix it" button makes: Pilot's own switch, or the accessibility list.
+            Setup.INSTANCE.openAccessibility(c);
+            android.util.Log.i("PhoneAgent", "TEST openaccess called");
+            return;
+        }
+        if ("openshortcut".equals(cmd)) {
+            // Is there a page an app may open that sets its own accessibility shortcut? (Not in the public SDK; tried as-is.)
+            String cn = new android.content.ComponentName(c, AgentService.class).flattenToString();
+            for (String act : new String[] {"android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS", "android.settings.ACCESSIBILITY_DETAILS_SETTINGS"}) {
+                String out;
+                try {
+                    Intent in = new Intent(act).putExtra(Intent.EXTRA_COMPONENT_NAME, cn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    if ("shortcutpkg".equals(i.getStringExtra("text"))) in.setData(android.net.Uri.parse("package:" + c.getPackageName()));
+                    out = String.valueOf(in.resolveActivity(c.getPackageManager()));
+                    if (act.equals(i.getStringExtra("value"))) { c.startActivity(in); out += " started"; }
+                } catch (Throwable t) { out = "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage(); }
+                android.util.Log.i("PhoneAgent", "TEST " + act + " -> " + out);
+            }
+            return;
+        }
+        if ("shortcut".equals(cmd)) {
+            // What an app may read about its own accessibility shortcut (so the notice can name the right press).
+            StringBuilder sb = new StringBuilder();
+            for (String k : new String[] {"accessibility_shortcut_target_service", "accessibility_button_targets", "accessibility_qs_targets", "accessibility_button_mode"}) {
+                String v;
+                try { v = String.valueOf(android.provider.Settings.Secure.getString(c.getContentResolver(), k)); }
+                catch (Throwable t) { v = "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage(); }
+                sb.append(k).append('=').append(v).append(" | ");
+            }
+            android.util.Log.i("PhoneAgent", "TEST shortcut as the app reads it: " + sb);
+            return;
+        }
         if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }
         if ("server".equals(cmd)) { Prefs.setServerOverride(c, String.valueOf(i.getStringExtra("value"))); return; }
         if ("signin".equals(cmd)) { Account.signInForTest(c); return; }
@@ -35,6 +69,12 @@ public class TestReceiver extends BroadcastReceiver {
             String task = i.getStringExtra("task");
             if (task == null || task.trim().isEmpty()) return;
             s.startTask(task.trim(), "typed", false);
+        } else if ("earsheard".equals(cmd)) {
+            // What happens when the voice heard an app that the words don't name: the agent gets the note and judges.
+            String task = i.getStringExtra("task"), app = i.getStringExtra("app");
+            if (task == null || app == null) return;
+            s.noteHeadStart(RealtimeEars.heardAppNote(app, task));
+            s.startTask(task.trim(), "voice", false);
         } else if ("openapp".equals(cmd)) {
             String name = i.getStringExtra("text");
             if (name != null) android.util.Log.i("PhoneAgent", "TEST open_app " + name + " -> " + s.openApp(name));
@@ -77,7 +117,16 @@ public class TestReceiver extends BroadcastReceiver {
             s.testTapDot();
         } else if ("voicefile".equals(cmd)) {
             String path = i.getStringExtra("path");
-            if (path != null) s.simulateVoiceFile(path);
+            if (path != null) s.simulateVoiceFile(path, i.getBooleanExtra("tap", false));
+        } else if ("voicemode".equals(cmd)) {
+            String m = i.getStringExtra("value");
+            LiveTranscriber.testMode = m == null || m.isEmpty() ? null : m;
+            LiveTranscriber.testDropWarm();   // the next connection asks for it
+        } else if ("refusevoice".equals(cmd)) {
+            VoiceDot.testRefuse = Math.max(1, i.getIntExtra("n", 1));
+        } else if ("dropwarm".equals(cmd)) {
+            // As after a long idle: the connections kept ready are gone (Gemini closes idle ones).
+            LiveTranscriber.testDropWarm(); RealtimeEars.testDropWarm();
         } else if ("engine".equals(cmd)) {
             // Only Gemini voice is left (v0.7); kept so older test scripts still run.
         } else if ("facelook".equals(cmd)) {

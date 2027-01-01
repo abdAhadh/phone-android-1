@@ -59,4 +59,16 @@ public class MotionTest {
         assertTrue(!Motion.toRight(400f, 0f, 1080f));
         assertTrue(Motion.toRight(700f, 0f, 1080f));
     }
+
+    @Test public void flyingIsLeftOnlyAtItsRestPoints() {
+        long[] rest = Motion.WORKING_REST_MS;
+        for (long t = 0; t < 3 * Motion.WORKING_LOOP_MS; t += 7) {
+            long w = Motion.untilRest(t);
+            assertTrue("wait " + w + " at " + t, w > 0 && w <= 1600 + 15);
+            long at = (t + w) % Motion.WORKING_LOOP_MS;
+            boolean onRest = false;
+            for (long p : rest) if (at == p % Motion.WORKING_LOOP_MS) onRest = true;
+            assertTrue("lands at " + at, onRest);
+        }
+    }
 }
