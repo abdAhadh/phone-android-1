@@ -14,6 +14,9 @@ import java.util.Map;
  * Screenshots go inside the function response, as Google recommends for Gemini 3.
  */
 final class GeminiBrain implements Brain {
+    /** A second copy of a step goes out on a new connection if no answer came in this time (steps take 1 to 1.5 s). */
+    static final long HEDGE_MS = 3500;
+
     /** Used when the main model's daily limit on the server's key is used up (it has its own limit). */
     private static final String BACKUP_MODEL = "gemini-3.1-flash-lite";
     /** Pacific-time day on which the server's daily limit for the main model ran out (it resets at midnight there). */
@@ -223,6 +226,7 @@ final class GeminiBrain implements Brain {
         prune();
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST request carries " + images() + " screenshot(s)");
         int attempt = 0;
+        long offlineSince = 0;
         boolean reauthed = false;
         while (true) {
             agent.checkStop();
@@ -234,7 +238,10 @@ final class GeminiBrain implements Brain {
             body.put("tools", new JSONArray().put(new JSONObject().put("functionDeclarations", functions)));
             body.put("toolConfig", new JSONObject().put("functionCallingConfig", new JSONObject().put("mode", "ANY")));
             JSONObject gen = new JSONObject().put("maxOutputTokens", 8192);
-            if (sendThinking) gen.put("thinkingConfig", new JSONObject().put("thinkingLevel", fast ? "minimal" : "low"));
+            // While they are still talking the choice is small (wait, or open the place they named), so the AI thinks
+            // least and answers sooner; once they finish it thinks as usual.
+            boolean quick = fast || (agent != null && agent.speaking());
+            if (sendThinking) gen.put("thinkingConfig", new JSONObject().put("thinkingLevel", quick ? "minimal" : "low"));
             body.put("generationConfig", gen);
 
             Http.Result r;
@@ -244,20 +251,33 @@ final class GeminiBrain implements Brain {
                 if (!sm.isEmpty()) h.put("x-pa-model", sm);
                 long t0 = System.currentTimeMillis();
                 String json = body.toString();
-                // The server starts a second call after 4 to 7 s and gives up after 14 s (twice if the gateway falls back to Gemini).
-                r = Http.sendHedged("POST", route.geminiUrl(model), h, json, 32000, true, 12000);
+                // The phone sends a second copy on a new connection after 3.5 s (a stalled network); the server itself
+                // starts a second AI call after 4 to 7 s and gives up after 14 s (twice if the gateway falls back to Gemini).
+                r = Http.sendHedged("POST", route.geminiUrl(model), h, json, 32000, true, HEDGE_MS);
                 AgentLog.add("Timing: request of " + (json.length() / 1024) + " KB took " + (System.currentTimeMillis() - t0) + " ms");
             } catch (IOException e) {
                 agent.checkStop();
-                if (attempt >= 4) throw new Exception("No connection to Gemini (" + e.getMessage() + ").");
+                if (offlineSince == 0) offlineSince = System.currentTimeMillis();
+                long gone = System.currentTimeMillis() - offlineSince;
+                // A lift, a tunnel, a weak signal: the task waits for the connection to come back (up to a minute)
+                // rather than giving up after a few quick tries.
+                if (gone > OFFLINE_WAIT_MS) throw new Exception("No connection to the AI for " + (gone / 1000) + " s (" + e.getMessage() + ").");
                 AgentLog.add("Network problem, retrying: " + e.getMessage());
-                agent.pause(attempt == 1 ? 300 : 1500L << (attempt - 2), "Connection problem, retrying…");
+                if (attempt <= 2) { agent.pause(attempt == 1 ? 300 : 1500, "Connection problem, retrying…"); continue; }
+                agent.show("i lost the internet. i'll carry on when it's back");
+                final Agent ag = agent;
+                long back = Net.waitOnline(route.ctx, OFFLINE_WAIT_MS - gone, new java.util.function.BooleanSupplier() {
+                    @Override public boolean getAsBoolean() { return !ag.stopAsked(); } });
+                agent.checkStop();
+                AgentLog.add(back >= 0 ? "Network: back after " + back + " ms of waiting" : "Network: still no connection");
                 continue;
             }
             requests++;
             if (Prefs.dumpSteps(route.ctx)) dump(body, r);
             if (r.code == 200) {
                 JSONObject resp = new JSONObject(r.body);
+                // Where a step's time goes: the server's own wait on the AI, against the whole trip from the phone.
+                if (resp.has("ms")) AgentLog.add("Timing: the AI itself took " + resp.optLong("ms") + " ms at the server");
                 JSONObject u = resp.optJSONObject("usageMetadata");
                 if (u != null) {
                     in += u.optInt("promptTokenCount");
@@ -333,6 +353,8 @@ final class GeminiBrain implements Brain {
             android.util.Log.i("PhoneAgent", "step dump failed: " + e);
         }
     }
+
+    static final long OFFLINE_WAIT_MS = 60000;
 
     /** Reads google.rpc.RetryInfo's retryDelay (like "34s") if present. */
     private static long retryDelayMs(JSONObject err, long dflt) {
