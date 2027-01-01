@@ -142,7 +142,7 @@ final class Memory {
     }
 
     static synchronized void wipe(Context c) {
-        RouteMemory.forgetAll(c);   // the saved routes go with the rest of the memory
+        new java.io.File(c.getFilesDir(), "routes.json").delete();   // routes saved by v0.10 and earlier
         for (String n : list(c)) new File(dir(c), n).delete();
         AgentLog.add("Memory: wiped");
     }
