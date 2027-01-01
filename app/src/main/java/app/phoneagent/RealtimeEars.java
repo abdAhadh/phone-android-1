@@ -25,7 +25,7 @@ final class RealtimeEars {
     private static final long TURN_MS = 1000;          // a new turn after this much audio
     private static final int SAMPLE_RATE = 16000;
     private static final OkHttpClient HTTP = new OkHttpClient.Builder()
-            .connectTimeout(8, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).pingInterval(20, TimeUnit.SECONDS).build();
+            .connectTimeout(4, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).pingInterval(5, TimeUnit.SECONDS).build();
 
     private final Context ctx;
     private volatile WebSocket ws;
@@ -44,14 +44,77 @@ final class RealtimeEars {
         duringTask = s != null && s.isRunning();
     }
     /** Started while a task was already running: the words are for that task, so nothing is opened under it. */
-    private final boolean duringTask;
+    private volatile boolean duringTask;
+
+    // ---- a warm connection (Dec 31: realtime voice was ready 7.1 s after the tap, too late to act mid-sentence)
+
+    private static RealtimeEars warm;
+    private static final long WARM_MAX_MS = 4 * 60 * 1000L;
+    private volatile boolean warmOnly;
+    private volatile long readyAt;
+
+    /** Opens one ahead of time, set up and listening for nothing: it costs nothing until audio is sent. */
+    static void prewarm(Context c) {
+        if (!enabled(c)) return;
+        RealtimeEars old, fresh;
+        synchronized (RealtimeEars.class) {
+            if (warm != null && !warm.closed && (warm.readyAt == 0 || System.currentTimeMillis() - warm.readyAt < WARM_MAX_MS)) return;
+            old = warm;
+            fresh = new RealtimeEars(c.getApplicationContext());
+            fresh.warmOnly = true;
+            warm = fresh;
+        }
+        if (old != null) old.close();
+        fresh.start();
+    }
+
+    /** The warm one isn't needed any more: it closes, so it doesn't hold a session. */
+    static void closeWarm() {
+        RealtimeEars w;
+        synchronized (RealtimeEars.class) { w = warm; warm = null; }
+        if (w != null) w.close();
+    }
+
+    static void testDropWarm() {
+        RealtimeEars w;
+        synchronized (RealtimeEars.class) { w = warm; warm = null; spare = null; }
+        if (w != null) w.close();
+    }
+
+    /** For a new listening session: the warm one (ready or still connecting), or a new one. */
+    static RealtimeEars obtain(Context c) {
+        RealtimeEars w, stale = null;
+        synchronized (RealtimeEars.class) {
+            w = warm;
+            warm = null;
+            if (w != null && (w.closed || (w.readyAt > 0 && System.currentTimeMillis() - w.readyAt > WARM_MAX_MS))) { stale = w; w = null; }
+        }
+        if (stale != null) stale.close();
+        if (w == null) {
+            Timing.mark("realtime voice connecting (no warm connection)");
+            RealtimeEars r = new RealtimeEars(c);
+            r.start();
+            return r;
+        }
+        w.adopt();
+        return w;
+    }
+
+    private synchronized void adopt() {
+        warmOnly = false;
+        startedAt = System.currentTimeMillis();
+        AgentService s = AgentService.get();
+        duringTask = s != null && s.isRunning();
+        Timing.mark(ready ? "warm realtime voice used" : "warm realtime voice taken while it connects");
+        if (ready) { try { ws.send("{\"realtimeInput\":{\"activityStart\":{}}}"); } catch (Exception ignored) { } }
+    }
 
     /** The words the transcriber has heard so far, to check each head start against (no acting on noise). */
     private volatile String heard = "";
     void heard(String words) { if (words != null) heard = words; }
 
     /** True if the request words name what the tool would open (an app name, a settings page, a search word). */
-    private static boolean matches(String name, JSONObject args, String words) {
+    static boolean matches(String name, JSONObject args, String words) {
         String w = " " + words.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N} ]", " ") + " ";
         if (w.trim().split("\\s+").length < 2) return false;
         java.util.List<String> keys = new java.util.ArrayList<String>();
@@ -148,8 +211,10 @@ final class RealtimeEars {
             }
             AgentLog.add("Realtime voice: connection failed (" + t.getMessage() + "); using the transcript only");
             closed = true;
+            warmGone();
         }
-        @Override public void onClosed(WebSocket w, int code, String reason) { closed = true; }
+        @Override public void onClosed(WebSocket w, int code, String reason) { closed = true; warmGone(); }
+        @Override public void onClosing(WebSocket w, int code, String reason) { if (warmOnly) { closed = true; warmGone(); } }
     }
 
     private void handle(String text) {
@@ -157,10 +222,12 @@ final class RealtimeEars {
         try {
             JSONObject m = new JSONObject(text);
             if (m.has("setupComplete")) {
-                AgentLog.add("Realtime voice: " + model.replace("models/", "") + " listening, ready in "
-                        + (System.currentTimeMillis() - startedAt) + " ms");
                 synchronized (this) {
                     ready = true;
+                    if (warmOnly) { readyAt = System.currentTimeMillis(); AgentLog.add("Realtime voice: warm connection ready"); return; }
+                    AgentLog.add("Realtime voice: " + model.replace("models/", "") + " listening, ready in "
+                            + (System.currentTimeMillis() - startedAt) + " ms");
+                    Timing.mark("realtime voice ready");
                     ws.send("{\"realtimeInput\":{\"activityStart\":{}}}");
                     for (byte[] b : pending) send(b);
                     pending.clear();
@@ -196,7 +263,10 @@ final class RealtimeEars {
         final AgentService s = AgentService.get();
         if (s == null) return "Not run.";
         // At most two head-start steps: the first place, and once a sharper search (weather, then weather in Bangalore).
-        if (steps >= 2 || (acted && !("open_url".equals(name) && "open_url".equals(lastName)))) return "Not run: the phone is already on its way. Say wait.";
+        // Also settings first, then the page inside it once it is named (settings, then display).
+        boolean sharper = ("open_url".equals(name) && "open_url".equals(lastName))
+                || ("open_settings".equals(name) && "open_settings".equals(lastName) && !"main".equals(args.optString("page", "main")));
+        if (steps >= 2 || (acted && !sharper)) return "Not run: the phone is already on its way. Say wait.";
         if (s.phoneLocked()) return "Not run: the phone is locked.";
         if (duringTask) return "Not run: a task is already running on the phone. Say wait.";
         // Only act on what the person really said: the transcript must name it (within 1.5 s), so background
@@ -217,13 +287,21 @@ final class RealtimeEars {
         else if ("open_settings".equals(name)) out = s.openSettings(args.optString("page"));
         else return "Not run: unknown tool.";
         boolean ok = out != null && (out.startsWith("Opened") || out.startsWith("OK"));
-        if (ok) { acted = true; steps++; lastName = name; }
+        if (ok) { acted = true; steps++; lastName = name; Timing.once("first action (" + name + " by realtime voice" + (ending ? "" : ", while you were still talking") + ")"); }
         String line = name + " " + args + (ending ? " just after you let go" : " while you were still talking")
                 + ", " + (System.currentTimeMillis() - startedAt) + " ms after you started (" + heard + " ms of speech heard)";
         AgentLog.add("Realtime voice: " + line);
         android.util.Log.i("PhoneAgent", "TEST realtime " + line);
         if (ok) s.noteHeadStart("While the user was speaking, Pilot already ran " + name + " " + args + ": " + out);
         return out;
+    }
+
+    /** A warm one closed before anyone used it: the dot opens another a moment later. */
+    private void warmGone() {
+        if (!warmOnly) return;
+        synchronized (RealtimeEars.class) { if (warm == this) warm = null; }
+        Runnable lost = LiveTranscriber.warmLost;
+        if (lost != null) new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(lost, 1000);
     }
 
     /** Same audio as the transcriber. Any thread. */
