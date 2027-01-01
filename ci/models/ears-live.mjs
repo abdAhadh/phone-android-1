@@ -88,7 +88,14 @@ if (process.env.EARS_REPLAY) {
   const rdir = new URL("./replay/", import.meta.url).pathname;
   const pcmAll = fs.readFileSync(rdir + "a.pcm");
   const rows = fs.readFileSync(rdir + "a.txt", "utf8").trim().split("\n").map((l) => l.split(" ").map(Number));
-  for (const [name, fill] of [["replay-1-trim", false], ["replay-2-trim", false], ["replay-filled", true]]) {
+  // Variants to find what the first request's miss comes from: the mic's 50 ms pieces, or its faint noise before the words.
+  const firstLoud = rows.findIndex(([ms, off, len]) => { for (let i = off; i + 1 < off + len; i += 64) if (Math.abs(pcmAll.readInt16LE(i)) > 500) return true; return false; });
+  const regroup = (rs) => { const out = []; for (let i = 0; i < rs.length; i++) { const [ms, off, len] = rs[i];
+      if (len === 1600 && i + 1 < rs.length && rs[i + 1][2] === 1600 && rs[i + 1][1] === off + 1600) { out.push([rs[i + 1][0], off, 3200]); i++; } else out.push(rs[i]); } return out; };
+  const zeroed = Buffer.from(pcmAll); if (firstLoud > 0) zeroed.fill(0, 0, rows[firstLoud][1]);
+  for (const [name, fill, rs, buf] of [["replay-filled", true, rows, pcmAll], ["replay-filled-100ms", true, regroup(rows), pcmAll],
+      ["replay-filled-zeros-before", true, rows, zeroed], ["replay-filled-both", true, regroup(rows), zeroed]]) {
+    const pcmUse = buf;
     const r = await new Promise((resolve) => {
       const out = { msgs: [], calls: [], errors: [] };
       const ws = new WebSocket(WS, { headers: { authorization: H.authorization } });
@@ -99,13 +106,13 @@ if (process.env.EARS_REPLAY) {
         t0 = Date.now();
         ws.send(JSON.stringify({ type: "start", apps: "Calendar, Camera, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Maps, Messages, Phone, Photos, Play Store, Settings, YouTube, YouTube Music, pilot", open_app: "com.google.android.apps.nexuslauncher", notes: [] }));
         let lastMs = 0;
-        for (const [ms, off, len] of rows) {
+        for (const [ms, off, len] of rs) {
           if (done) break;
           if (fill) {   // keep the stream going through the gaps with quiet, 100 ms at a time
             while (ms - lastMs > 150) { await sleep(Math.max(0, t0 + lastMs + 100 - Date.now())); ws.send(Buffer.alloc(3200)); lastMs += 100; }
           }
           const wait = t0 + ms - Date.now(); if (wait > 0) await sleep(wait);
-          ws.send(pcmAll.subarray(off, off + len)); lastMs = ms;
+          ws.send(pcmUse.subarray(off, off + len)); lastMs = ms;
         }
         await sleep(4000); fin("done");
       };
