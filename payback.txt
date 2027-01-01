@@ -1,0 +1,127 @@
+android 15 sdk 35
+navigation: [ ] com.android.internal.systemui.navbar.threebutton [ ] com.android.internal.systemui.navbar.twobutton [ ] com.android.internal.systemui.navbar.transparent [x] com.android.internal.systemui.navbar.gestural 
+== 0. before anything is set
+  accessibility_shortcut_target_service = 
+  accessibility_button_targets = null
+  accessibility_button_mode = 1
+  accessibility_shortcut_dialog_shown = null
+  enabled_accessibility_services = app.phoneagent/app.phoneagent.AgentService
+  app reads: accessibility_shortcut_target_service= | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+== 1. pilot set as the volume-keys shortcut
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  shortcut target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  app reads (pilot off): accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  held both volume keys 3.6 s at home: pilot on = yes, ms from the start of the press to pilot's own 'on' line = 1493
+  on screen after the press:
+    ViewPager [com.google.android.apps.nexuslauncher] text='' desc='At a glance' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='pilot has 1 notification' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Google search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+  4 s later, still at home, payment app in the background: pilot on = yes
+  pilot's notice after coming back: 2 notification(s)
+  the same press again while pilot is on: turned_off
+== 2. the shortcut pressed while the payment app is still in front
+  pilot turned itself off for the payment app
+  pilot seen on = yes, and 5 s later pilot = on (off is right: the payment app is still showing)
+    01-01 22:21:54.704  2475  2475 I PhoneAgent: Accessibility access is on.
+    01-01 22:22:06.629  2475  2475 I PhoneAgent: Accessibility access is on.
+    01-01 22:22:13.246  2475  2475 I PhoneAgent: Turning Pilot off so the payment app can take your payment (event TYPE_WINDOW_CONTENT_CHANGED)
+    01-01 22:22:15.560  2475  2475 I PhoneAgent: Accessibility access is on.
+== 3. pilot set on the accessibility button (floating)
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=app.phoneagent/app.phoneagent.AgentService | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  button target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  on the home screen with pilot off:
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='pilot has 1 notification' checked=false
+UI hierchary dumped to: /sdcard/uiw.xml
+  floating button found at: 1016 1771 | pilot | 
+  tapped the floating accessibility button: pilot on = yes
+== 4. the settings way, through the same call pilot's 'fix it' button makes
+  pilot turned itself off for the payment app
+    android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityEditShortcutsActivity}
+    android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityDetailsSettingsActivity}
+  where 'fix it' lands:
+    ViewPager [com.google.android.apps.nexuslauncher] text='' desc='At a glance' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Fri, Jan 1' desc='Fri, Jan 1' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='pilot has 1 notification' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Google search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+    01-01 22:22:54.914   584  1075 W ActivityTaskManager: Permission Denial: starting Intent { act=android.settings.ACCESSIBILITY_DETAILS_SETTINGS flg=0x10000000 cmp=com.android.settings/.Settings$AccessibilityDetailsSettingsActivity (has extras) } from ProcessRecord{63bd9b 2475:app.phoneagent/u0a209} (pid=2475, uid=10209) requires android.permission.OPEN_ACCESSIBILITY_DETAILS_SETTINGS
+  not pilot's own page: tapping pilot in the list
+tap 'pilot' at 910 1970
+  pilot's page:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+tap 'use pilot': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after the switch:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+tap 'allow': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  pilot on through settings = no, taps in settings = 3 (today one on the notice and one on 'fix it' come before, and back after)
+tap 'pilot shortcut': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after tapping 'pilot shortcut': target = null | button = null
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+tap 'volume keys': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after choosing volume keys:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+tap 'save': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after save: shortcut target = null | button = null | dialog_shown = 1
+  the page now:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+  app reads: accessibility_shortcut_target_service=null | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+== 5. a page an app may open to set its shortcut?
+    android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS -> ERR ActivityNotFoundException: No Activity found to handle Intent { act=android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS dat=package: flg=0x10000000 (has extras) }
+    android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> null
+  on screen:
+    ViewPager [com.google.android.apps.nexuslauncher] text='' desc='At a glance' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Fri, Jan 1' desc='Fri, Jan 1' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Google search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
