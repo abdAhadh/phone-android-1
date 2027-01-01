@@ -1,0 +1,6 @@
+# v0.10.2: the two fixed rules replaced by the AI's judgment (quiet words, a sound-alike app name)
+@background => Done: background test finished && TEST quiet words judged background && TEST left out background words && !You said( meanwhile)?: [Aa]nd then the weather
+@softfollow => Done: soft follow-up test finished && TEST quiet words judged for pilot && (You said|You \(voice\)): .*[Tt]imer
+@earsheard calendar => Done: ears test finished && TEST ears heard note: Calendar && !open_app \{"app_name":"Calendar"
+@earsheard clock => Done: ears test finished && TEST ears heard note: Clock && Step [0-9]+: open_app \{"app_name":"Clock"
+@midclip => Done: mid-sentence clip recorded && TEST timing first action && TEST bubble shows the final words && TEST timing task done
