@@ -1,0 +1,25 @@
+--------- beginning of main
+01-02 04:16:59.451 I/PhoneAgent( 2458): Test command: shortcut
+01-02 04:16:59.452 I/PhoneAgent( 2458): TEST shortcut as the app reads it: accessibility_shortcut_target_service= | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+01-02 04:17:01.499 I/PhoneAgent( 2458): Test command: shortcut
+01-02 04:17:01.500 I/PhoneAgent( 2458): TEST shortcut as the app reads it: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+01-02 04:17:02.487 I/PhoneAgent( 2458): Test command: payapp
+01-02 04:17:04.444 I/PhoneAgent( 2458): Turning Pilot off so the payment app can take your payment (event TYPE_WINDOW_STATE_CHANGED)
+01-02 04:17:04.516 I/PhoneAgent( 2458): TEST pay trace: the payment app, event TYPE_WINDOW_STATE_CHANGED, off in 72 ms
+01-02 04:17:04.516 I/PhoneAgent( 2458): TEST pay disableSelf returned
+01-02 04:17:04.913 I/PhoneAgent( 2458): Notice shown: i turned myself off for the payment app
+01-02 04:17:04.913 I/PhoneAgent( 2458): TEST notice posted: i turned myself off for the payment app | allowed true | way back keys | so your payment goes through. when you're done, hold both volume keys and i'm back.
+01-02 04:17:04.913 I/PhoneAgent( 2458): TEST service unbound
+01-02 04:17:04.949 I/PhoneAgent( 2458): TEST main thread busy 504 ms (at 301 ms: android.os.BinderProxy.transactNative:-2 < android.os.BinderProxy.transact:592 < android.app.INotificationManager$Stub$Proxy.enqueueNotificationWithTag:3514 < android.app.NotificationManager.notifyAsUser:808 < android.app.NotificationManager.notify:750 < android.app.NotificationManager.notify:726 < Notice.paymentOff:154 < AgentService.sayTurnedOff:28 < )
+01-02 04:17:08.218 I/PhoneAgent( 2458): Test command: shortcut
+01-02 04:17:08.218 I/PhoneAgent( 2458): TEST shortcut as the app reads it: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=ERR SecurityException: Settings key: <accessibility_qs_targets> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+01-02 04:17:08.275 I/PhoneAgent( 2458): Voice: couldn't get a token ahead of time (i've hit my limit for today, for everyone. try again tomorrow.)
+01-02 04:17:09.019 I/PhoneAgent( 4310): TEST payback mark keys
+01-02 04:17:10.414 I/PhoneAgent( 2458): Accessibility access is on.
+01-02 04:17:10.493 I/PhoneAgent( 2458): TEST back on, way back set: keys
+01-02 04:17:10.562 I/PhoneAgent( 2458): TEST dot at 990,1776
+01-02 04:17:10.564 I/PhoneAgent( 2458): TEST gaze shown: dot at 990,1776 in 0,128,1080,2337 zone middle-right looks left
+01-02 04:17:10.571 I/PhoneAgent( 2458): Voice dot on. Microphone allowed.
+01-02 04:17:10.571 I/PhoneAgent( 2458): Voice: keeping the connections ready (dot shown)
+01-02 04:17:11.120 I/PhoneAgent( 2458): TEST face pieces ready
+01-02 04:17:11.176 I/PhoneAgent( 2458): Realtime voice: unavailable (i've hit my limit for today, for everyone. try again tomorrow.); using the transcript only
