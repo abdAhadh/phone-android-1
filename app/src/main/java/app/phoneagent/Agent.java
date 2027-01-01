@@ -53,6 +53,7 @@ public class Agent extends Thread {
     private volatile boolean speaking;
     private volatile String speech = "";
     private String speechSeen = "";
+    private volatile long speechChangedAt;
     private boolean wantMoreSpeech;
     private boolean finalTold = true;
 
@@ -73,7 +74,10 @@ public class Agent extends Thread {
     /** Stops the run as fast as possible: the request in flight is broken off, not waited for. */
     void requestStop() { stop = true; interrupt(); Http.cancel(this); }
     boolean stopRequested() { return stop; }
-    void status(String s) { svc.setStatus(s); }
+    void status(String s) { show(s); }
+    /** What the pill last said, so the end of speech can replace a "listening" line. */
+    private volatile String shown = "";
+    private void show(String s) { shown = s == null ? "" : s; svc.setStatus(s); }
     boolean speaking() { return speaking; }
 
     /** A message from the person while the task runs: an answer, a correction or more detail. */
@@ -95,6 +99,7 @@ public class Agent extends Thread {
     /** Early start: the words so far while the person still holds the dot. */
     void updateSpeech(String s) {
         if (!speaking || s == null) return;
+        if (!s.equals(speech)) speechChangedAt = System.currentTimeMillis();
         speech = s;
         synchronized (wake) { wake.notifyAll(); }
     }
@@ -104,6 +109,8 @@ public class Agent extends Thread {
         speech = s == null ? "" : s.trim();
         if (!speech.isEmpty()) goal = speech;
         speaking = false;
+        // The pill stops saying "listening" the moment they finish.
+        if (shown.toLowerCase(java.util.Locale.ROOT).startsWith("listen")) show("Working on it…");
         synchronized (wake) { wake.notifyAll(); }
     }
 
@@ -145,6 +152,7 @@ public class Agent extends Thread {
         if (!"stopped".equals(outcome) || stepsDone > 0) Memory.logRecent(svc, goal, result);
         svc.clearGuide();
         finished = true;   // from here on, new messages start a new request instead of waiting in this inbox
+        Timing.once("task done");
         AgentLog.add("Done: " + result);
         if (brain != null) AgentLog.add(brain.usage());
         svc.onAgentFinished(result, "done".equals(outcome), "stopped".equals(outcome));
@@ -208,7 +216,6 @@ public class Agent extends Thread {
         return raw.length();
     }
 
-    private String openedEarly;
 
     // ------------------------------------------------------------------ routes that worked (RouteMemory)
     private final JSONArray routeSteps = new JSONArray();
@@ -257,7 +264,7 @@ public class Agent extends Thread {
                 try { args.put("element_id", e.id); } catch (JSONException x) { break; }
             }
             String status = args.optString("status", "");
-            if (!status.isEmpty()) svc.setStatus(status);
+            if (!status.isEmpty()) show(!speaking && status.toLowerCase(java.util.Locale.ROOT).startsWith("listen") ? "Working on it…" : status);
             String r;
             try { r = actions.execute(name, args, now); } catch (StopException e) { throw e; } catch (Exception e) { r = "That action failed: " + e.getMessage(); }
             AgentLog.add("  route step " + (i + 1) + ": " + name + " -> " + r);
@@ -291,29 +298,6 @@ public class Agent extends Thread {
                 + (stoppedAt == null ? "That was the whole route. Check that the screen really shows what the request asked for. If it does, "
                         + "finish with the result; if not, do the steps still needed."
                         : "It stopped there because " + stoppedAt + ". Carry on from this screen.");
-    }
-
-    private static final Pattern OPEN_APP = Pattern.compile(
-            "^(?:please |hey pilot,? |ok,? )?(?:open|launch|start|go to)\\s+(?:the |my |up )?(.+?)(?:\\s+app)?(?:[.,!?]|\\s+(?:and|then)\\b|$)",
-            Pattern.CASE_INSENSITIVE);
-    /** Opens an app named at the start of the words, when that name is exactly one launcher app's. */
-    private String openNamedApp(String words) {
-        java.util.regex.Matcher m = OPEN_APP.matcher(words.trim());
-        if (!m.find()) return null;
-        String want = m.group(1).trim().toLowerCase(java.util.Locale.ROOT);
-        String hit = null;
-        for (String[] a : svc.launcherApps()) {
-            if (a[0] != null && a[0].trim().toLowerCase(java.util.Locale.ROOT).equals(want)) {
-                if (hit != null && !hit.equals(a[0])) return null;   // two apps with that name: the AI picks
-                hit = a[0];
-            }
-        }
-        if (hit == null) return null;
-        long t0 = System.currentTimeMillis();
-        String r = svc.openApp(hit);
-        AgentLog.add("Opened " + hit + " from your first words in " + (System.currentTimeMillis() - t0) + " ms, before the AI (" + r + ")");
-        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST opened " + hit + " from first words without the AI");
-        return hit;
     }
 
     private String news() {
@@ -350,15 +334,29 @@ public class Agent extends Thread {
             Pattern.CASE_INSENSITIVE);
     static boolean isQuestion(String m) { return m != null && words(m) >= 2 && QUESTION.matcher(m.trim()).find(); }
 
-    /** While the person still talks, waits for a few more words (or for them to let go) before the next AI call. */
+    /**
+     * While the person still talks and the AI asked for more words: waits for the next new words (SpeechRules), then
+     * the AI looks again. No fixed count: one more word can be the one that makes the request clear.
+     */
     private void awaitSpeech() throws StopException {
         if (!speaking) return;
-        long end = System.currentTimeMillis() + 20000;
+        long t0 = System.currentTimeMillis(), end = t0 + 20000, firstNew = 0;
         String from = speechSeen;
+        // Words that came in while the AI was choosing: it looks again at once.
+        if (!SpeechRules.same(from, speech) && t0 - speechChangedAt >= SpeechRules.SETTLE_MS / 2) {
+            AgentLog.add("Timing: new words came while the AI chose, it looks again at once");
+            return;
+        }
         while (speaking && System.currentTimeMillis() < end && inbox.isEmpty()) {
             checkStop();
-            if (words(speech) - words(from) >= 3) return;
-            synchronized (wake) { try { wake.wait(250); } catch (InterruptedException e) { checkStop(); } }
+            long now = System.currentTimeMillis();
+            boolean changed = !SpeechRules.same(from, speech);
+            if (changed && firstNew == 0) firstNew = now;
+            if (changed && SpeechRules.lookAgain(from, speech, now - speechChangedAt, now - firstNew)) {
+                AgentLog.add("Timing: new words after " + (now - t0) + " ms, the AI looks again");
+                return;
+            }
+            synchronized (wake) { try { wake.wait(50); } catch (InterruptedException e) { checkStop(); } }
         }
     }
 
@@ -399,10 +397,6 @@ public class Agent extends Thread {
         AgentService.sleep("voice".equals(source) ? 150 : 600);
         checkStop();
 
-        // "Open <app> ..." needs no AI: open it the moment the words are heard, while the AI reads the rest.
-        String opened = speaking ? openNamedApp(speech) : null;
-        openedEarly = opened;
-
         String routeNote = speaking ? null : replayRoute(goal);
         long tc = System.currentTimeMillis();
         ScreenState screen = read(false);
@@ -416,7 +410,6 @@ public class Agent extends Thread {
         } else {
             ask = "Request from the user: " + goal;
         }
-        if (opened != null) ask += " (Pilot already opened " + opened + " from their first words.)";
         if (routeNote != null) ask += "\n\n" + routeNote;
         String first = Prompt.nowLine() + "\n" + ask + svc.takeHeadStarts() + (session.guideOnly ? "\n\n(Guide mode is on: show the user where to tap with point_at; don't tap for them.)" : "")
                 + "\n\nThe current screen:\n" + screen.treeText;
@@ -459,7 +452,7 @@ public class Agent extends Thread {
             // While they talk, keep going step by step; wait for more of their words only when the AI asked to wait
             // (it needs more of the request), not after every action.
             if (step > 1 && wantMoreSpeech) { wantMoreSpeech = false; awaitSpeech(); }
-            if (step == 1) svc.setStatus("I'm looking at your screen…");   // later steps keep the last step's words until the next step names itself
+            if (step == 1) show("I'm looking at your screen…");   // later steps keep the last step's words until the next step names itself
             route.step = step;
             long ta = System.currentTimeMillis();
             // What the AI knew of their words when it chose: partial words (they were still talking) or the final request.
@@ -501,12 +494,23 @@ public class Agent extends Thread {
                 }
             }
 
+            // While they talk: never open something on a half-heard name. The words so far must name it in full.
+            if (speaking && ("open_app".equals(name) || "open_settings".equals(name) || "open_url".equals(name))
+                    && !RealtimeEars.matches(name, input, speech)) {
+                AgentLog.add("Not opening yet: \"" + speech + "\" doesn't name it in full");
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST held an open on a half-heard name: " + name + " " + input);
+                brain.answer(t, "Not run: the user's words so far (\"" + speech + "\") don't name that in full yet. Call wait for more of their words.", null, true);
+                open = null;
+                wantMoreSpeech = true;
+                continue;
+            }
+
             // Early start: anything beyond opening an app or looking around waits until the person lets go.
             String heldNote = "";
             if (speaking && !SAFE_WHILE_SPEAKING.contains(name) && !Actions.earlyOk(name, input, screen)) {
                 String snap = speech;
                 AgentLog.add("Holding " + name + " until you finish speaking");
-                svc.setStatus("Listening…");
+                show("Listening…");
                 awaitSpeechEnd();
                 String fin = speech;
                 finalTold = true;
@@ -540,8 +544,26 @@ public class Agent extends Thread {
                 continue;
             }
 
+            // They let go while the AI chose to wait for more of their words: there is nothing left to wait for (Jan 1
+            // trace: a 3 s wait ran after the sentence ended, with the pill still saying "listening").
+            if (fromPartial && !speaking && "wait".equals(name)) {
+                finalTold = true;
+                speechSeen = speech;
+                AgentLog.add("You finished speaking while the AI chose to wait; going on with your full words");
+                if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST skipped a wait for words: they had finished");
+                show("Working on it…");
+                screen = read(false);
+                brain.answer(t, "Not run: the user finished speaking while you chose to wait, so there are no more words to "
+                        + "wait for. Their full request: \"" + speech + "\". Do what it needs now." + news()
+                        + "\n\nThe screen now:\n" + screen.treeText, screen.screenshotB64, true);
+                open = null;
+                continue;
+            }
+
             if (speaking && ("wait".equals(name) || "say".equals(name))) wantMoreSpeech = true;
             if (speaking && !"wait".equals(name) && Tests.on()) android.util.Log.i("PhoneAgent", "TEST step " + step + " ran while speaking: " + name);
+            if (!"wait".equals(name) && !"say".equals(name) && !"finish".equals(name) && !"read_memory".equals(name))
+                Timing.once("first action (" + name + (speaking ? ", while you were still talking" : "") + ")");
 
             if ("finish".equals(name)) {
                 String msg = input.optString("message", "Done.");
@@ -682,8 +704,9 @@ public class Agent extends Thread {
                 continue;
             }
             String status = input.optString("status", "");
-            if (!status.isEmpty()) svc.setStatus(status);
+            if (!status.isEmpty()) show(!speaking && status.toLowerCase(java.util.Locale.ROOT).startsWith("listen") ? "Working on it…" : status);
             AgentLog.add("Step " + step + ": " + name + " " + input.toString());
+            if (!speaking && !"wait".equals(name)) Timing.once("first step after you finished (" + name + ")");
             stepsDone = step;
 
             String outcome;
@@ -718,7 +741,11 @@ public class Agent extends Thread {
                 }
             }
             long tw = System.currentTimeMillis();
-            if ("open_url".equals(name) || "open_app".equals(name) || "open_settings".equals(name)
+            // Waiting for more words while they talk: nothing on the screen moved, so the AI goes on with the same screen
+            // (a screen read and a wait for quiet cost about 2 s between the app's name and opening it, Dec 31 test).
+            boolean wordsOnly = "wait".equals(name) && speaking;
+            if (wordsOnly) { /* nothing to wait for or read */ }
+            else if ("open_url".equals(name) || "open_app".equals(name) || "open_settings".equals(name)
                     || ("type_text".equals(name) && input.optBoolean("press_enter", false))) {
                 // A new app or page: wait for it to come to the front, then to settle (an app opening from cold
                 // sent no events for a while, so a plain quiet wait read the old app's screen).
@@ -732,7 +759,7 @@ public class Agent extends Thread {
             long tcap = System.currentTimeMillis();
             String before = screen.treeText;
             int beforeCount = screen.elements.size();
-            screen = read(isError);
+            if (!wordsOnly) screen = read(isError);
             // Caught in the middle of a page change (a few elements where there were many): from the traces, the AI
             // then tapped the old place again and picked an option on the new page. Let the page finish first.
             if (!isError && SCREEN_ACTIONS.contains(name) && beforeCount >= 12 && screen.elements.size() < Math.max(8, beforeCount * 4 / 10)) {
@@ -831,7 +858,8 @@ public class Agent extends Thread {
 
     /** Reads the screen (element list and screenshot); keeps the screenshot for the run's trace. */
     private ScreenState read(boolean afterError) {
-        ScreenState r = svc.capture(true);
+        // While they talk the AI gets no screenshot (only the element list), so none is taken: it saves 0.4 to 0.6 s.
+        ScreenState r = svc.capture(!speaking);
         if (r.screenshotB64 != null) lastShot = r.screenshotB64;
         return r;
     }
@@ -849,7 +877,7 @@ public class Agent extends Thread {
 
     /** Waits, checking for Stop, and shows a status while waiting. */
     void pause(long ms, String why) throws StopException {
-        if (why != null) svc.setStatus(why);
+        if (why != null) show(why);
         long end = System.currentTimeMillis() + ms;
         while (System.currentTimeMillis() < end) { checkStop(); AgentService.sleep(200); }
     }
