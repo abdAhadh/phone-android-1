@@ -14,6 +14,8 @@ final class Motion {
     // ---- the bubble
     static final long TUCK_OUT_MS = 170, TUCK_IN_MS = 600;
     static final float TUCK_DAMPING = .8f, TUCK_CYCLES = 1.7f;
+    /** The bubble shrinks toward a point this far past its edge on the dot's side: just inside the ball's edge. */
+    static final int PIVOT_DP = 24;
 
     /** The bubble's scale at t (0 = inside the dot, 1 = shown). */
     static float tuckScale(float t) { return .18f + .82f * t; }
@@ -45,6 +47,10 @@ final class Motion {
         }
         return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
     }
+
+    // ---- the bubble growing while they speak: a soft spring with no visible overshoot (damping .9)
+    static final long GROW_MS = 340;
+    static float grow(float f) { return spring(f, .9f, 1.3f); }
 
     // ---- the dot
     /** How far ahead the finger's speed carries the dot when choosing a side, in seconds of travel. */
@@ -79,5 +85,16 @@ final class Motion {
             }
         }
         boolean done() { return Math.abs(x - target) < .5f && Math.abs(v) < 20f; }
+    }
+
+    // ---- pilot's face
+    /** The flying loop (working.webp) passes exactly through the resting pose at these times of each 6 s loop. */
+    static final long[] WORKING_REST_MS = { 1600, 2950, 4500, 6000 };
+    static final long WORKING_LOOP_MS = 6000;
+    /** How long until the flying loop is next at rest, from this far into it (at most 1.6 s). */
+    static long untilRest(long intoLoop) {
+        long t = ((intoLoop % WORKING_LOOP_MS) + WORKING_LOOP_MS) % WORKING_LOOP_MS;
+        for (long p : WORKING_REST_MS) if (p - t >= 15) return p - t;
+        return WORKING_LOOP_MS - t + WORKING_REST_MS[0];
     }
 }
