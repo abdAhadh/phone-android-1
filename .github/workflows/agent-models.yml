@@ -1,0 +1,53 @@
+name: agent-models
+on:
+  push:
+    branches: ['models-agent*']
+  workflow_dispatch:
+concurrency:
+  group: agent-models-${{ github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Voices, audio and fault pages
+        run: |
+          sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null 2>&1 || true
+          pip install -q numpy piper-tts || true
+          mkdir -p ci/models/voices
+          python -m piper.download_voices --data-dir ci/models/voices en_US-lessac-medium 2>&1 | tail -2 || true
+          REQS=agent-tasks.json AUDIO_DIR=agent-audio NOISY=0 python ci/models/make-audio.py
+          nohup python ci/models/fault-server.py > /tmp/fault.log 2>&1 &
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Whole tasks on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          disk-size: 4096M
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -dns-server 8.8.8.8,1.1.1.1
+          script: bash ci/models/agent-run.sh
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          B=results-${GITHUB_REF_NAME}
+          mkdir -p /tmp/keep && cp -r results /tmp/keep/ 2>/dev/null; cp ci/models/agent-audio/manifest.json /tmp/keep/results/ 2>/dev/null || true
+          git checkout --orphan "$B" && git rm -rfq . >/dev/null && cp -r /tmp/keep/results . && git add results && git commit -qm "agent model results ${GITHUB_RUN_ID}" && git push -f origin "$B"

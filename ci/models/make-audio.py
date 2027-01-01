@@ -6,10 +6,10 @@ import json, os, subprocess, sys, wave, random
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "audio")
+OUT = os.path.join(HERE, os.environ.get("AUDIO_DIR", "audio"))
 VOICES = os.path.join(HERE, "voices")
 os.makedirs(OUT, exist_ok=True)
-reqs = json.load(open(os.path.join(HERE, "requests.json"), encoding="utf-8"))
+reqs = json.load(open(os.path.join(HERE, os.environ.get("REQS", "requests.json")), encoding="utf-8"))
 PIPER = {"en": "en_US-lessac-medium", "hi": "hi_IN-pratham-medium"}
 used = {}
 
@@ -81,12 +81,12 @@ for r in reqs:
     a = np.concatenate([lead, pre] + ([gap, post] if len(post) else []) + [tail])
     key_ms = int((len(lead) + len(pre)) * 1000 / 16000)
     end_ms = int((len(a) - len(tail)) * 1000 / 16000)
-    variants = [("", a)] + ([("-noisy", noisy(a))] if r["lang"] == "en" else [])
+    variants = [("", a)] + ([("-noisy", noisy(a))] if r["lang"] == "en" and os.environ.get("NOISY", "1") == "1" else [])
     for suffix, audio in variants:
         cid = r["id"] + suffix
         save(audio, os.path.join(OUT, cid + ".pcm16k"), 16000)
         save(audio, os.path.join(OUT, cid + ".pcm24k"), 24000)
         manifest.append({"id": cid, "lang": r["lang"], "noisy": bool(suffix), "text": (r["pre"] + " " + r["post"]).strip(),
-                         "key_ms": key_ms, "end_ms": end_ms, "total_ms": int(len(audio) * 1000 / 16000), "want": r["want"]})
+                         "key_ms": key_ms, "end_ms": end_ms, "total_ms": int(len(audio) * 1000 / 16000), "want": r.get("want"), "check": r.get("check"), "fault": r.get("fault")})
 json.dump({"voices": used, "clips": manifest}, open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("clips", len(manifest), "voices", used)
