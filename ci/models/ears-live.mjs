@@ -83,6 +83,45 @@ if (process.env.EARS_APP) {
     await sleep(500);
   }
 }
+// Replay of what the app sent one session (test build dump), at the same times: does the server alone go deaf too?
+if (process.env.EARS_REPLAY) {
+  const rdir = new URL("./replay/", import.meta.url).pathname;
+  const pcmAll = fs.readFileSync(rdir + "a.pcm");
+  const rows = fs.readFileSync(rdir + "a.txt", "utf8").trim().split("\n").map((l) => l.split(" ").map(Number));
+  for (const [name, fill] of [["replay-1", false], ["replay-2", false], ["replay-filled", true]]) {
+    const r = await new Promise((resolve) => {
+      const out = { msgs: [], calls: [], errors: [] };
+      const ws = new WebSocket(WS, { headers: { authorization: H.authorization } });
+      ws.binaryType = "arraybuffer";
+      let t0 = 0, done = false;
+      const fin = (why) => { if (done) return; done = true; out.end = why; try { ws.close(); } catch (_) {} resolve(out); };
+      ws.onopen = async () => {
+        t0 = Date.now();
+        ws.send(JSON.stringify({ type: "start", apps: "Calendar, Camera, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Maps, Messages, Phone, Photos, Play Store, Settings, YouTube, YouTube Music, pilot", open_app: "com.google.android.apps.nexuslauncher", notes: [] }));
+        let lastMs = 0;
+        for (const [ms, off, len] of rows) {
+          if (done) break;
+          if (fill) {   // keep the stream going through the gaps with quiet, 100 ms at a time
+            while (ms - lastMs > 150) { await sleep(Math.max(0, t0 + lastMs + 100 - Date.now())); ws.send(Buffer.alloc(3200)); lastMs += 100; }
+          }
+          const wait = t0 + ms - Date.now(); if (wait > 0) await sleep(wait);
+          ws.send(pcmAll.subarray(off, off + len)); lastMs = ms;
+        }
+        await sleep(4000); fin("done");
+      };
+      ws.onclose = (e) => fin("closed " + e.code);
+      ws.onmessage = (e) => {
+        let m; try { m = JSON.parse(String(e.data)); } catch (_) { return; }
+        const at = Date.now() - t0;
+        if (m.type === "call") { out.calls.push(at + " " + m.name + " " + JSON.stringify(m.args).slice(0, 80)); ws.send(JSON.stringify({ type: "result", id: m.id, output: "ok" })); }
+        if (m.type === "error") out.errors.push(m.message);
+        if (m.type === "ready" || (m.type === "gw" && m.event === "custom") || m.type === "speech") out.msgs.push(at + ":" + m.type + (m.body ? " " + String(m.body).slice(60, 130) : "") + (m.on !== undefined ? " " + m.on : ""));
+      };
+    });
+    console.log(JSON.stringify({ kind: "ears-replay", name, calls: r.calls, errors: r.errors, end: r.end, msgs: r.msgs.slice(0, 30) }));
+    await sleep(1000);
+  }
+}
 // A note, then a follow-up that only makes sense with it
 {
   const clip = clips.find((c) => c.id === "en-whatsapp") || clips[0];
