@@ -23,7 +23,7 @@ import app.phoneagent.VoiceRules.State;
  * The dot itself: pilot's face ball in light glass and nothing else. No ring, border, glow or shadow in any state (his
  * ask after v0.9: "it should just be the floating ball itself"); listening, working and "your turn" show in the face.
  * The face plays ready-made animated WebP pieces (face3d/app/README.md): listen_in > listen (loop) > listen_out,
- * working (blinks only, loops), done, and in idle a blink at a random gap of 15 to 20 s, about one in four a glance
+ * working (flying, loops; left only at its rest points), done, and in idle a blink at a random gap of 15 to 20 s, about one in four a glance
  * instead, only toward the screen (Gaze). The mouth never opens. Each piece starts and ends on the resting pose; a piece
  * cut short (a tap or a drag mid-glance) fades into the next, so the face never jumps.
  * Battery: in idle the dot shows a still between blinks, only with the screen on; nothing plays when the phone's
@@ -49,6 +49,24 @@ final class DotView extends View {
     private float scale = 1f, lean = 1f;
     private boolean pressedLook, lifted, yourTurn;
     private int looks;                 // where pilot may glance from where it sits (Gaze); 0 = straight ahead
+    private long workingSince;         // when the flying loop started (uptime ms)
+    private boolean doneAfterWorking;  // a task ended well while flying: done plays at the next rest point
+    /** Leaves the flying loop at its next rest point: to done, or to the still. */
+    private final Runnable leaveWorking = new Runnable() {
+        @Override public void run() {
+            if (playingPiece != WORKING || state == State.WORKING || state == State.THINKING) return;
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST face leaves working at " + ((SystemClock.uptimeMillis() - workingSince) % Motion.WORKING_LOOP_MS) + " ms of its loop");
+            // Exactly on the resting pose: a plain switch, no fade.
+            playing.stop(); playing.setCallback(null); playing = null; playingPiece = -1;
+            boolean done = doneAfterWorking; doneAfterWorking = false;
+            if (done && pieces[DONE] != null && state == State.IDLE) play(DONE); else follow();
+            invalidate();
+        }
+    };
+    private void leaveWorkingSoon() {
+        main.removeCallbacks(leaveWorking);
+        main.postDelayed(leaveWorking, Motion.untilRest(SystemClock.uptimeMillis() - workingSince));
+    }
     private boolean looksKnown;
 
     /** In idle: a blink every 15 to 20 s, or now and then a glance toward the screen. */
@@ -134,6 +152,8 @@ final class DotView extends View {
     }
 
     private void play(int piece) {
+        main.removeCallbacks(leaveWorking);
+        if (piece != DONE) doneAfterWorking = false;
         AnimatedImageDrawable d = pieces[piece];
         if (playing != null && playing != d) cutShort();
         if (d == null || !canPlay()) { playing = null; playingPiece = -1; invalidate(); return; }
@@ -142,6 +162,7 @@ final class DotView extends View {
         d.setCallback(this);
         if (d.isRunning()) d.stop();
         d.start();
+        if (piece == WORKING) workingSince = SystemClock.uptimeMillis();
         android.util.Log.i("PhoneAgent", "TEST face plays " + piece);
         invalidate();
     }
@@ -164,7 +185,10 @@ final class DotView extends View {
     /** What the face should do for the state it's in now. */
     private void follow() {
         if (state == State.LISTENING) { if (playingPiece != LISTEN_IN && playingPiece != LISTEN) play(pieces[LISTEN_IN] != null ? LISTEN_IN : LISTEN); }
-        else if (state == State.WORKING || state == State.THINKING) { if (playingPiece != WORKING) play(WORKING); }
+        else if (state == State.WORKING || state == State.THINKING) { main.removeCallbacks(leaveWorking); if (playingPiece != WORKING) play(WORKING); }
+        // The task ended or was stopped while flying: the face finishes its move to the next rest point (1.6 s at
+        // most), then rests or plays done. Only the face waits; the task and the words have already stopped.
+        else if (playingPiece == WORKING && !yourTurn) leaveWorkingSoon();
         else if (yourTurn) { if (playingPiece != LISTEN) play(LISTEN); }   // their turn to answer: pilot looks attentive
         else if (lifted || pressedLook) { if (playing != null) showStill(); }
         else if (playingPiece != BLINK && playingPiece < LOOK_LEFT && playingPiece != DONE) showStill();
@@ -190,8 +214,38 @@ final class DotView extends View {
         invalidate();
     }
 
+    /**
+     * Pilot has just appeared: it pops in with a little squash and a wiggle, then does its happy hop (the done piece),
+     * so it reads as glad to be here and ready (his ask, Jan 1: it just sat there, static). About 1.6 s in all; the
+     * mouth never opens (the hop is the approved done piece). Skipped when the phone's animations are off.
+     */
+    void playLaunch() {
+        if (!canPlay() || android.animation.ValueAnimator.getDurationScale() == 0f) return;
+        setPivotX(getWidth() > 0 ? getWidth() / 2f : 0); setPivotY(getHeight() > 0 ? getHeight() * 0.9f : 0);
+        setScaleX(0.2f); setScaleY(0.2f); setAlpha(0f); setRotation(-14f);
+        animate().alpha(1f).scaleX(1.0f).scaleY(0.86f).rotation(9f).setDuration(260)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .withEndAction(new Runnable() { @Override public void run() {
+                    animate().scaleX(0.92f).scaleY(1.0f).rotation(-5f).setDuration(160)
+                            .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
+                            .withEndAction(new Runnable() { @Override public void run() {
+                                animate().scaleX(1f).scaleY(1f).rotation(0f).setDuration(220)
+                                        .setInterpolator(new android.view.animation.OvershootInterpolator(1.6f))
+                                        .withEndAction(new Runnable() { @Override public void run() {
+                                            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST face launch pop done");
+                                            if (state == State.IDLE && pieces[DONE] != null) play(DONE);
+                                        } }).start();
+                            } }).start();
+                } }).start();
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST face launch starts");
+    }
+
     /** A task finished well: the done piece plays once (a small hop), then the face rests. */
-    void playDone() { if (pieces[DONE] != null && state == State.IDLE) play(DONE); }
+    void playDone() {
+        if (pieces[DONE] == null || state != State.IDLE) return;
+        if (playingPiece == WORKING) { doneAfterWorking = true; leaveWorkingSoon(); return; }
+        play(DONE);
+    }
 
     void setPressedLook(boolean p) { pressedLook = p; if (p) follow(); invalidate(); }
     void setLifted(boolean l) { lifted = l; if (l) follow(); invalidate(); }
