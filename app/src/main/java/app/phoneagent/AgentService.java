@@ -221,6 +221,7 @@ public class AgentService extends AccessibilityService {
 
     @Override
     public boolean onUnbind(Intent intent) {
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST service unbound");
         stopTask("Accessibility access was turned off.");
         removeDot();
         removeChat();
@@ -738,7 +739,7 @@ public class AgentService extends AccessibilityService {
             android.widget.Toast.makeText(AgentService.this, Style.low("I turned myself off so " + PaymentApps.name(pkg)
                     + " can take your payment. Turn me back on with your accessibility shortcut, or in my app."), android.widget.Toast.LENGTH_LONG).show();
         } });
-        main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); } }, 400);
+        main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST pay disableSelf returned"); } }, 400);
     }
 
     // ---------------------------------------------------------------- helpers
