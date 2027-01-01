@@ -1,0 +1,17 @@
+1	FAIL: missing Done: paytime cold off=yes toast=yes	@paytime cold
+2	FAIL: missing Done: paytime warm off=yes toast=yes	@paytime warm
+3	FAIL: missing Done: paytime self off=yes toast=yes .*before_shown=yes	@paytime self
+4	PASS	@paytime turnon
+5	FAIL: missing Done: paytime cold off=yes toast=yes	@paytime cold
+6	FAIL: missing Done: paytime warm off=yes toast=yes	@paytime warm
+7	FAIL: missing Done: paytime self off=yes toast=yes .*before_shown=yes	@paytime self
+8	FAIL: missing Done: payment app check, service list now: *$	@payapp
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+ver	PASS: 0.10.2	settings shows the app's own version
+lower	PASS: 0 texts, none with a capital	no capital letters in the bubble or the pill
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	FAIL: median  ms, 0 of 0 over 0.5 s, max  ms	dot back right after each screenshot
