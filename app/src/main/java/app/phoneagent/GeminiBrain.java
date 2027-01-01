@@ -14,6 +14,9 @@ import java.util.Map;
  * Screenshots go inside the function response, as Google recommends for Gemini 3.
  */
 final class GeminiBrain implements Brain {
+    /** A second copy of a step goes out on a new connection if no answer came in this time (steps take 1 to 1.5 s). */
+    static final long HEDGE_MS = 3500;
+
     /** Used when the main model's daily limit on the server's key is used up (it has its own limit). */
     private static final String BACKUP_MODEL = "gemini-3.1-flash-lite";
     /** Pacific-time day on which the server's daily limit for the main model ran out (it resets at midnight there). */
@@ -234,7 +237,10 @@ final class GeminiBrain implements Brain {
             body.put("tools", new JSONArray().put(new JSONObject().put("functionDeclarations", functions)));
             body.put("toolConfig", new JSONObject().put("functionCallingConfig", new JSONObject().put("mode", "ANY")));
             JSONObject gen = new JSONObject().put("maxOutputTokens", 8192);
-            if (sendThinking) gen.put("thinkingConfig", new JSONObject().put("thinkingLevel", fast ? "minimal" : "low"));
+            // While they are still talking the choice is small (wait, or open the place they named), so the AI thinks
+            // least and answers sooner; once they finish it thinks as usual.
+            boolean quick = fast || (agent != null && agent.speaking());
+            if (sendThinking) gen.put("thinkingConfig", new JSONObject().put("thinkingLevel", quick ? "minimal" : "low"));
             body.put("generationConfig", gen);
 
             Http.Result r;
@@ -244,8 +250,9 @@ final class GeminiBrain implements Brain {
                 if (!sm.isEmpty()) h.put("x-pa-model", sm);
                 long t0 = System.currentTimeMillis();
                 String json = body.toString();
-                // The server starts a second call after 4 to 7 s and gives up after 14 s (twice if the gateway falls back to Gemini).
-                r = Http.sendHedged("POST", route.geminiUrl(model), h, json, 32000, true, 12000);
+                // The phone sends a second copy on a new connection after 3.5 s (a stalled network); the server itself
+                // starts a second AI call after 4 to 7 s and gives up after 14 s (twice if the gateway falls back to Gemini).
+                r = Http.sendHedged("POST", route.geminiUrl(model), h, json, 32000, true, HEDGE_MS);
                 AgentLog.add("Timing: request of " + (json.length() / 1024) + " KB took " + (System.currentTimeMillis() - t0) + " ms");
             } catch (IOException e) {
                 agent.checkStop();
