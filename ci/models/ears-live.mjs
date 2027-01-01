@@ -70,6 +70,13 @@ for (const clip of clips) {
   const r = await session(pcm, { notes: ["Pilot is holding a send for the user's yes, id a1: WhatsApp message to Mom: \"i will be late\"."] });
   console.log(JSON.stringify({ kind: "ears-note", clip: clip.id, calls: r.calls, errors: r.errors, msgs: r.msgs.slice(0, 30) }));
 }
+// Two requests in one session: the second must come through after the first call's result (no close in between).
+{
+  const a = clips.find((c) => c.id === "en-clock"), b = clips.find((c) => c.id === "en-alarm1730");
+  const pcm = Buffer.concat([fs.readFileSync(dir + a.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 3), fs.readFileSync(dir + b.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 2)]);
+  const r = await session(pcm);
+  console.log(JSON.stringify({ kind: "ears-two", calls: r.calls.map((c) => c.at + " " + c.name + " " + JSON.stringify(c.args)), errors: r.errors, end: r.end, msgs: r.msgs.filter((m) => !/heard|speech/.test(m)).slice(0, 20) }));
+}
 if (process.env.EARS_LONG) {
   const r = await session(Buffer.alloc(16000 * 2 * 290), { holdMs: 300000 });
   console.log(JSON.stringify({ kind: "ears-long", calls: r.calls, errors: r.errors, end: r.end, closeCode: r.closeCode, msgs: r.msgs.filter((m) => !/heard|speech/.test(m)).slice(0, 20) }));
