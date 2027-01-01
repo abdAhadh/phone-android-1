@@ -63,6 +63,9 @@ public class AgentService extends AccessibilityService {
         // the dot goes up (a dot over a payment app is one more thing such apps stop a payment for).
         String pay = paymentAppOnScreen();
         if (pay != null) { stepAsideFor(pay, "on screen when turned on"); return; }
+        // Android doesn't always have the window list ready in this call (on an Android 15 test phone Pilot, turned
+        // on by the shortcut over a payment app that then sent no event, stayed on). So look again a few times.
+        lookAgainForPayment(1);
         Notice.cancelPaymentOff(this);   // back on: the "i turned myself off" notice is out of date
         if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST back on, way back set: " + BackOn.shortcut(this));
         main.post(new Runnable() { @Override public void run() { ensureChat(); } });
@@ -741,8 +744,26 @@ public class AgentService extends AccessibilityService {
     private volatile boolean steppingAside;
 
     /** A payment app in any app window on screen (split screen and pop-up view count), or null. Reads only each window's app name. */
+    /** After Pilot is turned on: the payment app may be on screen before Android hands over the window list. */
+    private void lookAgainForPayment(final int look) {
+        final long[] waits = {50, 150, 400, 1000, 2500};
+        if (look > waits.length) return;
+        main.postDelayed(new Runnable() { @Override public void run() {
+            if (instance != AgentService.this || steppingAside) return;
+            String pay = paymentAppOnScreen();
+            if (pay != null) { stepAsideFor(pay, "on screen soon after turned on, look " + look); return; }
+            lookAgainForPayment(look + 1);
+        } }, waits[look - 1]);
+    }
+
     private String paymentAppOnScreen() {
         if (!Prefs.offForPayments(this)) return null;
+        try {
+            // The window in front first: it is known before the full list is.
+            AccessibilityNodeInfo front = getRootInActiveWindow();
+            CharSequence fp = front == null ? null : front.getPackageName();
+            if (fp != null && PaymentApps.blocksAccessibility(fp.toString())) return fp.toString();
+        } catch (Exception ignored) { }
         try {
             for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
                 if (w.getType() != android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION) continue;
