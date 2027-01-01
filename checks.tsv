@@ -1,0 +1,31 @@
+1	PASS	@launch
+2	PASS	@background
+3	FAIL: missing TEST screen during the task: mWakefulness=Awake; missing TEST screen after the task: mWakefulness=(Asleep|Dozing); missing TEST screen after a stop: mWakefulness=(Asleep|Dozing)	@screenon
+4	FAIL: missing TEST bubble text: .*•.*•	What are the usual ingredients in a masala chai? Answer from what you know, no need to open an app.
+5	PASS	@refuse
+6	PASS	@midclip
+tour	PASS	tutorial after setup
+apk	PASS	release APK has no test hooks, phone recognizer, own-key path or task recipes
+over	PASS	bubble never covers the dot
+words	PASS	first words show within 1.5 s of speaking, v0.6.2 took 1.7 to 2.3 s (median 1179 ms over 2, warm connection 6 times)
+order	PASS: Welcome Restricted Access Mic 	setup order: restricted settings, screen access, microphone
+hi	PASS	after setup the dot says hi and offers to set up the side button
+google	PASS: 	continue with google doesn't crash, and points to email when it can't finish
+signin	PASS	continue with email signs in (the test build's anonymous account)
+credits	PASS: used 27 of 300	the account gets free credits and its tasks spend them
+rows	PASS	settings shows the account and sign out
+signout	PASS	sign out goes back to the sign-in buttons on welcome
+locked	PASS	signed out, Pilot runs no task
+again	FAIL	signing in again after sign out works
+ver	PASS: 0.10.2	settings shows the app's own version
+lower	PASS: 125 texts, none with a capital	no capital letters in the bubble or the pill
+shrink	PASS: 78 updates	bubble only grows while you speak
+hug	PASS: 22 short ones narrower than the full width	bubble fits short words
+trail	PASS: worst 1758 ms	the bubble's words trail the speech by at most 2 s
+cut	PASS: 22 layouts	the words always fit inside the bubble
+words	PASS: 18 checks	the bubble is never empty
+grow	PASS	bubble grows smoothly as words come (no sideways jumps)
+dot	PASS	bubble never shows without the dot
+stay	PASS	bubble stays up for the whole task
+gest	PASS	dot stays on screen during taps and swipes
+hide	PASS: never hidden, 6 screenshots taken from the apps' own windows	Pilot stays on screen during screenshots
