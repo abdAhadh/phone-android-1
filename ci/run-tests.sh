@@ -616,6 +616,35 @@ PY
       note "  after back: shortcut target = $(sget accessibility_shortcut_target_service) | focus: $($A shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')"
       $A shell input keyevent KEYCODE_HOME; sleep 1
 
+      note "== 6. the changed notice: it names the press when a shortcut is set, and a tap goes straight to the switch"
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
+      ntext() { $A shell dumpsys notification --noredact | grep -A40 "pkg=app.phoneagent" | grep -E "android\.(title|text|bigText)=" | head -3 | sed 's/^ *//' | tr -d '\r'; }
+      ncount() { $A shell dumpsys notification --noredact | grep -c "NotificationRecord.*pkg=app.phoneagent"; }
+      $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1; $A shell settings delete secure accessibility_button_targets >/dev/null 2>&1; sleep 1
+      stepaside home
+      note "  no shortcut set. the notice says:"; ntext | sed 's/^/    /' | tee -a "$R"
+      $A shell cmd statusbar expand-notifications >/dev/null 2>&1; sleep 1.5; $A exec-out screencap -p > "$d/shots/payback-6-notice-tap.png"
+      tap_text "i turned myself off" | tee -a "$R"; sleep 4
+      $A exec-out screencap -p > "$d/shots/payback-6-after-notice-tap.png"
+      note "  after tapping the notice, focus: $($A shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')"
+      texts > "$d/payback-6-page.txt"; sed 's/^/    /' "$d/payback-6-page.txt" | head -30 | tee -a "$R"
+      n6=1
+      if ! grep -qi "text='use pilot'" "$d/payback-6-page.txt"; then tap_text "pilot" | tee -a "$R"; n6=$((n6+1)); sleep 3; fi
+      tap_text "use pilot" | tee -a "$R"; n6=$((n6+1)); sleep 2
+      is_on || { tap_text "allow" | tee -a "$R"; n6=$((n6+1)); sleep 2; }
+      tapway=no; wait_on 15 && tapway=yes; sleep 2
+      note "  pilot on by the notice's way = $tapway, taps from the notice to on = $n6, notices left = $(ncount)"
+      $A shell input keyevent KEYCODE_HOME; sleep 1
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
+      $A shell settings put secure accessibility_shortcut_target_service $CN; $A shell settings put secure accessibility_shortcut_dialog_shown 1; sleep 1
+      stepaside home
+      note "  volume-keys shortcut set. the notice says:"; ntext | sed 's/^/    /' | tee -a "$R"
+      $A shell input keycombination -t 3600 VOLUME_UP VOLUME_DOWN >/dev/null 2>&1
+      keyway=no; wait_on 25 && keyway=yes; sleep 2
+      note "  pilot on by the keys = $keyway, notices left = $(ncount)"
+      $A logcat -d -s PhoneAgent:I | grep -E "TEST notice posted|TEST back on|Notice tapped" | tail -6 | sed 's/.*PhoneAgent: /    /' | tee -a "$R"
+      $A shell log -t PhoneAgent -p i "TEST payback notice: tapway=$tapway taps=$n6 keyway=$keyway left=$(ncount)"
+
       payset none
       $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1
       is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }

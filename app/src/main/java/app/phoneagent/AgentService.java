@@ -63,6 +63,8 @@ public class AgentService extends AccessibilityService {
         // the dot goes up (a dot over a payment app is one more thing such apps stop a payment for).
         String pay = paymentAppOnScreen();
         if (pay != null) { stepAsideFor(pay, "on screen when turned on"); return; }
+        Notice.cancelPaymentOff(this);   // back on: the "i turned myself off" notice is out of date
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST back on, way back set: " + BackOn.shortcut(this));
         main.post(new Runnable() { @Override public void run() { ensureChat(); } });
         main.postDelayed(aloneCheck, 1000);
         Server.warm(this);

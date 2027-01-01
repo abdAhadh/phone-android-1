@@ -85,6 +85,15 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Where the "i turned myself off" notice leads: Pilot's switch in accessibility settings. Shows nothing itself. -->
+        <activity
+            android:name=".BackOnActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <service
             android:name=".AgentService"
             android:exported="true"

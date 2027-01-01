@@ -10,7 +10,8 @@ import android.content.Intent;
 /**
  * A notice the person sees even when Pilot isn't the app in front. Android drops a toast from an app that isn't in
  * front (every test run logged "Suppressing toast from package app.phoneagent"), so Pilot's note that it turned itself
- * off for a payment app goes out as a notification. Tapping it opens Pilot, where one tap turns it back on.
+ * off for a payment app goes out as a notification. It names the shortcut that brings Pilot back, if the person set
+ * one; tapping it opens Pilot's switch in accessibility settings.
  * From Android 13 a notification needs the person's permission; Pilot asks once, on its home screen.
  */
 final class Notice {
@@ -24,6 +25,13 @@ final class Notice {
         return c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED;
     }
 
+    /** Pilot is back on: the "i turned myself off" notice has done its job. */
+    static void cancelPaymentOff(Context ctx) {
+        try {
+            ((NotificationManager) ctx.getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE)).cancel(PAYMENT_OFF_ID);
+        } catch (Exception ignored) { }
+    }
+
     /** Pilot turned itself off so a payment app can take a payment. Any thread. */
     static void paymentOff(Context ctx, String appName) {
         Context c = ctx.getApplicationContext();
@@ -35,10 +43,12 @@ final class Notice {
                 ch.setSound(null, null);
                 nm.createNotificationChannel(ch);
             }
-            Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            // A tap goes straight to Pilot's switch, not through Pilot's own screens.
+            Intent open = new Intent(c, BackOnActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
             PendingIntent pi = PendingIntent.getActivity(c, PAYMENT_OFF_ID, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             String title = Style.low("I turned myself off for " + appName);
-            String body = Style.low("So your payment goes through. Tap here when you're done, and I'll help you turn me back on.");
+            // With a shortcut set, one press brings Pilot back and the notice says which; without one, the tap does.
+            String body = Style.low(BackOn.hint(c));
             Notification n = new Notification.Builder(c, CHANNEL)
                     .setSmallIcon(R.drawable.ic_launcher_monochrome)
                     .setContentTitle(title)
@@ -50,7 +60,7 @@ final class Notice {
                     .build();
             nm.notify(PAYMENT_OFF_ID, n);
             AgentLog.add("Notice shown: " + title + (allowed(c) ? "" : " (notifications not allowed, so Android may hide it)"));
-            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST notice posted: " + title + " | allowed " + allowed(c));
+            if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST notice posted: " + title + " | allowed " + allowed(c) + " | way back " + BackOn.shortcut(c) + " | " + body);
         } catch (Exception e) {
             AgentLog.add("Notice: couldn't show it (" + e.getMessage() + ")");
         }
