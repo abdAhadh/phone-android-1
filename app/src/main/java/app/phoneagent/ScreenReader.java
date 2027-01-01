@@ -49,6 +49,23 @@ final class ScreenReader {
         }
     }
 
+    /**
+     * After an action, instead of a fixed wait: returns as soon as the screen has changed and then been quiet for
+     * quietMs ("changed"). If nothing changed within noChangeMs it says so ("no change"); at capMs it goes on anyway
+     * ("still changing": an animation, a video, a page still loading). eventBefore: the event time before the action.
+     */
+    String settle(long eventBefore, long noChangeMs, long quietMs, long capMs) {
+        long start = System.currentTimeMillis();
+        while (true) {
+            long now = System.currentTimeMillis();
+            boolean changed = svc.lastEventAt > eventBefore;
+            if (changed && now - svc.lastEventAt >= quietMs) return "changed";
+            if (!changed && now - start >= noChangeMs) return "no change";
+            if (now - start >= capMs) return changed ? "still changing" : "no change";
+            AgentService.sleep(30);
+        }
+    }
+
     ScreenState capture(boolean withScreenshot) {
         ScreenState s = new ScreenState();
         DisplayMetrics dm = new DisplayMetrics();
