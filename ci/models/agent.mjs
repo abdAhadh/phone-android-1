@@ -150,7 +150,12 @@ async function runGemini(clip, log) {
         let lastTurn = 0;
         iv = setInterval(() => {
           const at = Date.now() - log.start;
-          if (o >= pcm.length) { clearInterval(iv); ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } })); return; }
+          if (o >= pcm.length) {
+            clearInterval(iv); ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+            // keep the session from closing for inactivity while the phone works: a short silence every 5 s
+            iv = setInterval(() => { try { ws.send(JSON.stringify({ realtimeInput: { audio: { data: Buffer.alloc(320).toString("base64"), mimeType: "audio/pcm;rate=16000" } } })); } catch (_) {} }, 5000);
+            return;
+          }
           ws.send(JSON.stringify({ realtimeInput: { audio: { data: pcm.subarray(o, o + 3200).toString("base64"), mimeType: "audio/pcm;rate=16000" } } }));
           o += 3200;
           if (at - lastTurn >= TURN_MS && o < pcm.length) { lastTurn = at; ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } })); ws.send(JSON.stringify({ realtimeInput: { activityStart: {} } })); }
