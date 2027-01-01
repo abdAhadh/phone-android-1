@@ -1,0 +1,15 @@
+--------- beginning of main
+01-01 21:43:38.909 I/PhoneAgent( 3117): Test command: payapp
+01-01 21:43:39.946 I/PhoneAgent( 3117): Test command: openapp
+01-01 21:43:39.946 I/PhoneAgent( 3117): Opening Clock and turning Pilot off first so it can take your payment
+--------- beginning of system
+01-01 21:43:39.958 I/ActivityTaskManager(  549): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 pkg=com.google.android.deskclock cmp=com.google.android.deskclock/com.android.deskclock.DeskClock} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 21:43:39.994 I/PhoneAgent( 3117): TEST pay trace: the payment app, asked to open it, off in 48 ms
+01-01 21:43:40.014 I/PhoneAgent( 3117): TEST pay disableSelf returned
+01-01 21:43:40.095 I/PhoneAgent( 3117): Notice shown: i turned myself off for the payment app
+01-01 21:43:40.095 I/PhoneAgent( 3117): TEST notice posted: i turned myself off for the payment app | allowed true
+01-01 21:43:40.095 I/PhoneAgent( 3117): TEST open_app Clock -> Opened Clock. Pilot has turned itself off so Clock can take the payment, and can do nothing more until they turn it back on.
+01-01 21:43:40.095 I/PhoneAgent( 3117): TEST service unbound
+01-01 21:43:40.194 W/ActivityTaskManager(  549): takeTaskSnapshot: taskId=11 not found or not visible
+01-01 21:43:42.140 I/ActivityTaskManager(  549): Displayed com.google.android.deskclock/com.android.deskclock.DeskClock for user 0: +2s87ms
+01-01 21:43:42.168 I/ActivityTaskManager(  549): Fully drawn com.google.android.deskclock/com.android.deskclock.DeskClock: +2s221ms

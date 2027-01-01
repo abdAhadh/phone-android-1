@@ -1,0 +1,623 @@
+--------- beginning of main
+01-01 21:44:04.431  7156  7156 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:04.431  7156  7156 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:05.222  7167  7167 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:05.222  7167  7167 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:05.277  5900  5978 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.droidguard.DroidGuardModuleInitIntentOperation for action com.google.android.chimera.IntentOperation.NEW_MODULE (5990) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 53.159s
+01-01 21:44:05.283   358   391 E BpfHandler: Unsupported protocol: 1
+01-01 21:44:05.309  5822  5878 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+01-01 21:44:05.309  5822  5878 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:05.309  5822  5878 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:05.326  5900  5990 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+01-01 21:44:05.327  5900  5990 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+--------- beginning of system
+01-01 21:44:05.453   549   628 W ActivityTaskManager: callingPackage for (uid=2000, pid=7182) has no WPC
+01-01 21:44:05.557  5900  5960 W ZappDownloader: No successful module downloads for requested features [].
+01-01 21:44:05.558   549   582 W ActivityManager: Slow operation: 78ms so far, now at startProcess: returned from zygote!
+01-01 21:44:05.558   549   582 W ActivityManager: Slow operation: 78ms so far, now at startProcess: done updating battery stats
+01-01 21:44:05.558   549   582 W ActivityManager: Slow operation: 78ms so far, now at startProcess: building log message
+01-01 21:44:05.558   549   582 W ActivityManager: Slow operation: 78ms so far, now at startProcess: starting to update pids map
+01-01 21:44:05.558   549   582 W ActivityManager: Slow operation: 79ms so far, now at startProcess: done updating pids map
+01-01 21:44:05.638  5900  7169 W MDM     : [260] aywf.d: Q+ devices does not need device admin.
+01-01 21:44:05.706  1832  2240 E HwDetectorWithState: a: 3
+01-01 21:44:05.709   915   951 W Looper  : Slow dispatch took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@2357241 m=0
+01-01 21:44:05.714  5900  7169 W ChimeraUtils: Module com.google.android.gms.mobiledataplan missing resource null(0)
+01-01 21:44:05.735   549   563 W ActivityTaskManager: takeTaskSnapshot: taskId=12 not found or not visible
+01-01 21:44:05.765  5900  7177 W libc    : Access denied finding property "ro.hardware.chipname"
+01-01 21:44:05.779  5900  7177 W ChipsetHelper: Unknown chipset! [CONTEXT service_id=301 ]
+01-01 21:44:05.781  5822  5858 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:05.783  5822  5858 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:05.807  5822  7176 W MagicTether: [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]
+01-01 21:44:05.814  7186  7186 W droid.deskclock: Unexpected CPU variant for x86: x86_64.
+01-01 21:44:05.814  7186  7186 W droid.deskclock: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 21:44:05.858  7186  7186 E droid.deskclock: Not starting debugger since process cannot load the jdwp agent.
+01-01 21:44:06.130  5900  5900 W MdmInitializer: SPOT API unavailable. [CONTEXT service_id=247 ]
+01-01 21:44:06.130  5900  5900 W MdmInitializer: aare: None of the queried APIs are available. Spot.API: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null}
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at aasq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at aava.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at aava.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at aava.onConnectionFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at abnk.gU(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at abmo.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at abmf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at abmi.handleMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at android.os.Looper.loop(Looper.java:294)
+01-01 21:44:06.130  5900  5900 W MdmInitializer: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+01-01 21:44:06.132  5900  7169 W PrereqChecker: No rear-facing camera detected.
+01-01 21:44:06.152  7186  7224 W droid.deskclock: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+01-01 21:44:06.152  7186  7224 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 21:44:06.152  7186  7224 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 21:44:06.235   549   549 W AccessibilityManagerService:  wait for adding window timeout: 70
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:44:06.276  7186  7186 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:44:06.277  5900  5990 W ZappDownloader: No successful module downloads for requested features [maps_core].
+01-01 21:44:06.281  7186  7186 W OpenGLRenderer: Unknown dataspace 0
+01-01 21:44:06.285  5900  5990 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:06.329  5900  5955 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+01-01 21:44:06.331  5900  5990 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+01-01 21:44:06.336  5900  5990 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:06.337  5900  7228 W Vision  : Request for optional module download of ocr failed. Request again.
+01-01 21:44:06.339  5900  7228 W Vision  : Would have logged:
+01-01 21:44:06.339  5900  7228 W Vision  : # dsae@37884fe7
+01-01 21:44:06.396  7186  7225 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 21:44:06.446   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:06.453   549   904 W InputManager-JNI: Input channel object '19b8cf2 app.phoneagent (client)' was disposed without first being removed with the input manager!
+01-01 21:44:06.509   549   904 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.526  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.527  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:06.550   549  2386 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:44:06.555   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:06.661   549   569 W Looper  : Slow dispatch took 209ms android.fg h=android.os.Handler c=<recycled PooledLambda@946c032> m=0
+01-01 21:44:06.661   549   569 W Looper  : Slow delivery took 214ms android.fg h=android.os.Handler c=com.android.server.power.hint.HintManagerService$MyUidObserver$$ExternalSyntheticLambda0@a5b4183 m=0
+01-01 21:44:06.671  5900  7229 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService] processing (5954) at void hjw.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13) waiters=0 in void hjy.i(int) for 152ms
+01-01 21:44:06.691  3117  3117 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@5fd855d that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:44:06.691  3117  3117 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@5fd855d that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:93)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 21:44:06.691  3117  3117 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 21:44:06.712  3243  7178 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 21:44:06.713  3243  7178 W libc    : Access denied finding property "service.adb.tls.port"
+01-01 21:44:06.718   549   628 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-01 21:44:06.728   549   987 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:44:06.731  3117  3117 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5581082
+01-01 21:44:06.731   549   563 W WindowManager: Failed looking up window session=Session{eb800fd 3117:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+01-01 21:44:06.731   549   563 W WindowManager: Failed looking up window session=Session{eb800fd 3117:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+01-01 21:44:06.734  3243  7178 W SystemServiceRegistry: No service published for: persistent_data_block
+01-01 21:44:06.744  1832  2288 W hbox:interactor: Long monitor contention with owner Lite Thread #1 (2364) at com.google.common.util.concurrent.cw com.google.android.apps.gsa.nga.engine.v.a.p.b(com.google.android.apps.gsa.nga.engine.h.d, j$.util.function.Supplier)(PG:23) waiters=0 in void com.google.android.apps.gsa.nga.engine.v.a.i.run() for 134ms
+01-01 21:44:06.752  5900  7179 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+01-01 21:44:06.752  5900  7179 W Pay     : [eMoney card recovery task] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+01-01 21:44:06.709  3243  3243 W IntentService[D: type=1400 audit(0.0:48): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-01 21:44:06.709  3243  3243 W IntentService[D: type=1400 audit(0.0:49): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-01 21:44:06.773  1769  2239 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+01-01 21:44:06.773  1769  2239 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 21:44:06.826   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:44:06.848   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 21:44:06.848   918  7244 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 21:44:06.874  5900  7179 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+01-01 21:44:06.874  5900  7179 W Pay     : [eMoney txn sync] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+01-01 21:44:06.911   549   549 W AccessibilityManagerService:  wait for adding window timeout: 71
+01-01 21:44:06.914  1919  2505 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+01-01 21:44:06.916  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.916  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.916  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.916  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.919  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.919  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.920  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:06.924  5822  5878 W NetworkScheduler: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:06.982   915   915 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 21:44:06.987   915   915 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 21:44:06.987   915   915 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 21:44:07.018  5900  7179 W PeoplePU: getComponentEnabledSetting failed.
+01-01 21:44:07.018  5900  7179 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:07.018  5900  7179 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5159)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5141)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 
+01-01 21:44:07.018  5900  7179 W PeoplePU: getComponentEnabledSetting failed.
+01-01 21:44:07.018  5900  7179 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:07.018  5900  7179 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:07.019  5900  7179 W PeoplePU: getComponentEnabledSetting failed.
+01-01 21:44:07.019  5900  7179 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:07.019  5900  7179 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:07.092  5822  5878 W .gms.persistent: Long monitor contention with owner netscheduler-queue-handler (5885) at void bytb.o(int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in void bytb.u(byps, int) for 162ms
+01-01 21:44:07.104  5822  5849 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:07.108  5822  5849 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:07.130   549   569 W Looper  : Drained
+01-01 21:44:07.361  5822  5885 W .gms.persistent: Long monitor contention with owner lowpool[3] (5878) at void byui.f(byps, byps)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5) waiters=0 in void byui.f(byps, byps) for 213ms
+01-01 21:44:07.385  7186  7186 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=qg@c554a14
+01-01 21:44:07.387   549  2277 W InputManager-JNI: Input channel object '7aae9ed Splash Screen com.google.android.deskclock (client)' was disposed without first being removed with the input manager!
+01-01 21:44:07.395   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:07.399   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:07.399   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:07.417  5900  7261 W ChimeraUtils: Module com.google.android.gms.phonesky_recovery missing resource null(0)
+01-01 21:44:07.481   549  1844 W InputMethodManagerService: Ignoring hideSoftInput of uid 10168 : com.android.internal.inputmethod.IInputMethodClient$Stub$Proxy@efbfe88
+01-01 21:44:07.726  5822  5885 W .gms.persistent: Long monitor contention with owner lowpool[3] (5878) at void bytb.n(byps, byps, int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6) waiters=0 in int bytb.l(bysm, aphn) for 147ms
+01-01 21:44:07.731  7275  7275 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:07.738  7275  7275 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:07.798  5822  5822 W .gms.persistent: Long monitor contention with owner GoogleApiHandler (5845) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 143ms
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: GmsPipelineLogger Failed to obtain device id [CONTEXT service_id=256 ]
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: java.lang.NullPointerException
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at dhat.y(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at avot.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at avot.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at avor.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:07.864  5900  5946 W GmsPipelineLogger: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:07.979  5900  7261 W GmsTaskScheduler: com.google.android.gms.semanticlocationhistory.federated.FederatedTaskIdentityDataService is not available. This may cause the task to be lost.
+01-01 21:44:07.979  5900  7261 W GmsTaskScheduler: com.google.android.gms.semanticlocationhistory.federated.FederatedJobHistoryService is not available. This may cause the task to be lost.
+01-01 21:44:08.126  5900  7177 W ZappDownloader: No successful module downloads for requested features [mlkit.barcode.ui].
+01-01 21:44:08.139  5900  7179 W ChimeraUtils: Module com.google.android.gms.smartdevice missing resource null(0)
+01-01 21:44:08.347   549   549 W Looper  : Slow dispatch took 157ms main h=android.app.ActivityThread$H c=null m=131
+01-01 21:44:08.381   549  3781 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 21:44:08.387  5900  7177 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:08.503   549  2072 W JobScheduler: Job didn't exist in JobStore: f83f22b #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 21:44:08.508   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:44:08.509   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 21:44:08.522   918  7244 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 21:44:08.557  5900  7261 W ActiveUnlock: Tried to set empty triggers [CONTEXT service_id=327 ]
+01-01 21:44:08.557  5900  7261 W ChimeraUtils: Module com.google.android.gms.activeunlock_primary missing resource null(0)
+01-01 21:44:08.566  5822  6617 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:08.607  5822  6617 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:08.689  7307  7307 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:08.689  7307  7307 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:08.701  5900  5990 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+01-01 21:44:08.702  5900  5990 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:08.703  5900  7177 W Vision  : Request for optional module download of ocr failed. Request again.
+01-01 21:44:08.703  5900  7177 W Vision  : Would have logged:
+01-01 21:44:08.703  5900  7177 W Vision  : # dsae@44f943d5
+01-01 21:44:08.873  5900  5909 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+01-01 21:44:08.932  5900  7229 W ZappDownloader: No successful module downloads for requested features [tflite_dynamite].
+01-01 21:44:08.942  5900  7229 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:08.960  5900  7228 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+01-01 21:44:09.083  5822  7173 W ChimeraUtils: Module com.google.android.gms.location__nonwearable missing resource location_module_display_name(0)
+01-01 21:44:09.273   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:44:09.274   918  7244 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 21:44:09.275   918  7244 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 21:44:09.558  7325  7325 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:09.559  7325  7325 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:09.814  5822  6617 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:09.817  5822  6617 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:09.965  5822  5884 W GoogleCertificatesImpl: Source stamp verification failed, package: com.google.android.webview status: CANNOT_VERIFY
+01-01 21:44:10.039  7331  7331 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:10.039  7331  7331 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:10.203  7335  7335 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:10.203  7335  7335 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:10.279   549   580 E system_server: No package ID 7f found for resource ID 0x7f080107.
+01-01 21:44:10.280   549   580 E system_server: No package ID 7f found for resource ID 0x7f150560.
+01-01 21:44:10.643  5822  5884 W CompressionUtils: Compression error with GZIP, try to fall back to other compression algorithms.
+01-01 21:44:10.643  5822  5884 W CompressionUtils: java.nio.channels.ClosedByInterruptException
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.nio.channels.spi.AbstractInterruptibleChannel.end(AbstractInterruptibleChannel.java:200)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.nio.channels.Channels$WritableByteChannelImpl.write(Channels.java:471)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at avxj.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):24)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at aobp.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at avxr.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):28)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.643  5822  5884 W CompressionUtils: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: Sync failed [CONTEXT service_id=51 ]
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: bwdx: 29504: Network error
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: Caused by: java.io.InterruptedIOException: request interrupted
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):42)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+01-01 21:44:10.644  5822  5884 W HeterodyneSyncer: 	... 13 more
+01-01 21:44:10.701   915   915 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e21015
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: Sync task failure [CONTEXT service_id=51 ]
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: bwdx: 29504: Network error
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: Caused by: java.io.InterruptedIOException: request interrupted
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):42)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+01-01 21:44:10.703  5822  5884 E HeterodyneSyncTaskChime: 	... 13 more
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: Retrieving snapshot for com.google.android.gms.phenotype failed
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: java.lang.InterruptedException
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.util.concurrent.locks.AbstractQueuedSynchronizer.tryAcquireSharedNanos(AbstractQueuedSynchronizer.java:1081)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.util.concurrent.CountDownLatch.await(CountDownLatch.java:276)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at bwel.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):77)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:44:10.707  5822  5884 E PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:10.801  5822  5849 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:10.802  5822  5849 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:10.823  7343  7343 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:10.826  7343  7343 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:10.840   549   987 W InputManager-JNI: Input channel object '3e6eafc Toast (client)' was disposed without first being removed with the input manager!
+01-01 21:44:10.846   549   563 W NotificationService: Toast already killed. pkg=app.phoneagent token=android.os.BinderProxy@60578b8
+01-01 21:44:11.381  5900  5949 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+01-01 21:44:11.381  5900  5949 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+01-01 21:44:11.454  5900  5946 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+01-01 21:44:11.454  5900  5946 W Pay     : No account found on the task or the device. Notification task will not be rescheduled. [CONTEXT service_id=198 ]
+01-01 21:44:11.458  7348  7348 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:11.458  7348  7348 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:11.705  7352  7352 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:11.705  7352  7352 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:11.951  7356  7356 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:11.951  7356  7356 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:12.216  7360  7360 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:12.216  7360  7360 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:12.462  7364  7364 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:12.462  7364  7364 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:12.685   915   915 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 21:44:12.707  7368  7368 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:12.707  7368  7368 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:13.115  7372  7372 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:13.116  7372  7372 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:13.210   549  2077 W ProcessStats: Tracking association SourceState{38526d3 com.google.android.gms/10128 BFgs #12534} whose proc state 4 is better than process ProcessState{5e6c506 com.google.process.gservices/10128 pkg=com.google.android.gsf} proc state 8 (6669 skipped)
+01-01 21:44:13.349  7376  7376 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:13.349  7376  7376 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:13.585  7380  7380 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:13.585  7380  7380 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:13.929   549   549 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:13.929   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:13.934   549  1086 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:44:13.938   549   549 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:13.942   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:13.953   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:13.968   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:13.971   549  2077 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:13.978  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.978  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.979  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.980   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:13.980   549   563 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.981  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.991  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.992  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.993  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.993  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.993  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.993  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:13.993  1832  2364 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:44:14.080   549  2077 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-01 21:44:14.094  1919  2505 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+01-01 21:44:14.103  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.103  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.103  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.103  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.104  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.104  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.104  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:14.213  1769  2239 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+01-01 21:44:14.213  1769  2239 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 21:44:14.266   915   915 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 21:44:14.269   915   915 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 21:44:14.269   915   915 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 21:44:14.390   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:14.402   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:14.407   915   973 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 21:44:16.036  7404  7404 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:16.036  7404  7404 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:16.818  7408  7408 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:16.818  7408  7408 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:17.291   549  1828 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+01-01 21:44:17.509  1190  1211 W System  : A resource failed to call release. 
+01-01 21:44:17.509  1190  1211 W System  : A resource failed to call release. 
+01-01 21:44:17.509  1190  1211 W System  : A resource failed to call release. 
+01-01 21:44:17.847   549  2391 W NotificationService: Toast already killed. pkg=app.phoneagent token=android.os.BinderProxy@5c790ec
+01-01 21:44:18.281   549   987 W JobScheduler: Job didn't exist in JobStore: 668e533 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed App frame:UNKNOWN: 76, 13086, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed SF frame:UNKNOWN: 76, 13086, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missing HWUI jank callback for vsyncId: 13086, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed App frame:UNKNOWN: 76, 13093, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed SF frame:UNKNOWN: 76, 13093, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missing HWUI jank callback for vsyncId: 13093, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missing SF jank callback for vsyncId: 13101, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed App frame:UNKNOWN: 74, 13109, 325673010, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed SF frame:UNKNOWN: 74, 13109, 325673010, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed App frame:UNKNOWN: 74, 13125, 432472876, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.402  1190  1190 W FrameTracker: Missed SF frame:UNKNOWN: 74, 13125, 432472876, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+01-01 21:44:18.415   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:18.417   549   549 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:18.418   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:18.462   549   549 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:44:18.463   915   951 W Looper  : Slow dispatch took 39ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@6108b52 m=0
+01-01 21:44:18.473   549  1084 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:44:18.486   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:44:18.575  3117  3310 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 21:44:18.759  5900  7440 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+01-01 21:44:18.764  5900  7440 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:44:18.780  5900  7229 W Vision  : Request for optional module download of ocr failed. Request again.
+01-01 21:44:18.781  5900  7229 W Vision  : Would have logged:
+01-01 21:44:18.781  5900  7229 W Vision  : # dsae@37884fe7
+01-01 21:44:19.968   915   915 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+01-01 21:44:20.122  7449  7449 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:20.122  7449  7449 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:20.351   549   580 E system_server: No package ID 7f found for resource ID 0x7f080107.
+01-01 21:44:20.353   549   580 E system_server: No package ID 7f found for resource ID 0x7f150560.
+01-01 21:44:20.759  5822  5858 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:20.761  5822  5858 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:44:20.973  1919  2413 W A       : Batch timed out; batchId=1 taskId=-1000008
+01-01 21:44:20.975   549  2391 W JobScheduler: Job didn't exist in JobStore: 1034740 #u0a132/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 21:44:21.013  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:21.013  1919  2505 W SearchServiceCore: Abort, client detached.
+01-01 21:44:21.020  1919  6846 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943504
+01-01 21:44:21.020  1919  2838 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943503
+01-01 21:44:21.086  1919  6821 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943506_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
+01-01 21:44:21.190  1919  6846 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943507_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
+01-01 21:44:21.213  1919  2838 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943508_5e9da2701f510020f2592c1e5b468922569445d7
+01-01 21:44:21.233  1919  6846 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943509_b56351a773b9354cf1ebcacf86f309b6489173ac
+01-01 21:44:21.250  1919  6821 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798819943505
+01-01 21:44:21.271  1919  6847 E SingleDataFileGroupPop: Failed to add file group 
+01-01 21:44:21.271  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.271  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.271  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.271  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.271  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.272  1919  6847 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@e0e6352} with executor MoreExecutors.directExecutor()
+01-01 21:44:21.272  1919  6847 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+01-01 21:44:21.272  1919  6847 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:21.272  1919  6847 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+01-01 21:44:21.272  1919  6847 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+01-01 21:44:21.272  1919  6847 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:21.272  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.272  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.272  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.272  1919  6847 W A       : Locale en-US is not compatible, please check manifest exists
+01-01 21:44:21.280  1919  6847 E SingleDataFileGroupPop: Failed to add file group 
+01-01 21:44:21.280  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.280  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.280  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.280  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.280  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.281  1919  6847 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@f99517f} with executor MoreExecutors.directExecutor()
+01-01 21:44:21.281  1919  6847 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+01-01 21:44:21.281  1919  6847 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:44:21.281  1919  6847 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+01-01 21:44:21.281  1919  6847 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+01-01 21:44:21.281  1919  6847 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:44:21.281  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.281  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.281  1919  6847 E PhFileGroupPop: Failed to add file group 
+01-01 21:44:21.281  1919  6847 W A       : Locale en-US is not compatible, please check manifest exists
+01-01 21:44:23.234   549   580 W ProcessStats: Tracking association SourceState{53ebdd7 com.google.android.contacts/10155 BFgs #12695} whose proc state 4 is better than process ProcessState{4d886c4 android.process.acore/10084 pkg=com.android.providers.contacts (sub)} proc state 13 (1312 skipped)
+01-01 21:44:24.272  7473  7473 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:24.272  7473  7473 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:28.042  7483  7483 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:44:28.042  7483  7483 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:44:28.841   549   549 W InputManager-JNI: Input channel object '65f8064 Toast (client)' was disposed without first being removed with the input manager!
