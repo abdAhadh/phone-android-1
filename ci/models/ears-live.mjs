@@ -1,0 +1,74 @@
+// v0.11 step 0: the ears through the server's two-way session (/api/v1/voice/live), like a phone would use it.
+// For each clip: open the session, send the apps, stream the sound at real speed (100 ms pieces) and 1.5 s of
+// silence, and log every message with its time from the start of the sound.
+// EARS_SILENCE_MS: the gateway's pause setting (empty = its default). EARS_LONG=1: also hold one session open with
+// silence to see the time-limit warning and the close.
+import fs from "node:fs";
+import { BASE, register, APPS } from "./judge.mjs";
+const dir = new URL("./audio/", import.meta.url).pathname;
+const { clips } = JSON.parse(fs.readFileSync(dir + "manifest.json", "utf8"));
+const H = await register();
+const WS = BASE.replace(/^http/, "ws") + "/api/v1/voice/live" + (process.env.EARS_MODEL ? "?model=" + encodeURIComponent(process.env.EARS_MODEL) : "");
+const SIL = process.env.EARS_SILENCE_MS || "";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function session(pcm, opts = {}) {
+  return new Promise((resolve) => {
+    const out = { msgs: [], calls: [], heard: [], errors: [], openMs: null, readyMs: null };
+    const c0 = Date.now(); let audioStart = null, done = false;
+    let ws;
+    try { ws = new WebSocket(WS, { headers: { authorization: H.authorization } }); } catch (e) { out.errors.push("connect " + e.message); return resolve(out); }
+    const finish = (why) => { if (done) return; done = true; out.end = why; try { ws.close(); } catch (_) {} resolve(out); };
+    const guard = setTimeout(() => finish("guard"), opts.holdMs ? opts.holdMs + 30000 : 25000);
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => {
+      out.openMs = Date.now() - c0;
+      ws.send(JSON.stringify({ type: "start", apps: APPS.join(", "), open_app: "Home screen", silence_ms: SIL || undefined,
+        notes: opts.notes || [] }));
+      // the phone starts sending sound at once (it buffers from the tap); the server queues it until the gateway is ready
+      audioStart = Date.now();
+      let o = 0;
+      const iv = setInterval(() => {
+        if (done) return clearInterval(iv);
+        if (o >= pcm.length) { clearInterval(iv); out.audioEndMs = Date.now() - audioStart; if (!opts.holdMs) setTimeout(() => finish("done"), 6000); return; }
+        ws.send(pcm.subarray(o, o + 3200)); o += 3200;
+      }, 100);
+      if (opts.holdMs) setTimeout(() => finish("held"), opts.holdMs);
+    };
+    ws.onerror = (e) => out.errors.push("ws error " + (e && (e.message || e.type)));
+    ws.onclose = (e) => { out.closeCode = e.code; clearTimeout(guard); finish("closed " + e.code); };
+    ws.onmessage = (e) => {
+      let m; try { m = JSON.parse(String(e.data)); } catch (_) { return; }
+      const at = audioStart ? Date.now() - audioStart : null;
+      out.msgs.push(at + ":" + m.type + (m.name ? "/" + m.name : "") + (m.why ? "/" + m.why : ""));
+      if (m.type === "ready") out.readyMs = at;
+      if (m.type === "heard") out.heard.push({ at, text: m.text, final: m.final });
+      if (m.type === "call") { out.calls.push({ at, name: m.name, args: m.args }); ws.send(JSON.stringify({ type: "result", id: m.id, output: "ok" })); }
+      if (m.type === "error") out.errors.push(m.message);
+    };
+  });
+}
+
+const want = (w) => (w.app || w.page || (w.has && w.has[0]) || (w.hour !== undefined ? w.hour + ":" + w.minute : "") || (w.seconds ? w.seconds + "s" : "") || w.action || "");
+for (const clip of clips) {
+  const pcm = Buffer.concat([fs.readFileSync(dir + clip.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 1.5)]);
+  const r = await session(pcm);
+  const req = r.calls.find((c) => c.name === "request");
+  console.log(JSON.stringify({ kind: "ears-live", silence_ms: SIL || "default", clip: clip.id, lang: clip.lang, noisy: clip.noisy, want: want(clip.want),
+    key_ms: clip.key_ms, end_ms: clip.end_ms, open_ms: r.openMs, ready_ms: r.readyMs,
+    request_after_end_ms: req ? req.at - clip.end_ms : null, goal: req ? req.args.goal : null, calls: r.calls, repeats: r.calls.filter((c) => c.name === "request").length - 1,
+    partial_words: r.heard.filter((h) => !h.final).length, heard: r.heard.map((h) => h.at + (h.final ? "F" : "p") + ":" + h.text).slice(0, 12),
+    errors: r.errors.slice(0, 5), end: r.end, msgs: r.msgs.slice(0, 30) }));
+  await sleep(500);
+}
+// A note, then a follow-up that only makes sense with it
+{
+  const clip = clips.find((c) => c.id === "en-whatsapp") || clips[0];
+  const pcm = Buffer.concat([fs.readFileSync(dir + clip.id + ".pcm16k"), Buffer.alloc(16000 * 2 * 1.5)]);
+  const r = await session(pcm, { notes: ["Pilot is holding a send for the user's yes, id a1: WhatsApp message to Mom: \"i will be late\"."] });
+  console.log(JSON.stringify({ kind: "ears-note", clip: clip.id, calls: r.calls, errors: r.errors, msgs: r.msgs.slice(0, 30) }));
+}
+if (process.env.EARS_LONG) {
+  const r = await session(Buffer.alloc(16000 * 2 * 290), { holdMs: 300000 });
+  console.log(JSON.stringify({ kind: "ears-long", calls: r.calls, errors: r.errors, end: r.end, closeCode: r.closeCode, msgs: r.msgs.filter((m) => !/heard|speech/.test(m)).slice(0, 20) }));
+}
