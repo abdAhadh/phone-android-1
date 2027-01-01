@@ -44,12 +44,20 @@ async function one(clip) {
     : [{ type: "session-update", config: { instructions: realtimeInstruction(APPS.join(", ")) + NOTE, outputModalities: ["audio"],
         inputAudioFormat: { type: "audio/pcm", rate: 16000 }, inputAudioTranscription: {}, turnDetection: { type: "disabled" },
         tools: TOOLS.map(([name, description, p]) => ({ type: "function", name, description, parameters: schema(p) })) } }];
-  const after = live ? [] : [{ type: "input-audio-commit" }, { type: "response-create" }];
+  let after = live ? [] : [{ type: "input-audio-commit" }, { type: "response-create" }];
+  const V = process.env.VARIANT || "full";
+  if (!live && V !== "full") {
+    const cfg = before[0].config;
+    if (V === "vad") { cfg.turnDetection = { type: "server-vad" }; after = []; }
+    if (V === "notools") { delete cfg.tools; delete cfg.turnDetection; after = []; }
+    if (V === "min") { before[0].config = { instructions: cfg.instructions }; after = []; }
+    if (V === "silence") { cfg.turnDetection = { type: "server-vad" }; after = []; }
+  }
   const body = { model: MODEL, audio: pcm.toString("base64"), chunk_bytes: live ? 960 : 3200, chunk_ms: live ? 20 : 100, hold_ms: live ? 4000 : 5000, before, after };
   const c0 = Date.now();
   const r = await fetch(BASE + "/api/v1/voice/relay", { method: "POST", headers: H, body: JSON.stringify(body) });
   if (!r.ok) return { error: "relay " + r.status + " " + (await r.text()).slice(0, 300) };
-  const out = { calls: [], heard: "", events: [], steps: [], lag: null, delegations: [] };
+  const out = { types: [], calls: [], heard: "", events: [], steps: [], lag: null, delegations: [] };
   const pending = [];
   let buf = "", clientAudioStart = null;
   const dec = new TextDecoder();
@@ -63,6 +71,7 @@ async function one(clip) {
       if (L.type === "relay-error" || L.type === "relay-close" || L.type === "relay-end") out.events.push(L.type + " " + (L.code || "") + " " + (L.reason || L.message || L.why || ""));
       if (L.type !== "event") continue;
       const e = L.event, ty = e.type;
+      if (out.types.length < 40 && !/delta$/.test(ty)) out.types.push(L.t + ":" + ty);
       if (clientAudioStart !== null && out.lag === null && L.t > 0) out.lag = (Date.now() - clientAudioStart) - L.t;   // stream delay estimate
       if (ty === "session.input_transcript.delta") out.heard += e.delta || "";
       if (ty === "input-transcription-completed") out.heard += e.transcript || "";
@@ -92,6 +101,6 @@ for (const clip of clips) {
     first_delegation_after_key_ms: r.delegations && r.delegations.length ? r.delegations[0] - clip.key_ms : null,
     right_after_key_ms: firstRight ? firstRight.at - clip.key_ms : null, right_after_end_ms: firstRight ? firstRight.at - clip.end_ms : null,
     right_before_end: firstRight ? firstRight.at < clip.end_ms : false, right: !!firstRight, wrong: calls.filter((c) => c.verdict === "wrong").length,
-    relay_lag_ms: r.lag, seconds: r.seconds, steps: r.steps, calls, heard: (r.heard || "").slice(0, 200), events: (r.events || []).slice(0, 5) }));
+    relay_lag_ms: r.lag, seconds: r.seconds, steps: r.steps, calls, variant: process.env.VARIANT || "full", types: r.types, heard: (r.heard || "").slice(0, 200), events: (r.events || []).slice(0, 5) }));
   await new Promise((res) => setTimeout(res, 600));
 }
