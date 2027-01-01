@@ -563,7 +563,7 @@ PY
 
       note "== 4. the settings way, through the same call pilot's 'fix it' button makes"
       stepaside home
-      tcmd() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd "$1" --es value "${2:-}" --es text "${3:-}" >/dev/null; sleep 0.6; }
+      tcmd() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd "$1" --es value "${2:-none}" --es text "${3:-none}" >/dev/null; sleep 0.6; }
       tcmd openshortcut; $A logcat -d -s PhoneAgent:I | grep "TEST android.settings" | tail -2 | sed 's/.*TEST /    /' | tee -a "$R"
       # Pilot's own screen is in front first, as when the person taps "fix it" (Android blocks a page opened from the background).
       $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
@@ -614,6 +614,7 @@ PY
       note "  shortcut target = $(sget accessibility_shortcut_target_service) | button = $(sget accessibility_button_targets)"
       $A shell input keyevent KEYCODE_BACK; sleep 1
       note "  after back: shortcut target = $(sget accessibility_shortcut_target_service) | focus: $($A shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')"
+      $A logcat -d | grep -E "Permission Denial.*ACCESSIBILITY_SHORTCUT|TEST android.settings" | tail -3 | cut -c1-330 | sed 's/^/    /' | tee -a "$R"
       $A shell input keyevent KEYCODE_HOME; sleep 1
 
       payset none
