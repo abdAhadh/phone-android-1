@@ -565,6 +565,8 @@ PY
       stepaside home
       tcmd() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd "$1" --es value "${2:-}" --es text "${3:-}" >/dev/null; sleep 0.6; }
       tcmd openshortcut; $A logcat -d -s PhoneAgent:I | grep "TEST android.settings" | tail -2 | sed 's/.*TEST /    /' | tee -a "$R"
+      # Pilot's own screen is in front first, as when the person taps "fix it" (Android blocks a page opened from the background).
+      $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
       tcmd openaccess; sleep 4; $A exec-out screencap -p > "$d/shots/payback-4-page.png"
       texts > "$d/payback-4-page.txt"; note "  where 'fix it' lands:"; sed 's/^/    /' "$d/payback-4-page.txt" | head -45 | tee -a "$R"
       $A logcat -d | grep -E "Permission Denial.*ACCESSIBILITY" | tail -2 | sed 's/^/    /' | tee -a "$R"
@@ -598,11 +600,20 @@ PY
       note "  app reads: $(appreads)"
       $A shell input keyevent KEYCODE_HOME; sleep 1
       note "== 5. a page an app may open to set its shortcut?"
-      tcmd openshortcut android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS shortcutpkg; sleep 3
+      $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1
+      $A shell am start -n app.phoneagent/.MainActivity >/dev/null; sleep 3
+      tcmd openshortcut android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS; sleep 4
       $A logcat -d -s PhoneAgent:I | grep "TEST android.settings" | tail -2 | sed 's/.*TEST /    /' | tee -a "$R"
       $A logcat -d | grep -E "Permission Denial.*ACCESSIBILITY_SHORTCUT" | tail -1 | sed 's/^/    /' | tee -a "$R"
       $A exec-out screencap -p > "$d/shots/payback-5-shortcut-intent.png"
-      note "  on screen:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
+      note "  on screen:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      note "  focus: $($A shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')"
+      tap_text "volume keys" | tee -a "$R"; sleep 2
+      $A exec-out screencap -p > "$d/shots/payback-5-after-volume-keys.png"
+      note "  after tapping volume keys there:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      note "  shortcut target = $(sget accessibility_shortcut_target_service) | button = $(sget accessibility_button_targets)"
+      $A shell input keyevent KEYCODE_BACK; sleep 1
+      note "  after back: shortcut target = $(sget accessibility_shortcut_target_service) | focus: $($A shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')"
       $A shell input keyevent KEYCODE_HOME; sleep 1
 
       payset none
