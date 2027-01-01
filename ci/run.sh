@@ -28,6 +28,17 @@ for name, runs in (("published", ["a-published", "d-published"]), ("new", ["b-ne
     if secs: print(f"{name}: avg {sum(secs)/len(secs):.0f} s per task, {sum(steps)/len(steps):.1f} steps ({len(secs)} task runs)")
 PY
     ;;
+  models)
+    # Tap AI test: the same 12 typed tasks on each model in MODELS (the server lets test phones pick), one after another.
+    export SKIP_TOUR=1 GATE=0 TASKS=ci/model-tasks.txt
+    i=0
+    for m in ${MODELS//,/ }; do
+      i=$((i+1)); adb uninstall app.phoneagent >/dev/null 2>&1 || true
+      MODEL="$m" OUT="$PWD/ci-out/m$i" APK=ci/PhoneAgent.apk bash ci/run-tests.sh
+      echo "$m" > "ci-out/m$i/model-name.txt"
+    done
+    python3 ci/model-summary.py ci-out | tee ci-out/models.txt
+    ;;
   demo)
     RECORD=1 TASKS=ci/demo-tasks.txt GATE=0 bash ci/run-tests.sh
     bash ci/make-demo.sh || true ;;
