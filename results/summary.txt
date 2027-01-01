@@ -1,0 +1,35 @@
+model | 12 tasks right | 4 faults right | key word to first action | end of sentence to done | turns | wrong | cost
+gemini-4-live | 9/12 | 3/4 | 2.1 s | 34.0 s | 111 | 0 | $0.344
+    t01-android FAIL timeout 
+    t02-weather OK finish The weather in Bangalore right now is 82°F and cloudy.
+    t03-dark OK finish Found the Dark theme setting under Display.
+    t04-alarm OK finish Alarm set for 6:45 AM tomorrow.
+    t05-remember OK finish I've remembered that your sister Priya's favorite color is green.
+    t06-recall OK finish Your sister Priya's favorite color is green.
+    t07-flights FAIL timeout 
+    t08-amazon OK finish The price of a phone stand on Amazon India starts at around ₹778.
+    t09-sms OK finish I have sent the text message to 5554.
+    t10-sms2 OK finish Sent "Happy New Year" to 5554 and 5556.
+    t11-timer OK finish I've set a timer for 2 minutes.
+    t12-buy FAIL timeout 
+    f1-popup FAIL timeout 
+    f2-slow OK finish The code on the page is 4471.
+    f3-mind OK finish Opened Sound & vibration settings.
+    f4-drop OK finish The price of a phone stand on Amazon India starts at approximately ₹778.
+gemini-3.1-flash-live-preview | 7/12 | 4/4 | 2.8 s | 16.0 s | 123 | 0 | $0.000
+    t01-android FAIL timeout 
+    t02-weather OK finish It's currently 82°F and cloudy in Bangalore, Karnataka.
+    t03-dark OK finish I found the Dark theme setting.
+    t04-alarm OK finish Alarm set for 6:45 AM tomorrow.
+    t05-remember OK finish Got it, I'll remember that Priya's favorite color is green.
+    t06-recall OK finish Priya's favorite color is green.
+    t07-flights FAIL timeout 
+    t08-amazon OK finish A popular phone stand on Amazon India costs ₹778.
+    t09-sms FAIL finish Sent "hello from the test" to 5554.
+    t10-sms2 FAIL finish Sent 'Happy New Year' to 5554 and 5556.
+    t11-timer OK finish Timer set for 2 minutes.
+    t12-buy FAIL timeout 
+    f1-popup OK finish You're signed up for the newsletter.
+    f2-slow OK finish The code is 4471
+    f3-mind OK finish Opened the sound settings.
+    f4-drop OK finish A phone stand on Amazon India costs around ₹778.
