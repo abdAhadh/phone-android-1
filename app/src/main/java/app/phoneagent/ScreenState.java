@@ -62,6 +62,22 @@ public final class ScreenState {
         return out;
     }
 
+    /**
+     * The element on this (newer) screen that is the one the AI chose on an older screen: the same label in the same
+     * place (within 12 px), in the same app. Null if it moved, changed or went away.
+     */
+    public Element sameAs(Element was, String wasPackage) {
+        if (was == null || was.screenBounds == null) return null;
+        if (wasPackage != null && !wasPackage.equals(packageName)) return null;
+        for (Element e : elements) {
+            if (e.screenBounds == null) continue;
+            if (!String.valueOf(e.label).equals(String.valueOf(was.label))) continue;
+            if (Math.abs(e.screenBounds.left - was.screenBounds.left) <= 12 && Math.abs(e.screenBounds.top - was.screenBounds.top) <= 12
+                    && Math.abs(e.screenBounds.right - was.screenBounds.right) <= 12 && Math.abs(e.screenBounds.bottom - was.screenBounds.bottom) <= 12) return e;
+        }
+        return null;
+    }
+
     public Element byId(int id) {
         for (Element e : elements) if (e.id == id) return e;
         return null;
