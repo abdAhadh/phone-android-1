@@ -27,6 +27,18 @@ public class TestReceiver extends BroadcastReceiver {
             return;
         }
         if ("payapp".equals(cmd)) { PaymentApps.testPackage = i.getStringExtra("text"); return; }
+        if ("shortcut".equals(cmd)) {
+            // What an app may read about its own accessibility shortcut (so the notice can name the right press).
+            StringBuilder sb = new StringBuilder();
+            for (String k : new String[] {"accessibility_shortcut_target_service", "accessibility_button_targets", "accessibility_qs_targets", "accessibility_button_mode"}) {
+                String v;
+                try { v = String.valueOf(android.provider.Settings.Secure.getString(c.getContentResolver(), k)); }
+                catch (Throwable t) { v = "ERR " + t.getClass().getSimpleName() + ": " + t.getMessage(); }
+                sb.append(k).append('=').append(v).append(" | ");
+            }
+            android.util.Log.i("PhoneAgent", "TEST shortcut as the app reads it: " + sb);
+            return;
+        }
         if ("servermodel".equals(cmd)) { Prefs.setServerModel(c, i.getStringExtra("value")); return; }
         if ("server".equals(cmd)) { Prefs.setServerOverride(c, String.valueOf(i.getStringExtra("value"))); return; }
         if ("signin".equals(cmd)) { Account.signInForTest(c); return; }

@@ -425,6 +425,177 @@ PY
       $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService; sleep 5
       $A shell cmd notification cancel_all app.phoneagent >/dev/null 2>&1 || $A shell service call notification 1 >/dev/null 2>&1 || true
       $A shell log -t PhoneAgent -p i "Done: paytime $mode off=$off notice=$notice toast=$toast $times" ;;
+    @payback)
+      # The way back on after a payment app. What turns Pilot on again without its settings page, once the person has
+      # set Pilot as an accessibility shortcut? (settings put stands in for the person setting it in Settings.)
+      CN=app.phoneagent/app.phoneagent.AgentService; PAYPKG=com.google.android.deskclock; PAYACT=$PAYPKG/com.android.deskclock.DeskClock
+      R="$d/payback.txt"; : > "$R"
+      note() { echo "$*" | tee -a "$R"; }
+      payset() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd payapp --es text "$1" >/dev/null; }
+      sget() { $A shell settings get secure "$1" | tr -d '\r'; }
+      is_on() { $A shell settings get secure enabled_accessibility_services | grep -q app.phoneagent; }
+      wait_on() { for k in $(seq 1 "$1"); do is_on && return 0; sleep 0.2; done; return 1; }
+      wait_off() { for k in $(seq 1 "$1"); do is_on || return 0; sleep 0.2; done; return 1; }
+      appreads() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd shortcut >/dev/null; sleep 0.6
+        $A logcat -d -s PhoneAgent:I | grep "TEST shortcut as the app reads it" | tail -1 | sed 's/.*reads it: //'; }
+      texts() {   # every text and description on screen, one a line
+        $A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $A exec-out cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null
+        python3 - <<'PY'
+import re
+xml = open("/tmp/ui.xml", encoding="utf-8", errors="ignore").read()
+seen = []
+for m in re.finditer(r'<node [^>]*>', xml):
+    n = m.group(0)
+    t = (re.search(r' text="([^"]*)"', n) or [None, ""])[1]; c = (re.search(r'content-desc="([^"]*)"', n) or [None, ""])[1]
+    k = (re.search(r' class="([^"]*)"', n) or [None, ""])[1].split(".")[-1]; chk = (re.search(r' checked="([^"]*)"', n) or [None, ""])[1]
+    pkg = (re.search(r' package="([^"]*)"', n) or [None, ""])[1]
+    if t or c or k == "Switch": seen.append(f"{k} [{pkg}] text={t!r} desc={c!r} checked={chk}")
+print("\n".join(seen))
+PY
+      }
+      stepaside() {   # the payment app opens, Pilot turns itself off; $1 = home: leave the app afterwards
+        payset $PAYPKG; sleep 1; $A shell am start -n $PAYACT >/dev/null 2>&1
+        if wait_off 40; then note "  pilot turned itself off for the payment app"; else note "  PILOT DID NOT TURN OFF"; fi
+        sleep 1; [ "${1:-}" = home ] && { $A shell input keyevent KEYCODE_HOME; sleep 2; }
+      }
+      mark() { $A shell log -t PhoneAgent -p i "TEST payback mark $1"; }
+      since_mark() {   # ms from the mark to Pilot's own "access is on" line
+        $A logcat -d -v time PhoneAgent:I '*:S' > "$d/payback-logcat.txt"
+        python3 - "$d/payback-logcat.txt" "$1" <<'PY'
+import re, sys
+lines = open(sys.argv[1], encoding="utf-8", errors="ignore").read().splitlines()
+def ms(l):
+    m = re.search(r"(\d\d):(\d\d):(\d\d)\.(\d\d\d)", l)
+    return None if not m else ((int(m[1]) * 60 + int(m[2])) * 60 + int(m[3])) * 1000 + int(m[4])
+t0 = None; out = "?"
+for l in lines:
+    if "TEST payback mark " + sys.argv[2] in l: t0 = ms(l); continue
+    if t0 is not None and "Accessibility access is on" in l: out = str(ms(l) - t0); break
+print(out)
+PY
+      }
+      note "android $($A shell getprop ro.build.version.release | tr -d '\r') sdk $($A shell getprop ro.build.version.sdk | tr -d '\r')"
+      note "navigation: $($A shell cmd overlay list 2>/dev/null | grep -i navbar | tr -d '\r' | tr '\n' ' ')"
+      note "== 0. before anything is set"
+      for k in accessibility_shortcut_target_service accessibility_button_targets accessibility_button_mode accessibility_shortcut_dialog_shown enabled_accessibility_services; do note "  $k = $(sget $k)"; done
+      note "  app reads: $(appreads)"
+
+      note "== 1. pilot set as the volume-keys shortcut"
+      $A shell settings put secure accessibility_shortcut_target_service $CN
+      $A shell settings put secure accessibility_shortcut_dialog_shown 1
+      sleep 1; note "  app reads: $(appreads)"
+      stepaside home
+      note "  shortcut target after pilot turned itself off = $(sget accessibility_shortcut_target_service)"
+      note "  app reads (pilot off): $(appreads)"
+      mark keys; $A shell input keycombination -t 3600 VOLUME_UP VOLUME_DOWN 2>&1 | tail -2 | tee -a "$R"
+      keys=no; wait_on 25 && keys=yes
+      $A exec-out screencap -p > "$d/shots/payback-1-after-keys.png"
+      note "  held both volume keys 3.6 s at home: pilot on = $keys, ms from the start of the press to pilot's own 'on' line = $(since_mark keys)"
+      note "  on screen after the press:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      act=skipped
+      if [ "$keys" = no ]; then
+        mark act; $A shell cmd accessibility call-system-action 13 2>&1 | tail -2 | tee -a "$R"
+        act=no; wait_on 25 && act=yes
+        note "  android's own 'accessibility shortcut' action (the same thing the keys do): pilot on = $act, ms = $(since_mark act)"
+        $A exec-out screencap -p > "$d/shots/payback-1-after-action.png"
+        note "  on screen after the action:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      fi
+      fire() { if [ "$keys" = yes ]; then $A shell input keycombination -t 3600 VOLUME_UP VOLUME_DOWN >/dev/null 2>&1; else $A shell cmd accessibility call-system-action 13 >/dev/null 2>&1; fi; }
+      sleep 4; note "  4 s later, still at home, payment app in the background: pilot on = $(is_on && echo yes || echo no)"
+      $A exec-out screencap -p > "$d/shots/payback-1-on-again.png"
+      note "  pilot's notice after coming back: $($A shell dumpsys notification --noredact | grep -c 'pkg=app.phoneagent') notification(s)"
+      toggled=no
+      if is_on; then fire; toggled=stayed_on; wait_off 25 && toggled=turned_off; note "  the same press again while pilot is on: $toggled"; fi
+      is_on || { fire; wait_on 25; }
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; note "  (turned back on by the test for the next part)"; }
+
+      note "== 2. the shortcut pressed while the payment app is still in front"
+      sleep 2; stepaside stay
+      mark over; fire; sleep 0.3
+      seen_on=no; for k in $(seq 1 20); do is_on && { seen_on=yes; break; }; sleep 0.1; done
+      over=on; wait_off 25 && over=off
+      note "  pilot seen on = $seen_on, and 5 s later pilot = $over (off is right: the payment app is still showing)"
+      $A logcat -d -s PhoneAgent:I | grep -E "Turning Pilot off so|Accessibility access is on" | tail -4 | sed 's/^/    /' | tee -a "$R"
+      $A shell input keyevent KEYCODE_HOME; sleep 2
+
+      note "== 3. pilot set on the accessibility button (floating)"
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
+      $A shell settings put secure accessibility_button_targets $CN
+      $A shell settings put secure accessibility_button_mode 1
+      sleep 3; note "  app reads: $(appreads)"
+      $A exec-out screencap -p > "$d/shots/payback-3-button-pilot-on.png"
+      stepaside home
+      note "  button target after pilot turned itself off = $(sget accessibility_button_targets)"
+      $A exec-out screencap -p > "$d/shots/payback-3-button-pilot-off.png"
+      note "  on the home screen with pilot off:"; texts | grep -i -E "accessib|pilot" | sed 's/^/    /' | tee -a "$R"
+      # The floating button is System UI's own window, so look in every window for it.
+      $A shell uiautomator dump --windows /sdcard/uiw.xml 2>&1 | tail -1 | tee -a "$R"; $A exec-out cat /sdcard/uiw.xml > /tmp/uiw.xml 2>/dev/null
+      bxy=$(python3 - <<'PY'
+import re
+xml = open("/tmp/uiw.xml", encoding="utf-8", errors="ignore").read()
+for m in re.finditer(r'<node [^>]*>', xml):
+    n = m.group(0)
+    if 'package="com.android.systemui"' not in n: continue
+    t = ((re.search(r' text="([^"]*)"', n) or [None, ""])[1] + " " + (re.search(r'content-desc="([^"]*)"', n) or [None, ""])[1]).lower()
+    rid = (re.search(r'resource-id="([^"]*)"', n) or [None, ""])[1].lower()
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+    if b and ("pilot" in t or "accessib" in t or "accessib" in rid or "floating" in rid):
+        x1, y1, x2, y2 = map(int, b.groups())
+        if 0 < (x2 - x1) < 400 and 0 < (y2 - y1) < 400: print((x1 + x2) // 2, (y1 + y2) // 2, "|", t.strip(), "|", rid); break
+PY
+)
+      note "  floating button found at: ${bxy:-nowhere}"
+      [ -n "$bxy" ] && $A shell input tap ${bxy%% |*}
+      btap=no; wait_on 25 && btap=yes
+      note "  tapped the floating accessibility button: pilot on = $btap"
+      $A exec-out screencap -p > "$d/shots/payback-3-after-tap.png"
+      bact=skipped
+      if [ "$btap" = no ]; then
+        note "  on screen after the tap:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
+        $A shell input keyevent KEYCODE_HOME; sleep 1
+        $A shell cmd accessibility call-system-action 11 2>&1 | tail -2 | tee -a "$R"
+        bact=no; wait_on 25 && bact=yes
+        note "  android's own 'accessibility button' action: pilot on = $bact"
+      fi
+      $A shell settings delete secure accessibility_button_targets >/dev/null 2>&1
+      $A shell settings put secure accessibility_button_mode 0
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
+
+      note "== 4. the settings way: pilot's own page, as the notice could open it"
+      stepaside home
+      $A shell am start -a android.settings.ACCESSIBILITY_DETAILS_SETTINGS --es android.intent.extra.COMPONENT_NAME $CN 2>&1 | tail -2 | tee -a "$R"
+      sleep 4; $A exec-out screencap -p > "$d/shots/payback-4-page.png"
+      note "  the page:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      taps=0
+      tap_text "use pilot" | tee -a "$R"; taps=$((taps+1)); sleep 2
+      $A exec-out screencap -p > "$d/shots/payback-4-after-switch.png"
+      if ! is_on; then
+        note "  after the switch:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
+        tap_text "allow" | tee -a "$R"; taps=$((taps+1)); sleep 2
+      fi
+      stoggle=no; wait_on 15 && stoggle=yes
+      note "  pilot on through its settings page = $stoggle, taps on that page = $taps (plus one on the notice, and back)"
+      $A exec-out screencap -p > "$d/shots/payback-4-on.png"
+      # What Android asks when the person sets the shortcut on this page (the one-time setup).
+      $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1
+      sleep 2; tap_text "pilot shortcut" | tee -a "$R"; sleep 3
+      $A exec-out screencap -p > "$d/shots/payback-4-shortcut-row.png"
+      note "  after tapping 'pilot shortcut':"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      tap_text "hold volume keys" | tee -a "$R"; sleep 2
+      $A exec-out screencap -p > "$d/shots/payback-4-shortcut-choice.png"
+      note "  after choosing volume keys:"; texts | sed 's/^/    /' | head -40 | tee -a "$R"
+      tap_text "save" | tee -a "$R"; sleep 2
+      note "  after save: shortcut target = $(sget accessibility_shortcut_target_service) | dialog_shown = $(sget accessibility_shortcut_dialog_shown)"
+      $A exec-out screencap -p > "$d/shots/payback-4-shortcut-saved.png"
+      note "  the page now:"; texts | sed 's/^/    /' | head -30 | tee -a "$R"
+      $A shell input keyevent KEYCODE_HOME; sleep 1
+
+      payset none
+      $A shell settings delete secure accessibility_shortcut_target_service >/dev/null 2>&1
+      is_on || { $A shell settings put secure enabled_accessibility_services $CN; sleep 4; }
+      $A shell cmd notification cancel_all app.phoneagent >/dev/null 2>&1 || true
+      cp "$R" "$OUT/payback.txt"
+      $A shell log -t PhoneAgent -p i "Done: payback keys=$keys action=$act again=$toggled over_payapp=$over button_tap=$btap button_action=$bact settings_page=$stoggle taps=$taps" ;;
     @payapp)
       # A payment app opens (the Clock stands in for Google Pay here): Pilot turns itself off and says how to turn it back on.
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd payapp --es text com.google.android.deskclock >/dev/null
