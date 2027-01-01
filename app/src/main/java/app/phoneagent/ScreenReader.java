@@ -30,7 +30,7 @@ final class ScreenReader {
     private static final long TREE_BUDGET_MS = 1500;
     private static final int MAX_LABEL = 100;
     // Screenshots are sized to keep requests under the server's size limit.
-    private static final int shotLongEdge = 960;
+    private static final int shotLongEdge = 768;   // 960 cost about 1,400 picture tokens a step; 768 about 400
 
     private final AgentService svc;
     ScreenReader(AgentService svc) { this.svc = svc; }
@@ -46,6 +46,23 @@ final class ScreenReader {
         while (System.currentTimeMillis() - start < maxMs) {
             if (System.currentTimeMillis() - svc.lastEventAt > quietMs) return;
             AgentService.sleep(80);
+        }
+    }
+
+    /**
+     * After an action, instead of a fixed wait: returns as soon as the screen has changed and then been quiet for
+     * quietMs ("changed"). If nothing changed within noChangeMs it says so ("no change"); at capMs it goes on anyway
+     * ("still changing": an animation, a video, a page still loading). eventBefore: the event time before the action.
+     */
+    String settle(long eventBefore, long noChangeMs, long quietMs, long capMs) {
+        long start = System.currentTimeMillis();
+        while (true) {
+            long now = System.currentTimeMillis();
+            boolean changed = svc.lastEventAt > eventBefore;
+            if (changed && now - svc.lastEventAt >= quietMs) return "changed";
+            if (!changed && now - start >= noChangeMs) return "no change";
+            if (now - start >= capMs) return changed ? "still changing" : "no change";
+            AgentService.sleep(30);
         }
     }
 
@@ -132,7 +149,7 @@ final class ScreenReader {
         for (int i = 0; i < n; i++) {
             final int k = i;
             try {
-                svc.takeScreenshotOfWindow(ws.get(i).getId(), svc.getMainExecutor(), new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
+                svc.takeScreenshotOfWindow(ws.get(i).getId(), SHOTS, new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
                     @Override public void onSuccess(android.accessibilityservice.AccessibilityService.ScreenshotResult r) {
                         try {
                             HardwareBuffer hb = r.getHardwareBuffer();
@@ -170,6 +187,10 @@ final class ScreenReader {
         return out;
     }
 
+    /** Screenshot results are copied off the main thread, so copying one window's picture never holds up the
+     *  element list, the bubble, or the other windows' copies. */
+    private static final java.util.concurrent.ExecutorService SHOTS = java.util.concurrent.Executors.newFixedThreadPool(3);
+
     private void takeShot(final ScreenState s) {
         if (windowShots()) {
             Bitmap w = windowsShot(s.screenW, s.screenH);
@@ -182,7 +203,7 @@ final class ScreenReader {
             final AtomicReference<Bitmap> bmp = new AtomicReference<Bitmap>();
             final int[] err = {0};
             try {
-                svc.takeScreenshot(Display.DEFAULT_DISPLAY, svc.getMainExecutor(), new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
+                svc.takeScreenshot(Display.DEFAULT_DISPLAY, SHOTS, new android.accessibilityservice.AccessibilityService.TakeScreenshotCallback() {
                     @Override public void onSuccess(android.accessibilityservice.AccessibilityService.ScreenshotResult r) {
                         try {
                             HardwareBuffer hb = r.getHardwareBuffer();
