@@ -1,0 +1,15 @@
+file:///home/runner/work/phone-android-1/phone-android-1/ci/models/judge.mjs:20
+    if (want.has) return want.has.some((h) => norm(decodeURIComponent(String(a.url || ""))).includes(norm(h))) ? "right" : "wrong";
+                                                   ^
+
+URIError: URI malformed
+    at decodeURIComponent (<anonymous>)
+    at file:///home/runner/work/phone-android-1/phone-android-1/ci/models/judge.mjs:20:52
+    at Array.some (<anonymous>)
+    at judge (file:///home/runner/work/phone-android-1/phone-android-1/ci/models/judge.mjs:20:35)
+    at file:///home/runner/work/phone-android-1/phone-android-1/ci/models/relay-voice.mjs:98:90
+    at Array.map (<anonymous>)
+    at file:///home/runner/work/phone-android-1/phone-android-1/ci/models/relay-voice.mjs:98:61
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.24.0
