@@ -37,7 +37,8 @@ async function ourStep(heard) {
 
 async function one(clip) {
   const rate = live ? 24000 : 16000;
-  const pcm = fs.readFileSync(dir + clip.id + (live ? ".pcm24k" : ".pcm16k"));
+  // A real microphone keeps sending after the user stops; 1.5 s of silence lets the gateway's voice detection end the turn.
+  const pcm = Buffer.concat([fs.readFileSync(dir + clip.id + (live ? ".pcm24k" : ".pcm16k")), Buffer.alloc(rate * 2 * 1.5)]);
   const before = live
     ? [{ type: "session.start", session: { model: MODEL, store: false, delegation: { type: "client" }, audio: { format: { type: "audio/pcm", rate: 24000 } },
         instructions: "You are the ears of Pilot, a phone assistant in India. The user asks for something to be done on their phone. As soon as you understand what they want done, hand it over (delegate) at once, even mid-sentence; if they add or change details, hand over again. Don't chat or ask questions; keep any spoken reply to two words." } }]
@@ -45,7 +46,7 @@ async function one(clip) {
         inputAudioFormat: { type: "audio/pcm", rate: 16000 }, inputAudioTranscription: {}, turnDetection: { type: "disabled" },
         tools: TOOLS.map(([name, description, p]) => ({ type: "function", name, description, parameters: schema(p) })) } }];
   let after = live ? [] : [{ type: "input-audio-commit" }, { type: "response-create" }];
-  const V = process.env.VARIANT || "full";
+  const V = process.env.VARIANT || "vad";
   if (!live && V !== "full") {
     const cfg = before[0].config;
     if (V === "vad") { cfg.turnDetection = { type: "server-vad" }; after = []; }
@@ -68,7 +69,7 @@ async function one(clip) {
       const lineTxt = buf.slice(0, i); buf = buf.slice(i + 1);
       let L; try { L = JSON.parse(lineTxt); } catch (_) { continue; }
       if (L.type === "relay-audio-start") clientAudioStart = Date.now();
-      if (L.type === "relay-error" || L.type === "relay-close" || L.type === "relay-end") out.events.push(L.type + " " + (L.code || "") + " " + (L.reason || L.message || L.why || ""));
+      if (L.type === "relay-error" || L.type === "relay-close" || L.type === "relay-end") out.events.push(L.t + " " + L.type + " " + (L.code || "") + " " + (L.reason || L.message || L.why || ""));
       if (L.type !== "event") continue;
       const e = L.event, ty = e.type;
       if (out.types.length < 40 && !/delta$/.test(ty)) out.types.push(L.t + ":" + ty);
@@ -101,6 +102,6 @@ for (const clip of clips) {
     first_delegation_after_key_ms: r.delegations && r.delegations.length ? r.delegations[0] - clip.key_ms : null,
     right_after_key_ms: firstRight ? firstRight.at - clip.key_ms : null, right_after_end_ms: firstRight ? firstRight.at - clip.end_ms : null,
     right_before_end: firstRight ? firstRight.at < clip.end_ms : false, right: !!firstRight, wrong: calls.filter((c) => c.verdict === "wrong").length,
-    relay_lag_ms: r.lag, seconds: r.seconds, steps: r.steps, calls, variant: process.env.VARIANT || "full", types: r.types, heard: (r.heard || "").slice(0, 200), events: (r.events || []).slice(0, 5) }));
+    relay_lag_ms: r.lag, seconds: r.seconds, steps: r.steps, calls, variant: process.env.VARIANT || "vad", types: r.types, heard: (r.heard || "").slice(0, 200), events: (r.events || []).slice(0, 5) }));
   await new Promise((res) => setTimeout(res, 600));
 }

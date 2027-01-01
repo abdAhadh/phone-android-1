@@ -31,7 +31,7 @@ jobs:
           set -a; . ci/models/voice.env; set +a
           mkdir -p results
           for m in ${GEMINI_MODELS//,/ }; do [ -z "$m" ] && continue; MODELS=$m node ci/models/gemini-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done
-          if [ -n "${RELAY_MODELS:-}" ]; then for g in ${RELAY_MODELS//,/ }; do for v in ${VARIANTS:-full}; do VARIANT=$v RELAY_MODEL=$g node ci/models/relay-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; done; fi
+          if [ -n "${RELAY_MODELS:-}" ]; then for g in ${RELAY_MODELS//,/ }; do for v in ${VARIANTS:-vad}; do VARIANT=$v RELAY_MODEL=$g node ci/models/relay-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; done; fi
           if [ -n "${GPT_MODELS:-}" ]; then for g in ${GPT_MODELS//,/ }; do GPT_MODEL=$g node ci/models/gptlive-voice.mjs >> results/ears.jsonl 2> >(tee -a results/errors.txt >&2) || true; done; fi
           cp ci/models/audio/manifest.json results/
           python ci/models/summary.py results/ears.jsonl | tee results/summary.txt
