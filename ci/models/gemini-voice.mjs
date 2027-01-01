@@ -10,7 +10,7 @@ const TURN_MS = Number(process.env.TURN_MS || 1000);
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const H = await register();
 
-async function one(model, clip) {
+async function one(model, clip, tryNo = 1, earlier = []) {
   const pcm = fs.readFileSync(dir + clip.id + ".pcm16k");
   const t0 = Date.now();
   const tr = await fetch(BASE + "/api/v1/voice/realtime", { method: "POST", headers: H, body: JSON.stringify({ apps: APPS, model, test_tools: true }) });
@@ -18,7 +18,7 @@ async function one(model, clip) {
   const tokenMs = Date.now() - t0;
   if (!tok.token) return { error: "token " + tr.status + " " + JSON.stringify(tok).slice(0, 300) };
   if (tok.model !== "models/" + model) return { error: "server gave " + tok.model };
-  for (const url of tok.urls) {
+  for (const url of tok.urls.slice(0, 1)) {
     const res = await new Promise((resolve) => {
       const ws = new WebSocket(url + "?access_token=" + encodeURIComponent(tok.token));
       const out = { calls: [], heard: "", events: [] };
@@ -61,8 +61,10 @@ async function one(model, clip) {
         if (sc && sc.inputTranscription && sc.inputTranscription.text) out.heard += sc.inputTranscription.text;
       };
     });
-    if (res.calls.length || res.why === "end") return { tokenMs, ...res };
-    if (url === tok.urls[tok.urls.length - 1]) return { tokenMs, ...res };
+    res.events = earlier.concat(res.events);
+    if (res.calls.length || res.why === "end" || tryNo >= 2) return { tokenMs, tries: tryNo, ...res };
+    // The socket closed early: one more try with a fresh token (a token works once).
+    return one(model, clip, tryNo + 1, res.events.concat(["retry after " + res.why]));
   }
 }
 
@@ -79,7 +81,7 @@ for (const model of models) for (const clip of clips) {
     right_after_key_ms: firstRight ? firstRight.at - clip.key_ms : null,
     right_before_end: firstRight ? firstRight.at < clip.end_ms : false,
     right: !!firstRight, wrong: calls.filter((c) => c.verdict === "wrong").length,
-    calls, heard: r.heard, events: (r.events || []).slice(0, 4),
+    calls, heard: r.heard, tries: r.tries, events: (r.events || []).slice(0, 6),
   };
   console.log(JSON.stringify(rec));
   await new Promise((res) => setTimeout(res, 800));
