@@ -20,6 +20,7 @@ public class TestReceiver extends BroadcastReceiver {
         String cmd = i.getStringExtra("cmd");
         AgentService s = AgentService.get();
         AgentLog.add("Test command: " + cmd);
+        MainWatch.start();   // logs a busy main thread from the first test command on
         if ("confirm".equals(cmd)) {
             String a = i.getStringExtra("answer");
             Tests.autoConfirm = a;   // "ask": tests stay on, but the person (or a spoken answer) answers
@@ -35,6 +36,12 @@ public class TestReceiver extends BroadcastReceiver {
             String task = i.getStringExtra("task");
             if (task == null || task.trim().isEmpty()) return;
             s.startTask(task.trim(), "typed", false);
+        } else if ("earsheard".equals(cmd)) {
+            // What happens when the voice heard an app that the words don't name: the agent gets the note and judges.
+            String task = i.getStringExtra("task"), app = i.getStringExtra("app");
+            if (task == null || app == null) return;
+            s.noteHeadStart(RealtimeEars.heardAppNote(app, task));
+            s.startTask(task.trim(), "voice", false);
         } else if ("openapp".equals(cmd)) {
             String name = i.getStringExtra("text");
             if (name != null) android.util.Log.i("PhoneAgent", "TEST open_app " + name + " -> " + s.openApp(name));
@@ -77,7 +84,16 @@ public class TestReceiver extends BroadcastReceiver {
             s.testTapDot();
         } else if ("voicefile".equals(cmd)) {
             String path = i.getStringExtra("path");
-            if (path != null) s.simulateVoiceFile(path);
+            if (path != null) s.simulateVoiceFile(path, i.getBooleanExtra("tap", false));
+        } else if ("voicemode".equals(cmd)) {
+            String m = i.getStringExtra("value");
+            LiveTranscriber.testMode = m == null || m.isEmpty() ? null : m;
+            LiveTranscriber.testDropWarm();   // the next connection asks for it
+        } else if ("refusevoice".equals(cmd)) {
+            VoiceDot.testRefuse = Math.max(1, i.getIntExtra("n", 1));
+        } else if ("dropwarm".equals(cmd)) {
+            // As after a long idle: the connections kept ready are gone (Gemini closes idle ones).
+            LiveTranscriber.testDropWarm(); RealtimeEars.testDropWarm();
         } else if ("engine".equals(cmd)) {
             // Only Gemini voice is left (v0.7); kept so older test scripts still run.
         } else if ("facelook".equals(cmd)) {

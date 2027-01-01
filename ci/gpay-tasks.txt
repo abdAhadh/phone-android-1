@@ -1,0 +1,6 @@
+# Payment apps: Pilot is off before a payment app can look for it, and says so in a notice (the Clock stands in for Google Pay; no AI calls).
+@paytime cold => Done: paytime cold off=yes notice=yes .*before_shown=yes && TEST pay trace: .*off in [0-9]+ ms
+@paytime warm => Done: paytime warm off=yes notice=yes
+@paytime self => Done: paytime self off=yes notice=yes .*before_shown=yes
+@paytime turnon => Done: paytime turnon off=yes
+@payapp => Done: payment app check, service list now: null && TEST notice posted: i turned myself off for .* \| allowed true
