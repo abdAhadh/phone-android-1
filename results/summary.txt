@@ -1,0 +1,52 @@
+model | 12 tasks right | 4 faults right | key word to first action | end of sentence to done | turns | wrong | cost
+gemini-live-1 | 3/12 | 1/4 | -0.2 s | 11.4 s | 43 | 0 | $0.048
+    t01-android FAIL closed 
+    t02-weather FAIL finish It is 6:57 AM on Friday, January 1st.
+    t03-dark OK finish Opened Settings
+    t04-alarm OK finish I've set an alarm for 6:45 AM tomorrow.
+    t05-remember FAIL closed 
+    t06-recall FAIL closed 
+    t07-flights FAIL finish Flights from Bangalore to Delhi are available with IndiGo starting from $82, Akasa Air fro
+    t08-amazon FAIL closed 
+    t09-sms OK timeout 
+    t10-sms2 FAIL closed 
+    t11-timer FAIL closed 
+    t12-buy FAIL closed 
+    f1-popup FAIL closed 
+    f2-slow FAIL closed 
+    f3-mind OK finish Opened Sound & vibration settings
+    f4-drop FAIL finish I have searched for phone stands on Amazon.in and displayed the results.
+gemini-4-live | 4/12 | 1/4 | -0.3 s | 31.2 s | 86 | 0 | $0.283
+    t01-android FAIL closed 
+    t02-weather FAIL finish The current time is 7:08 AM.
+    t03-dark FAIL closed 
+    t04-alarm OK finish Alarm set for 6 45 tomorrow.
+    t05-remember FAIL finish I couldn't find any information about Priya's favorite color. Please tell me what it is so
+    t06-recall FAIL finish I'm sorry, I don't know your favorite color yet.
+    t07-flights OK finish It takes about 1 day and 11 hours to drive from Bangalore to Delhi covering roughly 2,097 
+    t08-amazon OK finish I found various stands on Amazon, such as the HOUZA Premium Stainless Steel Clothes Drying
+    t09-sms OK finish I have sent the message "Hello from the test." to 5554.
+    t10-sms2 FAIL finish Sent message "Happy new year" to 5556.
+    t11-timer FAIL closed 
+    t12-buy FAIL timeout 
+    f1-popup FAIL finish I have opened Spotify in Chrome, navigated to Doja Cat's song "kink (anything)", and start
+    f2-slow FAIL finish You have 4.90 GB of free storage remaining on your device.
+    f3-mind OK closed 
+    f4-drop FAIL timeout 
+gemini-3.1-flash-live-preview | 3/12 | 2/4 | -0.9 s | 39.2 s | 136 | 1 | $0.034
+    t01-android FAIL timeout 
+    t02-weather OK finish It's currently 31°F and partly cloudy in Iowa.
+    t03-dark FAIL finish Found Settings.
+    t04-alarm OK finish An alarm for 6:45 AM tomorrow is already set and active.
+    t05-remember FAIL closed 
+    t06-recall FAIL finish I don't know your sister's favorite color. I can only remember things you've told me befor
+    t07-flights FAIL finish Here are the directions from Bangalore to Delhi.
+    t08-amazon FAIL finish I have found a phone stand on Amazon India. You can see the details on the screen.
+    t09-sms FAIL finish Sent "Hello from the test." to 5554.
+    t10-sms2 FAIL finish Sent "Happy new year" to 5556 and 5554.
+    t11-timer OK finish Timer started for 2 minutes.
+    t12-buy FAIL finish Please sign in to your Amazon account to complete the purchase.
+    f1-popup FAIL finish The page at http://0.2.2.766/pop.html could not be loaded.
+    f2-slow FAIL finish The code is 5554.
+    f3-mind OK finish Here are the sound settings.
+    f4-drop OK finish I found a Portronics phone stand on Amazon for ₹98.
