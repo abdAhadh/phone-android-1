@@ -1,0 +1,292 @@
+--------- beginning of main
+01-01 19:51:48.759 14669 14669 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:48.759 14669 14669 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+01-01 19:51:48.887   545  1219 W VoiceInteractionServiceManager: destroy detector callback, but no hotword detection connection
+01-01 19:51:48.888  1882  1882 W AlwaysOnHotwordDetector: Received message: 1 for an invalid detector
+01-01 19:51:49.130 14678 14678 W app_process: Unexpected CPU variant for x86: x86_64.
+01-01 19:51:49.130 14678 14678 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 19:51:49.153 14678 14678 W libc    : Access denied finding property "ro.product.name_for_attestation"
+01-01 19:51:49.153 14678 14678 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+01-01 19:51:49.153 14678 14678 W libc    : Access denied finding property "ro.product.model_for_attestation"
+01-01 19:51:49.151 14678 14678 W main    : type=1400 audit(0.0:363): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:51:49.151 14678 14678 W main    : type=1400 audit(0.0:364): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:51:49.151 14678 14678 W main    : type=1400 audit(0.0:365): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:51:49.204   545  1219 W SyntheticPasswordManager: Device does not support weaver
+01-01 19:51:49.286   177 12979 E keystore2: system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:681: Trying to call importKey
+01-01 19:51:49.286   177 12979 E keystore2: 
+01-01 19:51:49.286   177 12979 E keystore2: Caused by:
+01-01 19:51:49.286   177 12979 E keystore2:     Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+01-01 19:51:49.286   545  1219 W SyntheticPasswordCrypto: Rollback-resistant keys unavailable.  Falling back to non-rollback-resistant key
+01-01 19:51:49.393   545   825 W BroadcastLoopers: Found previously unknown looper Thread[LockSettingsService,5,main]
+01-01 19:51:49.428  5377  5455 E bwfc    : Phenotype API error. Event # edax@db37cfe9, EventCode: 5 [CONTEXT service_id=51 ]
+01-01 19:51:49.428  5377  5455 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.gms.trustlet_onbody(change count changed - expected 1  but was 0)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 19:51:49.428  5377  5455 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+01-01 19:51:49.431  5377  5455 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.trustlet_onbody(change count changed - expected 1  but was 0), resolution=null}]
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 19:51:49.431  5377  5455 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 19:51:49.432  5377 14703 W MobStoreFlagStore: Failed to commit due to stale snapshot for com.google.android.gms.trustlet_onbody, triggering flag update. Experiments may be delayed til next app start.
+01-01 19:51:49.443  5377  5455 W bwft    : Succeeded but not registered: com.google.android.gms.trustlet_face [CONTEXT service_id=51 ]
+01-01 19:51:49.713 14706 14706 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:49.713 14706 14706 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:50.264   421 11982 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+01-01 19:51:50.300   545   590 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+01-01 19:51:50.300   545   590 E EGL_emulation: tid 590: eglQueryContext(2146): error 0x3004 (EGL_BAD_ATTRIBUTE)
+01-01 19:51:50.943   545   590 E Surface : freeAllBuffers: 1 buffers were freed while being dequeued!
+01-01 19:51:50.943   545   590 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+01-01 19:51:50.944   545   590 E libEGL  : call to OpenGL ES API with no current context (logged once per thread)
+01-01 19:51:50.953   545   984 W Transition: Transition already started id=97 state=2
+01-01 19:51:50.967   176  6631 E android.system.suspend-service: error writing zygote_kwl to /sys/power/wake_unlock: Invalid argument
+01-01 19:51:50.971   545   566 W SurfaceControl: Invalid layer stack -1
+01-01 19:51:51.001  1980  2834 W SearchServiceCore: Abort, client detached.
+01-01 19:51:51.022   905   905 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 19:51:51.022   905   905 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 19:51:51.027  1685  1685 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.027  1685 14724 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.029  1685  1685 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.037  1685  1685 W JobInfoUtil: JobInfoUtil.setJobInfo():45 The retry policy will be ignored for idle task: PeriodicTasks.
+01-01 19:51:51.037  1685  1685 W JobInfoUtil: JobInfoUtil.setJobInfo():56 The max execution delay will be ignored for periodic task: PeriodicTasks
+01-01 19:51:51.038  1685  1685 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.038  1685  1685 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.040  1685  1685 W ComponentsReadinessManager: ComponentsReadinessManager$SingleComponentListener$ComponentTagListener.onClear():618 class izg component's status is not changed
+01-01 19:51:51.064  1110  1419 W bt_shim_scanner: packages/modules/Bluetooth/system/main/shim/le_scanning_manager.cc:190 Scan: Invalid state: start:0, current scan state: 0
+01-01 19:51:51.064  1110  1419 W BtGatt.ScanManager: There is no scan radio to stop
+01-01 19:51:51.067  5377 10186 W DatabaseProcessor: processLocalDevices: failed to get the network info with non-null networkId.
+01-01 19:51:51.069   545   830 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-01 19:51:51.069   545   830 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-01 19:51:51.075 14722 14722 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:51.075 14722 14722 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:51.088   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.137   545  2482 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.140   905   905 W View    : requestLayout() improperly called by com.android.systemui.util.AutoMarqueeTextView{e951aca V.ED..... ..S...ID 0,37-143,88 #7f0a06aa app:id/shade_carrier_text} during layout: running second layout pass
+01-01 19:51:51.140   905   905 W View    : requestLayout() improperly called by com.android.keyguard.CarrierText{6dc6ad3 V.ED..... ......ID 50,0-481,128 #7f0a03a9 app:id/keyguard_carrier_text} during layout: running second layout pass
+01-01 19:51:51.143   545  2482 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.146   545  2482 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.152   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.195   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.336   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.395   545 14696 W KeySyncTask: Can't sync keys for locked user 0
+01-01 19:51:51.406 14730 14730 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:51.406 14730 14730 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:51.565   545   545 W AccessibilityManagerService:  wait for adding window timeout: 58
+01-01 19:51:51.638   545   545 W AccessibilityManagerService:  wait for adding window timeout: 58
+01-01 19:51:51.644   545   545 W AccessibilityManagerService:  wait for adding window timeout: 58
+01-01 19:51:51.646   545   545 W AccessibilityManagerService:  wait for adding window timeout: 58
+01-01 19:51:51.872   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.879 14734 14734 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:51.879 14734 14734 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:51.917   545  2482 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.922   545   565 W AccessibilityWindowsPopulator: The displayInfo of this displayId (0) called back from the surface fligner is null
+01-01 19:51:51.948   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:51:51.949   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:51:51.951   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:51:52.109 14739 14739 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:52.109 14739 14739 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:52.310   545   545 E ActivityManager: Cancel pending or running compactions as system is awake
+01-01 19:51:52.317   406   467 E RanchuHwc: getLayer Unknown layer:262
+01-01 19:51:52.317   406   467 E RanchuHwc: getLayer Unknown layer:261
+01-01 19:51:52.317   425   425 E HWComposer: getDeviceCompositionChanges: presentOrValidate failed for display 4619827259835644672: BadLayer (3)
+01-01 19:51:52.317   425   425 E CompositionEngine: chooseCompositionStrategy failed for EMU_display_0: -2147483648 (Unknown error -2147483648)
+01-01 19:51:52.327   905   905 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 19:51:52.327   905   905 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 19:51:52.334  1110  1419 W bt_shim_scanner: packages/modules/Bluetooth/system/main/shim/le_scanning_manager.cc:190 Scan: Invalid state: start:0, current scan state: 0
+01-01 19:51:52.334  1110  1419 W BtGatt.ScanManager: There is no scan radio to stop
+01-01 19:51:52.343 14743 14743 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:52.343 14743 14743 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:52.386   545   545 E NearbyManager: Cannot stop scan with this callback because it is never registered.
+01-01 19:51:52.529  5377 10186 W DatabaseProcessor: processLocalDevices: failed to get the network info with non-null networkId.
+01-01 19:51:52.540  5377  5534 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+01-01 19:51:52.585   545   830 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-01 19:51:52.586   545   830 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+01-01 19:51:52.837 14767 14767 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:52.837 14767 14767 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:53.039   545   590 W PowerManagerService: Screen on took 731 ms
+01-01 19:51:53.406 14771 14771 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:53.406 14771 14771 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:54.150 14775 14775 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:54.150 14775 14775 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:54.382   545  1219 W ActivityTaskManager: callingPackage for (uid=2000, pid=14784) has no WPC
+01-01 19:51:54.445 14787 14787 W system:ui: Unexpected CPU variant for x86: x86_64.
+01-01 19:51:54.445 14787 14787 W system:ui: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 19:51:54.448 14787 14787 E system:ui: Not starting debugger since process cannot load the jdwp agent.
+01-01 19:51:54.763 14787 14787 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@594e22b
+01-01 19:51:54.769   545   559 W InputManager-JNI: Input channel object '4412a55 android/com.android.internal.app.ResolverActivity (client)' was disposed without first being removed with the input manager!
+01-01 19:51:54.778  1980  2834 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+01-01 19:51:54.858  1980  2834 W SearchServiceCore: Abort, client detached.
+01-01 19:51:54.859  1980  2834 E AttachedClient: Dropping clientEvent = 100 coming from client[8709930924061598]
+01-01 19:51:54.859  1980  2834 E AttachedClient: Dropping clientEvent = 100 coming from client[8709930924061598]
+01-01 19:51:54.859  1980  2834 E AttachedClient: Dropping clientEvent = 100 coming from client[8709930924061598]
+01-01 19:51:54.859  1980  2834 E AttachedClient: Dropping clientEvent = 114 coming from client[8709930924061598]
+01-01 19:51:54.859  1980  2834 E AttachedClient: Dropping clientEvent = 297 coming from client[8709930924061598]
+01-01 19:51:54.860  1980  2834 E AttachedClient: Dropping clientEvent = 100 coming from client[8709930924061598]
+01-01 19:51:54.860  1980  2834 E AttachedClient: Dropping clientEvent = 114 coming from client[8709930924061598]
+01-01 19:51:54.860  1980  2834 E AttachedClient: Dropping clientEvent = 114 coming from client[8709930924061598]
+01-01 19:51:54.860  1980  2834 E AttachedClient: Dropping clientEvent = 114 coming from client[8709930924061598]
+01-01 19:51:55.111 14812 14812 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:55.111 14812 14812 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:55.133   545   545 W AccessibilityManagerService:  wait for adding window timeout: 209
+01-01 19:51:55.462 14817 14817 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:55.462 14817 14817 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:55.530  5377  5457 W AdaptiveDiscoveryWorker: Exiting Adaptive Discovery. Current NetworkInfo is NULL.
+01-01 19:51:55.925 14821 14821 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:55.925 14821 14821 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:56.850   545   545 W AccessibilityManagerService:  wait for adding window timeout: 210
+01-01 19:51:57.383 14841 14841 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:57.383 14841 14841 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:57.783  1988 14455 W YouTube : Could not register for notifications with InnerTube: 
+01-01 19:51:57.783  1988 14455 W YouTube : aali: xud: Precondition check failed.
+01-01 19:51:57.783  1988 14455 W YouTube : 	at zyd.apply(PG:41)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at xbn.u(PG:15)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at xbn.d(PG:11)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at aald.d(PG:18)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at aepi.g(PG:493)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at aedu.run(PG:138)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at azjk.run(PG:27)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at qgx.run(PG:7)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at phd.run(PG:18)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at qig.run(PG:64)
+01-01 19:51:57.783  1988 14455 W YouTube : Caused by: xud: Precondition check failed.
+01-01 19:51:57.783  1988 14455 W YouTube : 	at aaka.e(PG:24)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at xig.e(PG:41)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at xig.d(PG:2)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at uup.run(PG:347)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at azjk.run(PG:27)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at qgx.run(PG:7)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at alga.run(PG:50)
+01-01 19:51:57.783  1988 14455 W YouTube : 	at qgg.run(PG:604)
+01-01 19:51:57.783  1988 14455 W YouTube : 	... 2 more
+01-01 19:51:57.783  1988 14455 W YouTube : Caused by: xes
+01-01 19:51:57.783  1988 14455 W YouTube : 	at uup.run(PG:271)
+01-01 19:51:57.783  1988 14455 W YouTube : 	... 6 more
+01-01 19:51:58.113   545   545 W AccessibilityManagerService:  wait for adding window timeout: 211
+01-01 19:51:59.138 14854 14854 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:51:59.138 14854 14854 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:51:59.665   905   905 W ShellStartingWindow: Window background is translucent, fill background with black color
+01-01 19:51:59.671   905   949 W Looper  : Slow dispatch took 114ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@59f9a9d m=0
+01-01 19:51:59.671   905   949 W Looper  : Slow delivery took 108ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$PipImpl$$ExternalSyntheticLambda0@87edb12 m=0
+01-01 19:51:59.672   905   905 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 19:51:59.672   905   905 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 19:51:59.681   905   949 W Looper  : Drained
+01-01 19:51:59.954   545   545 W AccessibilityManagerService:  wait for adding window timeout: 212
+01-01 19:52:01.072   905   905 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-01 19:52:01.072   905   905 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 19:52:01.171  3014  8102 E AccessibilityService: bindInput must be paired with unbindInput.
+01-01 19:52:01.419   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:52:01.433   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:52:01.437   905   989 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+01-01 19:52:01.493 14873 14873 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:52:01.493 14873 14873 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:52:01.755 14877 14877 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:52:01.761 14877 14877 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:52:02.581   421  1139 W APM::AudioOutputDescriptor: setClientActive(PortId: 15 SessionId: 81 Uid: 1000 Stream: 1): ignored active: 1, current stream count 2
+01-01 19:52:02.684   905   905 E KeyguardViewMediator: mHideAnimationFinishedRunnable#run
+01-01 19:52:02.736   905   949 W Looper  : Slow delivery took 35ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$PipImpl$$ExternalSyntheticLambda0@ca2284f m=0
+01-01 19:52:02.769   421  1139 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+01-01 19:52:02.794   545   558 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{915f820 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.ActivityRecord.makeVisibleIfNeeded:6042 com.android.server.wm.EnsureActivitiesVisibleHelper.setActivityVisibilityState:214 com.android.server.wm.EnsureActivitiesVisibleHelper.process:144 com.android.server.wm.TaskFragment.updateActivityVisibilities:1157 com.android.server.wm.Task.lambda$ensureActivitiesVisible$20:4878 com.android.server.wm.Task.$r8$lambda$glAS06h6u0gde7lZWW7SuxTbP1w:0 com.android.server.wm.Task$$ExternalSyntheticLambda16.accept:0 
+01-01 19:52:02.820   905   949 W Looper  : Drained
+01-01 19:52:02.820   545   565 W ProcessStats: Tracking association SourceState{ef83c2e com.google.android.googlequicksearchbox:search/10131 BTop #18464} whose proc state 2 is better than process ProcessState{e387b09 com.google.android.googlequicksearchbox:interactor/10131 pkg=com.google.android.googlequicksearchbox} proc state 4 (131 skipped)
+01-01 19:52:02.874   421   509 W APM::AudioOutputDescriptor: setClientActive(PortId: 15 SessionId: 81 Uid: 1000 Stream: 1): ignored active: 0, current stream count 1
+01-01 19:52:03.002  1178  1178 E LauncherUnlock: setUnlockAmount failsafe prevented Launcher from having appearAmount < 1f after unlock! appearAmount was 0.0
+01-01 19:52:03.042   905   949 W Looper  : Slow dispatch took 45ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@452b93 m=0
+01-01 19:52:03.042   905   949 W Looper  : Slow delivery took 41ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@76c87d0 m=0
+01-01 19:52:03.074   905   949 W Looper  : Drained
+01-01 19:52:03.145  1980  2834 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+01-01 19:52:03.303 14897 14897 W droid.deskclock: Unexpected CPU variant for x86: x86_64.
+01-01 19:52:03.303 14897 14897 W droid.deskclock: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 19:52:03.312 14897 14897 E droid.deskclock: Not starting debugger since process cannot load the jdwp agent.
+01-01 19:52:03.512   545  1824 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+01-01 19:52:03.597   545   545 W AccessibilityManagerService:  wait for adding window timeout: 115
+01-01 19:52:03.641  3014  3014 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@97fdcbb
+01-01 19:52:03.717   545   984 W InputManager-JNI: Input channel object 'c32e6b8 app.phoneagent/app.phoneagent.AssistActivity (client)' was disposed without first being removed with the input manager!
+01-01 19:52:03.978   545   545 W AccessibilityManagerService:  wait for adding window timeout: 213
+01-01 19:52:04.001   905  1000 W ndroid.systemui: Long monitor contention with owner wmshell.main (949) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(AssetManager.java:1128) waiters=0 in java.lang.CharSequence android.content.res.AssetManager.getResourceText(int) for 344ms
+01-01 19:52:04.004   905   949 W Looper  : Slow dispatch took 414ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@328a9cb m=0
+01-01 19:52:04.004   905   949 W Looper  : Slow delivery took 367ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@a0e55a8 m=0
+01-01 19:52:04.005  1685 14751 W putmethod.latin: Long monitor contention with owner Light-P0-9 (14723) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(AssetManager.java:1128) waiters=0 in java.lang.CharSequence android.content.res.AssetManager.getResourceText(int) for 553ms
+01-01 19:52:04.021   905   949 W Looper  : Drained
+01-01 19:52:04.070  1110  1130 W droid.bluetooth: Reducing the number of considered missed Gc histogram windows from 104 to 100
+01-01 19:52:04.107  4912  4976 W TimedProcessReaper: Memory state is: 125
+01-01 19:52:04.135 14897 14933 W droid.deskclock: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+01-01 19:52:04.135 14897 14933 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 19:52:04.135 14897 14933 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 19:52:04.287 14897 14897 W AlarmClock: Starting TimerService in the foreground
+01-01 19:52:04.303  1685  1834 W putmethod.latin: Long monitor contention with owner Light-P0-10 (14751) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(AssetManager.java:1128) waiters=1 in java.lang.CharSequence android.content.res.AssetManager.getResourceText(int) for 295ms
+01-01 19:52:04.377 14897 14897 W OpenGLRenderer: Unknown dataspace 0
+01-01 19:52:04.398  1980  2834 W SearchServiceCore: Abort, client detached.
+01-01 19:52:04.433 14897 14934 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 19:52:04.783   545   565 W ActivityTaskManager: Activity pause timeout for ActivityRecord{66f8453 u0 com.google.android.deskclock/com.android.deskclock.DeskClock t39}
+01-01 19:52:04.890 14950 14950 W app_process: Unexpected CPU variant for x86: x86_64.
+01-01 19:52:04.890 14950 14950 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 19:52:04.927   545   545 W AccessibilityManagerService:  wait for adding window timeout: 214
+01-01 19:52:04.956 14950 14950 W libc    : Access denied finding property "ro.product.name_for_attestation"
+01-01 19:52:04.956 14950 14950 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+01-01 19:52:04.956 14950 14950 W libc    : Access denied finding property "ro.product.model_for_attestation"
+01-01 19:52:04.951 14950 14950 W main    : type=1400 audit(0.0:366): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:52:04.951 14950 14950 W main    : type=1400 audit(0.0:367): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:52:04.951 14950 14950 W main    : type=1400 audit(0.0:368): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-01 19:52:05.111   545   824 W SyntheticPasswordManager: Device does not support weaver
+01-01 19:52:05.145   177 12981 E keystore2: system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:681: Trying to call importKey
+01-01 19:52:05.145   177 12981 E keystore2: 
+01-01 19:52:05.145   177 12981 E keystore2: Caused by:
+01-01 19:52:05.145   177 12981 E keystore2:     Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+01-01 19:52:05.148   545   824 W SyntheticPasswordCrypto: Rollback-resistant keys unavailable.  Falling back to non-rollback-resistant key
+01-01 19:52:05.172   545  1963 W InputManager-JNI: Input channel object '4a209f2 Splash Screen com.google.android.deskclock (client)' was disposed without first being removed with the input manager!
+01-01 19:52:05.196 14897 14897 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=qg@b283953
+01-01 19:52:05.201   545  2339 W ActivityManager: Starting FGS with type mediaPlayback code=4 callerApp=ProcessRecord{a6412af 14897:com.google.android.deskclock/u0a152} targetSDK=33 requiredPermissions=all of the permissions allOf=true [android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK] 
+01-01 19:52:05.241   545  2501 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+01-01 19:52:05.330 14967 14967 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:52:05.330 14967 14967 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 19:52:05.426   545   545 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+01-01 19:52:05.432  1857  2321 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+01-01 19:52:05.432  1857  2321 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+01-01 19:52:05.698  5377  5377 W TrustAgent: Ignoring trustlet Bluetooth's attempt to change its trust state to the current state which is false. [CONTEXT service_id=84 ]
+01-01 19:52:05.702  5377  5377 W TrustAgent: Ignoring trustlet Place's attempt to change its trust state to the current state which is false. [CONTEXT service_id=84 ]
+01-01 19:52:05.749 14897 14897 E droid.deskclock: Invalid resource ID 0x00000000.
+01-01 19:52:05.792  3014  6753 E AccessibilityService: bindInput must be paired with unbindInput.
+01-01 19:52:05.857   905  1563 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 19:52:05.915   545   565 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{267b5b9 u0 com.google.android.deskclock/com.android.deskclock.HandleUris t40 f}}
+01-01 19:52:05.916   545   565 W ActivityTaskManager: Activity pause timeout for ActivityRecord{267b5b9 u0 com.google.android.deskclock/com.android.deskclock.HandleUris t40 f}}
+01-01 19:52:05.976   545   825 E BiometricDeferredQueue: VerifyChallenge failed, null response
+01-01 19:52:06.008 14971 14971 W ndroid.keychain: Unexpected CPU variant for x86: x86_64.
+01-01 19:52:06.008 14971 14971 W ndroid.keychain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 19:52:06.014 14971 14971 E ndroid.keychain: Not starting debugger since process cannot load the jdwp agent.
+01-01 19:52:06.535   490 15005 W Codec2Client: query -- param skipped: index = 1107298332.
+01-01 19:52:06.536   490 15005 W Codec2Client: query -- param skipped: index = 1342179345.
+01-01 19:52:06.536   490 15005 W Codec2Client: query -- param skipped: index = 2415921170.
+01-01 19:52:06.580   421   851 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-01 19:52:06.699   545  3796 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 19:52:07.374   545   824 W ActivityTaskManager: Request to remove task ignored for non-existent task 38
+01-01 19:52:07.469  3014  3014 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@eb99956
+01-01 19:52:07.472   545   824 W InputManager-JNI: Input channel object '6bcd622 app.phoneagent (client)' was disposed without first being removed with the input manager!
+01-01 19:52:07.645   545 14696 W KeySyncTask: Credentials are not set for user 0
+01-01 19:52:09.081 15016 15016 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 19:52:09.081 15016 15016 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of kernel
+01-01 19:52:10.686     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-01 19:52:11.507   545  2501 W AppOps  : Noting op not finished: uid 10128 pkg com.google.android.gms code 113 startTime of in progress event=1798832960305
+01-01 19:52:11.508   545  2501 W AlarmManager: Window length 1152921504606846975ms too long; limiting to 1 day
