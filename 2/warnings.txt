@@ -1,0 +1,458 @@
+--------- beginning of main
+01-01 21:09:28.455  5918  5918 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:28.455  5918  5918 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:29.213  5922  5922 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:29.213  5922  5922 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+01-01 21:09:29.423   544  2985 W ActivityTaskManager: callingPackage for (uid=2000, pid=5926) has no WPC
+01-01 21:09:29.435   544  2729 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+01-01 21:09:29.710  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:29.831  3764  3790 E AccessibilityService: bindInput must be paired with unbindInput.
+01-01 21:09:30.047   544  1833 W InputManager-JNI: Input channel object '1c02481 app.phoneagent (client)' was disposed without first being removed with the input manager!
+01-01 21:09:30.047   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:30.049   544  1833 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:30.052   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:30.071   544  1296 E NotificationService: Suppressing toast from package app.phoneagent by user request.
+01-01 21:09:30.078  3764  3764 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@1e7983b that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:09:30.078  3764  3764 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@1e7983b that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:93)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 21:09:30.078  3764  3764 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 21:09:30.081  3764  3764 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7788f85
+01-01 21:09:30.081   544  1296 W WindowManager: Failed looking up window session=Session{fc5e5ff 3764:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+01-01 21:09:30.085   544  2729 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:09:30.087   544  2729 W WindowManager: Failed looking up window session=Session{fc5e5ff 3764:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.099  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.102  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:30.172  1804  2211 W A       : Missing generator mapping for generator GENERATOR_CONTEXTUAL_SUGGESTIONS
+01-01 21:09:30.172  1804  2211 W A       : Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_TIMEOUT
+01-01 21:09:30.172  1804  2211 W A       : Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_INVOCATION
+01-01 21:09:30.180  1804  2211 W A       : Routing took 2 ms
+01-01 21:09:30.203   544  1833 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-01 21:09:30.226  1917  2652 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+01-01 21:09:30.230  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:30.585  5949  5949 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:30.586  5949  5949 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:30.813  5953  5953 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:30.813  5953  5953 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:30.845  5956  5956 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:30.845  5956  5956 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:31.068  5961  5961 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:31.068  5961  5961 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:31.180  1850  2552 W YouTubeMusic: Invalid playback type; streaming data is not playable
+01-01 21:09:31.182  1850  1850 E Widget.RecentlyPlayed: Filling bundle but recently played items are EMPTY.
+01-01 21:09:31.302  5969  5969 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:31.302  5969  5969 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:31.649  5973  5973 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:31.649  5973  5973 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:32.109   544  1796 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+01-01 21:09:32.265  1917  2652 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+01-01 21:09:32.508   544  3628 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 21:09:33.149   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:33.151   544   544 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:33.152   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:33.155   544   544 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:33.164   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:33.216  3764  3814 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 21:09:35.028  6007  6007 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:35.028  6007  6007 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:35.631   544  2983 W JobScheduler: Job didn't exist in JobStore: 6742d28 #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 21:09:36.625   544   629 W ProcessStats: Tracking association SourceState{e3c4da7 com.google.android.contacts/10154 ImpBg #9713} whose proc state 6 is better than process ProcessState{a442c17 com.google.android.gms.persistent/10123 pkg=com.google.android.gms} proc state 9 (10168 skipped)
+01-01 21:09:37.641  1917  2695 W LocationOracle: getBestLocation(): no location is available
+01-01 21:09:37.645  1917  2406 W CronetNetworkRqstWrppr: Upload request without a content type.
+01-01 21:09:37.653  1917  2405 W LocationOracle: No location returned by GMS core getLastLocation()
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: Exception in upload method
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:37.655  1917  2569 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+01-01 21:09:37.656  1917  1917 E A       : onError
+01-01 21:09:37.656  1917  1917 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+01-01 21:09:37.656  1917  1917 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:37.656  1917  1917 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-01 21:09:37.656  1917  1917 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:37.656  1917  1917 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:37.656  1917  1917 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+01-01 21:09:37.656  1917  1917 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+01-01 21:09:37.656  1917  1917 E A       : 	... 15 more
+01-01 21:09:37.656  1917  1917 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+01-01 21:09:37.656  1917  1917 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+01-01 21:09:37.656  1917  1917 E A       : 	... 12 more
+01-01 21:09:37.657  1917  1917 W A       : Failed to sync device settings.
+01-01 21:09:37.661   544  2985 W JobScheduler: Job didn't exist in JobStore: c023a1a #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 21:09:37.667   544   572 E system_server: No package ID 7f found for resource ID 0x7f080107.
+01-01 21:09:37.667   544   572 E system_server: No package ID 7f found for resource ID 0x7f150560.
+01-01 21:09:38.148  5099  5148 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:09:38.149  5099  5148 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:09:38.620  5194  6013 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+01-01 21:09:38.622  5194  6013 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:09:38.623  5194  6020 W Vision  : Request for optional module download of ocr failed. Request again.
+01-01 21:09:38.623  5194  6020 W Vision  : Would have logged:
+01-01 21:09:38.623  5194  6020 W Vision  : # dsae@37884fe7
+01-01 21:09:38.778  6029  6029 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:38.778  6029  6029 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: Could not register for notifications with InnerTube: 
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: abqx: zvm: Precondition check failed.
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at yyi.r(PG:5)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at yyi.b(PG:2)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at abqp.d(PG:4)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at agsb.c(PG:63)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at agsb.j(PG:38)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at agsb.d(PG:3)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at smg.run(PG:2)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at snu.run(PG:5)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at abpb.e(PG:5)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at zhp.f(PG:1)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at zhp.e(PG:1)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at zgl.run(PG:19)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at aosb.run(PG:3)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at yxr.run(PG:11)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: Caused by: efc
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	at zgl.run(PG:13)
+01-01 21:09:39.349  1850  2564 W YouTubeMusic: 	... 5 more
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: Could not register for notifications with InnerTube: 
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: abqx: zvm: Precondition check failed.
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at yyi.r(PG:5)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at yyi.b(PG:2)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at abqp.d(PG:4)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agsb.c(PG:63)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agsb.i(PG:4)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agsb.c(PG:92)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agsb.j(PG:38)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agsb.d(PG:3)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at smg.run(PG:2)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at snu.run(PG:5)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at abpb.e(PG:5)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at zhp.f(PG:1)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at zhp.e(PG:1)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at zgl.run(PG:19)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at aosb.run(PG:3)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at yxr.run(PG:11)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: Caused by: efc
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	at zgl.run(PG:13)
+01-01 21:09:39.407  1850  2564 W YouTubeMusic: 	... 5 more
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: Could not register for notifications with InnerTube: 
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: abqx: zvm: Precondition check failed.
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at yyi.r(PG:5)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at yyi.b(PG:2)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at abqp.d(PG:4)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agsb.c(PG:63)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agsb.i(PG:4)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agsb.c(PG:92)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agsb.j(PG:38)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agsb.d(PG:3)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at smg.run(PG:2)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at snu.run(PG:5)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at abpb.e(PG:5)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at zhp.f(PG:1)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at zhp.e(PG:1)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at zgl.run(PG:19)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at aosb.run(PG:3)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at yxr.run(PG:11)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: Caused by: efc
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	at zgl.run(PG:13)
+01-01 21:09:40.875  1850  2564 W YouTubeMusic: 	... 5 more
+01-01 21:09:41.232  1917  2695 W A       : [Download] response code: 400
+01-01 21:09:42.544  6049  6049 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:42.544  6049  6049 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:44.392  3277  6053 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+01-01 21:09:44.406  1917  2652 E TipSharedPrefManager: invalid tip 40070019: tip does not need conditions checked only once
+01-01 21:09:44.406  1917  2652 E TipSharedPrefManager: invalid tip 40070055: tip does not need conditions checked only once
+01-01 21:09:44.408  1917  2652 E TipSharedPrefManager: invalid tip 40070197: tip does not need conditions checked only once
+01-01 21:09:44.411  1917  2652 E TipSharedPrefManager: invalid tip 40070251: tip does not need conditions checked only once
+01-01 21:09:44.424  5099  5701 E bwfc    : Phenotype API error. Event # edax@c2573a32, EventCode: 5 [CONTEXT service_id=51 ]
+01-01 21:09:44.424  5099  5701 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 1  but was 0)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:09:44.424  5099  5701 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+01-01 21:09:44.424  5099  5701 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 1  but was 0), resolution=null}]
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 21:09:44.424  5099  5701 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:44.425  5194  5347 W MobStoreFlagStore: Failed to commit due to stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms, triggering flag update. Experiments may be delayed til next app start.
+01-01 21:09:44.466  1917  2848 W CAMPeriodicRefresh: Refreshing not complete, unable to upload top contacts.
+01-01 21:09:44.472  1917  6082 E PCP.BackgroundTask: Missing PCP TNG entry point binding, or zero state response to PCP is not enabled.
+01-01 21:09:44.487  1917  6079 W LocationOracle: getBestLocation(): no location is available
+01-01 21:09:44.525   544  2985 W JobScheduler: Job didn't exist in JobStore: 7791acf #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 21:09:44.550  1917  6059 E SingleDataFileGroupPop: Failed to add file group 
+01-01 21:09:44.550  1917  6081 E SingleDataFileGroupPop: Failed to add file group 
+01-01 21:09:44.551  1917  2725 E SingleDataFileGroupPop: Failed to add file group 
+01-01 21:09:44.567  1917  6079 E A       : unrecognized content type: text/html; charset=UTF-8
+01-01 21:09:44.568  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.568  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.569  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.569  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.569  1917  6081 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@4f9241e} with executor MoreExecutors.directExecutor()
+01-01 21:09:44.569  1917  6081 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.mdi.download.gs.s(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:3)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+01-01 21:09:44.569  1917  6081 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:44.569  1917  6081 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+01-01 21:09:44.569  1917  6081 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+01-01 21:09:44.569  1917  6081 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:44.570  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.570  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.570  1917  6081 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.575  1917  6081 W A       : Locale en-US is not compatible, please check manifest exists
+01-01 21:09:44.576  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.576  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.576  1917  2725 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@6b44f7} with executor MoreExecutors.directExecutor()
+01-01 21:09:44.576  1917  2725 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.mdi.download.gs.s(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+01-01 21:09:44.576  1917  2725 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:44.576  1917  2725 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+01-01 21:09:44.576  1917  2725 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+01-01 21:09:44.576  1917  2725 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:44.579  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.581  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.581  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.581  1917  2725 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.588  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.589  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.589  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.589  1917  6059 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@5bfad83} with executor MoreExecutors.directExecutor()
+01-01 21:09:44.589  1917  6059 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.mdi.download.gs.g(PG:4)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.apps.gsa.staticplugins.bw.a.a(PG:1)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.gsa.k.a.i.apply(PG:2)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+01-01 21:09:44.589  1917  6059 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:44.589  1917  6059 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+01-01 21:09:44.589  1917  6059 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+01-01 21:09:44.589  1917  6059 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:44.590  1917  2725 W A       : Locale en-US is not compatible, please check manifest exists
+01-01 21:09:44.590  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.590  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.590  1917  6059 E PhFileGroupPop: Failed to add file group 
+01-01 21:09:44.590  1917  6059 W A       : Locale en-US is not compatible, please check manifest exists
+01-01 21:09:44.592  1917  2652 W TngMinusOneSync: TNG state changed: FIRST_ENROLLED
+01-01 21:09:45.467   544  1969 W JobScheduler: Job didn't exist in JobStore: 6cb8c67 #u0a132/-1000002 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 21:09:45.488   907  6093 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+01-01 21:09:45.495   907  6093 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 21:09:45.496   907  6093 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 21:09:45.973  5194  5252 W Icing   : Package com.google.android.googlequicksearchbox targets Android P and isn't allowed to use AppDataSearch indexing API
+01-01 21:09:45.975  5099  5148 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+01-01 21:09:45.978  5099  5148 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)

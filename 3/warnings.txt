@@ -1,0 +1,187 @@
+--------- beginning of main
+01-01 21:09:48.710  6181  6181 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:48.711  6181  6181 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of system
+01-01 21:09:48.922   544  1969 W JobScheduler: Job didn't exist in JobStore: ffc4ee1 #u0a132/-1000009 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 21:09:49.474  6190  6190 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:49.475  6190  6190 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:49.715   544  2006 W InputManager-JNI: Input channel object '5ca8432 app.phoneagent (client)' was disposed without first being removed with the input manager!
+01-01 21:09:49.716   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:49.728   544  2006 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:49.741   544  1833 E NotificationService: Suppressing toast from package app.phoneagent by user request.
+01-01 21:09:49.743   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:49.745  3764  3764 E ActivityThread: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@d8ceb73 that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:09:49.745  3764  3764 E ActivityThread: android.app.IntentReceiverLeaked: Service app.phoneagent.AgentService has leaked IntentReceiver app.phoneagent.AgentService$3@d8ceb73 that was originally registered here. Are you missing a call to unregisterReceiver()?
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1839)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1601)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1840)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1799)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1786)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:761)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at app.phoneagent.AgentService.onServiceConnected(Unknown Source:93)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.dispatchServiceConnected(AccessibilityService.java:858)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService.-$$Nest$mdispatchServiceConnected(Unknown Source:0)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$2.onServiceConnected(AccessibilityService.java:2734)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$init$0(AccessibilityService.java:2900)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$ufMCaNdIS-PlK1AEBiWmKpGSCoc(Unknown Source:0)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda16.run(Unknown Source:8)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.os.Looper.loop(Looper.java:294)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 21:09:49.745  3764  3764 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 21:09:49.748  3764  3764 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ce07b06
+01-01 21:09:49.750   544  2645 W WindowManager: Failed looking up window session=Session{fc5e5ff 3764:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+01-01 21:09:49.752  6197  6197 W droid.deskclock: Unexpected CPU variant for x86: x86_64.
+01-01 21:09:49.752  6197  6197 W droid.deskclock: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 21:09:49.756  6197  6197 E droid.deskclock: Not starting debugger since process cannot load the jdwp agent.
+01-01 21:09:49.768  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.768  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.768  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.768  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.769  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.770  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.770  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.770  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.770  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.770  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.771  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.771  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.771  1804  2211 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-01 21:09:49.776   544  2984 W WindowManager: Cannot find window which accessibility connection is added to
+01-01 21:09:49.800   906   958 W Looper  : Slow dispatch took 57ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@9b7784a m=0
+01-01 21:09:49.845   544  2729 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-01 21:09:49.873   544  2006 W WindowManager: Failed looking up window session=Session{fc5e5ff 3764:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+01-01 21:09:49.892  6197  6223 W droid.deskclock: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+01-01 21:09:49.892  6197  6223 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 21:09:49.892  6197  6223 W droid.deskclock: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+01-01 21:09:49.986  1917  2652 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :166, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :417, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:09:50.127  6197  6197 W AnimatedVectorDrawable: Duration for the animation is too long :250, the animation will subsample the keyframe or path data.
+01-01 21:09:50.130  6197  6197 W OpenGLRenderer: Unknown dataspace 0
+01-01 21:09:50.184  6197  6225 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 21:09:50.460  6243  6243 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:50.461  6243  6243 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:50.530   544  2985 W InputManager-JNI: Input channel object '9ef5d8 Splash Screen com.google.android.deskclock (client)' was disposed without first being removed with the input manager!
+01-01 21:09:50.615  6197  6197 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=qg@97c7ef1
+01-01 21:09:50.637  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.646  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.646  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.646  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.657  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.658  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:50.658  1917  2652 W SearchServiceCore: Abort, client detached.
+01-01 21:09:51.113  6255  6255 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:51.113  6255  6255 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:51.372  6259  6259 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:51.372  6259  6259 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:51.602  6263  6263 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:51.602  6263  6263 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:51.827  6267  6267 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:51.827  6267  6267 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:51.995  3081  3441 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+01-01 21:09:52.011   544  1796 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+01-01 21:09:52.158  1917  2652 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+01-01 21:09:52.159  6279  6279 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:52.163  6279  6279 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:52.178  3081  3441 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+01-01 21:09:52.612   544  3628 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 21:09:52.802  6289  6289 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:52.802  6289  6289 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:53.066   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:53.069   544   544 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:53.074   544   544 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-01 21:09:53.088   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:53.092   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:09:53.203  3764  3814 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 21:09:53.224  5194  5202 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+01-01 21:09:53.768  6312  6312 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:53.768  6312  6312 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: Could not register for notifications with InnerTube: 
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: abqx: zvm: Precondition check failed.
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at yyi.r(PG:5)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at yyi.b(PG:2)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at abqp.d(PG:4)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agsb.c(PG:63)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agsb.i(PG:4)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agsb.c(PG:92)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agsb.j(PG:38)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agsb.d(PG:3)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at smg.run(PG:2)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at snu.run(PG:5)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at abpb.e(PG:5)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at zhp.f(PG:1)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at zhp.e(PG:1)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at zgl.run(PG:19)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at aosb.run(PG:3)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at yxr.run(PG:11)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: Caused by: efc
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	at zgl.run(PG:13)
+01-01 21:09:53.887  1850  2564 W YouTubeMusic: 	... 5 more
+01-01 21:09:54.503  6316  6316 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:54.503  6316  6316 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:55.249  6320  6320 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:55.250  6320  6320 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:55.990  6326  6326 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:55.990  6326  6326 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:56.747  6330  6330 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:56.747  6330  6330 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:57.490  6335  6335 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:57.490  6335  6335 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:58.235  6342  6342 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:09:58.235  6342  6342 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 21:09:58.974   357  3177 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+01-01 21:09:58.974   357  3181 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+01-01 21:09:58.974   357  3177 W resolv  : TLS Handshake failed
+01-01 21:09:58.974   357  3181 W resolv  : TLS Handshake failed
+01-01 21:09:58.974   357  3181 W resolv  : query failed
+01-01 21:09:58.974   357  3181 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.4
+01-01 21:09:58.974   357  3177 W resolv  : query failed
+01-01 21:09:58.974   357  3177 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+01-01 21:09:58.974   357  3181 W resolv  : Validation failed
+01-01 21:09:58.975   357  3177 W resolv  : Validation failed
+01-01 21:09:59.426   544  2958 W ProcessStats: Tracking association SourceState{e2f5cb8 com.google.android.googlequicksearchbox:search/10132 BTop #10095} whose proc state 2 is better than process ProcessState{a442c17 com.google.android.gms.persistent/10123 pkg=com.google.android.gms} proc state 9 (1083 skipped)
+01-01 21:10:00.022   906   906 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 21:10:01.978  6349  6349 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 21:10:01.978  6349  6349 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
