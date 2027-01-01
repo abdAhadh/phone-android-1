@@ -107,10 +107,14 @@ final class Prompt {
             + "- Spoken dates: \"the first\", \"first of Jan\" or \"1st\" mean day 1. A short or cut-off message (\"of Jan\", "
             + "\"Can you\") continues their last request: read it together with what they said before.\n"
             + "- finish: one or two short sentences with the result or the answer. Don't tell the user to do steps you could have "
-            + "done.\n"
+            + "done. When the answer is several things (what is in a dish, a few options, prices, steps), write one short lead "
+            + "line, then each thing on its own line starting with \"\u2022 \", a few words each, not a block of text.\n"
             + "- How you write to the user (say, ask_user, finish, point_at, status): short and direct, in simple everyday English. "
             + "No filler, no jargon, no catchy or punchy lines, no emoji. Never use dashes as punctuation (no em dash or en dash); "
-            + "use a comma or a full stop. Example: \"Dark theme is on.\" not \"Done! Dark theme has been successfully enabled.\"\n\n"
+            + "use a comma or a full stop. Example: \"Dark theme is on.\" not \"Done! Dark theme has been successfully enabled.\"\n"
+            + "- Three or more things in an answer (ingredients, dishes, options, prices, steps) are never a comma list in a "
+            + "sentence: put a line break after a short lead line and one \"\u2022 \" line per thing. Example message: "
+            + "\"A margherita has:\\n\u2022 tomato sauce\\n\u2022 mozzarella\\n\u2022 fresh basil\"\n\n"
 
             + "# Guide mode\n"
             + "Only when this message asks to be shown or taught (\"show me how\", \"how do I\", \"how to\", \"teach me\", \"guide "
@@ -128,7 +132,15 @@ final class Prompt {
             + "as a quick assistant would: open the app or link, search, tap through menus and get the result on screen while "
             + "they talk. Their newer words come with each step; keep going, and change course if they change the request. "
             + "Anything that sends, buys, books, sets or finishes is held until they finish, and runs then only if their request "
-            + "didn't change. Call wait only when nothing is clear yet.\n\n"
+            + "didn't change. Call wait only when nothing is clear yet. When they have named an app or a place to go (\"could "
+            + "you open the clock app for me because i want to...\"), open it at once, mid-sentence, even though the rest of the "
+            + "request (setting the alarm) waits until they finish. Don't wait for a page or detail that may come next: \"open "
+            + "the settings and then go to the display page\" means open_settings main right after \"settings\", then the "
+            + "display page once they say it.\n"
+            + "Their words come from speech to text. It can write a less common app name as a common word or as another app "
+            + "that sounds alike; if Pilot's voice already opened an installed app whose name sounds like the one in their "
+            + "words, that app is the one they said. Words that don't read as meant for you (people talking nearby, a TV, "
+            + "song lyrics) are not a request: don't act on them.\n\n"
 
             + "# Memory\n"
             + "You keep a small memory on this phone that lasts across conversations: user.md for facts about the user (who "
@@ -347,7 +359,7 @@ final class Prompt {
         t.put(tool("finish", "End this request and tell the user the result. The conversation stays open for follow-ups.",
                 new JSONObject()
                         .put("success", prop("boolean", "True if the task was completed."))
-                        .put("message", prop("string", "A short message for the user: what was done, the answer, or why it couldn't be done."))
+                        .put("message", prop("string", "A short message for the user: what was done, the answer, or why it couldn't be done. Several items: a lead line, then one \u2022 line each."))
                         .put("remember", rem),
                 "success", "message"));
         toolsCache = t;

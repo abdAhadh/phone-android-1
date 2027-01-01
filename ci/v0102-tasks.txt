@@ -1,0 +1,7 @@
+# v0.10.2 checks (his Jan 1 Fold test): launch move, background talk, lists, screen kept on, terms size (tour shot)
+@screenon => Done: screen test finished && TEST screen kept on: true && TEST screen during the task: mWakefulness=Awake && TEST screen after the task: mWakefulness=(Asleep|Dozing) && TEST screen after a stop: mWakefulness=(Asleep|Dozing) && TEST screen while listening: mWakefulness=Awake && TEST screen after listening: mWakefulness=(Asleep|Dozing)
+@launch => Done: launch test finished && TEST face launch starts && TEST face launch pop done && TEST face plays 5
+@background => Done: background test finished && You said: [Oo]pen the [Cc]alculator && TEST left out background words && !You said( meanwhile)?: [Aa]nd then the weather
+Which four planets are closest to the sun, and what is each known for? Answer from what you know, no need to open an app. => TEST bubble text: .*•.*•
+@refuse => Done: refusal test finished && TEST voice refused, the bubble says so && TEST bubble text: i can.t hear you right now && TEST the next tap listened again
+@midclip => Done: mid-sentence clip recorded && TEST timing first action && TEST bubble shows the final words && TEST timing task done
