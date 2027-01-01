@@ -1,0 +1,9 @@
+# Payment apps: Pilot is off before a payment app can look for it (the Clock stands in for Google Pay; no AI calls)
+@paytime cold => Done: paytime cold off=yes toast=yes
+@paytime warm => Done: paytime warm off=yes toast=yes
+@paytime self => Done: paytime self off=yes toast=yes .*before_shown=yes
+@paytime turnon => Done: paytime turnon off=yes
+@paytime cold => Done: paytime cold off=yes toast=yes
+@paytime warm => Done: paytime warm off=yes toast=yes
+@paytime self => Done: paytime self off=yes toast=yes .*before_shown=yes
+@payapp => Done: payment app check, service list now: *$

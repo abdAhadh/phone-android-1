@@ -365,6 +365,60 @@ while IFS= read -r -u 3 task || [ -n "$task" ]; do
       sleep 1; $A exec-out screencap -p > "$d/shots/drag-settled.png"
       $A logcat -d -s PhoneAgent:I | grep "TEST bubble\|TEST gaze" | tail -15
       $A shell log -t PhoneAgent -p i "Done: drag test finished" ;;
+    @paytime\ *)
+      # How long Pilot stays on once a payment app shows (the Clock stands in for Google Pay). cold: the app was not
+      # running; warm: it was in the background; self: Pilot is asked to open it; turnon: Pilot is turned on while
+      # the app is already in front. Times come from the phone's own log.
+      mode="${task#@paytime }"; PAYPKG=com.google.android.deskclock; PAYACT=$PAYPKG/com.android.deskclock.DeskClock
+      payset() { $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd payapp --es text "$1" >/dev/null; }
+      a11y_off() { for k in $(seq 1 "$1"); do $A shell settings get secure enabled_accessibility_services | grep -q app.phoneagent || return 0; sleep 0.2; done; return 1; }
+      if [ "$mode" = warm ]; then
+        payset none; $A shell am start -n $PAYACT >/dev/null 2>&1; sleep 4; $A shell input keyevent KEYCODE_HOME; sleep 3; $A logcat -c
+      fi
+      payset $PAYPKG; sleep 1
+      case "$mode" in
+        self) $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd openapp --es text Clock >/dev/null ;;
+        *) $A shell am start -n $PAYACT >/dev/null 2>&1 ;;
+      esac
+      off=no; a11y_off 40 && off=yes
+      sleep 0.5; $A exec-out screencap -p > "$d/shots/pay-toast.png"
+      toast=no; $A shell dumpsys window windows | grep -q "Window{.* Toast}" && toast=yes
+      if [ "$mode" = turnon ]; then
+        # The app stays in front; Pilot is turned on again, as with the accessibility shortcut inside the payment app.
+        sleep 3; payset $PAYPKG; $A shell log -t PhoneAgent -p i "TEST turning pilot on over the payment app"
+        $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService
+        sleep 1.5; off=no; a11y_off 30 && off=yes
+        sleep 0.5; $A exec-out screencap -p > "$d/shots/pay-turnon.png"
+      fi
+      sleep 1
+      $A logcat -d -v time ActivityTaskManager:I PhoneAgent:I '*:S' > "$d/pay-logcat.txt"
+      times=$(python3 - "$d/pay-logcat.txt" "$mode" <<'PY'
+import re, sys
+lines = open(sys.argv[1], encoding="utf-8", errors="ignore").read().splitlines()
+mode = sys.argv[2]
+def ms(l):
+    m = re.search(r"(\d\d):(\d\d):(\d\d)\.(\d\d\d)", l)
+    return None if not m else ((int(m[1]) * 60 + int(m[2])) * 60 + int(m[3])) * 1000 + int(m[4])
+def first(pat, after=0):
+    for l in lines:
+        t = ms(l)
+        if t is not None and t >= after and re.search(pat, l): return t
+    return None
+mark = first(r"TEST turning pilot on over the payment app") if mode == "turnon" else 0
+start = mark if mode == "turnon" else first(r"START u0 .*deskclock")
+shown = first(r"Displayed com\.google\.android\.deskclock")
+seen = first(r"Turning Pilot off so|turning Pilot off first", mark or 0)
+off = first(r"TEST pay disableSelf returned", mark or 0)
+gone = first(r"TEST service unbound", mark or 0)
+def d(a, b): return "?" if a is None or b is None else str(b - a)
+before = "?" if off is None or shown is None or mode == "turnon" else ("yes" if off <= shown else "no")
+print(f"start_to_seen_ms={d(start, seen)} seen_to_off_ms={d(seen, off)} start_to_off_ms={d(start, off)} shown_to_off_ms={d(shown, off)} off_to_unbound_ms={d(off, gone)} before_shown={before}")
+PY
+)
+      echo "paytime $mode: off=$off toast=$toast $times"
+      $A shell input keyevent KEYCODE_HOME; sleep 1; payset none
+      $A shell settings put secure enabled_accessibility_services app.phoneagent/app.phoneagent.AgentService; sleep 5
+      $A shell log -t PhoneAgent -p i "Done: paytime $mode off=$off toast=$toast $times" ;;
     @payapp)
       # A payment app opens (the Clock stands in for Google Pay here): Pilot turns itself off and says how to turn it back on.
       $A shell am broadcast -a app.phoneagent.TEST -n app.phoneagent/.TestReceiver --es cmd payapp --es text com.google.android.deskclock >/dev/null
