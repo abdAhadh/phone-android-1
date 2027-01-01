@@ -67,6 +67,19 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         tick.intValue++
         Server.warm(this)
+        askNoticesOnce()
+    }
+
+    /**
+     * Once setup is done, Pilot asks once to show notices (Android 13 and later): it's how the person hears that Pilot
+     * turned itself off for a payment app, since Android drops a toast from an app that isn't in front. Test builds
+     * skip the question; the tests grant it themselves.
+     */
+    private fun askNoticesOnce() {
+        if (android.os.Build.VERSION.SDK_INT < 33 || Tests.on() || Prefs.askedNotices(this) || !Prefs.setupDone(this)) return
+        if (Notice.allowed(this)) return
+        Prefs.setAskedNotices(this)
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7)
     }
 
 }

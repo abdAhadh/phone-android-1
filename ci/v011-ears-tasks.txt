@@ -1,0 +1,11 @@
+# v0.11 step 4: the ears (gemini live 1 through the server) inside pilot
+@tapvoicefile Set an alarm for 6:45 AM => Done: .*6:45 && TEST ears request
+@tapvoicefile Set an alarm for 7 AM, no wait, make it 8 AM => Done: .*8:00 && TEST ears request
+@midclip => Done: mid-sentence clip recorded && TEST timing first action && TEST bubble shows the final words && TEST timing task done && TEST ears request
+@background => Done: background test finished && TEST ears request.*[Cc]alculator && !TEST ears request.*[Ww]eather && !You said( meanwhile)?: [Aa]nd then the weather
+@softfollow => Done: soft follow-up test finished && TEST ears request.*[Tt]imer
+@sayyes Send the text happy new year to 5554 => Done: .*(Sent|sent) && (Ears: the user agreed|read as yes)
+@earsoff => Done: ears off
+@tapvoicefile Open the clock app => Done: .*[Cc]lock && !TEST ears request
+@earson => Done: ears on
+@earslong => Done: long session test finished && TEST ears moved to a new session && TEST ears request.*[Cc]lock && TEST ears request.*[Cc]alendar && !TEST ears lost

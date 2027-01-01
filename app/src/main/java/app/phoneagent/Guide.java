@@ -15,11 +15,8 @@ final class Guide {
 
     /** point_at: circles the next thing to tap and waits until the person acts (a scroll alone is not an answer). */
     static String pointAt(Agent agent, AgentService svc, Session session, JSONObject in, ScreenState screen) throws Exception {
-        if (!session.guideOnly && !agent.guideAsked()) {
-            android.util.Log.i("PhoneAgent", "TEST point_at refused: not a how-to request");
-            return "Not run: the user asked you to do this, not to be shown how. Do it yourself with tap and the other actions, "
-                    + "all the way to the result.";
-        }
+        // The AI judged that they asked to be shown how: from here on in this task they do the taps, Pilot points.
+        agent.guiding = true;
         if (in.optInt("element_id", -1) <= 0 && screen.toScreenY(in.optInt("y")) < screen.screenH * 0.05) {
             return "Not run: that is the status bar. Point only at something in an app; use open_settings to get to a setting.";
         }
