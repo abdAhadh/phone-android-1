@@ -82,15 +82,16 @@ import kotlinx.coroutines.delay
  * done by Pilot itself after it says hi on the dot, so it isn't a screen here. Each step moves on by itself once
  * Android reports it's on (the redesign spec, section 5).
  */
-enum class Step { Welcome, Restricted, Access, Mic }
+enum class Step { Welcome, Restricted, Access, Shortcut, Mic }
 
 private val needsRestricted = Build.VERSION.SDK_INT >= 33
-private val TOTAL = if (needsRestricted) 3 else 2
+private val TOTAL = if (needsRestricted) 4 else 3
 private fun number(s: Step) = when (s) {
     Step.Welcome -> 0
     Step.Restricted -> 1
     Step.Access -> if (needsRestricted) 2 else 1
-    Step.Mic -> if (needsRestricted) 3 else 2
+    Step.Shortcut -> if (needsRestricted) 3 else 2
+    Step.Mic -> if (needsRestricted) 4 else 3
 }
 
 /** One setup step per screen. Each step checks itself when the person comes back from Android's settings. */
@@ -104,14 +105,16 @@ fun Onboarding(start: Step, tick: Int, onDone: () -> Unit) {
         when (step) {
             Step.Welcome -> step = if (needsRestricted && !Setup.accessibilityOn(ctx)) Step.Restricted else Step.Access
             Step.Restricted -> step = Step.Access
-            Step.Access -> step = Step.Mic
+            Step.Access -> step = if (BackOn.shortcut(ctx) == BackOn.NONE) Step.Shortcut else Step.Mic
+            Step.Shortcut -> step = Step.Mic
             else -> onDone()   // after the mic, home: I say hi from the dot and offer the side button there
         }
     }
     val back: () -> Unit = {
         step = when (step) {
             Step.Access -> if (needsRestricted) Step.Restricted else Step.Welcome
-            Step.Mic -> Step.Access
+            Step.Shortcut -> Step.Access
+            Step.Mic -> if (BackOn.shortcut(ctx) == BackOn.NONE) Step.Shortcut else Step.Access
             else -> Step.Welcome
         }
     }
@@ -128,6 +131,7 @@ fun Onboarding(start: Step, tick: Int, onDone: () -> Unit) {
                 Step.Welcome -> Welcome(next)
                 Step.Restricted -> RestrictedStep(tick, next, back)
                 Step.Access -> AccessStep(tick, next, back)
+                Step.Shortcut -> ShortcutStep(tick, next, back)
                 else -> MicStep(tick, next, back)
             }
         }
@@ -141,6 +145,7 @@ fun Onboarding(start: Step, tick: Int, onDone: () -> Unit) {
 private fun SetupPage(
     index: Int, onBack: () -> Unit, icon: Int, title: String, lead: String, chips: List<Pair<Int, String>>,
     previewHeight: Int, preview: @Composable BoxScope.() -> Unit, steps: List<String>, note: String? = null,
+    stepsLabel: String = "how to turn me on",
     buttons: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize().systemBarsPadding()) {
@@ -186,7 +191,7 @@ private fun SetupPage(
             Spacer(Modifier.height(14.dp))
             PhonePreview(previewHeight, preview)
             Spacer(Modifier.height(36.dp))
-            Text("how to turn me on", style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
+            Text(stepsLabel, style = MaterialTheme.typography.bodySmall, color = Brand.Ink3)
             Spacer(Modifier.height(12.dp))
             Stepper(steps)
             if (note != null) {
@@ -330,6 +335,26 @@ private fun BoxScope.AppInfoPreview() {
     TapRing(Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 52.dp))
 }
 
+/** Android's accessibility page for Pilot, "Use Pilot" on and "Pilot shortcut" ringed. */
+@Composable
+private fun BoxScope.ShortcutPreview() {
+    Column(Modifier.fillMaxSize().padding(top = 30.dp)) {
+        Text("←", style = aText(14), color = AndroidInk, modifier = Modifier.padding(horizontal = 14.dp))
+        Spacer(Modifier.height(8.dp))
+        Text("pilot", style = aText(20), color = AndroidInk, modifier = Modifier.padding(horizontal = 14.dp))
+        Spacer(Modifier.height(12.dp))
+        Column(Modifier.padding(horizontal = 10.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White)) {
+            ARow("use pilot", trailing = { AToggle(true) })
+        }
+        Spacer(Modifier.height(6.dp))
+        Column(Modifier.padding(horizontal = 10.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White)) {
+            ARow("pilot shortcut", "hold volume keys", trailing = { AToggle(true) })
+            ARow("settings")
+        }
+    }
+    TapRing(Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 128.dp))
+}
+
 /** Android's accessibility page for Pilot, "Use Pilot" switched on and ringed. */
 @Composable
 private fun BoxScope.AccessibilityPreview() {
@@ -425,6 +450,34 @@ private fun AccessStep(tick: Int, next: () -> Unit, back: () -> Unit) {
         note = if (tried && needsRestricted && Setup.restricted(ctx)) "the switch is gray? go back one step and allow restricted settings first." else null,
     ) {
         BigButton("open settings", { tried = true; Setup.openAccessibility(ctx) })
+    }
+}
+
+/**
+ * Pilot turns itself off when a payment app opens (google pay refuses to pay while an app like it is on), and only the
+ * person can turn it back on. Android's accessibility shortcut, set once here, makes that one press with no settings
+ * page and no question (checked on Android 14, 15 and 16 test phones). Pilot can't open the shortcut's own page, so
+ * this opens the accessibility list; it moves on by itself once Android shows the shortcut is set. Skippable.
+ */
+@Composable
+private fun ShortcutStep(tick: Int, next: () -> Unit, back: () -> Unit) {
+    val ctx = LocalContext.current
+    var set by remember { mutableStateOf(BackOn.shortcut(ctx) != BackOn.NONE) }
+    LaunchedEffect(tick) { while (true) { set = BackOn.shortcut(ctx) != BackOn.NONE; if (set) break; delay(500) } }
+    LaunchedEffect(set) { if (set) { AgentLog.add("TEST setup: shortcut set (" + BackOn.shortcut(ctx) + ")"); delay(300); next() } }
+    SetupPage(
+        number(Step.Shortcut), back, R.drawable.g_tap,
+        "one press brings me back",
+        "i switch myself off when you open a payment app, so your payment goes through. with this shortcut, one press turns me back on after you pay.",
+        emptyList(), 200, { ShortcutPreview() },
+        if (BackOn.samsung()) listOf("tap **open settings**", "tap **pilot**", "turn on **pilot shortcut**", "pick the keys you want to press")
+        else listOf("tap **open settings**", "tap **pilot**", "tap **pilot shortcut**", "pick **volume keys**"),
+        note = if (BackOn.samsung()) "after you pay, press those keys and i'm back. wait until you're done paying."
+               else "after you pay, hold both volume keys and i'm back. wait until you're done paying.",
+        stepsLabel = "how to set it",
+    ) {
+        BigButton("open settings", { AgentLog.add("TEST setup: opened settings for the shortcut"); Setup.openAccessibility(ctx) })
+        QuietButton("skip for now") { AgentLog.add("TEST setup: shortcut skipped"); next() }
     }
 }
 
