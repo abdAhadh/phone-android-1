@@ -102,7 +102,8 @@ final class Server {
             Account.addUser(c, h);
             Http.Result r = Http.send("POST", base(c) + "/api/v1/voice/token", h,
                     new JSONObject().put("vocabulary", vocabulary == null ? new JSONArray() : vocabulary)
-                            .put("languages", LiveTranscriber.skipLanguages ? new JSONArray() : spokenLanguages()).toString(), 15000);
+                            .put("languages", LiveTranscriber.skipLanguages ? new JSONArray() : spokenLanguages())
+                            .put("mode", LiveTranscriber.testMode == null ? "" : LiveTranscriber.testMode).toString(), 15000);
             if (r.code == 401) { if (signinRefused(c, r)) continue; forgetToken(c); continue; }
             if (r.code != 200) throw new Exception(errorText(r, "Voice is unavailable right now"));
             return new JSONObject(r.body);

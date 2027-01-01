@@ -59,6 +59,10 @@ public class AgentService extends AccessibilityService {
         instance = this;
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         AgentLog.add("Accessibility access is on.");
+        // Turned on while a payment app is on screen: no new window event will come, so look once now, before
+        // the dot goes up (a dot over a payment app is one more thing such apps stop a payment for).
+        String pay = paymentAppOnScreen();
+        if (pay != null) { stepAsideFor(pay, "on screen when turned on"); return; }
         main.post(new Runnable() { @Override public void run() { ensureChat(); } });
         main.postDelayed(aloneCheck, 1000);
         Server.warm(this);
@@ -160,8 +164,8 @@ public class AgentService extends AccessibilityService {
     /** Test hook: the same as a quick tap on the dot. */
     void testTapDot() { main.post(new Runnable() { @Override public void run() { if (voice != null) voice.tapForTest(); } }); }
 
-    void simulateVoiceFile(final String path) {
-        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path); } });
+    void simulateVoiceFile(final String path, final boolean tap) {
+        main.post(new Runnable() { @Override public void run() { if (voice != null) voice.simulateFile(path, tap); } });
     }
 
     /** Test hook: a tap-to-talk session fed with revised transcripts, frames split by " / ". */
@@ -179,10 +183,18 @@ public class AgentService extends AccessibilityService {
         // Guide mode waits for the person to act in the app (not in Pilot's own windows), and the load waits
         // count only the app's events: Pilot's own bubble changing ("Thinking…") isn't the page loading.
         CharSequence pkg = event.getPackageName();
+        // A payment app on screen. Any event of its counts, not only a new window: Android holds back one event
+        // of each kind for 200 ms and a newer one of that kind (Pilot's own bubble, the system's) replaces it,
+        // so the payment app's "new window" may never arrive; its redraw events always do. Events from a second
+        // window (split screen, pop-up view) count the same way. A payment app's home screen widget also sends
+        // events under its name, so anything but a new window is checked against the windows on screen.
+        if (pkg != null && !steppingAside && PaymentApps.blocksAccessibility(pkg.toString()) && Prefs.offForPayments(this)
+                && (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || paymentAppOnScreen() != null)) {
+            stepAsideFor(pkg.toString(), "event " + AccessibilityEvent.eventTypeToString(event.getEventType()));
+            return;
+        }
         if (pkg != null && getPackageName().contentEquals(pkg)) return;
         lastEventAt = System.currentTimeMillis();
-        if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && pkg != null
-                && PaymentApps.blocksAccessibility(pkg.toString()) && Prefs.offForPayments(this)) { stepAsideFor(pkg.toString()); return; }
         // Setup may have finished while this service was being bound again: the tutorial shows once the dot is up.
         if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && voice != null
                 && lastEventAt - tutorialCheckAt > 1000) { tutorialCheckAt = lastEventAt; voice.maybeTutorial(); }
@@ -221,6 +233,7 @@ public class AgentService extends AccessibilityService {
 
     @Override
     public boolean onUnbind(Intent intent) {
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST service unbound");
         stopTask("Accessibility access was turned off.");
         removeDot();
         removeChat();
@@ -327,7 +340,14 @@ public class AgentService extends AccessibilityService {
     }
 
     void chatLive(final String words) {
-        main.post(new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setLive(words); } });
+        Runnable r = new Runnable() { @Override public void run() { ensureChat(); if (chat != null) chat.setLive(words); } };
+        // Already on the main thread (the words come from the voice listener there): show them now rather than queue
+        // them behind the next frames (Jan 1 trace: each queued hop waited up to 0.5 s behind drawing on the test phone).
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) r.run(); else main.post(r);
+    }
+    /** The final words of a spoken request, shown in place of the last live words. */
+    void chatHandedOver(final String words) {
+        main.post(new Runnable() { @Override public void run() { if (chat != null) chat.handedOver(words); } });
     }
 
     /** A short hint in the chat, cleared after ms. */
@@ -336,8 +356,7 @@ public class AgentService extends AccessibilityService {
             @Override public void run() {
                 ensureChat();
                 if (chat == null) return;
-                chat.note(text);
-                main.postDelayed(new Runnable() { @Override public void run() { if (chat != null) chat.clearNote(); } }, ms);
+                chat.note(text, ms);   // the bubble keeps its time (it pauses while the dot is dragged)
             }
         });
     }
@@ -548,7 +567,7 @@ public class AgentService extends AccessibilityService {
     }
 
     /**
-     * The person tapped the dot to stop. They see "Stopped" at once; the run is broken off behind it (the request in
+     * The person tapped the dot to stop. They see "stopped. tap me again if you need me." at once; the run is broken off behind it (the request in
      * flight is cancelled and no further action is taken).
      */
     /** Test hook: shows the face in one look (idle, listening, working, done) without a task. */
@@ -566,11 +585,15 @@ public class AgentService extends AccessibilityService {
         main.post(new Runnable() { @Override public void run() { if (voice != null) voice.testLook(look); } });
     }
 
+    /** What the bubble says when a task was stopped (his words, after v0.9). */
+    static final String STOPPED = "stopped. tap me again if you need me.";
+
     void stopByUser() {
         if (!isRunning()) return;
         userStopped = true;
         stopTask("you tapped the dot.");
-        session().add(Session.Msg.AGENT, "Stopped.", null);
+        session().add(Session.Msg.AGENT, STOPPED, null);
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST stop message: " + STOPPED);
         main.post(new Runnable() {
             @Override public void run() {
                 if (guide != null) guide.clear();
@@ -584,7 +607,7 @@ public class AgentService extends AccessibilityService {
         final String message = plain(raw);
         AssistActivity.release();   // called up on the lock screen: done with it
         if (!userStopped && !(stopped && message.startsWith("Stopped"))) session().add(Session.Msg.AGENT, message, null);
-        else if (!userStopped) session().add(Session.Msg.AGENT, "Stopped.", null);
+        else if (!userStopped) session().add(Session.Msg.AGENT, STOPPED, null);
         final boolean well = ok && !stopped && !userStopped;
         main.post(new Runnable() {
             @Override public void run() {
@@ -713,22 +736,63 @@ public class AgentService extends AccessibilityService {
 
     // ---------------------------------------------------------------- payment apps
 
-    private boolean steppingAside;
+    private volatile boolean steppingAside;
+
+    /** A payment app in any app window on screen (split screen and pop-up view count), or null. Reads only each window's app name. */
+    private String paymentAppOnScreen() {
+        if (!Prefs.offForPayments(this)) return null;
+        try {
+            for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
+                if (w.getType() != android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION) continue;
+                AccessibilityNodeInfo r = w.getRoot();
+                CharSequence p = r == null ? null : r.getPackageName();
+                if (p != null && PaymentApps.blocksAccessibility(p.toString())) return p.toString();
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    private void sayTurnedOff(final String name) {
+        final android.content.Context app = getApplicationContext();
+        Runnable r = new Runnable() { @Override public void run() {
+            android.widget.Toast.makeText(app, Style.low("I turned myself off so " + name
+                    + " can take your payment. Turn me back on with your accessibility shortcut, or in my app."), android.widget.Toast.LENGTH_LONG).show();
+        } };
+        if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else main.post(r);
+        // Android drops the toast when Pilot isn't the app in front (most of the time here), so a notice goes out too.
+        Notice.paymentOff(app, name);
+    }
+
     /**
      * UPI apps such as Google Pay refuse to take a payment while an app like Pilot has accessibility turned on.
      * Pilot doesn't try to hide from that check: it turns its own service off, so the payment goes through, and says
-     * how to turn it back on (the accessibility shortcut, if they set one up, is one press).
+     * how to turn it back on (the accessibility shortcut, if they set one up, is one press). It turns off in the
+     * same call that saw the app: the app may look for Pilot as soon as it opens.
      */
-    private void stepAsideFor(String pkg) {
-        if (steppingAside) return;
-        steppingAside = true;
-        AgentLog.add("Turning Pilot off so " + PaymentApps.name(pkg) + " can take your payment");
+    private void stepAsideFor(String pkg, String why) {
+        synchronized (this) { if (steppingAside) return; steppingAside = true; }
+        AgentLog.add("Turning Pilot off so " + PaymentApps.name(pkg) + " can take your payment (" + why + ")");
+        disableSelf();
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST pay disableSelf returned");
+        sayTurnedOff(PaymentApps.name(pkg));
         stopByUser();
-        main.post(new Runnable() { @Override public void run() {
-            android.widget.Toast.makeText(AgentService.this, Style.low("I turned myself off so " + PaymentApps.name(pkg)
-                    + " can take your payment. Turn me back on with your accessibility shortcut, or in my app."), android.widget.Toast.LENGTH_LONG).show();
-        } });
-        main.postDelayed(new Runnable() { @Override public void run() { disableSelf(); } }, 400);
+    }
+
+    /**
+     * Pilot itself is asked to open a payment app: it is off before that app can look. The app is started and, in
+     * the same call, Pilot turns itself off (the start has to come first: once off, Android may not let Pilot
+     * open anything).
+     */
+    String openPaymentApp(String pkg, String label, Intent launch) {
+        synchronized (this) { if (steppingAside) return "Pilot is turning itself off for a payment app."; steppingAside = true; }
+        AgentLog.add("Opening " + label + " and turning Pilot off first so it can take your payment");
+        try { startActivity(launch); }
+        catch (Exception e) { steppingAside = false; return "Could not open " + label + ": " + e.getMessage(); }
+        disableSelf();
+        if (Tests.on()) android.util.Log.i("PhoneAgent", "TEST pay disableSelf returned");
+        sayTurnedOff(PaymentApps.name(pkg));
+        stopByUser();
+        return "Opened " + label + ". Pilot has turned itself off so " + label + " can take the payment, and can do nothing more until they turn it back on.";
     }
 
     // ---------------------------------------------------------------- helpers
