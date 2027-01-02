@@ -20,9 +20,11 @@ public final class PilotTile extends TileService {
         AgentLog.add("Quick Settings tile: Pilot called up");
         if (s == null) {
             // Screen access is off: open Pilot to fix it.
-            android.content.Intent i = new android.content.Intent(this, MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            // Off for a payment app: straight to Pilot's switch, as the notice does. Otherwise Pilot's own setup.
+            Class<?> to = Prefs.steppedAside(this) ? BackOnActivity.class : MainActivity.class;
+            android.content.Intent i = new android.content.Intent(this, to).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
             if (android.os.Build.VERSION.SDK_INT >= 34) {
-                startActivityAndCollapse(android.app.PendingIntent.getActivity(this, 0, i, android.app.PendingIntent.FLAG_IMMUTABLE));
+                startActivityAndCollapse(android.app.PendingIntent.getActivity(this, 0, i, android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT));
             } else {
                 startActivityAndCollapse(i);
             }
