@@ -37,18 +37,24 @@ object Setup {
         }
     }
 
-    /** Opens Pilot's own switch in accessibility settings, or the accessibility list if a phone lacks that page. */
+    /**
+     * Opens Pilot's own switch in accessibility settings, or the accessibility list where that page isn't open to
+     * apps (stock Android 14 to 16 keep it behind a permission only the system holds, so there it is the list).
+     */
     fun openAccessibility(c: Context) {
         val cn = ComponentName(c, AgentService::class.java).flattenToString()
+        // A fresh Settings screen each time: if Settings was left open on another page, Android would otherwise
+        // bring that page forward as it was (seen on Android 15 and 16 test phones), not the accessibility page.
+        val fresh = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
             .putExtra(Intent.EXTRA_COMPONENT_NAME, cn)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .addFlags(fresh)
         if (tryStart(c, details)) return
         val bundle = android.os.Bundle().apply { putString(":settings:fragment_args_key", cn) }
         val list = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
             .putExtra(":settings:fragment_args_key", cn)
             .putExtra(":settings:show_fragment_args", bundle)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .addFlags(fresh)
         tryStart(c, list)
     }
 
