@@ -48,6 +48,30 @@ final class SendGuard {
     }
 
     /**
+     * Where this text went already in this task when the chat here can't be told apart from it: this screen shows no
+     * chat title, or the send was recorded with none, in the same app. Returns that chat's title ("" if it had none),
+     * or null. A screen read while the app redraws after Send can miss the title (Jan 2: Messages showed no top bar
+     * 5 s after a send, the AI typed the same text again, and it went twice).
+     */
+    String unclearChatMatch(String chat, String text) {
+        String t = norm(text);
+        if (t.length() <= 3) return null;
+        String c = chat == null ? "" : chat;
+        boolean untitled = title(c).isEmpty();
+        for (Map.Entry<String, Set<String>> e : sent.entrySet()) {
+            String k = e.getKey();
+            if (k.equals(c) || !app(k).equals(app(c)) || !e.getValue().contains(t)) continue;
+            if (untitled || title(k).isEmpty()) return title(k);
+        }
+        return null;
+    }
+
+    private static String title(String chat) {
+        int i = chat.indexOf('|');
+        return i < 0 ? "" : chat.substring(i + 1).trim();
+    }
+
+    /**
      * True if this text was already sent somewhere in this task and the screen shows it outside the text box, as a
      * message in the conversation. That catches a second send to the same person even when the chat's title was
      * read differently the second time (a screen read can pick up "Make a call" instead of the name).

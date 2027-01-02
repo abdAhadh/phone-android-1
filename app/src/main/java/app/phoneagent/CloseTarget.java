@@ -46,8 +46,7 @@ final class CloseTarget {
     }
     void show() {
         if (shown) return;
-        DisplayMetrics dm = new DisplayMetrics();
-        wm.getDefaultDisplay().getRealMetrics(dm);
+        DisplayMetrics dm = Screen.real(v.getContext(), wm);
         int size = (int) (88 * dm.density);
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(size, size,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
