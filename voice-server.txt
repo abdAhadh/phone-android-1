@@ -1,0 +1,24 @@
+register 200 968 ms
+ai step 200 3623 ms {"candidates":[{"content":{"role":"model","parts":[{"text":"OK"}]},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":13,"candidatesTokenCount":5,"thou
+voice token 200 1301 ms {"token":"(hidden)","model":"models/gemini-3.5-transcribe-live","config":{"responseModalities":["TEXT"],"inputAudioTranscription":{"languageCodes":[],"mode":"SMART","customVocabulary":["Clock","Chrome","YouTube"]},"realtimeInputConfig":{"automaticActivityDetection":{"disabled":true}}},"expires_at":1798853717600,"urls":["wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained","wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained"]}
+{
+ "url": "v1beta.GenerativeService.BidiGenerateContentConstrained",
+ "events": [
+  "open 81",
+  "setupComplete 223",
+  "interim 1410 \"Open the\"",
+  "interim 1902 \"Open the Clock app.\"",
+  "interim 2379 \"Open the Clock app\"",
+  "interim 2831 \"Open the Clock app and set a\"",
+  "interim 3309 \"Open the Clock app and set a timer for\"",
+  "interim 3832 \"Open the Clock app and set a timer for two\"",
+  "interim 4326 \"Open the Clock app and set a timer for 2 minutes.\"",
+  "audio sent 4432",
+  "final 4643 \"Open the Clock app and set a timer for two minutes.\"",
+  "turn/generation complete 4643"
+ ],
+ "finals": "Open the Clock app and set a timer for two minutes.",
+ "interim": "Open the Clock app and set a timer for 2 minutes.",
+ "why": "timeout after end"
+}
+HEARD: Open the Clock app and set a timer for two minutes. | EXPECTED: Open the Clock app and set a timer for two minutes
