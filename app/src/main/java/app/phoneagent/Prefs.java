@@ -52,6 +52,13 @@ public final class Prefs {
 
     // ---- v0.5
 
+    /** Pilot turned itself off for a payment app and isn't back on yet: the tile and side button lead to its switch. */
+    public static boolean steppedAside(Context c) { return p(c).getBoolean("stepped_aside", false); }
+    public static void setSteppedAside(Context c, boolean v) { p(c).edit().putBoolean("stepped_aside", v).apply(); }
+    /** The notice has once offered the shortcut to someone who had none (it offers it the first time only). */
+    public static boolean shortcutOffered(Context c) { return p(c).getBoolean("shortcut_offered", false); }
+    public static void setShortcutOffered(Context c) { p(c).edit().putBoolean("shortcut_offered", true).apply(); }
+
     // ---- Test hooks (set only by TestReceiver): a gateway model for the server to use, and saving each AI step
     public static String serverModel(Context c) { return p(c).getString("server_model", ""); }
     public static void setServerModel(Context c, String v) { p(c).edit().putString("server_model", v == null ? "" : v.trim()).apply(); }
@@ -81,6 +88,12 @@ public final class Prefs {
     public static String setupStep(Context c) { return p(c).getString("setup_step", "Welcome"); }
     public static void setSetupStep(Context c, String v) { p(c).edit().putString("setup_step", v).apply(); }
     public static boolean setupDone(Context c) { return p(c).getBoolean("setup_done", false); }
+    /** v0.11: the ears (one voice AI that hears every request) are on. Tests turn them off to check the fallback. */
+    public static boolean ears(Context c) { return p(c).getBoolean("ears", true); }
+    public static void setEars(Context c, boolean on) { p(c).edit().putBoolean("ears", on).apply(); }
+    /** Pilot asked once for permission to show notices (Android 13 and later). */
+    public static boolean askedNotices(Context c) { return p(c).getBoolean("asked_notices", false); }
+    public static void setAskedNotices(Context c) { p(c).edit().putBoolean("asked_notices", true).apply(); }
     public static void setSetupDone(Context c, boolean b) {
         p(c).edit().putBoolean("setup_done", b).apply();
         AgentService s = AgentService.get();
