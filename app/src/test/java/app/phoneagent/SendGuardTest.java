@@ -2,6 +2,8 @@ package app.phoneagent;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
@@ -32,6 +34,18 @@ public class SendGuardTest {
         assertFalse(g.shownAfterSend("hello there", java.util.Arrays.asList("hello there")));   // never sent
         g.noteSent("messaging|New conversation", "5554");
         assertFalse(g.shownAfterSend("5554", java.util.Arrays.asList("5554")));   // a number is a recipient
+    }
+
+    @Test public void aChatReadWithNoTitleIsFlaggedBeforeASecondSend() {
+        // Jan 2: 5 s after a send, Messages showed no top bar, the screen read found no title, and the text went twice.
+        SendGuard g = new SendGuard();
+        g.noteSent("messaging|5554", "second test");
+        assertEquals("5554", g.unclearChatMatch("messaging|", "second test"));
+        assertNull(g.unclearChatMatch("whatsapp|", "second test"));   // another app
+        assertNull(g.unclearChatMatch("messaging|5556", "second test"));   // another chat, titled: fine to send
+        assertFalse(g.alreadySent("messaging|", "second test"));   // not a sure match, so not refused as one
+        g.noteSent("messaging|", "happy new year");
+        assertEquals("", g.unclearChatMatch("messaging|5556", "happy new year"));
     }
 
     @Test public void sameTextCanGoToTwoChatsButNotTwiceToOne() {
