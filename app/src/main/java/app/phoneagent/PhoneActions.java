@@ -247,6 +247,8 @@ final class PhoneActions {
         Intent launch = svc.getPackageManager().getLaunchIntentForPackage(best[1]);
         if (launch == null) return "Could not open " + best[0] + ".";
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        // A payment app looks for apps like Pilot as it opens: Pilot is off before it can look.
+        if (PaymentApps.blocksAccessibility(best[1]) && Prefs.offForPayments(svc)) return svc.openPaymentApp(best[1], best[0], launch);
         try {
             svc.startActivity(launch);
             return "Opened " + best[0] + ".";
@@ -288,8 +290,7 @@ final class PhoneActions {
             if (!now.isEmpty() && !now.equals(fromPkg) && !now.equals(svc.getPackageName())) { moved = true; break; }
             AgentService.sleep(100);
         }
-        long left = Math.max(800, maxMs - (System.currentTimeMillis() - start));
-        svc.waitForIdle(Math.min(left, 2000), 400);
+        // The caller waits for the new screen to settle (ScreenReader.settle): no set wait here.
         AgentLog.add("Timing: " + (moved ? "new app in front after " : "same app, waited ") + (System.currentTimeMillis() - start) + " ms");
     }
 
