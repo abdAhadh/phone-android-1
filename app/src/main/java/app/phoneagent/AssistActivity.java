@@ -44,7 +44,9 @@ public class AssistActivity extends Activity {
         AgentLog.add("Side button: Pilot called up" + (locked ? " on the lock screen" : ""));
         AgentService s = AgentService.get();
         if (s == null) {
-            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            // Off for a payment app: straight to Pilot's switch, as the notice does. Otherwise Pilot's own setup.
+            startActivity(new Intent(this, Prefs.steppedAside(this) ? BackOnActivity.class : MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             finish();
             return;
         }

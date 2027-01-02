@@ -218,6 +218,18 @@ final class Actions {
             if (guard.alreadySent(chat, t) || guard.shownAfterSend(t, screen.shownTexts()))
                 return "Not typed: you already sent this exact text to this chat in this task. An empty message box after Send "
                         + "means it went. Look for it in the chat in the screenshot; don't send it twice.";
+            // This screen doesn't show which chat it is, and the same text already went in this app: the app may still be
+            // redrawing after Send. Checked again after a wait; the third time it goes ahead, as the AI judged.
+            String maybe = guard.unclearChatMatch(chat, t);
+            if (maybe != null && unclearRefusals < 2) {
+                unclearRefusals++;
+                AgentLog.add("  (Not typed: the chat here has no name on screen, and this text already went" + (maybe.isEmpty() ? "" : " to " + maybe) + ")");
+                return "Not typed yet: this screen doesn't show which chat it is, and you already sent this exact text"
+                        + (maybe.isEmpty() ? "" : " to " + maybe) + " in this task. An app can take a few seconds to show a sent "
+                        + "message. Wait a moment and look again: if this is the same chat, the text went and you're done with it; "
+                        + "if it's a different chat, type it again once its name shows.";
+            }
+            unclearRefusals = 0;
             boolean ok = svc.setText(node, t);
             if (!ok) return "Could not type into that field.";
             guard.clearSpot();   // new text typed: a fresh send is fine
@@ -283,9 +295,9 @@ final class Actions {
         if ("open_app".equals(name)) {
             return svc.openApp(in.getString("app_name"));
         }
-        if ("wait".equals(name) && agent.speaking() && svc.waitForChange(400, agent) == false) {
-            return "Waiting for more of the user's words.";
-        }
+        // While they talk, wait returns at once: the agent itself waits for their next words and looks again then
+        // (Dec 31 speed test: waiting here for the screen cost 4 s while the app's name had already been said).
+        if ("wait".equals(name) && agent.speaking()) return "Waiting for more of the user's words.";
         if ("wait".equals(name)) {
             // Waits only as long as it takes for the screen to change, up to the asked time (at most 6 s).
             double sec = Math.max(0.5, Math.min(6, in.optDouble("seconds", 2)));
@@ -331,6 +343,7 @@ final class Actions {
     /** Double-send guard, per chat (the same words may go to two people). */
     private final SendGuard guard = new SendGuard();
     private String lastTyped, lastTypedChat;
+    private int unclearRefusals;
     /** Words typed into a field with no Send (button or Enter) after them yet. */
     private String unsent;
     /** Text typed after the last Send, or null. From a v0.7.3 test: Pilot typed the text after tapping Send and still said "Sent". */
