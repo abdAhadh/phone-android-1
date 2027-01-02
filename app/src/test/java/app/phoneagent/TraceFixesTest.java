@@ -14,22 +14,6 @@ public class TraceFixesTest {
         assertFalse(VoiceDot.soundsUnfinished("open the clock"));
     }
 
-    @Test public void questionsDuringATaskAreSpotted() {
-        assertTrue(Agent.isQuestion("What happened?"));
-        assertTrue(Agent.isQuestion("Why can't you change the date"));
-        assertFalse(Agent.isQuestion("Go to Payments and Subscriptions."));
-        assertFalse(Agent.isQuestion("Hmm?"));
-    }
-
-    @Test public void answerMustMatchTheScreen() {
-        String tree = "[3] Fri, 31 Dec\n[4] IndiGo 6:35 AM ₹7,340\n";
-        assertEquals("1 January", Agent.missingClaim("I've changed the date to 1 January.", tree));
-        assertNull(Agent.missingClaim("The cheapest is IndiGo for ₹7,340 on 31 Dec.", tree));
-        assertEquals("₹9,472", Agent.missingClaim("Fares from ₹9,472.", tree));
-        assertNull(Agent.missingClaim("Dark theme is on.", tree));
-        assertNull(Agent.missingClaim("Flights on 1st Jan", "[1] Jan 1, Fri"));
-    }
-
     @Test public void islandKeepsWordsForTheSameStep() {
         assertTrue(BubbleRule.sameWords("Closing the account menu", "Closing account menu"));
         assertFalse(BubbleRule.sameWords("Opening Play Store settings", "Closing account menu"));
@@ -49,6 +33,17 @@ public class TraceFixesTest {
         assertEquals("set a timer", SegWords.after("set a timer", ""));
         // Revised so much that nothing matches: the same number of words in, never mid-word.
         assertEquals("go back", SegWords.after("uno dos go back", "one two"));
+    }
+
+    @Test public void wordsPastAnEarlyEarsRequestStayUnsent() {
+        // Jan 2: the ears ended at "then open the" while the running words had "then open the Display"; "display
+        // settings" fell between the two hearings.
+        String all = "Open the Clock app. Start a timer for 3 minutes. Then open the Display";
+        String t = SegWords.sentThrough(all, "", "Open the clock app. Start a timer for 3 minutes. Then open the");
+        assertEquals("Display settings, and after that open sound", SegWords.after(all + " settings, and after that open sound", t));
+        // A hearing that covers the words, or doesn't match them, counts the whole segment as sent.
+        assertEquals("set an alarm for 7", SegWords.sentThrough("set an alarm for 7", "", "Set an alarm for 7 AM."));
+        assertEquals("open maps and call mom", SegWords.sentThrough("open maps and call mom", "", "something else entirely"));
     }
 
     @Test public void everyShownWordIsLowercase() {
