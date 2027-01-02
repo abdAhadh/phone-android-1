@@ -1,0 +1,185 @@
+android 14 sdk 34
+navigation: [ ] com.android.internal.systemui.navbar.gestural_wide_back [ ] com.android.internal.systemui.navbar.threebutton [ ] com.android.internal.systemui.navbar.twobutton [ ] com.android.internal.systemui.navbar.gestural_extra_wide_back [ ] com.android.internal.systemui.navbar.transparent [x] com.android.internal.systemui.navbar.gestural [ ] com.android.internal.systemui.navbar.gestural_narrow_back 
+== 0. before anything is set
+  accessibility_shortcut_target_service = 
+  accessibility_button_targets = null
+  accessibility_button_mode = 1
+  accessibility_shortcut_dialog_shown = null
+  enabled_accessibility_services = app.phoneagent/app.phoneagent.AgentService
+  app reads: accessibility_shortcut_target_service= | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+== 1. pilot set as the volume-keys shortcut
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  shortcut target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  app reads (pilot off): accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  held both volume keys 3.6 s at home: pilot on = yes, ms from the start of the press to pilot's own 'on' line = 1360
+  on screen after the press:
+    TextView [com.google.android.apps.nexuslauncher] text='Sat, Jan 2' desc='Sat, Jan 2' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Gmail' desc='Gmail' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Photos' desc='Photos' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='YouTube' desc='YouTube' checked=false
+    View [com.google.android.apps.nexuslauncher] text='' desc='Home' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Phone' desc='Phone' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Messages' desc='Messages' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='Chrome' desc='Chrome' checked=false
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+    FrameLayout [com.google.android.apps.nexuslauncher] text='' desc='Search' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Google app' checked=false
+    ImageView [com.google.android.apps.nexuslauncher] text='' desc='Voice search' checked=false
+    ImageButton [com.google.android.apps.nexuslauncher] text='' desc='Google Lens' checked=false
+  4 s later, still at home, payment app in the background: pilot on = yes
+  pilot's notice after coming back: 0 notification(s)
+  the same press again while pilot is on: turned_off
+== 2. the shortcut pressed while the payment app is still in front
+  pilot turned itself off for the payment app
+  pilot seen on = no, and 5 s later pilot = off (off is right: the payment app is still showing)
+    01-02 07:22:19.779  3954  3954 I PhoneAgent: Accessibility access is on.
+    01-02 07:22:26.297  3954  3954 I PhoneAgent: Turning Pilot off so the payment app can take your payment (event TYPE_WINDOW_CONTENT_CHANGED)
+    01-02 07:22:28.763  3954  3954 I PhoneAgent: Accessibility access is on.
+    01-02 07:22:28.769  3954  3954 I PhoneAgent: Turning Pilot off so the payment app can take your payment (on screen when turned on)
+== 3. pilot set on the accessibility button (floating)
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=app.phoneagent/app.phoneagent.AgentService | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+  pilot turned itself off for the payment app
+  button target after pilot turned itself off = app.phoneagent/app.phoneagent.AgentService
+  on the home screen with pilot off:
+    TextView [com.google.android.apps.nexuslauncher] text='pilot' desc='Predicted app: pilot' checked=false
+UI hierchary dumped to: /sdcard/uiw.xml
+  floating button found at: 1016 1771 | pilot | 
+  tapped the floating accessibility button: pilot on = yes
+== 4. the settings way, through the same call pilot's 'fix it' button makes
+  pilot turned itself off for the payment app
+    android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS -> null
+    android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityDetailsSettingsActivity}
+  where 'fix it' lands:
+    FrameLayout [com.android.settings] text='' desc='Accessibility' checked=false
+    ImageButton [com.android.settings] text='' desc='Navigate up' checked=false
+    TextView [com.android.settings] text='Downloaded apps' desc='' checked=false
+    TextView [com.android.settings] text='pilot' desc='' checked=false
+    TextView [com.android.settings] text='Off' desc='' checked=false
+    TextView [com.android.settings] text='Screen reader' desc='' checked=false
+    TextView [com.android.settings] text='TalkBack' desc='' checked=false
+    TextView [com.android.settings] text='Off / Speak items on screen' desc='' checked=false
+    TextView [com.android.settings] text='Display' desc='' checked=false
+    TextView [com.android.settings] text='Display size and text' desc='' checked=false
+    TextView [com.android.settings] text='Color and motion' desc='' checked=false
+    TextView [com.android.settings] text='Magnification' desc='' checked=false
+    TextView [com.android.settings] text='Off' desc='' checked=false
+    TextView [com.android.settings] text='Select to Speak' desc='' checked=false
+    TextView [com.android.settings] text='Off / Hear selected text' desc='' checked=false
+    TextView [com.android.settings] text='Interaction controls' desc='' checked=false
+    TextView [com.android.settings] text='Accessibility Menu' desc='' checked=false
+    TextView [com.android.settings] text='Off / Control device via large menu' desc='' checked=false
+    TextView [com.android.settings] text='Vibration &amp; haptics' desc='' checked=false
+    TextView [com.android.settings] text='On' desc='' checked=false
+    01-02 07:23:14.496   545  2067 W ActivityTaskManager: Permission Denial: starting Intent { act=android.settings.ACCESSIBILITY_DETAILS_SETTINGS flg=0x10008000 cmp=com.android.settings/.Settings$AccessibilityDetailsSettingsActivity (has extras) } from ProcessRecord{6173f0a 3954:app.phoneagent/u0a192} (pid=3954, uid=10192) requires android.permission.OPEN_ACCESSIBILITY_DETAILS_SETTINGS
+  not pilot's own page: tapping pilot in the list
+tap 'pilot' at 240 487
+  pilot's page:
+    FrameLayout [com.android.settings] text='' desc='pilot' checked=false
+    ImageButton [com.android.settings] text='' desc='Navigate up' checked=false
+    TextView [com.android.settings] text='Use pilot' desc='' checked=false
+    Switch [com.android.settings] text='' desc='' checked=false
+    TextView [com.android.settings] text='Options' desc='' checked=false
+    TextView [com.android.settings] text='pilot shortcut' desc='' checked=false
+    TextView [com.android.settings] text='Hold volume keys' desc='' checked=false
+    Switch [com.android.settings] text='' desc='Shortcut settings' checked=true
+    TextView [com.android.settings] text='lets me see your screen and tap, type and swipe for you. i only act while a task you started is running. tap my floating dot to stop me any time.' desc='About pilot&#10;&#10;lets me see your screen and tap, type and swipe for you. i only act while a task you started is running. tap my floating dot to stop me any time.' checked=false
+tap 'use pilot' at 446 738
+  pilot on through settings = yes, taps in settings = 2 (today one on the notice and one on 'fix it' come before, and back after)
+tap 'pilot shortcut' at 219 1091
+  after tapping 'pilot shortcut': target = null | button = null
+    TextView [com.android.settings] text='pilot shortcut' desc='' checked=false
+    CheckBox [com.android.settings] text='Use accessibility gesture' desc='' checked=false
+    TextView [com.android.settings] text='Swipe up from the bottom of the screen with 2 fingers.&#10;&#10;To switch between features, swipe up with 2 fingers and hold.&#10;&#10;More options' desc='' checked=false
+    CheckBox [com.android.settings] text='Hold volume keys' desc='' checked=false
+    TextView [com.android.settings] text='Press &amp; hold both volume keys' desc='' checked=false
+    Button [com.android.settings] text='Cancel' desc='' checked=false
+    Button [com.android.settings] text='Save' desc='' checked=false
+tap 'volume keys' at 540 1443
+  after choosing volume keys:
+    TextView [com.android.settings] text='pilot shortcut' desc='' checked=false
+    CheckBox [com.android.settings] text='Use accessibility gesture' desc='' checked=false
+    TextView [com.android.settings] text='Swipe up from the bottom of the screen with 2 fingers.&#10;&#10;To switch between features, swipe up with 2 fingers and hold.&#10;&#10;More options' desc='' checked=false
+    CheckBox [com.android.settings] text='Hold volume keys' desc='' checked=true
+    TextView [com.android.settings] text='Press &amp; hold both volume keys' desc='' checked=false
+    Button [com.android.settings] text='Cancel' desc='' checked=false
+    Button [com.android.settings] text='Save' desc='' checked=false
+tap 'save' at 894 2185
+  after save: shortcut target = app.phoneagent/app.phoneagent.AgentService | button = null | dialog_shown = 1
+  the page now:
+    FrameLayout [com.android.settings] text='' desc='pilot' checked=false
+    ImageButton [com.android.settings] text='' desc='Navigate up' checked=false
+    TextView [com.android.settings] text='Use pilot' desc='' checked=false
+    Switch [com.android.settings] text='' desc='' checked=true
+    TextView [com.android.settings] text='Options' desc='' checked=false
+    TextView [com.android.settings] text='pilot shortcut' desc='' checked=false
+    TextView [com.android.settings] text='Hold volume keys' desc='' checked=false
+    Switch [com.android.settings] text='' desc='Shortcut settings' checked=true
+    TextView [com.android.settings] text='lets me see your screen and tap, type and swipe for you. i only act while a task you started is running. tap my floating dot to stop me any time.' desc='About pilot&#10;&#10;lets me see your screen and tap, type and swipe for you. i only act while a task you started is running. tap my floating dot to stop me any time.' checked=false
+  app reads: accessibility_shortcut_target_service=app.phoneagent/app.phoneagent.AgentService | accessibility_button_targets=null | accessibility_qs_targets=null | accessibility_button_mode=ERR SecurityException: Settings key: <accessibility_button_mode> is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable. | 
+== 5. a page an app may open to set its shortcut?
+    android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS -> ERR ActivityNotFoundException: No Activity found to handle Intent { act=android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS flg=0x10000000 (has extras) }
+    android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityDetailsSettingsActivity}
+  on screen:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+  focus:   mCurrentFocus=Window{425ce47 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+tap 'volume keys': not found (UI hierchary dumped to: /sdcard/ui.xml)
+  after tapping volume keys there:
+    View [app.phoneagent] text='' desc='hey, i’m pilot. just ask. i can do it in any app on your phone.' checked=false
+    TextView [app.phoneagent] text='use your phone by just talking.' desc='' checked=false
+    TextView [app.phoneagent] text='continue with google' desc='' checked=false
+    TextView [app.phoneagent] text='continue with email' desc='' checked=false
+    TextView [app.phoneagent] text='by continuing you agree to the terms and privacy policy' desc='' checked=false
+  shortcut target = null | button = null
+  after back: shortcut target = null | focus:   mCurrentFocus=Window{425ce47 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+    01-02 07:23:09.425  3954  3954 I PhoneAgent: TEST android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityDetailsSettingsActivity}
+    01-02 07:24:03.241  3954  3954 I PhoneAgent: TEST android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS -> ERR ActivityNotFoundException: No Activity found to handle Intent { act=android.settings.ACCESSIBILITY_SHORTCUT_SETTINGS flg=0x10000000 (has extras) }
+    01-02 07:24:03.241  3954  3954 I PhoneAgent: TEST android.settings.ACCESSIBILITY_DETAILS_SETTINGS -> ComponentInfo{com.android.settings/com.android.settings.Settings$AccessibilityDetailsSettingsActivity}
+== 6. the changed notice: it names the press when a shortcut is set, and a tap goes straight to the switch
+  pilot turned itself off for the payment app
+  no shortcut set. the notice says:
+    android.title=String (i turned myself off for the payment app)
+    android.text=String (so your payment goes through. tap here when you're done to switch me back on. on my page, turn on pilot shortcut too, and next time one press brings me back.)
+    android.bigText=String (so your payment goes through. tap here when you're done to switch me back on. on my page, turn on pilot shortcut too, and next time one press brings me back.)
+tap 'i turned myself off' at 499 645
+  after tapping the notice, focus:   mCurrentFocus=Window{425ce47 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+    FrameLayout [com.android.settings] text='' desc='Accessibility' checked=false
+    ImageButton [com.android.settings] text='' desc='Navigate up' checked=false
+    TextView [com.android.settings] text='Downloaded apps' desc='' checked=false
+    TextView [com.android.settings] text='pilot' desc='' checked=false
+    TextView [com.android.settings] text='Off' desc='' checked=false
+    TextView [com.android.settings] text='Screen reader' desc='' checked=false
+    TextView [com.android.settings] text='TalkBack' desc='' checked=false
+    TextView [com.android.settings] text='Off / Speak items on screen' desc='' checked=false
+    TextView [com.android.settings] text='Display' desc='' checked=false
+    TextView [com.android.settings] text='Display size and text' desc='' checked=false
+    TextView [com.android.settings] text='Color and motion' desc='' checked=false
+    TextView [com.android.settings] text='Magnification' desc='' checked=false
+    TextView [com.android.settings] text='Off' desc='' checked=false
+    TextView [com.android.settings] text='Select to Speak' desc='' checked=false
+    TextView [com.android.settings] text='Off / Hear selected text' desc='' checked=false
+    TextView [com.android.settings] text='Interaction controls' desc='' checked=false
+    TextView [com.android.settings] text='Accessibility Menu' desc='' checked=false
+    TextView [com.android.settings] text='Off / Control device via large menu' desc='' checked=false
+    TextView [com.android.settings] text='Vibration &amp; haptics' desc='' checked=false
+    TextView [com.android.settings] text='On' desc='' checked=false
+tap 'pilot' at 240 487
+tap 'use pilot' at 446 738
+tap 'allow' at 540 1615
+  pilot on by the notice's way = yes, taps from the notice to on = 4, notices left = 0
+  pilot turned itself off for the payment app
+  volume-keys shortcut set. the notice says:
+    android.title=String (i turned myself off for the payment app)
+    android.text=String (so your payment goes through. when you're done, hold both volume keys and i'm back.)
+    android.bigText=String (so your payment goes through. when you're done, hold both volume keys and i'm back.)
+  pilot on by the keys = yes, notices left = 0
+    TEST back on, way back set: none
+    TEST notice posted: i turned myself off for the payment app | allowed true | way back none | so your payment goes through. tap here when you're done to switch me back on. on my page, turn on pilot shortcut too, and next time one press brings me back.
+    Notice tapped: opening Pilot's switch in accessibility settings
+    TEST back on, way back set: none
+    TEST notice posted: i turned myself off for the payment app | allowed true | way back keys | so your payment goes through. when you're done, hold both volume keys and i'm back.
+    TEST back on, way back set: keys
